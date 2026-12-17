@@ -1263,12 +1263,15 @@ const featuredAudio = audioCatalog.slice(0, 4);
     </div>
   </div>
 
+  <!-- Subtle Depth-of-Field Bokeh Backdrop when Equipment Hover Pop opens -->
+  <div id="gearFocusBackdrop" aria-hidden="true" class="gear-focus-backdrop"></div>
+
   <!-- Equipment Hover Pop Card (Full-White Photo + Liquid Glass Square Footer) -->
   <div
     id="gearHoverPop"
     aria-hidden="true"
     style="background-color: #ffffff; color-scheme: light;"
-    class="gear-hover-pop hidden w-72 overflow-hidden rounded-lg border border-white/25 bg-white shadow-[0_24px_65px_rgba(0,0,0,0.75)]"
+    class="gear-hover-pop hidden w-72 overflow-hidden rounded-lg border border-white/25 bg-white"
   >
     <div
       class="flex items-center justify-center p-4"
@@ -1484,6 +1487,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
       };
 
       const gPop = document.getElementById('gearHoverPop');
+      const gBackdrop = document.getElementById('gearFocusBackdrop');
       const gPopCat = document.getElementById('gearPopCat');
       const gPopTitle = document.getElementById('gearPopTitle');
       const gPopImg = document.getElementById('gearPopImg');
@@ -1542,8 +1546,14 @@ const featuredAudio = audioCatalog.slice(0, 4);
           topY = Math.min(rect.bottom + 12, window.innerHeight - popH - 12);
           gPop.style.transformOrigin = 'center top';
         }
+        const finalTop = Math.max(12, topY);
         gPop.style.left = cx + 'px';
-        gPop.style.top = Math.max(12, topY) + 'px';
+        gPop.style.top = finalTop + 'px';
+        if (gBackdrop) {
+          gBackdrop.style.setProperty('--gx', cx + 'px');
+          gBackdrop.style.setProperty('--gy', Math.round(finalTop + popH / 2) + 'px');
+          gBackdrop.classList.add('is-active');
+        }
 
         gPop.classList.remove('hidden', 'is-popping', 'is-open');
         void gPop.offsetWidth;
@@ -1551,6 +1561,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
       }
 
       function popGearBalloon() {
+        if (gBackdrop) gBackdrop.classList.remove('is-active');
         if (gPop.classList.contains('hidden') || gPop.classList.contains('is-popping')) return;
         const r = gPop.getBoundingClientRect();
         spawnBalloonBurst(r.left + r.width / 2, r.top + r.height / 2);
