@@ -66,73 +66,293 @@ export const studio = {
 export interface ServiceItem {
   number: string;
   id: string;
+  slug: string;
   title: string;
   shortDesc: string;
   details: string;
   icon: 'mic' | 'music' | 'sliders' | 'podcast' | 'video' | 'users';
   tone: 'featured' | 'rose' | 'violet' | 'amber';
+  seoTitle: string;
+  seoDescription: string;
+  image: string;
+  summary: string;
+  steps: string[];
+  included: string[];
+  gearSlugs: string[];
+  faqs: { q: string; a: string }[];
+  whatsappText: string;
 }
 
 export const services: ServiceItem[] = [
   {
     number: '01',
     id: 'inregistrari-vocale',
+    slug: 'inregistrari-vocale-bucuresti',
     title: 'Înregistrări Vocale',
     shortDesc: 'Cabine tratate acustic, microfoane studio high-end.',
     details:
       'Sesiuni profesionale cu inginer de sunet dedicat pe Ableton 12, microfon Lewitt LCT 540 S și preamplificare Universal Audio Apollo Twin X Heritage.',
     icon: 'mic',
     tone: 'featured',
+    seoTitle: 'Înregistrări Vocale București Sector 4 (24/7) | Studio HustleHub',
+    seoDescription:
+      'Studio profesional de înregistrări vocale în București Sector 4 (lângă metrou Brâncoveanu): cabină vocală tratată acustic, Lewitt LCT 540 S, Apollo Twin X Heritage și inginer de sunet inclus 24/7.',
+    image: '/images/gmaps_08_vocal_booth.webp',
+    summary:
+      'Trage vocea curat, cu impact și energie, într-o cabină vocală tratată acustic în București Sector 4 (Intrarea Crișul Alb 17, lângă metrou Constantin Brâncoveanu). Fiecare sesiune include inginer de sunet dedicat pe Ableton Live 12, monitorizare în timp real cu Auto-Tune și compresie UAD fără latență.',
+    steps: [
+      'Ne scrii pe WhatsApp ce stil tragi (Trap, Drill, Hip-Hop, Pop, Reggaeton) și alegem ora potrivită — program 24/7.',
+      'Încărcăm negativul tău în Ableton Live 12, setăm tonalitatea și lanțul de monitorizare UAD în timp real pe Apollo Twin X.',
+      'Tragem dublele principale, back-urile și ad-lib-urile în cabina vocală pe Lewitt LCT 540 S, cu îndrumare de la inginer.',
+      'Primești demo-ul editat pe loc sau continuăm direct cu Mix & Master profesional gata de Spotify și YouTube.',
+    ],
+    included: [
+      'Inginer de sunet dedicat (10+ ani experiență)',
+      'Cabină vocală izolată acustic + microfon Lewitt LCT 540 S',
+      'Preamplificare Universal Audio Apollo Twin X Heritage + efecte în timp real',
+      'Parcare gratuită, Wi-Fi și acces la Artist Lounge',
+    ],
+    gearSlugs: ['lewitt-lct-540-s', 'apollo-twin-x-heritage', 'acustica-control-room-vocal-booth'],
+    faqs: [
+      {
+        q: 'Cât durează o sesiune de înregistrare vocală pentru o piesă?',
+        a: 'De obicei între 1 și 2 ore, în funcție de structura piesei, numărul de duble și ad-lib-uri. Putem programa sesiuni și noaptea (program 24/7 cu programare).',
+      },
+      {
+        q: 'Pot veni fără experiență în studio?',
+        a: 'Absolut! Inginerul nostru te ghidează pe distanța la microfon, respirație, timing și energie astfel încât să scoți cea mai bună dublă.',
+      },
+      {
+        q: 'Dacă înregistrez la HustleHub, primesc bonus la copertă sau video?',
+        a: 'Da! Prin parteneriatul oficial HustleHub × WSOD.PROD, artiștii care înregistrează la noi pot fi eligibili pentru o copertă grafică gratuită și primesc automat −25% reducere la primul video animat sau filmat.',
+      },
+    ],
+    whatsappText: 'Salut Studio HustleHub! Vreau să rezerv o sesiune de înregistrări vocale.',
   },
   {
     number: '02',
     id: 'productie-beaturi',
+    slug: 'productie-beat-uri-custom',
     title: 'Producție & Beat-uri',
     shortDesc: 'Instrumentale custom, aranjament muzical complet.',
     details:
       'Beat-uri originale adaptate vocii și stilului tău (Trap, Drill, Hip-Hop, Pop, Reggaeton, Afrotrap, Phunk) și muzică originală pentru aplicații sau social media.',
     icon: 'music',
     tone: 'rose',
+    seoTitle: 'Producție Muzicală & Beat-uri Custom București | Studio HustleHub',
+    seoDescription:
+      'Beat-uri originale custom (Trap, Drill, Hip-Hop, Pop, Reggaeton, Afrotrap, Phunk) și producție muzicală completă în București Sector 4 sau remote la Studio HustleHub.',
+    image: '/images/gmaps_07_control_neon.webp',
+    summary:
+      'Vrei un instrumental unic, construit exact pe timbrul vocii și flow-ul tău, fără riscuri de copyright pe YouTube sau Spotify? La Studio HustleHub producem beat-uri originale custom și aranjamente complete direct în studio (alături de tine) sau remote.',
+    steps: [
+      'Ne trimiți 1–2 piese de referință sau ne spui vibe-ul și genul (Trap, Drill, Hip-Hop, Pop, Afrotrap, Reggaeton, Phunk).',
+      'Construim ideea principală (melodie, tobe, 808, structură) în Ableton Live 12 pe monitoare EVE Audio SC207.',
+      'Ajustăm BPM-ul, tonalitatea și break-urile exact pe versurile și vocea ta.',
+      'Primești instrumentalul final WAV + stems (trackout) gata de înregistrare, distribuție și monetizare 100%.',
+    ],
+    included: [
+      'Instrumental 100% original, adaptat vocii și structurii piesei tale',
+      'Aranjament complet (intro, strofe, refren, bridge, outro)',
+      'Fișiere WAV 24-bit + opțiune trackout (stems separate)',
+      'Posibilitate de sesiune de compoziție live în studio sau livrare remote',
+    ],
+    gearSlugs: ['ableton-live-12-inginer', 'eve-audio-sc207', 'casti-audio-technica-midi'],
+    faqs: [
+      {
+        q: 'Beat-ul custom este exclusiv pentru piesa mea?',
+        a: 'Da, lucrăm instrumentale custom construite special pentru tine, astfel încât să poți lansa și monetiza piesa pe Spotify, Apple Music și YouTube fără probleme de drepturi.',
+      },
+      {
+        q: 'Ce genuri muzicale produceți la Studio HustleHub?',
+        a: 'Trap, Drill, Hip-Hop, Pop, Reggaeton, Afrotrap, Phunk, dar și muzică originală pentru reclame, aplicații, jocuri sau content social media.',
+      },
+      {
+        q: 'Putem construi beat-ul și trage vocea în aceeași zi?',
+        a: 'Da! Putem face sesiune completă în studio: pornim de la ideea de beat și tragem direct vocea peste el cât e vibe-ul cald.',
+      },
+    ],
+    whatsappText: 'Salut Studio HustleHub! Vreau un beat custom / producție muzicală.',
   },
   {
     number: '03',
     id: 'mix-master',
+    slug: 'mix-master-bucuresti-remote',
     title: 'Mix & Master',
     shortDesc: 'Sound profesional, loudness competitiv pe platforme.',
     details:
       'Mixaj și masterizare la standarde Spotify, Apple Music și YouTube. Disponibil atât direct în studio, cât și în regim remote, oriunde te-ai afla.',
     icon: 'sliders',
     tone: 'amber',
+    seoTitle: 'Mix & Master Profesional București & Remote | Studio HustleHub',
+    seoDescription:
+      'Servicii profesionale de Mix & Master în București (Sector 4) și Remote. Sound curat, voce clară și loudness competitiv pentru Spotify, Apple Music și YouTube. Ascultă Înainte / După.',
+    image: '/images/gmaps_06_daw_amber.webp',
+    summary:
+      'Transformăm piesa ta într-un master gata de lansare pe Spotify, Apple Music, TikTok și YouTube. Lucrăm în Control Room tratat acustic pe monitoare EVE Audio SC207 cu lanț hibrid analog-digital UAD, atât pentru piesele trase la noi, cât și în regim 100% remote.',
+    steps: [
+      'Ne trimiți fișierele (stems / trackout sau voce + negativ) prin WeTransfer/Drive sau lucrăm direct pe sesiunea trasă în studio.',
+      'Curățăm vocea (editare, timing, de-essing, corecție tonală naturală sau Auto-Tune) și echilibrăm frecvențele cu instrumentalul.',
+      'Aplicăm mixajul creativ (compresie, spațiu, ad-lib effects, automatizări) și masterizarea la loudness competitiv.',
+      'Primești varianta de preview, facem reviziile necesare și livrăm Master-ul final WAV 24-bit + MP3 320 kbps.',
+    ],
+    included: [
+      'Editare vocală, curățare respirații, aliniere timing și tuning',
+      'Mixaj complet pe EVE Audio SC207 în cameră tratată acustic',
+      'Masterizare calibrată pentru Spotify, Apple Music, YouTube & club',
+      'Disponibil 100% remote în toată România și diaspora',
+    ],
+    gearSlugs: ['eve-audio-sc207', 'ableton-live-12-inginer', 'apollo-twin-x-heritage'],
+    faqs: [
+      {
+        q: 'Pot asculta exemple reale Înainte și După Mix & Master?',
+        a: 'Da! Pe pagina noastră /audio poți comuta live între Înainte și După Master pe piese reale HustleHub Music (WHITE, PRESTO, BARCA, ARME LETALE).',
+      },
+      {
+        q: 'Cum trimit piesa dacă sunt în alt oraș sau în străinătate (remote)?',
+        a: 'Exporți pistele separate (stems WAV, uscate, fără efecte pe master) și ni le trimiți pe WhatsApp prin link Google Drive / WeTransfer.',
+      },
+      {
+        q: 'Cât durează livrarea unui Mix & Master?',
+        a: 'În mod normal între 24 și 72 de ore, în funcție de complexitatea proiectului și de eventualele revizii.',
+      },
+    ],
+    whatsappText: 'Salut Studio HustleHub! Vreau o ofertă pentru Mix & Master.',
   },
   {
     number: '04',
     id: 'voice-over-podcast',
+    slug: 'voice-over-podcast-bucuresti',
     title: 'Voice-Over & Podcast',
     shortDesc: 'Înregistrări audio clare pentru media și podcasturi.',
     details:
       'Voce curată, fără reflexii, pentru reclame TV/radio, spoturi online, YouTube, podcasturi, audiobook-uri și mesaje telefonice IVR.',
     icon: 'podcast',
     tone: 'violet',
+    seoTitle: 'Studio Voice-Over, Reclame & Podcast București | Studio HustleHub',
+    seoDescription:
+      'Înregistrări audio cristaline pentru reclame TV/radio, spoturi online, podcasturi, YouTube, audiobook-uri și mesaje IVR în cabină tratată acustic (Sector 4, București).',
+    image: '/images/gmaps_04_lounge.webp',
+    summary:
+      'Ai nevoie de o voce curată, caldă și fără ecou de cameră pentru reclame, podcast, canal de YouTube, curs online, audiobook sau centrală telefonică (IVR)? Cabina noastră tratată acustic și microfonul sub-zero self-noise Lewitt LCT 540 S oferă un sunet broadcast impecabil.',
+    steps: [
+      'Ne trimiți scenariul / textul și stabilim rapid o sesiune în studio (24/7 cu programare).',
+      'Înregistrăm mai multe duble cu intonații diferite în cabina vocală izolată, fără zgomot de fond.',
+      'Curățăm pauzele, zgomotele de respirație și aplicăm EQ + compresie broadcast.',
+      'Primești fișierele gata de difuzare (WAV / MP3, aliniate la standarde LUFS pentru TV, radio, YouTube sau Spotify).',
+    ],
+    included: [
+      'Cabină vocală tratată acustic fără reflexii sau zgomot exterior',
+      'Microfon condenser Lewitt LCT 540 S (4 dB-A self-noise)',
+      'Inginer de sunet dedicat + editare, curățare și masterizare voce',
+      'Livrare rapidă în formate broadcast WAV / MP3',
+    ],
+    gearSlugs: ['lewitt-lct-540-s', 'acustica-control-room-vocal-booth', 'apollo-twin-x-heritage'],
+    faqs: [
+      {
+        q: 'Înregistrați și mesaje telefonice IVR sau reclame scurte de 15–30 secunde?',
+        a: 'Da, tragem rapid spoturi radio/TV, reclame TikTok/Meta Ads, intro-uri de YouTube și mesaje IVR, livrate curate și gata de upload.',
+      },
+      {
+        q: 'Livrați fișierele deja curățate și aduse la volum optim (LUFS)?',
+        a: 'Da, putem livra atât vocea brută, cât și varianta finală curățată, editată și masterizată la −14 LUFS (online/YouTube/Spotify) sau −23 LUFS (TV/radio).',
+      },
+      {
+        q: 'Există parcare și acces ușor la studio?',
+        a: 'Da, suntem pe Intrarea Crișul Alb 17, Sector 4, București, aproape de metrou Constantin Brâncoveanu, cu parcare gratuită.',
+      },
+    ],
+    whatsappText: 'Salut Studio HustleHub! Vreau o sesiune de Voice-Over / Podcast.',
   },
   {
     number: '05',
     id: 'video-foto-artisti',
+    slug: 'video-foto-artisti-bucuresti',
     title: 'Video & Foto Artiști',
     shortDesc: 'Sesiuni foto, clipuri de studio, content promo.',
     details:
       'Colaborare directă cu videografi și fotografi de top pentru videoclipuri muzicale, coperți, reels de studio și editare video remote.',
     icon: 'video',
     tone: 'amber',
+    seoTitle: 'Videoclipuri Muzicale, Visualizer & Coperți Artiști | HustleHub × WSOD.PROD',
+    seoDescription:
+      'Coperți grafice, visualizer animat, lyric video și videoclipuri muzicale 4K în parteneriat oficial HustleHub × WSOD.PROD. Bonus copertă gratuită și −25% reducere pentru artiștii care înregistrează la noi.',
+    image: '/images/releases/arme-letale-cover.webp',
+    summary:
+      'O piesă bună are nevoie de un vizual pe măsură. Prin parteneriatul oficial HustleHub × WSOD.PROD, oferim pachet complet: copertă grafică, visualizer animat, lyric video, Reels de promovare și videoclipuri muzicale filmate 4K (exemple: WHITE, BARCA, PRESTO, ARME LETALE).',
+    steps: [
+      'Tragi piesa la Studio HustleHub București (condiție pentru beneficiile exclusive de parteneriat).',
+      'Stabilim conceptul vizual împreună cu echipa WSOD.PROD: copertă single, visualizer/lyric video sau filmare 4K.',
+      'Beneficiezi de eligibilitate pentru o copertă grafică BONUS GRATUITĂ și −25% reducere la primul tău video animat sau filmat.',
+      'Primești materialele exportate în 4K / 9:16 Reels / 1:1 Spotify Canvas, gata de lansare.',
+    ],
+    included: [
+      'Parteneriat direct HustleHub × WSOD.PROD (wsod.cloud / @wsod.prod)',
+      'Eligibilitate copertă grafică BONUS GRATUITĂ (doar dacă ai înregistrat la HustleHub)',
+      '−25% reducere la primul video animat sau videoclip filmat (doar pentru clienții HustleHub)',
+      'Exporturi gata de YouTube, Instagram Reels, TikTok și Spotify',
+    ],
+    gearSlugs: ['acustica-control-room-vocal-booth', 'ableton-live-12-inginer'],
+    faqs: [
+      {
+        q: 'Cum primesc coperta gratuită sau reducerea de 25% la video?',
+        a: 'Ambele beneficii sunt valabile exclusiv dacă ai înregistrat piesa la Studio HustleHub. După sesiune, le scrii direct pe WhatsApp sau Instagram la @wsod.prod și menționezi că vii din partea HustleHub.',
+      },
+      {
+        q: 'Ce tipuri de clipuri ați realizat împreună până acum?',
+        a: 'Printre cele mai recente lansări HustleHub × WSOD.PROD se numără QAZ × Billy W — WHITE (visualizer animat), TRIG — BARCA (lyric video), QAZ — PRESTO (animație & copertă) și TRIG — ARME LETALE (videoclip oficial filmat).',
+      },
+      {
+        q: 'Se pot filma și Reels chiar în interiorul studioului HustleHub?',
+        a: 'Da! Control Room-ul are iluminare LED violet/caldă și design modern, perfecte pentru Reels de promovare, teaser-e și sesiuni foto.',
+      },
+    ],
+    whatsappText: 'Salut Studio HustleHub! Vreau detalii despre Video / Foto / Copertă prin parteneriatul cu WSOD.PROD.',
   },
   {
     number: '06',
     id: 'workshop-uri',
+    slug: 'workshop-uri-ableton-live-12',
     title: 'Workshop-uri 1:1',
     shortDesc: 'Mentorat producție muzicală și inginerie de sunet.',
     details:
       'Ședințe practice individuale în studio pe Ableton Live 12: structură de beat, înregistrare vocală curată, lanț de mixaj și pregătire de master.',
     icon: 'users',
     tone: 'violet',
+    seoTitle: 'Workshop-uri 1:1 Producție Muzicală & Ableton Live 12 București | Studio HustleHub',
+    seoDescription:
+      'Ședințe practice individuale 1:1 de producție muzicală, mixaj vocal și inginerie de sunet pe Ableton Live 12 în București Sector 4, direct în Studio HustleHub.',
+    image: '/images/gmaps_01_control_wide.webp',
+    summary:
+      'Vrei să înveți rapid, practic și fără teorie inutilă cum se construiește un beat modern, cum să tragi voce curat acasă sau cum să faci un mix & master care sună profi? Organizăm ședințe individuale 1:1 direct în Control Room-ul Studio HustleHub pe Ableton Live 12.',
+    steps: [
+      'Ne spui nivelul tău actual (începător sau intermediar) și ce vrei să stăpânești: beat-making, mixaj vocal, sound design sau master.',
+      'Lucrăm 1:1 direct pe stația noastră Ableton Live 12 + monitoare EVE Audio SC207 (sau pe proiectele tale aduse pe laptop/stick).',
+      'Construim pas cu pas lanțul tău de voce, tobe, 808 și mixaj, explicând de ce facem fiecare decizie.',
+      'Pleci cu template-ul de proiect, notițe clare și exerciții concrete pentru piesele tale.',
+    ],
+    included: [
+      'Mentorat 100% individual 1:1 cu inginer de sunet (10+ ani experiență)',
+      'Practică reală în Control Room pe Ableton Live 12 și EVE Audio SC207',
+      'Feedback aplicat direct pe proiectele și piesele tale',
+      'Program flexibil (inclusiv seară/weekend, cu programare)',
+    ],
+    gearSlugs: ['ableton-live-12-inginer', 'eve-audio-sc207', 'casti-audio-technica-midi'],
+    faqs: [
+      {
+        q: 'Trebuie să știu deja Ableton Live ca să particip la workshop?',
+        a: 'Nu! Adaptăm ședința 1:1 exact nivelului tău — de la primii pași în Ableton Live 12 până la tehnici avansate de mixaj vocal și masterizare.',
+      },
+      {
+        q: 'Pot aduce proiectele mele începute ca să lucrăm pe ele?',
+        a: 'Da, chiar recomandăm asta! Învățarea direct pe piesele tale îți oferă rezultate imediate și un template pe care îl poți refolosi.',
+      },
+      {
+        q: 'Cât durează o ședință de workshop 1:1?',
+        a: 'O ședință standard durează 2 ore, iar în funcție de obiective putem stabili o singură sesiune intensivă sau un pachet de mai multe ședințe.',
+      },
+    ],
+    whatsappText: 'Salut Studio HustleHub! Vreau detalii despre Workshop-urile 1:1 pe Ableton Live 12.',
   },
 ];
 

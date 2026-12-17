@@ -1,0 +1,104 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BassBackdrop from '../../components/BassBackdrop.astro';
+import { services, studio } from '../../data/studio';
+
+export const prerender = true;
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
+    { '@type': 'ListItem', position: 2, name: 'Servicii Studio Audio', item: 'https://hustlehub.ro/servicii' },
+  ],
+};
+---
+
+<Layout
+  title="Servicii Studio Înregistrări București — Voce, Beat-uri, Mix & Master | Studio HustleHub"
+  description="Servicii profesionale de studio în București Sector 4 (lângă metrou Brâncoveanu): înregistrări vocale, producție beat-uri custom, mix & master studio/remote, voice-over, video & foto artiști și workshop-uri 1:1 Ableton Live 12."
+  canonical="https://hustlehub.ro/servicii"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+
+  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
+    <BassBackdrop />
+
+    <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <a href="/" class="flex items-center gap-3">
+          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
+          <div class="leading-tight">
+            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
+            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">SERVICII STUDIO</div>
+          </div>
+        </a>
+        <div class="flex items-center gap-2.5">
+          <a href="/" class="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
+            ← Acasă
+          </a>
+          <a
+            href={studio.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-sheen rounded-lg bg-signal px-3.5 py-2 text-xs font-bold text-white transition hover:bg-signal-hover"
+          >
+            REZERVĂ SESIUNE
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto max-w-[1360px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 font-mono text-[11px] text-zinc-400">
+        <a href="/" class="hover:text-white">Acasă</a>
+        <span>/</span>
+        <span class="text-signal">Servicii Studio</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">SERVICII STUDIO // BUCUREȘTI SECTOR 4 &amp; REMOTE</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          Servicii Studio HustleHub București
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-zinc-300">
+          De la prima dublă trasă în cabina vocală până la mix &amp; master, copertă grafică și videoclip 4K — toate sesiunile se desfășoară 24/7 (cu programare) alături de inginer de sunet dedicat.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {services.map((service) => (
+          <a
+            href={`/servicii/${service.slug}`}
+            class="lg-glass lg-glass-hover group flex flex-col overflow-hidden rounded-2xl transition"
+          >
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-obsidian">
+              <img
+                src={service.image}
+                alt={`${service.title} — Studio HustleHub București`}
+                width="700"
+                height="440"
+                loading="lazy"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent"></div>
+              <span class="absolute left-3.5 top-3.5 rounded-full border border-white/20 bg-obsidian/75 px-2.5 py-0.5 font-mono text-[10px] font-bold text-signal backdrop-blur-md">
+                {service.number}
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <h2 class="text-lg font-bold text-white transition group-hover:text-signal">{service.title}</h2>
+                <p class="mt-2 text-xs leading-relaxed text-zinc-400">{service.details}</p>
+              </div>
+              <span class="mt-4 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-zinc-200 group-hover:text-white">
+                Vezi detalii complete <span class="text-signal">→</span>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </main>
+  </div>
+</Layout>

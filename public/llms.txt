@@ -15,13 +15,14 @@
 - Facebook: https://www.facebook.com/people/Studio-HustleHub-Bucuresti/61587195704409/
 - Operator legal: ART & SOUND CREATION SRL (CUI 46440042, J40/13058/2022, București Sector 4)
 
-## Servicii principale
-1. Înregistrări Vocale — Cabine tratate acustic, microfon Lewitt LCT 540 S, interfață Universal Audio Apollo Twin X Heritage, inginer de sunet dedicat pe Ableton Live 12.
-2. Producție & Beat-uri Custom — Instrumentale originale și aranjament complet (Trap, Drill, Hip-Hop, Pop, Reggaeton, Afrotrap, Phunk) + muzică originală pentru aplicații, social media sau meditație.
-3. Mix & Master (Studio & Remote) — Sound profesional, loudness competitiv pe Spotify, Apple Music și YouTube.
-4. Voice-Over & Podcast — Înregistrări audio curate pentru reclame, spoturi radio, YouTube, podcasturi, audiobook-uri și mesaje telefonice.
-5. Video & Foto Artiști — Sesiuni foto, videoclipuri muzicale, clipuri de studio și editare video remote prin parteneri dedicați.
-6. Workshop-uri 1:1 — Mentorat producție muzicală, aranjament și inginerie de sunet pe Ableton Live 12.
+## Servicii principale (pagini dedicate)
+- Hub servicii: https://hustlehub.ro/servicii
+1. Înregistrări Vocale — https://hustlehub.ro/servicii/inregistrari-vocale-bucuresti
+2. Producție & Beat-uri Custom — https://hustlehub.ro/servicii/productie-beat-uri-custom
+3. Mix & Master (Studio & Remote) — https://hustlehub.ro/servicii/mix-master-bucuresti-remote
+4. Voice-Over & Podcast — https://hustlehub.ro/servicii/voice-over-podcast-bucuresti
+5. Video & Foto Artiști (HustleHub × WSOD.PROD) — https://hustlehub.ro/servicii/video-foto-artisti-bucuresti
+6. Workshop-uri 1:1 Ableton Live 12 — https://hustlehub.ro/servicii/workshop-uri-ableton-live-12
 
 ## Echipamente studio (pagini dedicate)
 - Hub echipamente: https://hustlehub.ro/echipamente

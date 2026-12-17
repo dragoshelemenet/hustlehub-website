@@ -420,18 +420,15 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       Vezi cum decurge
                       <span aria-hidden="true" class="text-signal">→</span>
                     </span>
-                    <button
-                      type="button"
-                      data-open-info
-                      data-info-tag={`DETALII TEHNICE · ${service.number}`}
-                      data-info-title={service.title}
-                      data-info-body={service.details}
-                      aria-label={`Detalii tehnice ${service.title}`}
-                      title="Detalii tehnice"
+                    <a
+                      href={`/servicii/${service.slug}`}
+                      onclick="event.stopPropagation()"
+                      aria-label={`Pagina completă SEO: ${service.title}`}
+                      title={`Detalii complete: ${service.title}`}
                       class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-[11px] font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white"
                     >
                       i
-                    </button>
+                    </a>
                   </div>
                 </article>
               ))}
@@ -1048,6 +1045,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
           </div>
 
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <a href="/servicii" class="text-zinc-200 hover:text-signal">Servicii</a>
+            <span aria-hidden="true" class="text-zinc-600">•</span>
             <a href="/audio" class="text-zinc-200 hover:text-signal">Piese Audio</a>
             <span aria-hidden="true" class="text-zinc-600">•</span>
             <a href="/echipamente" class="text-zinc-200 hover:text-signal">Echipamente</a>
