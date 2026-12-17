@@ -46,6 +46,12 @@ type DictMap = Record<string, Partial<Record<ForeignLang, string>>>;
 
 // Curated studio-specific phrases so UI buttons, headers & technical labels read naturally
 const CURATED_OVERRIDES: DictMap = {
+  'BRÂNCOVEANU · INTRAREA CRIȘUL ALB 17': {
+    en: 'BRÂNCOVEANU · INTRAREA CRIȘUL ALB 17',
+    fr: 'BRÂNCOVEANU · INTRAREA CRIȘUL ALB 17',
+    es: 'BRÂNCOVEANU · INTRAREA CRIȘUL ALB 17',
+    ru: 'БРЫНКОВЯНУ · INTRAREA CRIȘUL ALB 17',
+  },
   'Sunetul care definește hitul tău.': {
     en: 'The sound that defines your hit.',
     fr: 'Le son qui définit votre hit.',
