@@ -53,32 +53,32 @@ const featuredAudio = audioCatalog.slice(0, 4);
             </div>
           </a>
 
-          <!-- Center Floating Pill Nav (Liquid Glass) -->
+          <!-- Center Floating Nav (Liquid Glass, Square) -->
           <nav
             aria-label="Navigație principală"
-            class="lg-pill hidden items-center gap-1 rounded-full p-1 lg:flex"
+            class="lg-pill hidden items-center gap-1 rounded-lg p-1 lg:flex"
           >
             <a
               href="#studio"
-              class="rounded-full bg-white/[0.08] px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-white transition hover:bg-white/[0.12]"
+              class="rounded-md bg-white/[0.08] px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-white transition hover:bg-white/[0.12]"
             >
               01. STUDIO
             </a>
             <a
               href="#servicii"
-              class="rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
+              class="rounded-md px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
             >
               02. SERVICII
             </a>
             <a
               href="/audio"
-              class="rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
+              class="rounded-md px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
             >
               03. AUDIO
             </a>
             <a
               href="#contact"
-              class="rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
+              class="rounded-md px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
             >
               04. CONTACT
             </a>
@@ -179,7 +179,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   href={studio.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-obsidian transition hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  class="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-obsidian transition hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Rezervă sesiune
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -189,7 +189,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
 
                 <a
                   href={studio.phoneHref}
-                  class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-surface/90 px-5 py-3 font-mono text-sm font-medium text-zinc-100 transition hover:border-white/30 hover:bg-surface-elevated"
+                  class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-surface/90 px-5 py-3 font-mono text-sm font-medium text-zinc-100 transition hover:border-white/30 hover:bg-surface-elevated"
                 >
                   <svg class="h-4 w-4 text-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -470,7 +470,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
               <a
                 href="/audio"
                 data-wiggle
-                class="btn-sheen inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.06em] text-obsidian shadow-[0_0_28px_rgba(255,255,255,0.16)] transition hover:bg-zinc-200"
+                class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.06em] text-obsidian shadow-[0_0_28px_rgba(255,255,255,0.16)] transition hover:bg-zinc-200"
               >
                 Ascultă și alte piese ({audioCatalog.length}) →
               </a>
@@ -556,7 +556,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     href={wsodCollab.whatsappCoverHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="btn-sheen inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-obsidian transition hover:bg-zinc-200"
+                    class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-xs font-bold text-obsidian transition hover:bg-zinc-200"
                   >
                     Cere coperta pe WhatsApp →
                   </a>
@@ -564,7 +564,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     href={wsodCollab.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center rounded-full border border-white/15 px-4 py-2.5 font-mono text-xs text-zinc-200 hover:border-white/35 hover:text-white"
+                    class="inline-flex items-center rounded-lg border border-white/15 px-4 py-2.5 font-mono text-xs text-zinc-200 hover:border-white/35 hover:text-white"
                   >
                     Instagram @wsod.prod
                   </a>
@@ -608,7 +608,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     href={wsodCollab.whatsappVideoHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="btn-sheen inline-flex items-center gap-2 rounded-full bg-studio-violet px-5 py-2.5 text-xs font-bold text-white transition hover:bg-violet-500"
+                    class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-studio-violet px-5 py-2.5 text-xs font-bold text-white transition hover:bg-violet-500"
                   >
                     Revendică −25% la WSOD.PROD →
                   </a>
@@ -616,7 +616,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     href={wsodCollab.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center rounded-full border border-white/15 px-4 py-2.5 font-mono text-xs text-zinc-200 hover:border-white/35 hover:text-white"
+                    class="inline-flex items-center rounded-lg border border-white/15 px-4 py-2.5 font-mono text-xs text-zinc-200 hover:border-white/35 hover:text-white"
                   >
                     Vezi portofoliul wsod.cloud
                   </a>
@@ -629,7 +629,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
               {videoReleases.map((rel) => (
                 <article
                   data-sheen-card
-                  class="lg-glass lg-glass-hover group flex flex-col overflow-hidden rounded-2xl"
+                  class="lg-glass lg-glass-hover group flex flex-col overflow-hidden rounded-lg"
                 >
                   <button
                     type="button"
@@ -645,7 +645,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       loading="lazy"
                       class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
-                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/15 to-transparent"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/35 via-transparent to-transparent"></div>
                     <span class="absolute left-3 top-3 rounded-md border border-white/20 bg-obsidian/70 px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-wider text-zinc-200 backdrop-blur-md">
                       {rel.format}
                     </span>
@@ -656,7 +656,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     </span>
                   </button>
                   <div class="flex flex-1 flex-col justify-between">
-                    <div class="p-4">
+                    <div class="px-4 py-3">
                       <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">{rel.artist}</div>
                       <h3 class="mt-0.5 text-base font-bold text-white">{rel.title}</h3>
                     </div>
@@ -701,7 +701,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
               <div class="flex flex-wrap gap-3">
                 <a
                   href="/tur-360"
-                  class="inline-flex items-center gap-2 rounded-full bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white shadow-[0_0_24px_rgba(249,90,31,0.3)] transition hover:bg-signal-hover"
+                  class="inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white shadow-[0_0_24px_rgba(249,90,31,0.3)] transition hover:bg-signal-hover"
                 >
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <circle cx="12" cy="12" r="9" opacity="0.45" />
@@ -712,7 +712,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 </a>
                 <a
                   href="/tur-virtual"
-                  class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-surface px-5 py-2.5 font-mono text-xs font-medium text-zinc-200 transition hover:border-white/30 hover:text-white"
+                  class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-surface px-5 py-2.5 font-mono text-xs font-medium text-zinc-200 transition hover:border-white/30 hover:text-white"
                 >
                   Tur poze reale (6 stații) →
                 </a>
@@ -848,7 +848,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   href={studio.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="mt-6 inline-flex items-center gap-2 rounded-full bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
+                  class="mt-6 inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
                 >
                   Scrie pe WhatsApp
                 </a>
@@ -1107,7 +1107,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
           href={studio.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-sheen inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-2.5 text-xs font-bold text-[#051a0d] shadow-[0_0_20px_rgba(37,211,102,0.35)] transition hover:bg-[#2ee272]"
+          class="btn-sheen inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#25D366] px-4 py-2.5 text-xs font-bold text-[#051a0d] shadow-[0_0_20px_rgba(37,211,102,0.35)] transition hover:bg-[#2ee272]"
         >
           WhatsApp →
         </a>

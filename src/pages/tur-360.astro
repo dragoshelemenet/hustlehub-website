@@ -55,7 +55,7 @@ import { studio } from '../data/studio';
 
         <a
           href="/tur-virtual"
-          class="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-white/15 bg-surface px-4 py-2 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white lg:self-auto"
+          class="inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-white/15 bg-surface px-4 py-2 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white lg:self-auto"
         >
           Tur poze reale (6 stații) →
         </a>
@@ -69,14 +69,14 @@ import { studio } from '../data/studio';
             <button
               type="button"
               id="pnModeInside"
-              class="inline-flex items-center gap-2 rounded-full bg-signal px-4 py-1.5 font-mono text-xs font-semibold text-white transition"
+              class="inline-flex items-center gap-2 rounded-md bg-signal px-4 py-1.5 font-mono text-xs font-semibold text-white transition"
             >
               360° Interior (2 zone)
             </button>
             <button
               type="button"
               id="pnModeStreet"
-              class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white"
+              class="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white"
             >
               360° Afară (Clădirea HustleHub)
             </button>
@@ -105,7 +105,7 @@ import { studio } from '../data/studio';
                 <button
                   type="button"
                   id="pnAutoRotate"
-                  class="rounded-full border border-white/15 bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-200 backdrop-blur-md transition hover:border-signal hover:text-white"
+                  class="rounded-md border border-white/15 bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-200 backdrop-blur-md transition hover:border-signal hover:text-white"
                 >
                   Auto-rotire: OPRIT
                 </button>
@@ -183,7 +183,7 @@ import { studio } from '../data/studio';
               <button
                 type="button"
                 id="pnBackInsideBtn"
-                class="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-signal px-4 py-2 font-mono text-xs font-bold text-white shadow-[0_10px_28px_rgba(249,90,31,0.45)] transition hover:bg-signal-hover"
+                class="pointer-events-auto inline-flex items-center gap-2 rounded-lg bg-signal px-4 py-2 font-mono text-xs font-bold text-white shadow-[0_10px_28px_rgba(249,90,31,0.45)] transition hover:bg-signal-hover"
               >
                 ← Intră în Studio (Control Room 360°)
               </button>
@@ -202,7 +202,7 @@ import { studio } from '../data/studio';
             href={studio.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-full border border-white/15 bg-surface px-4 py-2 font-mono text-xs text-zinc-200 hover:border-white/30 hover:text-white"
+            class="rounded-lg border border-white/15 bg-surface px-4 py-2 font-mono text-xs text-zinc-200 hover:border-white/30 hover:text-white"
           >
             Deschide în Google Maps →
           </a>
@@ -422,14 +422,14 @@ import { studio } from '../data/studio';
       function openInsideMode() {
         insidePane.classList.remove('hidden');
         streetPane.classList.add('hidden');
-        insideBtn.className = 'inline-flex items-center gap-2 rounded-full bg-signal px-4 py-1.5 font-mono text-xs font-semibold text-white transition';
-        streetBtn.className = 'inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white';
+        insideBtn.className = 'inline-flex items-center gap-2 rounded-md bg-signal px-4 py-1.5 font-mono text-xs font-semibold text-white transition';
+        streetBtn.className = 'inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white';
       }
       function openStreetMode() {
         insidePane.classList.add('hidden');
         streetPane.classList.remove('hidden');
-        streetBtn.className = 'inline-flex items-center gap-2 rounded-full bg-signal px-4 py-1.5 font-mono text-xs font-semibold text-white transition';
-        insideBtn.className = 'inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white';
+        streetBtn.className = 'inline-flex items-center gap-2 rounded-md bg-signal px-4 py-1.5 font-mono text-xs font-semibold text-white transition';
+        insideBtn.className = 'inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white';
       }
       insideBtn.addEventListener('click', openInsideMode);
       streetBtn.addEventListener('click', openStreetMode);
