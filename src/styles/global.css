@@ -599,9 +599,16 @@ details[open] .faq-chevron {
     radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.025) 0%, transparent 62%),
     radial-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px);
   background-size: 100% 100%, 18px 18px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.wa-chat-bg::-webkit-scrollbar {
+  display: none;
 }
 
 .wa-modal-card {
+  color-scheme: dark;
   background: linear-gradient(180deg, rgba(18, 21, 30, 0.96) 0%, rgba(11, 14, 21, 0.97) 100%);
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
