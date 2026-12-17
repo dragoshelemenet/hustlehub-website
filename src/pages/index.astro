@@ -499,11 +499,11 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 />
                 <span class="font-mono text-2xl font-bold text-signal">×</span>
                 <img
-                  src="/images/logo-wsod.webp"
+                  src="/images/logo-wsod.webp?v=2"
                   alt="WSOD.PROD"
-                  width="96"
+                  width="60"
                   height="52"
-                  class="h-11 w-auto object-contain"
+                  class="h-12 w-auto object-contain"
                 />
               </div>
             </div>
@@ -1106,10 +1106,10 @@ const featuredAudio = audioCatalog.slice(0, 4);
   <div
     id="gearHoverPop"
     aria-hidden="true"
-    class="gear-hover-pop hidden w-64 overflow-hidden rounded-2xl border border-white/25 bg-white shadow-[0_24px_65px_rgba(0,0,0,0.75)]"
+    class="gear-hover-pop hidden w-80 overflow-hidden rounded-2xl border border-white/25 bg-white shadow-[0_24px_65px_rgba(0,0,0,0.75)]"
   >
-    <div class="flex items-center justify-center bg-white p-4">
-      <img id="gearPopImg" src="" alt="" width="400" height="400" class="h-40 w-40 object-contain" />
+    <div class="flex items-center justify-center bg-white p-2.5">
+      <img id="gearPopImg" src="" alt="" width="600" height="600" class="h-56 w-56 object-contain" />
     </div>
     <div class="border-t border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-center">
       <div id="gearPopCat" class="font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-signal"></div>
@@ -1314,22 +1314,22 @@ const featuredAudio = audioCatalog.slice(0, 4);
         apollo: {
           cat: 'INTERFAȚĂ AUDIO',
           title: 'Universal Audio Apollo Twin X Heritage',
-          img: '/images/gear/apollo-twin-x.webp'
+          img: '/images/gear/apollo-twin-x.webp?v=2'
         },
         lewitt: {
           cat: 'MICROFON VOCAL',
           title: 'Lewitt LCT 540 S',
-          img: '/images/gear/lewitt-lct-540s.webp'
+          img: '/images/gear/lewitt-lct-540s.webp?v=2'
         },
         eve: {
           cat: 'MONITORIZARE STUDIO',
           title: 'EVE Audio SC207',
-          img: '/images/gear/eve-sc207.webp'
+          img: '/images/gear/eve-sc207.webp?v=2'
         },
         ableton: {
           cat: 'DAW & PRODUCȚIE',
           title: 'Ableton Live 12 Suite',
-          img: '/images/gear/ableton-live-12.webp'
+          img: '/images/gear/ableton-live-12.webp?v=2'
         }
       };
 
@@ -1376,8 +1376,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
         gPopImg.alt = item.title;
 
         const rect = btn.getBoundingClientRect();
-        const cx = Math.min(Math.max(rect.left + rect.width / 2, 140), window.innerWidth - 140);
-        const topY = Math.max(rect.top - 246, 16);
+        const cx = Math.min(Math.max(rect.left + rect.width / 2, 172), window.innerWidth - 172);
+        const topY = Math.max(rect.top - 308, 16);
         gPop.style.left = cx + 'px';
         gPop.style.top = topY + 'px';
 
