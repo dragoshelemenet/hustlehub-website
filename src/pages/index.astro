@@ -71,10 +71,10 @@ const featuredAudio = audioCatalog.slice(0, 4);
               02. SERVICII
             </a>
             <a
-              href="#dotari"
+              href="/audio"
               class="rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
             >
-              03. DOTĂRI
+              03. AUDIO
             </a>
             <a
               href="#contact"
@@ -125,7 +125,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
         >
           <a href="#studio" class="hover:text-white">01. STUDIO</a>
           <a href="#servicii" class="hover:text-white">02. SERVICII</a>
-          <a href="#dotari" class="hover:text-white">03. DOTĂRI</a>
+          <a href="/audio" class="hover:text-white">03. AUDIO</a>
           <a href="#contact" class="hover:text-white">04. CONTACT</a>
         </nav>
       </header>
@@ -1009,7 +1009,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
     aria-labelledby="waModalTitle"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/88 p-3 backdrop-blur-md sm:p-5"
   >
-    <div class="lg-glass flex max-h-[90vh] w-full max-w-md flex-col overflow-hidden rounded-3xl shadow-2xl">
+    <div class="lg-glass flex h-[min(600px,86vh)] w-full max-w-md flex-col overflow-hidden rounded-3xl shadow-2xl">
       <!-- WhatsApp-style Header -->
       <div class="flex items-center justify-between gap-3 border-b border-white/[0.1] bg-[#111b21]/95 px-4 py-3">
         <div class="flex min-w-0 items-center gap-3">
@@ -1031,7 +1031,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
       </div>
 
       <!-- Animated Chat Thread -->
-      <div id="waThread" class="wa-chat-bg flex min-h-[300px] flex-1 flex-col gap-2.5 overflow-y-auto px-4 py-4"></div>
+      <div id="waThread" class="wa-chat-bg flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-4 py-4"></div>
 
       <!-- Pre-filled WhatsApp Input Bar -->
       <div class="flex items-center gap-2 border-t border-white/[0.08] bg-[#111b21]/95 px-3 py-3">
@@ -1135,7 +1135,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
           '<span class="wa-typing-dot" style="animation-delay:0.18s"></span>' +
           '<span class="wa-typing-dot" style="animation-delay:0.36s"></span>';
         waThread.appendChild(el);
-        waThread.scrollTop = waThread.scrollHeight;
+        waThread.scrollTo({ top: waThread.scrollHeight, behavior: 'smooth' });
       }
 
       function appendBubble(msg) {
@@ -1147,11 +1147,11 @@ const featuredAudio = audioCatalog.slice(0, 4);
           const badge = msg.imgBadge ? '<span class="absolute bottom-2 right-2 rounded-full border border-white/25 bg-obsidian/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white backdrop-blur-md">' + msg.imgBadge + '</span>' : '';
           const playRing = msg.videoId ? '<span class="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-obsidian/70 text-white shadow-lg backdrop-blur-md transition group-hover:scale-110 group-hover:bg-signal"><svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg></span>' : '';
           if (msg.videoId) {
-            inner += '<button type="button" data-wa-play-video="' + msg.videoId + '" class="group relative mb-2 block w-full cursor-pointer overflow-hidden rounded-xl focus:outline-none"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="max-h-44 w-full object-cover transition duration-300 group-hover:scale-105" />' + playRing + badge + '</button>';
+            inner += '<button type="button" data-wa-play-video="' + msg.videoId + '" class="group relative mb-2 block h-40 w-full cursor-pointer overflow-hidden rounded-xl bg-obsidian focus:outline-none"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="h-40 w-full object-cover transition duration-300 group-hover:scale-105" />' + playRing + badge + '</button>';
           } else if (msg.imgHref) {
-            inner += '<a href="' + msg.imgHref + '" class="group relative mb-2 block w-full overflow-hidden rounded-xl"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="max-h-44 w-full object-cover transition duration-300 group-hover:scale-105" />' + badge + '</a>';
+            inner += '<a href="' + msg.imgHref + '" class="group relative mb-2 block h-40 w-full overflow-hidden rounded-xl bg-obsidian"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="h-40 w-full object-cover transition duration-300 group-hover:scale-105" />' + badge + '</a>';
           } else {
-            inner += '<img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="mb-2 max-h-44 w-full rounded-xl object-cover" />';
+            inner += '<img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="mb-2 h-40 w-full rounded-xl bg-obsidian object-cover" />';
           }
         }
         if (msg.text) {
@@ -1161,7 +1161,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
         inner += '<div class="mt-1 text-right font-mono text-[9.5px] opacity-60">' + msg.time + ticks + '</div>';
         el.innerHTML = inner;
         waThread.appendChild(el);
-        waThread.scrollTop = waThread.scrollHeight;
+        waThread.scrollTo({ top: waThread.scrollHeight, behavior: 'smooth' });
       }
 
       function renderServiceChat(serviceId, instant) {
@@ -1218,6 +1218,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
       }
 
       function openServiceChat(serviceId) {
+        document.body.style.overflow = 'hidden';
         waModal.classList.remove('hidden');
         waModal.classList.add('flex');
         renderServiceChat(serviceId, false);
@@ -1225,6 +1226,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
 
       function closeServiceChat() {
         clearWaTimers();
+        document.body.style.overflow = '';
         waModal.classList.add('hidden');
         waModal.classList.remove('flex');
       }
