@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import BassBackdrop from '../components/BassBackdrop.astro';
+import LiquidAudioCard from '../components/LiquidAudioCard.astro';
 import {
   studio,
   services,
@@ -8,46 +10,17 @@ import {
   genres,
   faqs,
   wsodCollab,
-  beforeAfterTracks,
+  audioCatalog,
   videoReleases,
 } from '../data/studio';
+
+const featuredAudio = audioCatalog.slice(0, 4);
 ---
 
 <Layout>
   <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <!-- Ambient Bass Subwoofer Ripple Background (studio-native alternative to wsod.cloud bubbles) -->
-    <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <!-- Top-right Orange Bass Pulse Cluster -->
-      <div class="bass-core bg-signal/35" style="left: 88%; top: 22%; width: 220px; height: 220px; animation-delay: 0s;"></div>
-      <div class="bass-ring bass-ring--orange" style="left: 88%; top: 22%; width: 280px; height: 280px; animation-delay: 0s;"></div>
-      <div class="bass-ring bass-ring--orange" style="left: 88%; top: 22%; width: 280px; height: 280px; animation-delay: 2.25s;"></div>
-      <div class="bass-ring bass-ring--orange" style="left: 88%; top: 22%; width: 280px; height: 280px; animation-delay: 4.5s;"></div>
-
-      <!-- Mid-left Violet Bass Pulse Cluster -->
-      <div class="bass-core bg-studio-violet/35" style="left: 12%; top: 58%; width: 240px; height: 240px; animation-delay: 1.5s;"></div>
-      <div class="bass-ring bass-ring--violet" style="left: 12%; top: 58%; width: 320px; height: 320px; animation-delay: 1.1s; animation-duration: 7.4s;"></div>
-      <div class="bass-ring bass-ring--violet" style="left: 12%; top: 58%; width: 320px; height: 320px; animation-delay: 4.8s; animation-duration: 7.4s;"></div>
-
-      <!-- Lower-right Warm Wood Bass Ring -->
-      <div class="bass-ring bass-ring--wood" style="left: 78%; top: 82%; width: 260px; height: 260px; animation-delay: 3.1s; animation-duration: 8.2s;"></div>
-      <div class="bass-ring" style="left: 78%; top: 82%; width: 260px; height: 260px; animation-delay: 6.4s; animation-duration: 8.2s;"></div>
-
-      <!-- Subtle fading ghost bass equalizer bars in background -->
-      <div class="bass-eq-ghost absolute left-[6%] top-[28%] hidden items-center gap-1.5 lg:flex" style="animation-delay: 0.4s;">
-        <span class="h-10 w-[3px] rounded-full bg-signal"></span>
-        <span class="h-20 w-[3px] rounded-full bg-white"></span>
-        <span class="h-14 w-[3px] rounded-full bg-studio-violet"></span>
-        <span class="h-24 w-[3px] rounded-full bg-signal"></span>
-        <span class="h-12 w-[3px] rounded-full bg-white"></span>
-      </div>
-      <div class="bass-eq-ghost absolute right-[4%] top-[64%] hidden items-center gap-1.5 lg:flex" style="animation-delay: 4.2s;">
-        <span class="h-12 w-[3px] rounded-full bg-studio-violet"></span>
-        <span class="h-22 w-[3px] rounded-full bg-white"></span>
-        <span class="h-16 w-[3px] rounded-full bg-signal"></span>
-        <span class="h-28 w-[3px] rounded-full bg-studio-violet"></span>
-        <span class="h-10 w-[3px] rounded-full bg-studio-wood"></span>
-      </div>
-    </div>
+    <!-- Soft, blurred real acoustic bass waves (no colored outlines, no bubbles) -->
+    <BassBackdrop />
 
     <!-- Desktop Left Vertical Rail -->
     <aside
@@ -79,10 +52,10 @@ import {
             </div>
           </a>
 
-          <!-- Center Floating Pill Nav -->
+          <!-- Center Floating Pill Nav (Liquid Glass) -->
           <nav
             aria-label="Navigație principală"
-            class="hidden items-center gap-1 rounded-full border border-white/[0.09] bg-[#14141c]/95 p-1 lg:flex"
+            class="lg-pill hidden items-center gap-1 rounded-full p-1 lg:flex"
           >
             <a
               href="#studio"
@@ -131,18 +104,15 @@ import {
               REZERVĂ SESIUNE
             </a>
 
-            <!-- Phone + Pure-CSS EQ Indicator -->
+            <!-- Phone Number -->
             <a
               href={studio.phoneHref}
-              class="hidden items-center gap-2 font-mono text-xs font-medium text-zinc-200 transition hover:text-white xl:inline-flex"
+              class="hidden items-center gap-1.5 font-mono text-xs font-medium text-zinc-200 transition hover:text-white xl:inline-flex"
             >
+              <svg class="h-3.5 w-3.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
               <span>{studio.phoneDisplay}</span>
-              <span aria-hidden="true" class="flex h-3.5 items-end gap-[2px]">
-                <span class="eq-bar h-full w-[2px] rounded-full bg-studio-violet" style="animation-delay: 0s;"></span>
-                <span class="eq-bar h-full w-[2px] rounded-full bg-signal" style="animation-delay: 0.25s;"></span>
-                <span class="eq-bar h-full w-[2px] rounded-full bg-studio-wood" style="animation-delay: 0.5s;"></span>
-                <span class="eq-bar h-full w-[2px] rounded-full bg-studio-violet" style="animation-delay: 0.15s;"></span>
-              </span>
             </a>
           </div>
         </div>
@@ -310,14 +280,22 @@ import {
             </div>
           </div>
 
-          <!-- Technical Equipment Bar (from Variant 1) -->
-          <div class="border-t border-white/[0.06] bg-surface/50">
-            <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-3 font-mono text-[10.5px] tracking-[0.14em] text-zinc-400 sm:px-6 lg:px-10">
+          <!-- Technical Equipment Bar (Clickable -> opens crisp white-bg product popup) -->
+          <div class="border-t border-white/[0.06] bg-white/[0.02] backdrop-blur-md">
+            <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-3 font-mono text-[10.5px] tracking-[0.14em] text-zinc-400 sm:gap-x-6 sm:px-6 lg:px-10">
               <span class="text-zinc-500">EQUIPMENT //</span>
-              <span class="text-zinc-200">● APOLLO TWIN X</span>
-              <span class="text-zinc-200">● LEWITT LCT 540 S</span>
-              <span class="text-zinc-200">● EVE AUDIO SC207</span>
-              <span class="text-zinc-200">● ABLETON LIVE 12</span>
+              <button type="button" data-open-gear="apollo" class="cursor-pointer rounded-full px-2.5 py-1 text-zinc-200 transition hover:bg-white/10 hover:text-white">
+                ● APOLLO TWIN X
+              </button>
+              <button type="button" data-open-gear="lewitt" class="cursor-pointer rounded-full px-2.5 py-1 text-zinc-200 transition hover:bg-white/10 hover:text-white">
+                ● LEWITT LCT 540 S
+              </button>
+              <button type="button" data-open-gear="eve" class="cursor-pointer rounded-full px-2.5 py-1 text-zinc-200 transition hover:bg-white/10 hover:text-white">
+                ● EVE AUDIO SC207
+              </button>
+              <button type="button" data-open-gear="ableton" class="cursor-pointer rounded-full px-2.5 py-1 text-zinc-200 transition hover:bg-white/10 hover:text-white">
+                ● ABLETON LIVE 12
+              </button>
             </div>
           </div>
         </section>
@@ -346,7 +324,7 @@ import {
                 <article
                   data-sheen-card
                   class:list={[
-                    'service-card group flex flex-col justify-between rounded-xl border p-5',
+                    'lg-glass lg-glass-hover group flex flex-col justify-between rounded-2xl p-5',
                     `service-card--${service.tone}`,
                   ]}
                 >
@@ -446,17 +424,17 @@ import {
           </div>
         </section>
 
-        <!-- AUDIO BEFORE / AFTER SHOWCASE (Inspired by wsod.cloud/audio) -->
+        <!-- AUDIO BEFORE / AFTER SHOWCASE (wsod.cloud Liquid Glass Player) -->
         <section id="audio" class="relative z-10 border-b border-white/[0.07] py-16 lg:py-24">
           <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
             <div class="mb-8 flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
               <div>
                 <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">AUDIO // ÎNAINTE &amp; DUPĂ</p>
                 <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  Ascultă diferența de mix &amp; master
+                  Ultimele piese HustleHub Music
                 </h2>
                 <p class="mt-2 max-w-2xl text-sm text-zinc-400">
-                  Apasă Play și comută instant între <strong class="text-white">Înainte</strong> și <strong class="text-white">După</strong> în timp real — fără întrerupere, ca pe <a href="https://wsod.cloud/audio" target="_blank" rel="noopener noreferrer" class="underline decoration-signal underline-offset-4 hover:text-white">wsod.cloud/audio</a>.
+                  Apasă Play și comută direct între <strong class="text-white">Înainte</strong> și <strong class="text-white">După Master</strong> pe cele mai noi lansări trase la studio.
                 </p>
               </div>
               <a
@@ -464,113 +442,15 @@ import {
                 data-wiggle
                 class="btn-sheen inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-obsidian transition hover:bg-zinc-200"
               >
-                Ascultă și alte piese (12) →
+                Ascultă și alte piese ({audioCatalog.length}) →
               </a>
             </div>
 
-            <!-- Interactive A/B Player Shell -->
-            <div
-              id="baPlayer"
-              data-sheen-card
-              class="rounded-2xl border border-white/12 bg-gradient-to-br from-[#161622] via-[#12121a] to-[#0f0f15] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.55)] sm:p-8"
-            >
-              <!-- Track Selector Tabs -->
-              <div class="mb-6 flex flex-wrap gap-2.5">
-                {beforeAfterTracks.map((t, idx) => (
-                  <button
-                    type="button"
-                    data-ba-track={idx}
-                    class:list={[
-                      'rounded-full border px-4 py-2 text-left transition',
-                      idx === 0
-                        ? 'border-signal bg-signal/15 text-white'
-                        : 'border-white/10 bg-white/[0.03] text-zinc-300 hover:border-white/25 hover:text-white',
-                    ]}
-                  >
-                    <span class="block text-xs font-bold">{t.artist} — {t.title}</span>
-                    <span class="block font-mono text-[10px] text-zinc-400">{t.beforeLabel} → {t.afterLabel}</span>
-                  </button>
-                ))}
-              </div>
-
-              <!-- Player Controls Row -->
-              <div class="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-                <!-- Play + Info -->
-                <div class="flex items-center gap-4 lg:col-span-5">
-                  <button
-                    type="button"
-                    id="baPlayBtn"
-                    aria-label="Play / Pause"
-                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-signal text-white shadow-[0_0_30px_rgba(249,90,31,0.45)] transition hover:scale-105 hover:bg-signal-hover"
-                  >
-                    <svg id="baIconPlay" class="ml-0.5 h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <polygon points="6,4 20,12 6,20" />
-                    </svg>
-                    <svg id="baIconPause" class="hidden h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <rect x="6" y="4" width="4" height="16" rx="1" />
-                      <rect x="14" y="4" width="4" height="16" rx="1" />
-                    </svg>
-                  </button>
-                  <div class="min-w-0">
-                    <div id="baTitle" class="truncate text-lg font-bold text-white">
-                      {beforeAfterTracks[0].artist} — {beforeAfterTracks[0].title}
-                    </div>
-                    <div id="baSubtitle" class="mt-0.5 text-xs text-zinc-400">
-                      {beforeAfterTracks[0].subtitle}
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Seamless A/B Toggle Switch -->
-                <div class="lg:col-span-4">
-                  <div class="grid grid-cols-2 rounded-full border border-white/15 bg-obsidian/80 p-1">
-                    <button
-                      type="button"
-                      id="baBtnBefore"
-                      class="rounded-full px-3 py-2 font-mono text-[11px] font-semibold text-zinc-400 transition hover:text-white"
-                    >
-                      {beforeAfterTracks[0].beforeLabel}
-                    </button>
-                    <button
-                      type="button"
-                      id="baBtnAfter"
-                      class="rounded-full bg-signal px-3 py-2 font-mono text-[11px] font-bold text-white shadow-[0_0_20px_rgba(249,90,31,0.4)] transition"
-                    >
-                      {beforeAfterTracks[0].afterLabel}
-                    </button>
-                  </div>
-                </div>
-
-                <!-- Time & Status -->
-                <div class="flex items-center justify-between gap-3 font-mono text-xs text-zinc-400 lg:col-span-3 lg:justify-end">
-                  <span id="baModeBadge" class="rounded-md border border-signal/40 bg-signal/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-signal">
-                    DUPĂ · ACTIV
-                  </span>
-                  <span id="baTime">0:00 / 0:45</span>
-                </div>
-              </div>
-
-              <!-- Progress Scrubber + Animated Waveform -->
-              <div class="mt-6">
-                <input
-                  type="range"
-                  id="baSeek"
-                  min="0"
-                  max="100"
-                  value="0"
-                  step="0.1"
-                  aria-label="Derulează piesa"
-                  class="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/10 accent-[#f95a1f]"
-                />
-                <div id="baBars" aria-hidden="true" class="mt-4 flex h-10 items-end justify-between gap-[3px] opacity-40 transition-opacity duration-300">
-                  {Array.from({ length: 56 }).map((_, i) => (
-                    <span
-                      class="w-full rounded-full bg-gradient-to-t from-signal via-studio-violet to-white/80 transition-all duration-300"
-                      style={`height: ${18 + ((i * 29) % 72)}%`}
-                    />
-                  ))}
-                </div>
-              </div>
+            <!-- 2x2 Grid of Liquid Glass Audio Players (wsod.cloud/audio style) -->
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              {featuredAudio.map((track) => (
+                <LiquidAudioCard track={track} barCount={36} />
+              ))}
             </div>
           </div>
         </section>
@@ -594,7 +474,7 @@ import {
               <div
                 data-sheen-card
                 data-wiggle
-                class="flex shrink-0 items-center gap-4 rounded-2xl border border-studio-violet/35 bg-gradient-to-r from-surface via-[#181526] to-surface px-6 py-4 shadow-[0_0_40px_rgba(139,92,246,0.16)]"
+                class="lg-glass flex shrink-0 items-center gap-4 rounded-2xl px-6 py-4"
               >
                 <img
                   src="/images/logo-hustlehub-sm.webp"
@@ -618,7 +498,7 @@ import {
             <div class="mb-10 grid grid-cols-1 gap-4 md:grid-cols-2">
               <div
                 data-sheen-card
-                class="flex flex-col justify-between rounded-2xl border border-signal/55 bg-gradient-to-br from-signal/15 via-surface to-surface p-6 shadow-[0_0_32px_rgba(249,90,31,0.12)]"
+                class="lg-glass lg-glass-hover flex flex-col justify-between rounded-2xl border-signal/45 p-6"
               >
                 <div>
                   <span class="inline-flex rounded-full bg-signal px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-white">
@@ -653,7 +533,7 @@ import {
 
               <div
                 data-sheen-card
-                class="flex flex-col justify-between rounded-2xl border border-studio-violet/55 bg-gradient-to-br from-studio-violet/15 via-surface to-surface p-6 shadow-[0_0_32px_rgba(139,92,246,0.14)]"
+                class="lg-glass lg-glass-hover flex flex-col justify-between rounded-2xl border-studio-violet/45 p-6"
               >
                 <div>
                   <span class="inline-flex rounded-full bg-studio-violet px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-white">
@@ -692,7 +572,7 @@ import {
               {videoReleases.map((rel) => (
                 <article
                   data-sheen-card
-                  class="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface transition hover:-translate-y-1 hover:border-signal/60"
+                  class="lg-glass lg-glass-hover group flex flex-col overflow-hidden rounded-2xl"
                 >
                   <button
                     type="button"
@@ -709,10 +589,10 @@ import {
                       class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
                     <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/15 to-transparent"></div>
-                    <span class="absolute left-3 top-3 rounded-md border border-white/20 bg-obsidian/75 px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-wider text-zinc-200 backdrop-blur-md">
+                    <span class="absolute left-3 top-3 rounded-md border border-white/20 bg-obsidian/70 px-2 py-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-wider text-zinc-200 backdrop-blur-md">
                       {rel.format}
                     </span>
-                    <span class="absolute inset-0 m-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/35 bg-obsidian/75 text-white shadow-xl backdrop-blur-md transition group-hover:scale-110 group-hover:border-signal group-hover:bg-signal">
+                    <span class="absolute inset-0 m-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/35 bg-obsidian/70 text-white shadow-xl backdrop-blur-md transition group-hover:scale-110 group-hover:border-signal group-hover:bg-signal">
                       <svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <polygon points="6,4 20,12 6,20" />
                       </svg>
@@ -723,14 +603,24 @@ import {
                       <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">{rel.artist}</div>
                       <h3 class="mt-0.5 text-base font-bold text-white">{rel.title}</h3>
                     </div>
-                    <a
-                      href={rel.videoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="mt-3 inline-flex items-center font-mono text-[11px] font-medium text-signal hover:underline"
-                    >
-                      {rel.videoLabel}
-                    </a>
+                    <div class="mt-3.5 flex flex-wrap gap-2">
+                      <a
+                        href={rel.youtubeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex flex-1 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 font-mono text-[10.5px] font-semibold text-white transition hover:border-signal hover:bg-signal"
+                      >
+                        YouTube ↗
+                      </a>
+                      <a
+                        href={rel.fanLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex flex-1 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-[10.5px] font-medium text-zinc-200 transition hover:border-white/35 hover:text-white"
+                      >
+                        Fan Link ↗
+                      </a>
+                    </div>
                   </div>
                 </article>
               ))}
@@ -775,7 +665,7 @@ import {
             <!-- 6-Photo Balanced 3x2 Gallery Grid -->
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {studioGallery.map((photo, idx) => (
-                <figure data-sheen-card class="group relative overflow-hidden rounded-2xl border border-white/10 bg-surface">
+                <figure data-sheen-card class="lg-glass lg-glass-hover group relative overflow-hidden rounded-2xl">
                   <img
                     src={photo.src}
                     alt={photo.alt}
@@ -861,7 +751,7 @@ import {
               <!-- Right: Hardware Spec Matrix -->
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
                 {gearList.map((item, idx) => (
-                  <div class="rounded-xl border border-white/[0.08] bg-surface/90 p-5 transition hover:border-signal/45">
+                  <div class="lg-glass lg-glass-hover rounded-2xl p-5">
                     <div class="flex items-center justify-between">
                       <span class="font-mono text-[10px] font-semibold tracking-[0.16em] text-signal">
                         {item.category}
@@ -939,7 +829,7 @@ import {
 
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <!-- Contact Card -->
-              <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-surface p-6 sm:p-8 lg:col-span-5">
+              <div class="lg-glass flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-5">
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 font-mono text-[11px] text-amber-300">
@@ -989,6 +879,14 @@ import {
                           class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
                         >
                           TikTok {studio.socials.tiktokHandle}
+                        </a>
+                        <a
+                          href={studio.socials.youtubeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
+                        >
+                          YouTube {studio.socials.youtubeHandle}
                         </a>
                         <a
                           href={studio.socials.facebookUrl}
@@ -1101,6 +999,31 @@ import {
     </div>
   </div>
 
+  <!-- Equipment Product Popup Modal (Pure White Background) -->
+  <div
+    id="gearModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gearModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/85 p-4 backdrop-blur-md"
+  >
+    <div class="lg-glass w-full max-w-md overflow-hidden rounded-3xl shadow-2xl">
+      <div class="flex items-center justify-between gap-4 border-b border-white/[0.1] px-5 py-3.5">
+        <div>
+          <div id="gearModalCat" class="font-mono text-[10px] uppercase tracking-[0.16em] text-signal"></div>
+          <h3 id="gearModalTitle" class="text-sm font-bold text-white"></h3>
+        </div>
+        <button type="button" id="gearModalClose" aria-label="Închide" class="text-2xl leading-none text-zinc-300 hover:text-white">&times;</button>
+      </div>
+      <div class="flex items-center justify-center bg-white p-6">
+        <img id="gearModalImg" src="" alt="" width="720" height="720" class="max-h-72 w-auto object-contain" />
+      </div>
+      <div class="px-5 py-4 text-xs leading-relaxed text-zinc-300">
+        <p id="gearModalSpec"></p>
+      </div>
+    </div>
+  </div>
+
   <!-- Lightweight Video Preview Modal -->
   <div
     id="videoModal"
@@ -1109,8 +1032,8 @@ import {
     aria-labelledby="videoModalTitle"
     class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/92 p-4 backdrop-blur-md"
   >
-    <div class="w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-surface shadow-2xl">
-      <div class="flex items-center justify-between gap-4 border-b border-white/[0.08] px-5 py-3.5">
+    <div class="lg-glass w-full max-w-4xl overflow-hidden rounded-3xl shadow-2xl">
+      <div class="flex items-center justify-between gap-4 border-b border-white/[0.1] px-5 py-3.5">
         <h3 id="videoModalTitle" class="text-sm font-bold text-white"></h3>
         <button type="button" id="videoModalClose" aria-label="Închide" class="text-2xl leading-none text-zinc-400 hover:text-white">&times;</button>
       </div>
@@ -1118,147 +1041,68 @@ import {
     </div>
   </div>
 
-  <script is:inline define:vars={{ beforeAfterTracks, videoReleases }}>
+  <script>
+    import { initLiquidAudioPlayers } from '../scripts/liquidAudio';
+    initLiquidAudioPlayers();
+  </script>
+
+  <script is:inline define:vars={{ videoReleases }}>
     (function () {
-      // 1. Before / After synchronized audio player (like wsod.cloud/audio)
-      const audioBefore = new Audio();
-      const audioAfter = new Audio();
-      audioBefore.preload = 'metadata';
-      audioAfter.preload = 'metadata';
-
-      let currentIdx = 0;
-      let isAfter = true;
-      let isPlaying = false;
-
-      const playBtn = document.getElementById('baPlayBtn');
-      const iconPlay = document.getElementById('baIconPlay');
-      const iconPause = document.getElementById('baIconPause');
-      const titleEl = document.getElementById('baTitle');
-      const subEl = document.getElementById('baSubtitle');
-      const btnBefore = document.getElementById('baBtnBefore');
-      const btnAfter = document.getElementById('baBtnAfter');
-      const modeBadge = document.getElementById('baModeBadge');
-      const timeEl = document.getElementById('baTime');
-      const seekEl = document.getElementById('baSeek');
-      const barsEl = document.getElementById('baBars');
-      const trackBtns = document.querySelectorAll('[data-ba-track]');
-
-      function fmt(sec) {
-        if (!isFinite(sec) || sec < 0) return '0:00';
-        const m = Math.floor(sec / 60);
-        const s = Math.floor(sec % 60);
-        return m + ':' + (s < 10 ? '0' : '') + s;
-      }
-
-      function activeAudio() {
-        return isAfter ? audioAfter : audioBefore;
-      }
-
-      function updateModeUI() {
-        if (isAfter) {
-          btnAfter.className = 'rounded-full bg-signal px-3 py-2 font-mono text-[11px] font-bold text-white shadow-[0_0_20px_rgba(249,90,31,0.4)] transition';
-          btnBefore.className = 'rounded-full px-3 py-2 font-mono text-[11px] font-semibold text-zinc-400 transition hover:text-white';
-          modeBadge.textContent = 'DUPĂ · ACTIV';
-          modeBadge.className = 'rounded-md border border-signal/40 bg-signal/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-signal';
-        } else {
-          btnBefore.className = 'rounded-full bg-white px-3 py-2 font-mono text-[11px] font-bold text-obsidian transition';
-          btnAfter.className = 'rounded-full px-3 py-2 font-mono text-[11px] font-semibold text-zinc-400 transition hover:text-white';
-          modeBadge.textContent = 'ÎNAINTE · ACTIV';
-          modeBadge.className = 'rounded-md border border-white/25 bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-zinc-200';
+      // 1. Equipment white-background popup modal
+      const GEAR_MAP = {
+        apollo: {
+          cat: 'INTERFAȚĂ AUDIO',
+          title: 'Universal Audio Apollo Twin X Heritage',
+          img: '/images/gear/apollo-twin-x.webp',
+          spec: 'Conversie AD/DA 24-bit/192 kHz, procesare UAD-2 DSP în timp real și 2 preamplificatoare de microfon Unison cu latență aproape zero.'
+        },
+        lewitt: {
+          cat: 'MICROFON VOCAL',
+          title: 'Lewitt LCT 540 S',
+          img: '/images/gear/lewitt-lct-540s.webp',
+          spec: 'Microfon condenser cu diafragmă mare, sub-zero self-noise și transparență extremă — ideal pentru rap, trap, pop și voice-over.'
+        },
+        eve: {
+          cat: 'MONITORIZARE STUDIO',
+          title: 'EVE Audio SC207',
+          img: '/images/gear/eve-sc207.webp',
+          spec: 'Monitoare active pe 2 căi (150 W) cu woofer de 6.5" și tweeter AMT RS2, răspuns 44 Hz – 21 kHz pentru mixaj și masterizare precise.'
+        },
+        ableton: {
+          cat: 'DAW & PRODUCȚIE',
+          title: 'Ableton Live 12 Suite',
+          img: '/images/gear/ableton-live-12.webp',
+          spec: 'Workflow rapid de producție, înregistrare vocală și mixaj/masterizare împreună cu inginerul de sunet inclus în fiecare sesiune.'
         }
+      };
+
+      const gModal = document.getElementById('gearModal');
+      const gCat = document.getElementById('gearModalCat');
+      const gTitle = document.getElementById('gearModalTitle');
+      const gImg = document.getElementById('gearModalImg');
+      const gSpec = document.getElementById('gearModalSpec');
+      const gClose = document.getElementById('gearModalClose');
+
+      function closeGear() {
+        gModal.classList.add('hidden');
+        gModal.classList.remove('flex');
       }
 
-      function updatePlayUI() {
-        iconPlay.classList.toggle('hidden', isPlaying);
-        iconPause.classList.toggle('hidden', !isPlaying);
-        barsEl.classList.toggle('opacity-90', isPlaying);
-        barsEl.classList.toggle('opacity-40', !isPlaying);
-      }
-
-      function loadTrack(idx, autoPlay) {
-        currentIdx = idx;
-        const t = beforeAfterTracks[idx];
-        audioBefore.pause();
-        audioAfter.pause();
-        isPlaying = false;
-        audioBefore.src = t.beforeSrc;
-        audioAfter.src = t.afterSrc;
-        audioBefore.currentTime = 0;
-        audioAfter.currentTime = 0;
-        titleEl.textContent = t.artist + ' — ' + t.title;
-        subEl.textContent = t.subtitle;
-        btnBefore.textContent = t.beforeLabel;
-        btnAfter.textContent = t.afterLabel;
-        seekEl.value = '0';
-        timeEl.textContent = '0:00 / 0:45';
-        trackBtns.forEach((b, bi) => {
-          const on = bi === idx;
-          b.classList.toggle('border-signal', on);
-          b.classList.toggle('bg-signal/15', on);
-          b.classList.toggle('text-white', on);
-          b.classList.toggle('border-white/10', !on);
-          b.classList.toggle('bg-white/[0.03]', !on);
-          b.classList.toggle('text-zinc-300', !on);
-        });
-        updateModeUI();
-        updatePlayUI();
-        if (autoPlay) togglePlay();
-      }
-
-      function togglePlay() {
-        if (isPlaying) {
-          audioBefore.pause();
-          audioAfter.pause();
-          isPlaying = false;
-        } else {
-          const a = activeAudio();
-          a.play().catch(() => {});
-          isPlaying = true;
-        }
-        updatePlayUI();
-      }
-
-      function switchMode(toAfter) {
-        if (isAfter === toAfter) return;
-        const prev = activeAudio();
-        const t = prev.currentTime || 0;
-        prev.pause();
-        isAfter = toAfter;
-        const next = activeAudio();
-        try { next.currentTime = t; } catch (_) {}
-        if (isPlaying) next.play().catch(() => {});
-        updateModeUI();
-      }
-
-      [audioBefore, audioAfter].forEach((a) => {
-        a.addEventListener('timeupdate', () => {
-          if (a !== activeAudio()) return;
-          const dur = a.duration || 45;
-          seekEl.value = String((a.currentTime / dur) * 100);
-          timeEl.textContent = fmt(a.currentTime) + ' / ' + fmt(dur);
-        });
-        a.addEventListener('ended', () => {
-          if (a !== activeAudio()) return;
-          isPlaying = false;
-          updatePlayUI();
+      document.querySelectorAll('[data-open-gear]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = GEAR_MAP[btn.dataset.openGear];
+          if (!item) return;
+          gCat.textContent = item.cat;
+          gTitle.textContent = item.title;
+          gImg.src = item.img;
+          gImg.alt = item.title;
+          gSpec.textContent = item.spec;
+          gModal.classList.remove('hidden');
+          gModal.classList.add('flex');
         });
       });
-
-      seekEl.addEventListener('input', () => {
-        const a = activeAudio();
-        const dur = a.duration || 45;
-        const t = (Number(seekEl.value) / 100) * dur;
-        try {
-          audioBefore.currentTime = t;
-          audioAfter.currentTime = t;
-        } catch (_) {}
-      });
-
-      playBtn.addEventListener('click', togglePlay);
-      btnBefore.addEventListener('click', () => switchMode(false));
-      btnAfter.addEventListener('click', () => switchMode(true));
-      trackBtns.forEach((b) => b.addEventListener('click', () => loadTrack(Number(b.dataset.baTrack), isPlaying)));
-      loadTrack(0, false);
+      gClose.addEventListener('click', closeGear);
+      gModal.addEventListener('click', (e) => { if (e.target === gModal) closeGear(); });
 
       // 2. Video Preview Modal
       const vModal = document.getElementById('videoModal');
@@ -1277,11 +1121,11 @@ import {
           const rel = videoReleases.find((r) => r.id === btn.dataset.openVideo);
           if (!rel) return;
           if (rel.embedType === 'link') {
-            window.open(rel.videoUrl, '_blank', 'noopener,noreferrer');
+            window.open(rel.fanLink || rel.youtubeUrl, '_blank', 'noopener,noreferrer');
             return;
           }
-          // Pause audio if playing
-          if (isPlaying) togglePlay();
+          // Pause any playing audio player
+          window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: '__video__' }));
           vTitle.textContent = rel.artist + ' — ' + rel.title + ' (' + rel.format + ')';
           if (rel.embedType === 'youtube' && rel.youtubeId) {
             vBody.innerHTML = '<iframe class="h-full w-full border-0" src="https://www.youtube.com/embed/' + rel.youtubeId + '?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
@@ -1294,7 +1138,9 @@ import {
       });
       vClose.addEventListener('click', closeVideo);
       vModal.addEventListener('click', (e) => { if (e.target === vModal) closeVideo(); });
-      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeVideo(); });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { closeVideo(); closeGear(); }
+      });
 
       // 3. Random white feathered light-slide sheen + subtle wiggle (from wsod.cloud)
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

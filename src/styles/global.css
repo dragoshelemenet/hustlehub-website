@@ -4,7 +4,7 @@
   --font-sans: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-obsidian: #0b0b0f;
+  --color-obsidian: #0a0a0e;
   --color-surface: #13131a;
   --color-surface-elevated: #191923;
   --color-signal: #f95a1f;
@@ -15,7 +15,7 @@
 
 @layer base {
   html {
-    background-color: #0b0b0f;
+    background-color: #0a0a0e;
     color: #f4f4f6;
     scroll-behavior: smooth;
     font-family: var(--font-sans);
@@ -24,7 +24,7 @@
   }
 
   body {
-    background-color: #0b0b0f;
+    background-color: #0a0a0e;
     overflow-x: hidden;
   }
 
@@ -34,11 +34,11 @@
   }
 }
 
-/* Architectural studio grid background */
+/* Subtle architectural studio grid background */
 .studio-grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
   background-size: 96px 96px;
 }
 
@@ -60,180 +60,274 @@
   transform: rotate(180deg);
 }
 
-/* Flagship studio service card glow variants (inspired by studio LEDs + acoustic wood) */
-.service-card {
-  position: relative;
-  background: linear-gradient(180deg, rgba(22, 22, 31, 0.94) 0%, rgba(14, 14, 20, 0.96) 100%);
-  transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
-}
-
-.service-card:hover {
-  transform: translateY(-3px);
-}
-
-.service-card--featured {
-  border-color: rgba(249, 90, 31, 0.78);
+/* ==========================================================================
+   LIQUID GLASS SURFACES (matching wsod.cloud)
+   ========================================================================== */
+.lg-glass {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
   background:
-    radial-gradient(120% 80% at 15% 0%, rgba(249, 90, 31, 0.18) 0%, transparent 58%),
-    radial-gradient(90% 80% at 85% 100%, rgba(168, 85, 247, 0.16) 0%, transparent 60%),
-    linear-gradient(180deg, rgba(22, 20, 29, 0.96) 0%, rgba(14, 13, 20, 0.98) 100%);
-  box-shadow: 0 0 36px rgba(249, 90, 31, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    linear-gradient(135deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.015) 100%),
+    rgba(16, 15, 24, 0.46);
+  backdrop-filter: blur(14px) saturate(185%);
+  -webkit-backdrop-filter: blur(14px) saturate(185%);
+  box-shadow:
+    inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.32),
+    0 18px 40px rgba(0, 0, 0, 0.38);
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.lg-glass-hover:hover {
+  transform: translateY(-4px) scale(1.012);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow:
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.5),
+    0 24px 52px rgba(0, 0, 0, 0.5);
+  animation: folderElasticWiggle 620ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.lg-pill {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.32);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 100%),
+    rgba(14, 14, 22, 0.62);
+  backdrop-filter: blur(14px) saturate(185%);
+  -webkit-backdrop-filter: blur(14px) saturate(185%);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.28), 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* Service cards tinted Liquid Glass */
+.service-card--featured {
+  border-color: rgba(249, 90, 31, 0.58);
+  border-top-color: rgba(255, 160, 120, 0.65);
+  background:
+    radial-gradient(120% 80% at 15% 0%, rgba(249, 90, 31, 0.16) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.015) 100%),
+    rgba(18, 15, 24, 0.5);
 }
 
 .service-card--rose {
-  border-color: rgba(244, 63, 94, 0.25);
   background:
-    radial-gradient(100% 70% at 20% 0%, rgba(244, 63, 94, 0.11) 0%, transparent 60%),
-    linear-gradient(180deg, rgba(21, 20, 28, 0.94) 0%, rgba(14, 14, 20, 0.96) 100%);
-}
-.service-card--rose:hover {
-  border-color: rgba(249, 90, 31, 0.7);
-  box-shadow: 0 0 28px rgba(244, 63, 94, 0.12);
+    radial-gradient(100% 70% at 20% 0%, rgba(244, 63, 94, 0.1) 0%, transparent 62%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 100%),
+    rgba(16, 15, 24, 0.46);
 }
 
 .service-card--violet {
-  border-color: rgba(139, 92, 246, 0.28);
   background:
-    radial-gradient(100% 70% at 20% 0%, rgba(139, 92, 246, 0.12) 0%, transparent 60%),
-    linear-gradient(180deg, rgba(20, 20, 30, 0.94) 0%, rgba(14, 14, 20, 0.96) 100%);
-}
-.service-card--violet:hover {
-  border-color: rgba(139, 92, 246, 0.78);
-  box-shadow: 0 0 28px rgba(139, 92, 246, 0.16);
+    radial-gradient(100% 70% at 20% 0%, rgba(139, 92, 246, 0.11) 0%, transparent 62%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 100%),
+    rgba(16, 15, 24, 0.46);
 }
 
 .service-card--amber {
-  border-color: rgba(212, 154, 74, 0.28);
   background:
-    radial-gradient(100% 70% at 20% 0%, rgba(212, 154, 74, 0.11) 0%, transparent 60%),
-    linear-gradient(180deg, rgba(22, 21, 26, 0.94) 0%, rgba(14, 14, 20, 0.96) 100%);
-}
-.service-card--amber:hover {
-  border-color: rgba(212, 154, 74, 0.75);
-  box-shadow: 0 0 28px rgba(212, 154, 74, 0.14);
-}
-
-/* Pure-CSS lightweight animated studio equalizer bars (0 JS) */
-@keyframes eqPulse {
-  0%, 100% {
-    transform: scaleY(0.32);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-.eq-bar {
-  transform-origin: bottom;
-  animation: eqPulse 1.35s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .eq-bar,
-  .bass-ring,
-  .bass-eq-ghost,
-  .is-glass-sheen::after,
-  .btn-sheen::after,
-  .is-wiggle,
-  .wsod-wiggle-idle {
-    animation: none !important;
-  }
-  .bass-ring,
-  .bass-eq-ghost {
-    opacity: 0.08 !important;
-  }
+    radial-gradient(100% 70% at 20% 0%, rgba(212, 154, 74, 0.1) 0%, transparent 62%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 100%),
+    rgba(16, 15, 24, 0.46);
 }
 
 /* ==========================================================================
-   AMBIENT BASS SUBWOOFER RIPPLES (Studio-native alternative to wsod.cloud bubbles)
-   Appears & disappears like deep sub-bass pressure waves in the background
+   LIQUID GLASS AUDIO PLAYER (wsod.cloud/audio style)
    ========================================================================== */
-@keyframes bassRipple {
-  0% {
-    transform: translate(-50%, -50%) scale(0.32);
-    opacity: 0;
-  }
-  18% {
-    opacity: 0.34;
-  }
-  65% {
-    opacity: 0.1;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(1.75);
-    opacity: 0;
-  }
+.lg-audio-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.34);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.095) 0%, rgba(255, 255, 255, 0.018) 100%),
+    rgba(16, 15, 24, 0.5);
+  backdrop-filter: blur(16px) saturate(190%);
+  -webkit-backdrop-filter: blur(16px) saturate(190%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+    0 20px 44px rgba(0, 0, 0, 0.42);
+  padding: 18px 20px;
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 320ms ease;
 }
 
-@keyframes bassCorePulse {
-  0%, 100% {
-    transform: translate(-50%, -50%) scale(0.85);
-    opacity: 0.05;
-  }
-  35% {
-    transform: translate(-50%, -50%) scale(1.18);
-    opacity: 0.2;
-  }
-  60% {
-    transform: translate(-50%, -50%) scale(0.95);
-    opacity: 0.08;
-  }
+.lg-audio-card.is-playing {
+  border-color: rgba(249, 90, 31, 0.48);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.45),
+    0 22px 54px rgba(249, 90, 31, 0.14);
 }
 
-.bass-ring {
-  position: absolute;
+.lg-audio-ab-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   border-radius: 9999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  pointer-events: none;
-  will-change: transform, opacity;
-  animation: bassRipple 6.8s cubic-bezier(0.16, 0.84, 0.44, 1) infinite;
+  background: rgba(8, 8, 14, 0.65);
+  padding: 3px;
+  backdrop-filter: blur(10px);
 }
 
-.bass-ring--orange {
-  border-color: rgba(249, 90, 31, 0.28);
-  box-shadow: 0 0 28px rgba(249, 90, 31, 0.1), inset 0 0 20px rgba(249, 90, 31, 0.06);
-}
-
-.bass-ring--violet {
-  border-color: rgba(139, 92, 246, 0.28);
-  box-shadow: 0 0 28px rgba(139, 92, 246, 0.1), inset 0 0 20px rgba(139, 92, 246, 0.06);
-}
-
-.bass-ring--wood {
-  border-color: rgba(212, 154, 74, 0.22);
-}
-
-.bass-core {
-  position: absolute;
+.lg-audio-ab-btn {
   border-radius: 9999px;
-  pointer-events: none;
-  filter: blur(42px);
-  animation: bassCorePulse 4.6s ease-in-out infinite;
+  padding: 5px 11px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.58);
+  transition: all 180ms ease;
+  white-space: nowrap;
 }
 
-/* Ghost vertical bass equalizer bars fading in/out in background corners */
-@keyframes bassGhostFade {
-  0%, 100% {
-    opacity: 0;
-    transform: scaleY(0.5);
-  }
-  30%, 55% {
-    opacity: 0.11;
-    transform: scaleY(1);
-  }
-  80% {
-    opacity: 0.02;
-    transform: scaleY(0.7);
-  }
+.lg-audio-ab-btn:hover:not(:disabled) {
+  color: #ffffff;
 }
 
-.bass-eq-ghost {
-  animation: bassGhostFade 8s ease-in-out infinite;
+.lg-audio-ab-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.lg-audio-ab-btn.is-active.is-after {
+  background: linear-gradient(135deg, #f95a1f, #ff7a45);
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(249, 90, 31, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.lg-audio-ab-btn.is-active.is-before {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0b0b10;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+}
+
+.lg-audio-play-btn {
+  display: flex;
+  height: 44px;
+  width: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 100%),
+    rgba(249, 90, 31, 0.88);
+  color: #ffffff;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 8px 22px rgba(249, 90, 31, 0.32);
+  transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 180ms ease;
+}
+
+.lg-audio-play-btn:hover {
+  transform: scale(1.08);
+}
+
+.lg-audio-waveform {
+  display: flex;
+  height: 36px;
+  flex: 1;
+  cursor: pointer;
+  align-items: center;
+  gap: 2.5px;
+  min-width: 0;
+}
+
+.lg-audio-bar {
+  flex: 1;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background-color 140ms ease, transform 220ms ease;
+}
+
+.lg-audio-bar.is-filled.is-after {
+  background: linear-gradient(180deg, #ff9b70 0%, #f95a1f 100%);
+}
+
+.lg-audio-bar.is-filled.is-before {
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.lg-audio-card.is-playing .lg-audio-bar.is-filled {
+  animation: eqPulse 1.1s ease-in-out infinite;
   transform-origin: center;
 }
 
 /* ==========================================================================
-   WSOD.CLOUD RANDOM WHITE FEATHERED LIGHT-SLIDE SHEEN ON CARDS & PHOTOS
+   SOFT, BLURRED REAL BASS WAVES (NO colored outlines, calm & atmospheric)
+   ========================================================================== */
+@keyframes bassWaveBreath {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.72);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  65% {
+    opacity: 0.25;
+  }
+  95% {
+    transform: translate(-50%, -50%) scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes bassRibbonDrift {
+  0%, 100% {
+    transform: translateX(-6%) scaleY(0.88);
+    opacity: 0;
+  }
+  30%, 60% {
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateX(4%) scaleY(1.12);
+  }
+  92% {
+    transform: translateX(10%) scaleY(0.92);
+    opacity: 0;
+  }
+}
+
+.bass-wave-soft {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  border: 0;
+  background: radial-gradient(
+    circle,
+    transparent 38%,
+    rgba(255, 255, 255, 0.048) 52%,
+    rgba(215, 210, 235, 0.024) 64%,
+    transparent 76%
+  );
+  filter: blur(26px);
+  will-change: transform, opacity;
+  animation: bassWaveBreath 9.5s ease-in-out infinite;
+}
+
+.bass-wave-ambient {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  border: 0;
+  filter: blur(95px);
+  opacity: 0.16;
+}
+
+.bass-sine-ribbon {
+  position: absolute;
+  left: -15%;
+  width: 130%;
+  pointer-events: none;
+  filter: blur(18px);
+  will-change: transform, opacity;
+  animation: bassRibbonDrift 12s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   WSOD.CLOUD RANDOM WHITE FEATHERED LIGHT-SLIDE SHEEN & ELASTIC WIGGLE
    ========================================================================== */
 [data-sheen-card] {
   position: relative;
@@ -259,23 +353,12 @@
 }
 
 @keyframes lgCardSoftSheen {
-  0% {
-    transform: translateX(-115%);
-    opacity: 0;
-  }
-  18% {
-    opacity: 1;
-  }
-  82% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(115%);
-    opacity: 0;
-  }
+  0% { transform: translateX(-115%); opacity: 0; }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { transform: translateX(115%); opacity: 0; }
 }
 
-/* Calm periodic white sheen on primary CTA buttons */
 .btn-sheen {
   position: relative;
   overflow: hidden;
@@ -297,32 +380,51 @@
 }
 
 @keyframes btnSoftSweep {
-  0%, 82% {
-    left: -55%;
-    opacity: 0;
-  }
-  86% {
-    opacity: 1;
-  }
-  96%, 100% {
-    left: 130%;
-    opacity: 0;
-  }
+  0%, 82% { left: -55%; opacity: 0; }
+  86% { opacity: 1; }
+  96%, 100% { left: 130%; opacity: 0; }
 }
 
-/* ==========================================================================
-   WSOD.CLOUD SUBTLE WIGGLE ANIMATION
-   ========================================================================== */
+@keyframes folderElasticWiggle {
+  0% { transform: translateY(0) scale(1) rotate(0deg); }
+  28% { transform: translateY(-5px) scale(1.022, 0.986) rotate(-0.6deg); }
+  56% { transform: translateY(-3px) scale(0.994, 1.016) rotate(0.45deg); }
+  80% { transform: translateY(-4px) scale(1.012, 0.998) rotate(-0.15deg); }
+  100% { transform: translateY(-4px) scale(1.012) rotate(0deg); }
+}
+
 @keyframes wsodWiggle {
   0%, 100% { transform: rotate(0deg) scale(1); }
-  20% { transform: rotate(-2.2deg) scale(1.025); }
-  40% { transform: rotate(2deg) scale(1.025); }
-  60% { transform: rotate(-1.4deg) scale(1.015); }
-  80% { transform: rotate(1deg) scale(1.01); }
+  25% { transform: rotate(-1.6deg) scale(1.02); }
+  50% { transform: rotate(1.4deg) scale(1.02); }
+  75% { transform: rotate(-0.8deg) scale(1.01); }
 }
 
 .is-wiggle {
   animation: wsodWiggle 0.72s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes eqPulse {
+  0%, 100% { transform: scaleY(0.45); }
+  50% { transform: scaleY(1); }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eq-bar,
+  .bass-wave-soft,
+  .bass-sine-ribbon,
+  .is-glass-sheen::after,
+  .btn-sheen::after,
+  .is-wiggle,
+  .lg-glass-hover:hover,
+  .lg-audio-card.is-playing .lg-audio-bar.is-filled {
+    animation: none !important;
+  }
 }
 
 /* Smooth details accordion arrow */
@@ -336,10 +438,7 @@ details[open] .faq-chevron {
 }
 
 /* Pannellum 360 Tour Custom Dark Studio Hotspots */
-.pn-scene-hotspot {
-  cursor: pointer;
-}
-
+.pn-scene-hotspot { cursor: pointer; }
 .pn-scene-inner {
   display: flex;
   flex-direction: column;
@@ -347,7 +446,6 @@ details[open] .faq-chevron {
   gap: 6px;
   transform: translate(-50%, -50%);
 }
-
 .pn-scene-disc {
   display: flex;
   height: 46px;
@@ -361,12 +459,7 @@ details[open] .faq-chevron {
   box-shadow: 0 0 0 6px rgba(249, 90, 31, 0.25), 0 10px 25px rgba(0, 0, 0, 0.55);
   transition: transform 180ms ease, background-color 180ms ease;
 }
-
-.pn-scene-hotspot:hover .pn-scene-disc {
-  transform: scale(1.1);
-  background: #ff6e38;
-}
-
+.pn-scene-hotspot:hover .pn-scene-disc { transform: scale(1.1); background: #ff6e38; }
 .pn-scene-label {
   white-space: nowrap;
   border-radius: 9999px;
@@ -379,29 +472,4 @@ details[open] .faq-chevron {
   color: #ffffff;
   backdrop-filter: blur(8px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
-}
-
-.pn-info-hotspot {
-  cursor: pointer;
-}
-
-.pn-info-inner {
-  display: flex;
-  height: 30px;
-  width: 30px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
-  background: rgba(139, 92, 246, 0.88);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 700;
-  color: #ffffff;
-  box-shadow: 0 0 0 5px rgba(139, 92, 246, 0.24);
-  transition: transform 160ms ease;
-}
-
-.pn-info-inner:hover {
-  transform: scale(1.12);
 }
