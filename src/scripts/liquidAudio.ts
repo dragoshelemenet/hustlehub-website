@@ -239,15 +239,23 @@ export function initLiquidAudioPlayers() {
   if (!covers.length) return;
 
   let popEl = document.getElementById('audioCoverPop');
+  let backdropEl = document.getElementById('gearFocusBackdrop');
+  if (!backdropEl) {
+    backdropEl = document.createElement('div');
+    backdropEl.id = 'gearFocusBackdrop';
+    backdropEl.setAttribute('aria-hidden', 'true');
+    backdropEl.className = 'gear-focus-backdrop';
+    document.body.appendChild(backdropEl);
+  }
   if (!popEl) {
     popEl = document.createElement('div');
     popEl.id = 'audioCoverPop';
     popEl.setAttribute('aria-hidden', 'true');
     popEl.className =
-      'gear-hover-pop hidden w-56 overflow-hidden rounded-2xl border border-white/25 bg-obsidian/95 shadow-[0_24px_65px_rgba(0,0,0,0.85)] backdrop-blur-xl';
+      'gear-hover-pop hidden w-64 overflow-hidden rounded-lg border border-white/25 bg-obsidian/95 backdrop-blur-xl';
     popEl.innerHTML =
       '<img id="audioPopImg" src="" alt="" class="aspect-square w-full object-cover" />' +
-      '<div class="border-t border-white/10 bg-obsidian/90 px-3 py-2 text-center">' +
+      '<div class="gear-pop-glass px-3 py-2.5 text-center">' +
       '<div id="audioPopArtist" class="font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-signal"></div>' +
       '<div id="audioPopTitle" class="mt-0.5 truncate text-xs font-bold text-white"></div>' +
       '</div>';
@@ -303,8 +311,8 @@ export function initLiquidAudioPlayers() {
     const rect = el.getBoundingClientRect();
     const card = el.closest<HTMLElement>('[data-lg-player]');
     const cardRect = card ? card.getBoundingClientRect() : rect;
-    const popW = Math.min(224, window.innerWidth - 32);
-    const popH = popW + 56;
+    const popW = Math.min(256, window.innerWidth - 32);
+    const popH = popW + 58;
     popEl.style.width = `${popW}px`;
     const cx = isFinePointer
       ? Math.min(Math.max(rect.left + rect.width / 2, popW / 2 + 12), window.innerWidth - popW / 2 - 12)
@@ -318,8 +326,12 @@ export function initLiquidAudioPlayers() {
       topY = Math.min(cardRect.bottom + 12, window.innerHeight - popH - 12);
       popEl.style.transformOrigin = 'center top';
     }
+    const finalTop = Math.max(12, topY);
     popEl.style.left = `${cx}px`;
-    popEl.style.top = `${Math.max(12, topY)}px`;
+    popEl.style.top = `${finalTop}px`;
+    backdropEl?.style.setProperty('--gx', `${cx}px`);
+    backdropEl?.style.setProperty('--gy', `${Math.round(finalTop + popH / 2)}px`);
+    backdropEl?.classList.add('is-active');
 
     popEl.classList.remove('hidden', 'is-popping', 'is-open');
     void popEl.offsetWidth;
@@ -327,6 +339,7 @@ export function initLiquidAudioPlayers() {
   }
 
   function hideCoverPop() {
+    backdropEl?.classList.remove('is-active');
     if (!popEl || popEl.classList.contains('hidden') || popEl.classList.contains('is-popping')) return;
     const r = popEl.getBoundingClientRect();
     spawnCoverBurst(r.left + r.width / 2, r.top + r.height / 2);
