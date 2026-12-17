@@ -5,7 +5,7 @@ export const studio = {
   domain: 'https://hustlehub.ro',
   tagline: 'Sunetul care definește hitul tău.',
   description:
-    'Studio de înregistrări și producție muzicală profesională în București (lângă metrou Constantin Brâncoveanu). Înregistrări vocale, beat-uri custom, mix & master, voice-over, foto/video artiști și workshop-uri 1:1. Peste 10 ani experiență.',
+    'Studio de înregistrări și producție muzicală profesională în București (lângă metrou Constantin Brâncoveanu). Înregistrări vocale, beat-uri custom, mix & master, voice-over, foto/video artiști și workshop-uri 1:1. Rating 5.0★ din 58 recenzii Google.',
   phoneDisplay: '+40 790 758 134',
   phoneShort: '0790 758 134',
   phoneHref: 'tel:+40790758134',
@@ -21,9 +21,26 @@ export const studio = {
     metro: 'Metrou Constantin Brâncoveanu',
     full: 'Intrarea Crișul Alb 17, Sector 4, 040726 București (lângă metrou Constantin Brâncoveanu)',
   },
+  coords: {
+    lat: 44.3935919,
+    lng: 26.098078,
+    dms: '44°23\'37"N · 26°05\'53"E',
+  },
+  rating: {
+    value: '5.0',
+    count: 58,
+  },
+  amenities: [
+    'Parcare gratuită',
+    'Wi-Fi gratuit',
+    'Plată cu cardul',
+    'Deschis 24/7',
+  ],
   mapsUrl: 'https://maps.app.goo.gl/sF3QXjNpRQnsJALJA',
   mapsEmbedUrl:
     'https://maps.google.com/maps?q=Intrarea+Crisul+Alb+17,+040726+Bucuresti&t=&z=16&ie=UTF8&iwloc=&output=embed',
+  streetViewEmbedUrl:
+    'https://maps.google.com/maps?q=44.3935919,26.098078&layer=c&cbll=44.3935919,26.098078&cbp=12,90,0,0,0&output=svembed',
   socials: {
     instagramHandle: '@hustlehubmusic.ro',
     instagramUrl: 'https://www.instagram.com/hustlehubmusic.ro/',
@@ -51,7 +68,7 @@ export interface ServiceItem {
   shortDesc: string;
   details: string;
   icon: 'mic' | 'music' | 'sliders' | 'podcast' | 'video' | 'users';
-  featured?: boolean;
+  tone: 'featured' | 'rose' | 'violet' | 'amber';
 }
 
 export const services: ServiceItem[] = [
@@ -63,7 +80,7 @@ export const services: ServiceItem[] = [
     details:
       'Sesiuni profesionale cu inginer de sunet dedicat pe Ableton 12, microfon Lewitt LCT 540 S și preamplificare Universal Audio Apollo Twin X Heritage.',
     icon: 'mic',
-    featured: true,
+    tone: 'featured',
   },
   {
     number: '02',
@@ -71,8 +88,9 @@ export const services: ServiceItem[] = [
     title: 'Producție & Beat-uri',
     shortDesc: 'Instrumentale custom, aranjament muzical complet.',
     details:
-      'Beat-uri originale adaptate vocii și stilului tău (Trap, Drill, Hip-Hop, Pop, Reggaeton, Afrotrap, Phunk) și muzică originală pentru aplicații, social media sau meditație.',
+      'Beat-uri originale adaptate vocii și stilului tău (Trap, Drill, Hip-Hop, Pop, Reggaeton, Afrotrap, Phunk) și muzică originală pentru aplicații sau social media.',
     icon: 'music',
+    tone: 'rose',
   },
   {
     number: '03',
@@ -82,6 +100,7 @@ export const services: ServiceItem[] = [
     details:
       'Mixaj și masterizare la standarde Spotify, Apple Music și YouTube. Disponibil atât direct în studio, cât și în regim remote, oriunde te-ai afla.',
     icon: 'sliders',
+    tone: 'amber',
   },
   {
     number: '04',
@@ -91,6 +110,7 @@ export const services: ServiceItem[] = [
     details:
       'Voce curată, fără reflexii, pentru reclame TV/radio, spoturi online, YouTube, podcasturi, audiobook-uri și mesaje telefonice IVR.',
     icon: 'podcast',
+    tone: 'violet',
   },
   {
     number: '05',
@@ -100,6 +120,7 @@ export const services: ServiceItem[] = [
     details:
       'Colaborare directă cu videografi și fotografi de top pentru videoclipuri muzicale, coperți, reels de studio și editare video remote.',
     icon: 'video',
+    tone: 'amber',
   },
   {
     number: '06',
@@ -109,6 +130,58 @@ export const services: ServiceItem[] = [
     details:
       'Ședințe practice individuale în studio pe Ableton Live 12: structură de beat, înregistrare vocală curată, lanț de mixaj și pregătire de master.',
     icon: 'users',
+    tone: 'violet',
+  },
+];
+
+export const studioGallery = [
+  {
+    src: '/images/gmaps_07_control_neon.webp',
+    tag: 'CAM 01 // CONTROL ROOM NEON',
+    title: 'Control Room · Mod Sesiune Nocturnă',
+    alt: 'Control Room Studio HustleHub București cu iluminare LED violet, monitoare EVE Audio SC207 și stație Ableton 12',
+    width: 1400,
+    height: 1050,
+  },
+  {
+    src: '/images/gmaps_01_control_wide.webp',
+    tag: 'CAM 02 // HYBRID LIGHTING',
+    title: 'Control Room & Acces Cabină Vocală',
+    alt: 'Vedere panoramică Control Room HustleHub cu panouri acustice iluminate LED portocaliu și ușă spre cabina vocală',
+    width: 1400,
+    height: 1050,
+  },
+  {
+    src: '/images/gmaps_08_vocal_booth.webp',
+    tag: 'CAM 03 // VOCAL BOOTH',
+    title: 'Cabină Vocală Tratată Acustic',
+    alt: 'Cabină vocală Studio HustleHub cu microfon condenser Lewitt LCT 540 S, căști Audio-Technica și panouri acustice',
+    width: 1050,
+    height: 1400,
+  },
+  {
+    src: '/images/gmaps_06_daw_amber.webp',
+    tag: 'CAM 04 // MIX & MASTER DESK',
+    title: 'Stație Mix & Master · Apollo Twin X',
+    alt: 'Birou producție muzicală HustleHub cu monitor DAW Ableton 12, interfață Apollo Twin X și monitoare EVE Audio',
+    width: 1400,
+    height: 1050,
+  },
+  {
+    src: '/images/gmaps_04_lounge.webp',
+    tag: 'CAM 05 // ARTIST LOUNGE',
+    title: 'Zonă Lounge & Tratament Acustic',
+    alt: 'Zonă de relaxare artiști cu canapea, fotolii și panouri acustice cu iluminare ambientală la Studio HustleHub București',
+    width: 1400,
+    height: 1050,
+  },
+  {
+    src: '/images/gmaps_03_control_warm.webp',
+    tag: 'CAM 06 // STUDIO WIDE',
+    title: 'Spațiu Complet Tratat Acustic',
+    alt: 'Vedere de ansamblu Studio HustleHub București cu panouri acustice iluminare caldă și zonă de lucru',
+    width: 1400,
+    height: 1050,
   },
 ];
 
@@ -159,7 +232,7 @@ export const genres = [
 export const faqs = [
   {
     q: 'Unde se află Studio HustleHub București și cum ajung?',
-    a: 'Studioul este situat pe Intrarea Crișul Alb 17, Sector 4, București (cod poștal 040726), la câteva minute de mers pe jos de stația de metrou Constantin Brâncoveanu.',
+    a: 'Studioul este situat pe Intrarea Crișul Alb 17, Sector 4, București (cod poștal 040726), la câteva minute de mers pe jos de stația de metrou Constantin Brâncoveanu. Ai și parcare gratuită disponibilă la locație și pe stradă.',
   },
   {
     q: 'Ce program aveți și cum rezerv o sesiune?',

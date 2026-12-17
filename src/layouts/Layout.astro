@@ -7,6 +7,7 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   includeFaqSchema?: boolean;
+  extraHead?: boolean;
 }
 
 const {
@@ -28,10 +29,11 @@ const localBusinessSchema = {
   url: studio.domain,
   logo: `${studio.domain}/images/logo-hustlehub.png`,
   image: [
-    `${studio.domain}/images/control_room.webp`,
-    `${studio.domain}/images/vocal_booth.webp`,
-    `${studio.domain}/images/daw_closeup.webp`,
-    `${studio.domain}/images/lounge.webp`,
+    `${studio.domain}/images/gmaps_07_control_neon.webp`,
+    `${studio.domain}/images/gmaps_01_control_wide.webp`,
+    `${studio.domain}/images/gmaps_08_vocal_booth.webp`,
+    `${studio.domain}/images/gmaps_06_daw_amber.webp`,
+    `${studio.domain}/images/gmaps_04_lounge.webp`,
   ],
   description: studio.description,
   telephone: '+40790758134',
@@ -44,11 +46,23 @@ const localBusinessSchema = {
     postalCode: studio.address.postalCode,
     addressCountry: studio.address.country,
   },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: studio.coords.lat,
+    longitude: studio.coords.lng,
+  },
   areaServed: {
     '@type': 'City',
     name: 'București',
   },
   hasMap: studio.mapsUrl,
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: studio.rating.value,
+    reviewCount: String(studio.rating.count),
+    bestRating: '5',
+    worstRating: '1',
+  },
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
@@ -108,7 +122,7 @@ const faqSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#0b0b0f" />
     <link rel="canonical" href={canonicalUrl} />
 
@@ -141,6 +155,8 @@ const faqSchema = {
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <slot name="head" />
 
     <!-- Structured Data -->
     <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />

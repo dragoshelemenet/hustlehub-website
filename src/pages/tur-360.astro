@@ -1,0 +1,413 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { studio } from '../data/studio';
+---
+
+<Layout
+  title="Tur Virtual 360° — Studio HustleHub București (Control Room, Vocal Booth, Lounge)"
+  description="Explorează interactiv 360°×180° Studio HustleHub București (Intrarea Crișul Alb 17, lângă metrou Constantin Brâncoveanu): Control Room, Cabină Vocală, Artist Lounge și Google Street View."
+  canonicalPath="/tur-360"
+  includeFaqSchema={false}
+>
+  <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+
+  <div class="min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <a href="/" class="flex items-center gap-2.5 text-sm font-bold text-white hover:text-signal">
+          <img src="/images/logo-hustlehub-sm.webp" alt="Logo HustleHub" width="34" height="34" class="h-8.5 w-8.5 rounded-full" />
+          <div class="leading-tight">
+            <div>HUSTLEHUB</div>
+            <div class="font-mono text-[9.5px] font-normal tracking-[0.16em] text-zinc-400">BUCUREȘTI</div>
+          </div>
+        </a>
+        <div class="flex items-center gap-3">
+          <a href="/" class="font-mono text-xs text-zinc-400 transition hover:text-white">← Înapoi la site</a>
+          <a
+            href={studio.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg bg-signal px-3.5 py-2 text-xs font-bold text-white transition hover:bg-signal-hover"
+          >
+            REZERVĂ SESIUNE
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
+      <!-- Breadcrumb & Title -->
+      <div class="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div>
+          <nav aria-label="Breadcrumb" class="mb-2 font-mono text-[11px] text-zinc-500">
+            <a href="/" class="hover:text-white">Acasă</a>
+            <span class="mx-2">/</span>
+            <span class="text-signal">Tur 360° Panoramic Sferic</span>
+          </nav>
+          <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Tur Virtual 360° Studio HustleHub
+          </h1>
+          <p class="mt-2 max-w-2xl text-sm text-zinc-400">
+            Trage cu mouse-ul sau degetul pentru a roti complet 360° în Control Room, Cabină Vocală și Artist Lounge. Apasă săgețile portocalii pentru a trece între camere sau pe tab-ul Google Street View pentru exterior.
+          </p>
+        </div>
+
+        <a
+          href="/tur-virtual"
+          class="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-white/15 bg-surface px-4 py-2 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white lg:self-auto"
+        >
+          Tur poze reale (6 stații) →
+        </a>
+      </div>
+
+      <!-- Interactive 360 Shell -->
+      <div id="pnTourApp" class="overflow-hidden rounded-2xl border border-white/12 bg-surface shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
+        <!-- Mode Topbar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#101016] px-4 py-3">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="pnModeInside"
+              class="inline-flex items-center gap-2 rounded-full bg-signal px-4 py-1.5 font-mono text-xs font-semibold text-white transition"
+            >
+              360° Interior (3 zone)
+            </button>
+            <button
+              type="button"
+              id="pnModeStreet"
+              class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white"
+            >
+              Google Street View (stradă)
+            </button>
+          </div>
+          <span class="font-mono text-[11px] text-zinc-400">
+            {studio.address.street}, Sector 4 • Trage 360° · Click pe săgeți
+          </span>
+        </div>
+
+        <!-- 360 Pannellum Pane -->
+        <div id="pnInsidePane">
+          <div class="relative h-[440px] w-full bg-obsidian sm:h-[540px] lg:h-[620px]">
+            <div id="pnPanorama" class="h-full w-full"></div>
+
+            <!-- HUD Top Overlay -->
+            <div class="pointer-events-none absolute inset-x-4 top-4 z-20 flex flex-wrap items-start justify-between gap-3">
+              <div class="pointer-events-auto max-w-sm rounded-xl border border-white/15 bg-obsidian/80 px-4 py-2.5 backdrop-blur-md">
+                <div id="pnStepBadge" class="font-mono text-[10px] font-semibold tracking-[0.16em] text-signal">1 / 3 · ZONĂ 360°</div>
+                <div id="pnRoomTitle" class="text-sm font-bold text-white">Control Room A · Desk &amp; Monitoring</div>
+                <div id="pnRoomDesc" class="mt-0.5 text-[11.5px] leading-snug text-zinc-300">
+                  Rotește 360°: birou producție, Ableton 12, EVE Audio SC207 și ușa spre cabina vocală.
+                </div>
+              </div>
+
+              <div class="pointer-events-auto flex items-center gap-1.5">
+                <button
+                  type="button"
+                  id="pnAutoRotate"
+                  class="rounded-full border border-white/15 bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-200 backdrop-blur-md transition hover:border-signal hover:text-white"
+                >
+                  Auto-rotire: OPRIT
+                </button>
+                <button type="button" id="pnZoomIn" aria-label="Mărește" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/80 font-mono text-sm text-white backdrop-blur-md hover:border-signal">+</button>
+                <button type="button" id="pnZoomOut" aria-label="Micșorează" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/80 font-mono text-sm text-white backdrop-blur-md hover:border-signal">−</button>
+                <button type="button" id="pnReset" aria-label="Resetează" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/80 font-mono text-sm text-white backdrop-blur-md hover:border-signal">⟲</button>
+                <button type="button" id="pnFullscreen" aria-label="Ecran complet" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/80 font-mono text-sm text-white backdrop-blur-md hover:border-signal">⛶</button>
+              </div>
+            </div>
+
+            <!-- Info Hotspot Popup -->
+            <div
+              id="pnInfoPopup"
+              class="absolute bottom-4 left-4 z-30 hidden max-w-sm rounded-xl border border-studio-violet/50 bg-obsidian/92 p-4 shadow-2xl backdrop-blur-md"
+            >
+              <button
+                type="button"
+                id="pnInfoClose"
+                aria-label="Închide"
+                class="absolute right-3 top-2.5 text-lg leading-none text-zinc-400 hover:text-white"
+              >
+                &times;
+              </button>
+              <h2 id="pnInfoTitle" class="pr-6 text-sm font-bold text-white"></h2>
+              <p id="pnInfoBody" class="mt-1.5 text-xs leading-relaxed text-zinc-300"></p>
+            </div>
+          </div>
+
+          <!-- Scene Thumbnails Strip -->
+          <div id="pnThumbs" class="grid grid-cols-1 gap-3 border-t border-white/[0.08] bg-[#101016] p-4 sm:grid-cols-3"></div>
+        </div>
+
+        <!-- Google Street View Pane -->
+        <div id="pnStreetPane" class="hidden">
+          <iframe
+            title="Google Street View — Studio HustleHub București, Intrarea Crișul Alb 17"
+            src={studio.streetViewEmbedUrl}
+            loading="lazy"
+            allowfullscreen
+            class="h-[480px] w-full border-0 lg:h-[620px]"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Bottom Actions & Transparency Note -->
+      <div class="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <p class="font-mono text-[11px] text-zinc-500">
+          Notă: Panoramele 360° sunt reconstruite din fotografiile reale Google Maps ale studioului, cu estompare discretă (depth-of-field) pe cusătura din spate.
+        </p>
+        <div class="flex shrink-0 gap-3">
+          <a
+            href={studio.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-full border border-white/15 bg-surface px-4 py-2 font-mono text-xs text-zinc-200 hover:border-white/30 hover:text-white"
+          >
+            Deschide în Google Maps →
+          </a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script is:inline src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <script is:inline>
+    (function () {
+      const SCENES = {
+        control: {
+          order: 1,
+          img: '/images/pano360-control.webp',
+          thumb: '/images/gmaps_01_control_wide.webp',
+          title: 'Control Room A · Desk & Monitoring',
+          desc: 'Birou producție Ableton 12, monitoare EVE Audio SC207, Apollo Twin X și acces direct spre cabina vocală.',
+          yaw: 0,
+          pitch: -3,
+          hotSpots: [
+            { pitch: -6, yaw: 96, type: 'scene', sceneId: 'vocal', targetYaw: 0, targetPitch: -2, label: 'Intră în Cabina Vocală' },
+            { pitch: -8, yaw: -140, type: 'scene', sceneId: 'lounge', targetYaw: 10, targetPitch: -4, label: 'Spre Artist Lounge' },
+            {
+              pitch: -10, yaw: 0, type: 'info',
+              title: 'Stație Producție & Mix/Master',
+              body: 'Universal Audio Apollo Twin X Heritage, monitoare active EVE Audio SC207, clapă MIDI și Ableton Live 12 cu inginer de sunet inclus.'
+            },
+            {
+              pitch: -2, yaw: 56, type: 'info',
+              title: 'Fereastră & Comunicare Vocal Booth',
+              body: 'Vizibilitate directă către artist și comunicare instantă în căști Audio-Technica pe toată durata sesiunii.'
+            }
+          ]
+        },
+        vocal: {
+          order: 2,
+          img: '/images/pano360-vocal.webp',
+          thumb: '/images/gmaps_08_vocal_booth.webp',
+          title: 'Cabină Vocală · Vocal Booth',
+          desc: 'Cabină tratată acustic cu microfon condenser Lewitt LCT 540 S, panouri din lemn și absorbție calibrată.',
+          yaw: 0,
+          pitch: -2,
+          hotSpots: [
+            { pitch: -8, yaw: 178, type: 'scene', sceneId: 'control', targetYaw: 0, targetPitch: -3, label: 'Înapoi în Control Room' },
+            {
+              pitch: -8, yaw: 0, type: 'info',
+              title: 'Lewitt LCT 540 S & Audio-Technica',
+              body: 'Microfon condenser sub-zero self-noise, ideal pentru înregistrări vocale curate (rap, trap, pop) și voice-over profesional.'
+            },
+            {
+              pitch: 2, yaw: 50, type: 'info',
+              title: 'Tratament Acustic Dedicat',
+              body: 'Panouri broadband cu ramă din lemn natural și burete piramidal pentru control precis al reflexiilor.'
+            }
+          ]
+        },
+        lounge: {
+          order: 3,
+          img: '/images/pano360-lounge.webp',
+          thumb: '/images/gmaps_04_lounge.webp',
+          title: 'Artist Lounge & Relaxare',
+          desc: 'Canapea și fotolii confortabile, panouri acustice cu iluminare ambientală LED și atmosferă de studio 24/7.',
+          yaw: 10,
+          pitch: -4,
+          hotSpots: [
+            { pitch: -6, yaw: -72, type: 'scene', sceneId: 'vocal', targetYaw: 0, targetPitch: -2, label: 'Intră în Cabina Vocală' },
+            { pitch: -6, yaw: 168, type: 'scene', sceneId: 'control', targetYaw: 0, targetPitch: -3, label: 'Înapoi la Desk / Control Room' },
+            {
+              pitch: 4, yaw: 0, type: 'info',
+              title: 'Zonă Confortabilă pentru Artiști',
+              body: 'Spațiu dedicat pregătirii versurilor, audițiilor de mix și colaborărilor în echipă, cu Wi-Fi gratuit și parcare gratuită.'
+            }
+          ]
+        }
+      };
+
+      const titleEl = document.getElementById('pnRoomTitle');
+      const descEl = document.getElementById('pnRoomDesc');
+      const stepEl = document.getElementById('pnStepBadge');
+      const thumbsEl = document.getElementById('pnThumbs');
+      const infoCard = document.getElementById('pnInfoPopup');
+      const infoTitle = document.getElementById('pnInfoTitle');
+      const infoBody = document.getElementById('pnInfoBody');
+      const autoBtn = document.getElementById('pnAutoRotate');
+      const insideBtn = document.getElementById('pnModeInside');
+      const streetBtn = document.getElementById('pnModeStreet');
+      const insidePane = document.getElementById('pnInsidePane');
+      const streetPane = document.getElementById('pnStreetPane');
+
+      let viewer = null;
+      let autoRotating = false;
+
+      function hideInfo() {
+        infoCard.classList.add('hidden');
+      }
+
+      function showInfo(hs) {
+        infoTitle.textContent = hs.title;
+        infoBody.textContent = hs.body;
+        infoCard.classList.remove('hidden');
+      }
+
+      function makeSceneHotspot(hotSpotDiv, args) {
+        hotSpotDiv.classList.add('pn-scene-hotspot');
+        hotSpotDiv.innerHTML =
+          '<div class="pn-scene-inner">' +
+          '<div class="pn-scene-disc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 15 12 9 18 15"></polyline></svg></div>' +
+          '<span class="pn-scene-label">' + args.label + '</span>' +
+          '</div>';
+        hotSpotDiv.addEventListener('click', function (e) {
+          e.stopPropagation();
+          hideInfo();
+          if (viewer) viewer.loadScene(args.sceneId, args.targetPitch, args.targetYaw, 108);
+        });
+      }
+
+      function makeInfoHotspot(hotSpotDiv, args) {
+        hotSpotDiv.classList.add('pn-info-hotspot');
+        hotSpotDiv.innerHTML = '<button type="button" class="pn-info-inner" aria-label="' + args.title + '">i</button>';
+        hotSpotDiv.addEventListener('click', function (e) {
+          e.stopPropagation();
+          showInfo(args);
+        });
+      }
+
+      const pannellumScenes = {};
+      Object.keys(SCENES).forEach(function (id) {
+        const m = SCENES[id];
+        pannellumScenes[id] = {
+          type: 'equirectangular',
+          panorama: m.img,
+          yaw: m.yaw,
+          pitch: m.pitch,
+          hfov: 108,
+          minHfov: 60,
+          maxHfov: 120,
+          hotSpots: m.hotSpots.map(function (hs) {
+            if (hs.type === 'scene') {
+              return {
+                pitch: hs.pitch,
+                yaw: hs.yaw,
+                type: 'custom',
+                createTooltipFunc: makeSceneHotspot,
+                createTooltipArgs: hs
+              };
+            }
+            return {
+              pitch: hs.pitch,
+              yaw: hs.yaw,
+              type: 'custom',
+              createTooltipFunc: makeInfoHotspot,
+              createTooltipArgs: hs
+            };
+          })
+        };
+      });
+
+      function updateUI(sceneId) {
+        const m = SCENES[sceneId] || SCENES.control;
+        stepEl.textContent = m.order + ' / 3 · ZONĂ 360°';
+        titleEl.textContent = m.title;
+        descEl.textContent = m.desc;
+        document.querySelectorAll('[data-scene-thumb]').forEach(function (btn) {
+          const active = btn.getAttribute('data-scene-thumb') === sceneId;
+          btn.classList.toggle('border-signal', active);
+          btn.classList.toggle('bg-signal/10', active);
+          btn.classList.toggle('border-white/10', !active);
+          btn.classList.toggle('bg-surface', !active);
+        });
+      }
+
+      // Build thumbnails
+      Object.keys(SCENES).forEach(function (id) {
+        const m = SCENES[id];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('data-scene-thumb', id);
+        btn.className = 'flex items-center gap-3 rounded-xl border border-white/10 bg-surface p-2 text-left transition hover:border-signal/60';
+        btn.innerHTML =
+          '<img src="' + m.thumb + '" alt="' + m.title + '" class="h-14 w-20 shrink-0 rounded-lg object-cover" />' +
+          '<div class="min-w-0">' +
+          '<div class="font-mono text-[10px] text-signal">0' + m.order + ' // 360°</div>' +
+          '<div class="truncate text-xs font-bold text-white">' + m.title + '</div>' +
+          '</div>';
+        btn.addEventListener('click', function () {
+          hideInfo();
+          if (viewer) viewer.loadScene(id, m.pitch, m.yaw, 108);
+        });
+        thumbsEl.appendChild(btn);
+      });
+
+      viewer = window.pannellum.viewer('pnPanorama', {
+        default: {
+          firstScene: 'control',
+          sceneFadeDuration: 650,
+          autoLoad: true,
+          showControls: false,
+          compass: false
+        },
+        scenes: pannellumScenes
+      });
+
+      viewer.on('scenechange', function (id) {
+        hideInfo();
+        updateUI(id);
+      });
+      updateUI('control');
+
+      document.getElementById('pnInfoClose').addEventListener('click', hideInfo);
+      document.getElementById('pnZoomIn').addEventListener('click', function () {
+        viewer.setHfov(Math.max(60, viewer.getHfov() - 14));
+      });
+      document.getElementById('pnZoomOut').addEventListener('click', function () {
+        viewer.setHfov(Math.min(120, viewer.getHfov() + 14));
+      });
+      document.getElementById('pnReset').addEventListener('click', function () {
+        const m = SCENES[viewer.getScene()] || SCENES.control;
+        viewer.lookAt(m.pitch, m.yaw, 108, 450);
+      });
+      document.getElementById('pnFullscreen').addEventListener('click', function () {
+        viewer.toggleFullscreen();
+      });
+      autoBtn.addEventListener('click', function () {
+        autoRotating = !autoRotating;
+        if (autoRotating) {
+          viewer.startAutoRotate(-2.5);
+          autoBtn.textContent = 'Auto-rotire: PORNIT';
+        } else {
+          viewer.stopAutoRotate();
+          autoBtn.textContent = 'Auto-rotire: OPRIT';
+        }
+      });
+
+      // Mode switch (360 vs Street View)
+      insideBtn.addEventListener('click', function () {
+        insidePane.classList.remove('hidden');
+        streetPane.classList.add('hidden');
+        insideBtn.className = 'inline-flex items-center gap-2 rounded-full bg-signal px-4 py-1.5 font-mono text-xs font-semibold text-white transition';
+        streetBtn.className = 'inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white';
+      });
+      streetBtn.addEventListener('click', function () {
+        insidePane.classList.add('hidden');
+        streetPane.classList.remove('hidden');
+        streetBtn.className = 'inline-flex items-center gap-2 rounded-full bg-signal px-4 py-1.5 font-mono text-xs font-semibold text-white transition';
+        insideBtn.className = 'inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white';
+      });
+    })();
+  </script>
+</Layout>
