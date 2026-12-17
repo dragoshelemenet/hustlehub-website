@@ -88,7 +88,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
           <div class="flex items-center gap-2.5 sm:gap-3">
             <!-- Status Badge -->
             <div
-              class="hidden items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.08em] text-emerald-300 md:inline-flex"
+              class="hidden items-center gap-2 rounded-md border border-emerald-500/35 bg-emerald-500/12 px-3 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.08em] text-emerald-300 md:inline-flex"
             >
               <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.95)]"></span>
               24/7
@@ -146,9 +146,9 @@ const featuredAudio = audioCatalog.slice(0, 4);
             <!-- Left Hero Copy -->
             <div class="relative z-10 lg:col-span-5">
 
-              <!-- Location & Rating Pill Row -->
+              <!-- Location & Rating Tag Row -->
               <div class="relative mb-5 flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-surface/90 px-3 py-1 font-mono text-[10.5px] tracking-[0.08em] text-zinc-300">
+                <span class="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-surface/90 px-3 py-1 font-mono text-[10.5px] tracking-[0.08em] text-zinc-300">
                   <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>
                   BRÂNCOVEANU · INTRAREA CRIȘUL ALB 17
                 </span>
@@ -156,7 +156,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   href={studio.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-amber-300 transition hover:bg-amber-400/20"
+                  class="inline-flex items-center gap-1 rounded-md border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 font-mono text-[10.5px] font-semibold text-amber-300 transition hover:bg-amber-400/20"
                 >
                   ★ {studio.rating.value} ({studio.rating.count} Google)
                 </a>
@@ -301,16 +301,16 @@ const featuredAudio = audioCatalog.slice(0, 4);
           <div class="border-t border-white/[0.06] bg-white/[0.02] backdrop-blur-md">
             <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-3 font-mono text-[10.5px] tracking-[0.14em] text-zinc-400 sm:gap-x-6 sm:px-6 lg:px-10">
               <span class="text-zinc-500">EQUIPMENT //</span>
-              <button type="button" data-open-gear="apollo" class="cursor-pointer rounded-full px-2.5 py-1 text-zinc-200 transition hover:bg-white/10 hover:text-white">
+              <button type="button" data-open-gear="apollo" class="cursor-pointer rounded-md px-2.5 py-1 text-zinc-200 transition hover:bg-white/10 hover:text-white">
                 ● APOLLO TWIN X
               </button>
-              <button type="button" data-open-gear="lewitt" class="cursor-pointer rounded-full px-2.5 py-1 text-zinc-200 transition hover:bg-white/10 hover:text-white">
+              <button type="button" data-open-gear="lewitt" class="cursor-pointer rounded-md px-2.5 py-1 text-zinc-200 transition hover:bg-white/10 hover:text-white">
                 ● LEWITT LCT 540 S
               </button>
-              <button type="button" data-open-gear="eve" class="cursor-pointer rounded-full px-2.5 py-1 text-zinc-200 transition hover:bg-white/10 hover:text-white">
+              <button type="button" data-open-gear="eve" class="cursor-pointer rounded-md px-2.5 py-1 text-zinc-200 transition hover:bg-white/10 hover:text-white">
                 ● EVE AUDIO SC207
               </button>
-              <button type="button" data-open-gear="ableton" class="cursor-pointer rounded-full px-2.5 py-1 text-zinc-200 transition hover:bg-white/10 hover:text-white">
+              <button type="button" data-open-gear="ableton" class="cursor-pointer rounded-md px-2.5 py-1 text-zinc-200 transition hover:bg-white/10 hover:text-white">
                 ● ABLETON LIVE 12
               </button>
             </div>
@@ -425,7 +425,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       onclick="event.stopPropagation()"
                       aria-label={`Pagina completă SEO: ${service.title}`}
                       title={`Detalii complete: ${service.title}`}
-                      class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-[11px] font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white"
+                      class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-[11px] font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white"
                     >
                       i
                     </a>
@@ -530,7 +530,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
               >
                 <div>
                   <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex rounded-full bg-signal px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-white">
+                    <span class="inline-flex rounded-md bg-signal px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-white">
                       BONUS ARTIȘTI HUSTLEHUB · 0 LEI
                     </span>
                     <button
@@ -541,7 +541,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       data-info-body="Dacă înregistrezi piesa la Studio HustleHub, poți fi eligibil pentru o copertă (cover image) gratuită realizată de WSOD.PROD. Trebuie doar să le scrii direct pe @wsod.prod și să întrebi — îți pregătesc ei una!"
                       aria-label="Detalii copertă gratuită WSOD.PROD"
                       title="Detalii"
-                      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-xs font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white"
+                      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-xs font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white"
                     >
                       i
                     </button>
@@ -549,7 +549,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   <h3 class="mt-3 text-xl font-bold text-white">
                     Copertă grafică bonus GRATUITĂ de la WSOD.PROD
                   </h3>
-                  <p class="mt-1.5 font-mono text-[11px] text-orange-200/90">
+                  <p class="mt-2 font-mono text-[13px] font-medium text-orange-200/95">
                     * Eligibil doar dacă ai înregistrat piesa la Studio HustleHub.
                   </p>
                   <span class="sr-only">
@@ -582,7 +582,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
               >
                 <div>
                   <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex rounded-full bg-studio-violet px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-white">
+                    <span class="inline-flex rounded-md bg-studio-violet px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-white">
                       −25% REDUCERE · PRIMUL VIDEO
                     </span>
                     <button
@@ -593,7 +593,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       data-info-body="Vrei un visualizer, lyric video animat sau videoclip complet filmat? Clienții care vin din partea Studio HustleHub la WSOD.PROD primesc automat 25% reducere la primul proiect video animat sau filmat."
                       aria-label="Detalii reducere 25% video WSOD.PROD"
                       title="Detalii"
-                      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-xs font-bold text-zinc-300 transition hover:border-studio-violet hover:bg-studio-violet/25 hover:text-white"
+                      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-xs font-bold text-zinc-300 transition hover:border-studio-violet hover:bg-studio-violet/25 hover:text-white"
                     >
                       i
                     </button>
@@ -601,7 +601,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   <h3 class="mt-3 text-xl font-bold text-white">
                     25% reducere la primul video animat sau videoclip filmat
                   </h3>
-                  <p class="mt-1.5 font-mono text-[11px] text-violet-200/90">
+                  <p class="mt-2 font-mono text-[13px] font-medium text-violet-200/95">
                     * Doar dacă ai înregistrat piesa la Studio HustleHub.
                   </p>
                   <span class="sr-only">
@@ -660,17 +660,17 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       </svg>
                     </span>
                   </button>
-                  <div class="flex flex-1 flex-col justify-between p-4">
-                    <div>
+                  <div class="flex flex-1 flex-col justify-between">
+                    <div class="p-4">
                       <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">{rel.artist}</div>
                       <h3 class="mt-0.5 text-base font-bold text-white">{rel.title}</h3>
                     </div>
-                    <div class="mt-3.5 flex flex-wrap gap-2">
+                    <div class="grid grid-cols-2 divide-x divide-white/12 border-t border-white/12">
                       <a
                         href={rel.youtubeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex flex-1 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 font-mono text-[10.5px] font-semibold text-white transition hover:border-signal hover:bg-signal"
+                        class="flex items-center justify-center bg-white/[0.05] px-3 py-2.5 font-mono text-[11px] font-semibold text-white transition hover:bg-signal"
                       >
                         YouTube ↗
                       </a>
@@ -678,7 +678,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                         href={rel.fanLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="inline-flex flex-1 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-[10.5px] font-medium text-zinc-200 transition hover:border-white/35 hover:text-white"
+                        class="flex items-center justify-center bg-white/[0.02] px-3 py-2.5 font-mono text-[11px] font-medium text-zinc-200 transition hover:bg-white/[0.1] hover:text-white"
                       >
                         Fan Link ↗
                       </a>
@@ -738,14 +738,11 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   />
                   <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-obsidian/15"></div>
                   <figcaption class="absolute inset-x-4 bottom-3.5 flex items-end justify-between gap-2">
-                    <div>
-                      <div class="font-mono text-[10px] tracking-[0.14em] text-signal">{photo.tag}</div>
-                      <div class="text-sm font-semibold text-white">{photo.title}</div>
-                    </div>
+                    <div class="font-mono text-[10px] tracking-[0.14em] text-signal">{photo.tag}</div>
                     {idx === 0 && (
                       <a
                         href="/tur-360"
-                        class="rounded-full border border-white/25 bg-obsidian/75 px-3 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-md transition hover:border-signal hover:bg-signal"
+                        class="rounded-md border border-white/25 bg-obsidian/75 px-3 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-md transition hover:border-signal hover:bg-signal"
                       >
                         ROTEȘTE 360° →
                       </a>
@@ -769,7 +766,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
               </div>
               <div class="flex flex-wrap gap-2">
                 {genres.map((genre) => (
-                  <span class="rounded-full border border-white/10 bg-surface px-3 py-1 font-mono text-[11px] text-zinc-300">
+                  <span class="rounded-md border border-white/10 bg-surface px-3 py-1 font-mono text-[11px] text-zinc-300">
                     {genre}
                   </span>
                 ))}
@@ -825,7 +822,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                         <span class="font-mono text-[11px] text-zinc-600">0{idx + 1}</span>
                         <span
                           title={`Pagina completă SEO: ${item.name}`}
-                          class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-[11px] font-bold text-zinc-300 transition group-hover:border-signal group-hover:bg-signal/20 group-hover:text-white"
+                          class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-[11px] font-bold text-zinc-300 transition group-hover:border-signal group-hover:bg-signal/20 group-hover:text-white"
                         >
                           i
                         </span>
@@ -893,7 +890,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
               </div>
               <div class="flex flex-wrap gap-2">
                 {studio.amenities.map((a) => (
-                  <span class="rounded-full border border-white/10 bg-surface px-3 py-1 font-mono text-[10.5px] text-zinc-300">
+                  <span class="rounded-md border border-white/10 bg-surface px-3 py-1 font-mono text-[10.5px] text-zinc-300">
                     ✓ {a}
                   </span>
                 ))}
@@ -905,11 +902,11 @@ const featuredAudio = audioCatalog.slice(0, 4);
               <div class="lg-glass flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-5">
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+                    <span class="inline-flex items-center gap-2 rounded-md border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300">
                       <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
                       24/7
                     </span>
-                    <span class="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-zinc-300">
+                    <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-zinc-300">
                       ★ {studio.rating.value} / 5 ({studio.rating.count})
                     </span>
                   </div>
@@ -1107,7 +1104,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
 
       <!-- Pre-filled WhatsApp Input Bar -->
       <div class="flex items-center gap-2 border-t border-white/[0.08] bg-[#111b21]/95 px-3 py-3">
-        <div id="waDraft" class="min-w-0 flex-1 truncate rounded-full border border-white/10 bg-[#1f2c34] px-4 py-2.5 text-xs text-zinc-300">
+        <div id="waDraft" class="min-w-0 flex-1 truncate rounded-lg border border-white/10 bg-[#1f2c34] px-4 py-2.5 text-xs text-zinc-300">
           Salut! Vreau o sesiune...
         </div>
         <a
@@ -1225,7 +1222,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
         el.className = 'wa-bubble ' + (msg.from === 'client' ? 'wa-bubble--client' : 'wa-bubble--studio');
         let inner = '';
         if (msg.img) {
-          const badge = msg.imgBadge ? '<span class="absolute bottom-2 right-2 rounded-full border border-white/25 bg-obsidian/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white backdrop-blur-md">' + msg.imgBadge + '</span>' : '';
+          const badge = msg.imgBadge ? '<span class="absolute bottom-2 right-2 rounded-md border border-white/25 bg-obsidian/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white backdrop-blur-md">' + msg.imgBadge + '</span>' : '';
           const playRing = msg.videoId ? '<span class="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-obsidian/70 text-white shadow-lg backdrop-blur-md transition group-hover:scale-110 group-hover:bg-signal"><svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg></span>' : '';
           if (msg.videoId) {
             inner += '<button type="button" data-wa-play-video="' + msg.videoId + '" class="group relative mb-2 block h-40 w-full cursor-pointer overflow-hidden rounded-xl bg-obsidian focus:outline-none"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="h-40 w-full object-cover transition duration-300 group-hover:scale-105" />' + playRing + badge + '</button>';
@@ -1267,9 +1264,9 @@ const featuredAudio = audioCatalog.slice(0, 4);
           btn.classList.toggle('text-zinc-300', !on);
         });
 
-        // Date pill
+        // Date tag
         const pill = document.createElement('div');
-        pill.className = 'mx-auto mb-1 rounded-full bg-white/[0.06] px-3 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-zinc-400';
+        pill.className = 'mx-auto mb-1 rounded-md bg-white/[0.06] px-3 py-0.5 font-mono text-[9.5px] uppercase tracking-wider text-zinc-400';
         pill.textContent = 'Exemplu conversație · ' + flow.title;
         waThread.appendChild(pill);
 

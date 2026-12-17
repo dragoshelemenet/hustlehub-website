@@ -44,8 +44,8 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
   <audio preload="none" src={track.afterSrc}></audio>
 
   <!-- Header: Cover + Title + Înainte/După Switch -->
-  <div class="flex flex-wrap items-start justify-between gap-3">
-    <div class="flex min-w-0 items-center gap-3">
+  <div class="flex items-start justify-between gap-3">
+    <div class="flex min-w-0 flex-1 items-center gap-3">
       {track.cover ? (
         <img
           src={track.cover}
@@ -82,8 +82,8 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
       </div>
     </div>
 
-    <!-- Before / After Liquid Glass Pill Toggle (starts in După Master by default on all tracks) -->
-    <div class="lg-audio-ab-switch" role="group" aria-label="Comparație Înainte și După">
+    <!-- Before / After Switch (fixed position, never wraps on label change) -->
+    <div class="lg-audio-ab-switch shrink-0" role="group" aria-label="Comparație Înainte și După">
       <button
         type="button"
         data-lp-before

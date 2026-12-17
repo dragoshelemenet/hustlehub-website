@@ -359,7 +359,7 @@ export const services: ServiceItem[] = [
 export const studioGallery = [
   {
     src: '/images/gmaps_07_control_neon.webp',
-    tag: 'CAM 01 // CONTROL ROOM NEON',
+    tag: 'CONTROL ROOM NEON',
     title: 'Control Room · Mod Sesiune Nocturnă',
     alt: 'Control Room Studio HustleHub București cu iluminare LED violet, monitoare EVE Audio SC207 și stație Ableton 12',
     width: 1400,
@@ -367,7 +367,7 @@ export const studioGallery = [
   },
   {
     src: '/images/gmaps_01_control_wide.webp',
-    tag: 'CAM 02 // HYBRID LIGHTING',
+    tag: 'HYBRID LIGHTING',
     title: 'Control Room & Acces Cabină Vocală',
     alt: 'Vedere panoramică Control Room HustleHub cu panouri acustice iluminate LED portocaliu și ușă spre cabina vocală',
     width: 1400,
@@ -375,7 +375,7 @@ export const studioGallery = [
   },
   {
     src: '/images/gmaps_08_vocal_booth.webp',
-    tag: 'CAM 03 // VOCAL BOOTH',
+    tag: 'VOCAL BOOTH',
     title: 'Cabină Vocală Tratată Acustic',
     alt: 'Cabină vocală Studio HustleHub cu microfon condenser Lewitt LCT 540 S, căști Audio-Technica și panouri acustice',
     width: 1050,
@@ -383,7 +383,7 @@ export const studioGallery = [
   },
   {
     src: '/images/gmaps_06_daw_amber.webp',
-    tag: 'CAM 04 // MIX & MASTER DESK',
+    tag: 'MIX & MASTER DESK',
     title: 'Stație Mix & Master · Apollo Twin X',
     alt: 'Birou producție muzicală HustleHub cu monitor DAW Ableton 12, interfață Apollo Twin X și monitoare EVE Audio',
     width: 1400,
@@ -391,7 +391,7 @@ export const studioGallery = [
   },
   {
     src: '/images/gmaps_04_lounge.webp',
-    tag: 'CAM 05 // ARTIST LOUNGE',
+    tag: 'ARTIST LOUNGE',
     title: 'Zonă Lounge & Tratament Acustic',
     alt: 'Zonă de relaxare artiști cu canapea, fotolii și panouri acustice cu iluminare ambientală la Studio HustleHub București',
     width: 1400,
@@ -399,7 +399,7 @@ export const studioGallery = [
   },
   {
     src: '/images/gmaps_03_control_warm.webp',
-    tag: 'CAM 06 // STUDIO WIDE',
+    tag: 'STUDIO WIDE',
     title: 'Spațiu Complet Tratat Acustic',
     alt: 'Vedere de ansamblu Studio HustleHub București cu panouri acustice iluminare caldă și zonă de lucru',
     width: 1400,

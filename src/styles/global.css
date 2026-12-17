@@ -163,7 +163,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  border-radius: 9999px;
+  border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(8, 8, 14, 0.65);
   padding: 3px;
@@ -171,7 +171,7 @@
 }
 
 .lg-audio-ab-btn {
-  border-radius: 9999px;
+  border-radius: 6px;
   padding: 5px 11px;
   font-family: var(--font-mono);
   font-size: 10.5px;
@@ -464,7 +464,7 @@ details[open] .faq-chevron {
 .pn-scene-hotspot:hover .pn-scene-disc { transform: scale(1.1); background: #ff6e38; }
 .pn-scene-label {
   white-space: nowrap;
-  border-radius: 9999px;
+  border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(11, 11, 15, 0.86);
   padding: 4px 11px;
