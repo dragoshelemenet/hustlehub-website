@@ -23,13 +23,19 @@
 5. Video & Foto Artiști — Sesiuni foto, videoclipuri muzicale, clipuri de studio și editare video remote prin parteneri dedicați.
 6. Workshop-uri 1:1 — Mentorat producție muzicală, aranjament și inginerie de sunet pe Ableton Live 12.
 
-## Echipamente studio
-- Interfață audio: Universal Audio Apollo Twin X Heritage
-- Microfon condenser: Lewitt LCT 540 S
-- Monitoare studio: EVE Audio SC207
-- Căști monitorizare: Audio-Technica
-- DAW: Ableton Live 12 + clapă MIDI + procesare analog & digital
-- Acustică: Control Room + Vocal Booth tratate acustic complet
+## Echipamente studio (pagini dedicate)
+- Hub echipamente: https://hustlehub.ro/echipamente
+- Interfață audio: Universal Audio Apollo Twin X Heritage (https://hustlehub.ro/echipamente/apollo-twin-x-heritage)
+- Microfon condenser: Lewitt LCT 540 S (https://hustlehub.ro/echipamente/lewitt-lct-540-s)
+- Monitoare studio: EVE Audio SC207 (https://hustlehub.ro/echipamente/eve-audio-sc207)
+- Căști monitorizare & MIDI: Audio-Technica + Clapă MIDI (https://hustlehub.ro/echipamente/casti-audio-technica-midi)
+- DAW & Workflow: Ableton Live 12 + Inginer Dedicat (https://hustlehub.ro/echipamente/ableton-live-12-inginer)
+- Acustică: Control Room & Vocal Booth Tratate (https://hustlehub.ro/echipamente/acustica-control-room-vocal-booth)
+
+## Pagini cheie
+- Portofoliu Audio Înainte / După Master: https://hustlehub.ro/audio
+- Tur Virtual 360° Studio: https://hustlehub.ro/tur-360
+- Tur Foto Real (6 stații Google Maps): https://hustlehub.ro/tur-virtual
 
 ## Mențiuni importante
 - Sesiunile se desfășoară exclusiv în scop profesional cu inginer de sunet inclus (nu se închiriază ca sală de repetiții pentru trupe).

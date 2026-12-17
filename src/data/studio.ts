@@ -187,36 +187,261 @@ export const studioGallery = [
   },
 ];
 
-export const gearList = [
+export interface GearItem {
+  slug: string;
+  category: string;
+  name: string;
+  spec: string;
+  seoTitle: string;
+  seoDescription: string;
+  image: string;
+  imageBg: 'white' | 'dark';
+  summary: string;
+  whyItMatters: string[];
+  specs: { label: string; value: string }[];
+  useCases: string[];
+  faqs: { q: string; a: string }[];
+}
+
+export const gearList: GearItem[] = [
   {
+    slug: 'apollo-twin-x-heritage',
     category: 'INTERFAȚĂ AUDIO',
     name: 'Universal Audio Apollo Twin X Heritage',
     spec: 'Conversie de elită și preamplificare analogică Unison în timp real, cu latență aproape zero.',
+    seoTitle: 'Universal Audio Apollo Twin X Heritage în Studio București | Studio HustleHub',
+    seoDescription:
+      'Înregistrează voce și instrumente prin Universal Audio Apollo Twin X Heritage cu preamplificare Unison și conversie 24-bit/192 kHz la Studio HustleHub București (Sector 4, Brâncoveanu).',
+    image: '/images/gear/apollo-twin-x.webp?v=3',
+    imageBg: 'white',
+    summary:
+      'Inima lanțului de înregistrare de la Studio HustleHub București este interfața Universal Audio Apollo Twin X Heritage. Oferă conversie AD/DA de clasă mastering și procesare UAD-2 DSP în timp real, astfel încât artistul își aude vocea deja curată, prezentă și mixată în căști, fără întârziere.',
+    whyItMatters: [
+      'Monitorizare în timp real cu latență aproape zero (sub 2 ms) prin preamplificatoare Unison și compresoare analogice emulare UAD (1176, LA-2A, Neve 1073).',
+      'Gamă dinamică extinsă (127 dB D/A) care surprinde atât șoaptele, cât și pasajele agresive de trap, drill sau hip-hop fără distorsiuni.',
+      'Integrare directă cu microfonul Lewitt LCT 540 S și Ableton Live 12 pentru o captare vocală gata de mix.',
+    ],
+    specs: [
+      { label: 'Conversie AD/DA', value: '24-bit / 192 kHz (gamă dinamică 127 dB)' },
+      { label: 'Preamplificatoare', value: '2 × Unison Mic/Line Preamps + intrare Hi-Z' },
+      { label: 'Procesare internă', value: 'UAD-2 DSP Realtime Processing (Heritage Edition)' },
+      { label: 'Conectivitate', value: 'Thunderbolt 3 ultra-low latency' },
+      { label: 'Utilizare în studio', value: 'Captare vocală, tracking cu efecte în timp real, monitorizare' },
+    ],
+    useCases: ['Înregistrări vocale Trap & Drill', 'Hip-Hop & Pop', 'Voice-Over comercial', 'Tracking live cu Auto-Tune în timp real'],
+    faqs: [
+      {
+        q: 'Pot înregistra cu Auto-Tune și compresie în timp real pe Apollo Twin X?',
+        a: 'Da. Datorită procesării UAD-2 DSP a interfeței Universal Audio Apollo Twin X Heritage, poți auzi în căști vocea cu Auto-Tune, EQ și compresie fără întârziere (latență sub 2 ms).',
+      },
+      {
+        q: 'Care este diferența față de o interfață audio de casă?',
+        a: 'Conversia AD/DA de elită și preamplificatoarele Unison oferă un semnal vocal mult mai curat, dens și echilibrat din prima secundă, reducând drastic nevoia de corecții agresive în mixaj.',
+      },
+      {
+        q: 'Este inclusă în prețul sesiunii la Studio HustleHub București?',
+        a: 'Da, întregul lanț audio (Apollo Twin X Heritage + Lewitt LCT 540 S + Ableton Live 12 + inginer de sunet dedicat) este inclus în fiecare sesiune de înregistrare.',
+      },
+    ],
   },
   {
+    slug: 'lewitt-lct-540-s',
     category: 'MICROFON VOCAL',
     name: 'Lewitt LCT 540 S',
     spec: 'Microfon condenser sub-zero self-noise, ideal pentru voci detaliate, rap, trap, pop și voice-over.',
+    seoTitle: 'Înregistrări Vocale cu Microfon Lewitt LCT 540 S București | Studio HustleHub',
+    seoDescription:
+      'Microfon condenser de studio Lewitt LCT 540 S (sub-zero self-noise) în cabină tratată acustic la Studio HustleHub București. Voce cristalină pentru trap, rap, pop și voice-over.',
+    image: '/images/gear/lewitt-lct-540s.webp?v=3',
+    imageBg: 'white',
+    summary:
+      'Lewitt LCT 540 S este un microfon condenser cu diafragmă mare, faimos în studiourile moderne pentru zgomotul propriu sub pragul auzului uman (sub-zero self-noise). În cabina noastră vocală tratată acustic, captează fiecare nuanță a vocii fără fâșâit și fără reflexii.',
+    whyItMatters: [
+      'Zgomot propriu extrem de redus (4 dB-A) — ideal pentru voci moderne comprimate puternic în mix (Trap, Drill, Pop, R&B).',
+      'Claritate excepțională în zona de medii-înalte, astfel încât vocea ta iese în față peste beat-uri cu bas greu fără să devină stridentă.',
+      'Include shockmount dedicat și pop-filter magnetic pentru zero plozive (P/B) și zero vibrații.',
+    ],
+    specs: [
+      { label: 'Tip capsulă', value: 'Condenser extern polarizat, diafragmă mare 1 inch (25.4 mm)' },
+      { label: 'Caracteristică polară', value: 'Cardioid (izolare excelentă a vocii)' },
+      { label: 'Zgomot propriu (Self-Noise)', value: '4 dB (A) — Sub-zero self-noise' },
+      { label: 'SPL maxim', value: '136 dB SPL (nu intră în clipping pe voci puternice)' },
+      { label: 'Accesorii în cabină', value: 'Shockmount Lewitt + pop-filter magnetic metalic' },
+    ],
+    useCases: ['Înregistrări vocale Rap & Trap', 'Voce Pop & R&B', 'Voice-Over TV / Radio / Reclame', 'Podcast & Audiobook'],
+    faqs: [
+      {
+        q: 'De ce folosește Studio HustleHub microfonul Lewitt LCT 540 S?',
+        a: 'Pentru că oferă un nivel de detaliu și transparență greu de egalat în categoria lui, cu zgomot propriu practic inexistent, ceea ce permite compresie vocală modernă curată pentru Spotify și YouTube.',
+      },
+      {
+        q: 'Este bun Lewitt LCT 540 S și pentru voice-over sau reclame?',
+        a: 'Da, fiind un microfon sub-zero self-noise montat într-o cabină vocală tratată acustic, este ideal pentru spoturi TV/radio, narare, reclame online și mesaje IVR.',
+      },
+      {
+        q: 'Cu ce preamplificator este împerecheat microfonul în studio?',
+        a: 'Lewitt LCT 540 S intră direct în preamplificatoarele Unison ale interfeței Universal Audio Apollo Twin X Heritage.',
+      },
+    ],
   },
   {
+    slug: 'eve-audio-sc207',
     category: 'MONITORIZARE',
     name: 'EVE Audio SC207',
     spec: 'Monitoare active de studio cu tweeter AMT pentru transparență precisă în mixaj și masterizare.',
+    seoTitle: 'Mix & Master pe Monitoare EVE Audio SC207 București | Studio HustleHub',
+    seoDescription:
+      'Mixaj și masterizare de precizie pe monitoare active EVE Audio SC207 cu tweeter AMT RS2 în Control Room tratat acustic la Studio HustleHub București.',
+    image: '/images/gear/eve-sc207.webp?v=3',
+    imageBg: 'white',
+    summary:
+      'Monitoarele active de studio EVE Audio SC207 (proiectate în Berlin) oferă o imagine stereo extrem de precisă datorită tweeter-ului Air Motion Transformer (AMT RS2) și woofer-ului SilverCone de 6.5 inch. Ne asigurăm astfel că piesa ta sună la fel de bine pe boxe de club, căști, telefon și mașină.',
+    whyItMatters: [
+      'Tweeter AMT RS2 ultra-rapid — dezvăluie instant sibilanța, tranzienții și detaliile fine din voce și percuție.',
+      'Woofer SilverCone 6.5" cu amplificare 150W PWM — control curat al frecvențelor joase (808, sub-bass, kick) esențial pentru trap, drill și hip-hop.',
+      'DSP integrat calibrat acustic pe camera de control HustleHub pentru traducere fidelă pe Spotify, Apple Music și YouTube.',
+    ],
+    specs: [
+      { label: 'Configurație', value: 'Monitor activ de studio pe 2 căi (bi-amplificat)' },
+      { label: 'Woofer / Tweeter', value: '6.5" SilverCone + Tweeter AMT RS2' },
+      { label: 'Răspuns în frecvență', value: '44 Hz – 21 kHz (−3 dB)' },
+      { label: 'Putere amplificare', value: '150 W total per monitor (100 W LF + 50 W HF)' },
+      { label: 'Nivel maxim', value: '106 dB SPL @ 1m' },
+    ],
+    useCases: ['Mixaj profesional Trap, Drill, Hip-Hop, Pop', 'Masterizare la standarde Spotify & Apple Music', 'Producție & sound design de 808', 'Ascultare critică cu artistul în studio'],
+    faqs: [
+      {
+        q: 'De ce contează monitoarele de studio pentru piesa mea?',
+        a: 'Boxele obișnuite colorează sunetul și ascund problemele de bas sau voce. Pe EVE Audio SC207 într-o cameră tratată acustic, auzim exact echilibrul real astfel încât piesa să sune puternic și curat pe orice sistem.',
+      },
+      {
+        q: 'Pot asculta comparația Înainte și După Master la voi?',
+        a: 'Da, poți asculta direct pe pagina noastră /audio piese reale HustleHub Music (WHITE, PRESTO, BARCA, ARME LETALE) mixate și masterizate pe acest sistem.',
+      },
+      {
+        q: 'Oferiți și mix & master remote pe acest setup?',
+        a: 'Da, poți trimite trackout-urile (stems) online și lucrăm mix & master complet în Control Room pe EVE Audio SC207, cu revizii incluse.',
+      },
+    ],
   },
   {
+    slug: 'casti-audio-technica-midi',
     category: 'CĂȘTI & CONTROL',
     name: 'Audio-Technica + Clapă MIDI',
     spec: 'Monitorizare închisă fără bleed în cabină + controler MIDI pentru producție rapidă în studio.',
+    seoTitle: 'Căști Studio Audio-Technica & Controler MIDI București | Studio HustleHub',
+    seoDescription:
+      'Căști închise Audio-Technica fără bleed în cabina vocală și controler MIDI pentru producție beat-uri custom la Studio HustleHub București.',
+    image: '/images/gmaps_06_daw_amber.webp',
+    imageBg: 'dark',
+    summary:
+      'În cabina vocală folosim căști închise de referință Audio-Technica, astfel încât negativul să nu scape (zero bleed) în microfonul condenser Lewitt LCT 540 S. În Control Room, clapa MIDI permite construirea rapidă de melodii, acorduri, bassline-uri și beat-uri originale pe loc, împreună cu artistul.',
+    whyItMatters: [
+      'Căști studio închise cu izolare acustică puternică — vocea trasă rămâne 100% curată, fără scurgeri de metronom sau beat în microfon.',
+      'Confort ridicat pentru sesiuni lungi de înregistrare sau voice-over, cu răspuns clar în frecvențe.',
+      'Controler MIDI integrat nativ în Ableton Live 12 pentru producție rapidă de instrumentale custom (Trap, Drill, Pop, Reggaeton, Afrotrap).',
+    ],
+    specs: [
+      { label: 'Monitorizare cabină', value: 'Căști studio închise Audio-Technica (zero bleed)' },
+      { label: 'Control producție', value: 'Clapă / controler MIDI integrat cu Ableton Live 12' },
+      { label: 'Rute separate', value: 'Mix dedicat de căști pentru artist vs. monitoare Control Room' },
+      { label: 'Aplicație', value: 'Tracking vocal curat, producție beat-uri custom, aranjament live' },
+    ],
+    useCases: ['Înregistrări vocale curate fără bleed', 'Construire beat-uri custom de la zero în studio', 'Sesiuni de songwriting & compoziție', 'Voice-over & podcast'],
+    faqs: [
+      {
+        q: 'De ce sunt importante căștile închise la înregistrarea vocii?',
+        a: 'Un microfon condenser sensibil precum Lewitt LCT 540 S ar capta sunetul din căști deschise. Căștile închise Audio-Technica izolează negativul astfel încât vocea să poată fi mixată curat.',
+      },
+      {
+        q: 'Putem compune un beat original pe loc în studio?',
+        a: 'Da. Cu ajutorul controlerului MIDI, librăriilor de sunete și Ableton Live 12, putem crea un beat custom adaptat exact vocii și vibe-ului tău.',
+      },
+      {
+        q: 'Trebuie să vin cu căștile mele?',
+        a: 'Nu, studioul este complet echipat cu căști profesionale de monitorizare și tot ce ai nevoie pentru sesiune.',
+      },
+    ],
   },
   {
+    slug: 'ableton-live-12-inginer',
     category: 'DAW & WORKFLOW',
     name: 'Ableton Live 12 + Inginer Dedicat',
     spec: 'Fiecare sesiune include inginer de sunet specializat și pachet complet de procesare analog & digital.',
+    seoTitle: 'Sesiuni Ableton Live 12 cu Inginer de Sunet Dedicat București | Studio HustleHub',
+    seoDescription:
+      'Înregistrări vocale, producție muzicală și workshop-uri 1:1 pe Ableton Live 12 cu inginer de sunet dedicat inclus în fiecare sesiune la Studio HustleHub București.',
+    image: '/images/gear/ableton-live-12.webp?v=3',
+    imageBg: 'white',
+    summary:
+      'Nu trebuie să știi tehnică audio ca să scoți un sunet profesionist. La Studio HustleHub, fiecare sesiune include un inginer de sunet cu peste 10 ani experiență, lucrând rapid pe Ableton Live 12 Suite cu o librărie completă de plugin-uri de top (UAD, FabFilter, Waves, Soundtoys, Autotune).',
+    whyItMatters: [
+      'Workflow ultra-rapid în Ableton Live 12 — nu pierzi inspirația așteptând setări tehnice; dublele, ad-lib-urile și comping-ul se fac pe loc.',
+      'Inginer de sunet dedicat inclus în fiecare sesiune: te ghidează pe dicție, timing, nivel și energie în cabină.',
+      'Oferim și workshop-uri 1:1 practice în studio pentru artiști și producători care vor să învețe Ableton Live 12, structură de beat și mixaj vocal.',
+    ],
+    specs: [
+      { label: 'DAW principal', value: 'Ableton Live 12 Suite' },
+      { label: 'Personal inclus', value: 'Inginer de sunet dedicat (10+ ani experiență)' },
+      { label: 'Procesare', value: 'Plugin-uri UAD Realtime + suită completă mix & master' },
+      { label: 'Livrabile', value: 'Export WAV 24-bit, MP3 320 kbps, trackout / stems la cerere' },
+      { label: 'Program', value: 'Disponibil 24/7 cu programare prealabilă' },
+    ],
+    useCases: ['Sesiuni complete înregistrare + mix/master', 'Producție beat-uri custom', 'Workshop-uri 1:1 Ableton Live 12', 'Editare vocală & comping rapid'],
+    faqs: [
+      {
+        q: 'Inginerul de sunet este inclus în prețul sesiunii?',
+        a: 'Da. La Studio HustleHub toate sesiunile se desfășoară exclusiv cu inginer de sunet dedicat inclus (nu închiriem camera fără inginer).',
+      },
+      {
+        q: 'Dacă am proiectul sau negativul făcut în alt DAW (FL Studio, Logic), putem lucra?',
+        a: 'Sigur! Adu negativul în format WAV/MP3 (sau stems separate) pe stick, link sau WhatsApp și îl importăm instant în Ableton Live 12.',
+      },
+      {
+        q: 'Faceți și meditații / workshop-uri 1:1 pe Ableton Live 12?',
+        a: 'Da, organizăm ședințe individuale 1:1 în studio unde lucrăm practic pe beat-uri, înregistrare vocală și lanț de mixaj.',
+      },
+    ],
   },
   {
+    slug: 'acustica-control-room-vocal-booth',
     category: 'ACUSTICĂ',
     name: 'Control Room & Vocal Booth Tratate',
     spec: 'Spațiu complet tratat acustic, cu panouri din lemn și absorbție calibrată, plus zonă de lounge.',
+    seoTitle: 'Cabină Vocală & Control Room Tratate Acustic București Sector 4 | Studio HustleHub',
+    seoDescription:
+      'Studio de înregistrări complet tratat acustic în București Sector 4 (Intrarea Crișul Alb 17, lângă metrou Constantin Brâncoveanu): Control Room, Vocal Booth izolat și Artist Lounge.',
+    image: '/images/gmaps_08_vocal_booth.webp',
+    imageBg: 'dark',
+    summary:
+      'Calitatea unei înregistrări începe cu camera. Studio HustleHub București (Intrarea Crișul Alb 17, Sector 4, lângă metrou Constantin Brâncoveanu) dispune de Control Room și Cabină Vocală (Vocal Booth) complet separate și tratate acustic cu panouri din lemn, burete piramidal și bass traps, plus o zonă confortabilă de Artist Lounge.',
+    whyItMatters: [
+      'Cabină vocală izolată cu geam dublu spre Control Room — zero ecou de cameră, zero zgomot stradal, comunicare vizuală directă cu inginerul.',
+      'Control Room tratat acustic cu panouri absorbante și iluminare ambientală LED/caldă pentru vibe creativ și decizii corecte de mix.',
+      'Acces ultra-ușor: lângă metrou Constantin Brâncoveanu, parcare gratuită, Wi-Fi gratuit și program 24/7 cu programare.',
+    ],
+    specs: [
+      { label: 'Zone studio', value: 'Control Room A + Cabină Vocală (Vocal Booth) + Artist Lounge' },
+      { label: 'Tratament acustic', value: 'Panouri absorbante cu ramă din lemn, burete acustic, bass traps' },
+      { label: 'Adresă', value: 'Intrarea Crișul Alb 17, Sector 4, București (Metrou Brâncoveanu)' },
+      { label: 'Facilități', value: 'Parcare gratuită, Wi-Fi gratuit, plată card/cash, program 24/7' },
+      { label: 'Evaluare clienți', value: '5.0★ din 58 recenzii reale pe Google Maps' },
+    ],
+    useCases: ['Înregistrări vocale fără reflexii', 'Mix & Master precis', 'Voice-over curat pentru media', 'Filmări Reels & sesiuni foto în studio'],
+    faqs: [
+      {
+        q: 'Pot vedea cum arată studioul înainte să fac programare?',
+        a: 'Da! Poți explora studioul chiar acum din browser prin Turul Virtual 360° (/tur-360) sau galeria foto reală (/tur-virtual).',
+      },
+      {
+        q: 'Unde este situat Studio HustleHub și există loc de parcare?',
+        a: 'Suntem pe Intrarea Crișul Alb 17, Sector 4, București, foarte aproape de stația de metrou Constantin Brâncoveanu, cu parcare gratuită disponibilă.',
+      },
+      {
+        q: 'Pot veni cu un prieten sau videograf la sesiune?',
+        a: 'Da, zona noastră de Artist Lounge are fotolii și spațiu dedicat, iar dacă vrei să filmezi Reels sau content de studio, iluminarea LED și estetica camerei sunt pregătite pentru asta.',
+      },
+    ],
   },
 ];
 

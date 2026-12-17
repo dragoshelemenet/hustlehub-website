@@ -1,0 +1,131 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BassBackdrop from '../../components/BassBackdrop.astro';
+import { gearList, studio } from '../../data/studio';
+
+export const prerender = true;
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
+    { '@type': 'ListItem', position: 2, name: 'Echipamente & Acustică Studio', item: 'https://hustlehub.ro/echipamente' },
+  ],
+};
+---
+
+<Layout
+  title="Echipamente & Acustică Studio Înregistrări București | Studio HustleHub"
+  description="Descoperă lanțul complet de studio de la Studio HustleHub București (Sector 4, Brâncoveanu): Universal Audio Apollo Twin X Heritage, Lewitt LCT 540 S, EVE Audio SC207, Ableton Live 12 și cabină vocală tratată acustic."
+  canonical="https://hustlehub.ro/echipamente"
+>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+
+  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
+    <BassBackdrop />
+
+    <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <a href="/" class="flex items-center gap-3">
+          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
+          <div class="leading-tight">
+            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
+            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">ECHIPAMENTE &amp; ACUSTICĂ</div>
+          </div>
+        </a>
+        <div class="flex items-center gap-2.5">
+          <a href="/" class="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
+            ← Acasă
+          </a>
+          <a
+            href={studio.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-sheen rounded-lg bg-signal px-3.5 py-2 text-xs font-bold text-white transition hover:bg-signal-hover"
+          >
+            REZERVĂ SESIUNE
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto max-w-[1360px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-6 flex items-center gap-2 font-mono text-[11px] text-zinc-400">
+        <a href="/" class="hover:text-white">Acasă</a>
+        <span>/</span>
+        <span class="text-signal">Echipamente Studio</span>
+      </nav>
+
+      <div class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">LANȚ AUDIO &amp; ACUSTICĂ // SECTOR 4 BUCUREȘTI</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          Echipamentele &amp; Acustica Studio HustleHub
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-zinc-300">
+          Fiecare sesiune de înregistrări vocale, mix &amp; master sau producție de la Studio HustleHub București (Intrarea Crișul Alb 17, lângă metrou Constantin Brâncoveanu) folosește un lanț calibrat de referință, operat de inginer de sunet dedicat 24/7.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {gearList.map((item, idx) => (
+          <a
+            href={`/echipamente/${item.slug}`}
+            class="lg-glass lg-glass-hover group flex flex-col overflow-hidden rounded-2xl transition"
+          >
+            <div
+              class:list={[
+                'flex aspect-[16/10] w-full items-center justify-center overflow-hidden',
+                item.imageBg === 'white' ? 'bg-white p-4' : 'bg-obsidian',
+              ]}
+            >
+              <img
+                src={item.image}
+                alt={`${item.name} — Studio HustleHub București`}
+                width="600"
+                height="400"
+                loading="lazy"
+                class:list={[
+                  'transition duration-500 group-hover:scale-105',
+                  item.imageBg === 'white' ? 'h-full w-auto object-contain' : 'h-full w-full object-cover',
+                ]}
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-5">
+              <div>
+                <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.16em]">
+                  <span class="font-semibold text-signal">{item.category}</span>
+                  <span class="text-zinc-500">0{idx + 1}</span>
+                </div>
+                <h2 class="mt-2 text-lg font-bold text-white group-hover:text-signal transition">{item.name}</h2>
+                <p class="mt-2 text-xs leading-relaxed text-zinc-400">{item.spec}</p>
+              </div>
+              <span class="mt-4 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-zinc-200 group-hover:text-white">
+                Specificații complete <span class="text-signal">→</span>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Internal Cross-Links CTA -->
+      <section class="lg-glass mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl p-6 sm:p-8 lg:flex-row lg:items-center">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">TESTEAZĂ STUDIOUL ONLINE</p>
+          <h2 class="mt-1.5 text-2xl font-bold text-white">Vezi studioul 360° sau ascultă piese trase pe acest setup</h2>
+          <p class="mt-2 max-w-2xl text-sm text-zinc-400">
+            Explorează Control Room-ul și Cabina Vocală în Turul 360° sau compară direct Înainte / După Master pe cele mai noi lansări HustleHub Music.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/audio" class="rounded-full bg-white px-5 py-2.5 text-xs font-bold text-obsidian transition hover:bg-zinc-200">
+            Ascultă Piese Audio →
+          </a>
+          <a href="/tur-360" class="rounded-full bg-signal px-5 py-2.5 text-xs font-bold text-white transition hover:bg-signal-hover">
+            Deschide Tur 360° →
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</Layout>
