@@ -255,9 +255,23 @@ export function initLiquidAudioPlayers() {
       'gear-hover-pop hidden w-64 overflow-hidden rounded-lg border border-white/25 bg-obsidian/95 backdrop-blur-xl';
     popEl.innerHTML =
       '<img id="audioPopImg" src="" alt="" class="aspect-square w-full object-cover" />' +
-      '<div class="gear-pop-glass px-3 py-2.5 text-center">' +
-      '<div id="audioPopArtist" class="font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-signal"></div>' +
+      '<div class="gear-pop-glass flex items-center justify-between gap-2 px-3 py-2.5">' +
+      '<a id="audioPopIg" href="https://www.instagram.com/hustlehubmusic.ro/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] text-zinc-100 transition hover:border-signal/60 hover:bg-white/15 hover:text-white">' +
+      '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />' +
+      '<circle cx="12" cy="12" r="4.2" />' +
+      '<circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />' +
+      '</svg>' +
+      '</a>' +
+      '<div class="min-w-0 flex-1 text-center">' +
+      '<div id="audioPopArtist" class="truncate font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-signal"></div>' +
       '<div id="audioPopTitle" class="mt-0.5 truncate text-xs font-bold text-white"></div>' +
+      '</div>' +
+      '<a id="audioPopSpotify" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Spotify" title="Spotify" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] text-[#1DB954] transition hover:border-[#1DB954]/60 hover:bg-[#1DB954]/15 hover:text-[#2ee574]">' +
+      '<svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+      '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.58 14.42a.62.62 0 0 1-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 1 1-.28-1.22c3.82-.87 7.1-.5 9.73 1.11.3.18.39.56.21.86zm1.22-2.72a.78.78 0 0 1-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.16a.78.78 0 1 1-.46-1.49c3.64-1.1 8.16-.57 11.24 1.33.36.22.48.7.26 1.06zm.11-2.83c-3.23-1.92-8.55-2.1-11.63-1.16a.93.93 0 1 1-.54-1.79c3.54-1.07 9.42-.86 13.13 1.34a.94.94 0 0 1-.96 1.61z" />' +
+      '</svg>' +
+      '</a>' +
       '</div>';
     document.body.appendChild(popEl);
   }
@@ -265,7 +279,10 @@ export function initLiquidAudioPlayers() {
   const popImg = popEl.querySelector<HTMLImageElement>('#audioPopImg')!;
   const popArtist = popEl.querySelector<HTMLElement>('#audioPopArtist')!;
   const popTitle = popEl.querySelector<HTMLElement>('#audioPopTitle')!;
+  const popIg = popEl.querySelector<HTMLAnchorElement>('#audioPopIg')!;
+  const popSpotify = popEl.querySelector<HTMLAnchorElement>('#audioPopSpotify')!;
   let popTimer: ReturnType<typeof setTimeout> | null = null;
+  let hideDelayTimer: ReturnType<typeof setTimeout> | null = null;
 
   function spawnCoverBurst(cx: number, cy: number) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -298,6 +315,10 @@ export function initLiquidAudioPlayers() {
   function showCoverPop(el: HTMLElement) {
     const src = el.dataset.coverSrc;
     if (!src || !popEl) return;
+    if (hideDelayTimer) {
+      clearTimeout(hideDelayTimer);
+      hideDelayTimer = null;
+    }
     if (popTimer) {
       clearTimeout(popTimer);
       popTimer = null;
@@ -307,6 +328,8 @@ export function initLiquidAudioPlayers() {
     popImg.alt = `${el.dataset.coverArtist || ''} — ${el.dataset.coverTitle || ''}`;
     popArtist.textContent = el.dataset.coverArtist || '';
     popTitle.textContent = el.dataset.coverTitle || '';
+    popIg.href = el.dataset.coverIg || 'https://www.instagram.com/hustlehubmusic.ro/';
+    popSpotify.href = el.dataset.coverSpotify || 'https://open.spotify.com/';
 
     const rect = el.getBoundingClientRect();
     const popW = Math.min(isFinePointer ? 256 : 284, window.innerWidth - 32);
@@ -356,10 +379,28 @@ export function initLiquidAudioPlayers() {
     }, 270);
   }
 
+  function scheduleHideCoverPop() {
+    if (hideDelayTimer) clearTimeout(hideDelayTimer);
+    hideDelayTimer = setTimeout(() => {
+      hideDelayTimer = null;
+      hideCoverPop();
+    }, 140);
+  }
+
+  if (isFinePointer) {
+    popEl.addEventListener('mouseenter', () => {
+      if (hideDelayTimer) {
+        clearTimeout(hideDelayTimer);
+        hideDelayTimer = null;
+      }
+    });
+    popEl.addEventListener('mouseleave', () => scheduleHideCoverPop());
+  }
+
   covers.forEach((coverEl) => {
     if (isFinePointer) {
       coverEl.addEventListener('mouseenter', () => showCoverPop(coverEl));
-      coverEl.addEventListener('mouseleave', () => hideCoverPop());
+      coverEl.addEventListener('mouseleave', () => scheduleHideCoverPop());
     } else {
       coverEl.addEventListener('click', (e) => {
         e.preventDefault();
@@ -376,7 +417,7 @@ export function initLiquidAudioPlayers() {
   if (!isFinePointer) {
     document.addEventListener('click', (e) => {
       const target = e.target as HTMLElement | null;
-      if (activeCoverEl && !target?.closest('[data-lp-cover]')) {
+      if (activeCoverEl && !target?.closest('[data-lp-cover]') && !target?.closest('#audioCoverPop')) {
         hideCoverPop();
       }
     });

@@ -707,6 +707,8 @@ export interface AudioCatalogTrack {
   cover?: string;
   fanLink?: string;
   youtubeUrl?: string;
+  instagramUrl?: string;
+  spotifyUrl?: string;
 }
 
 export interface VideoRelease {
@@ -782,6 +784,8 @@ export const audioCatalog: AudioCatalogTrack[] = [
     cover: '/images/releases/white-sq.webp',
     fanLink: 'https://hustlehub.bfan.link/white',
     youtubeUrl: 'https://www.youtube.com/@HustleHubMusic',
+    instagramUrl: 'https://www.instagram.com/qazhitmaker/',
+    spotifyUrl: 'https://open.spotify.com/artist/0qPlMCIWuFilDJQs8SOImj',
   },
   {
     id: 'presto',
@@ -795,6 +799,8 @@ export const audioCatalog: AudioCatalogTrack[] = [
     cover: '/images/releases/presto-sq.webp',
     fanLink: 'https://qaz.bfan.link/presto',
     youtubeUrl: 'https://www.youtube.com/@HustleHubMusic',
+    instagramUrl: 'https://www.instagram.com/qazhitmaker/',
+    spotifyUrl: 'https://open.spotify.com/artist/3NOF21tgNukoHfSmQlUxBQ',
   },
   {
     id: 'barca',
@@ -808,6 +814,8 @@ export const audioCatalog: AudioCatalogTrack[] = [
     cover: '/images/releases/barca-sq.webp',
     fanLink: 'https://trig.bfan.link/barca',
     youtubeUrl: 'https://www.youtube.com/@HustleHubMusic',
+    instagramUrl: 'https://www.instagram.com/trigx2k/',
+    spotifyUrl: 'https://open.spotify.com/artist/7qtoczsz5l4zGH7MLXiOYn',
   },
   {
     id: 'arme-letale',
@@ -819,15 +827,17 @@ export const audioCatalog: AudioCatalogTrack[] = [
     cover: '/images/releases/arme-letale-sq.webp',
     fanLink: 'https://trig.bfan.link/arme-letale',
     youtubeUrl: 'https://youtu.be/HXWOcAjC_aI',
+    instagramUrl: 'https://www.instagram.com/trigx2k/',
+    spotifyUrl: 'https://open.spotify.com/artist/7qtoczsz5l4zGH7MLXiOYn',
   },
-  { id: 'rational', title: 'Rațional', artist: 'TRIG', version: 'MST 3', afterSrc: '/audio/rational.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2' },
-  { id: 'rational-2', title: 'Rațional II', artist: 'TRIG', version: 'MST 3', afterSrc: '/audio/rational-2.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2' },
-  { id: 'tentatii', title: 'Tentații', artist: 'TRIG', version: 'MST 3', afterSrc: '/audio/tentatii.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2' },
-  { id: 'nui', title: 'Nu-i întâmplător', artist: 'TRIG', version: 'MST 3', afterSrc: '/audio/nui-intamplator.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2' },
-  { id: 'fucked-up', title: 'Fucked Up', artist: 'TRIG', version: 'MST 3', afterSrc: '/audio/fucked-up.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2' },
-  { id: 'vindecare', title: 'Vindecare', artist: 'TRIG × QAZ', version: 'Master', afterSrc: '/audio/vindecare.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2' },
-  { id: 'garduri-inalte', title: 'Garduri Înalte', artist: 'Billy W', version: 'MST Proba', afterSrc: '/audio/garduri-inalte.mp3', cover: '/images/releases/garduri-inalte-sq.webp?v=2' },
-  { id: 'mamacita', title: 'Mamacita', artist: 'QAZ', version: 'MST Proba', afterSrc: '/audio/mamacita.mp3', cover: '/images/releases/mamacita-sq.webp' },
+  { id: 'rational', title: 'Rațional', artist: 'TRIG', version: 'MST 3', afterSrc: '/audio/rational.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2', instagramUrl: 'https://www.instagram.com/trigx2k/', spotifyUrl: 'https://open.spotify.com/artist/7qtoczsz5l4zGH7MLXiOYn' },
+  { id: 'rational-2', title: 'Rațional II', artist: 'TRIG', version: 'MST 3', afterSrc: '/audio/rational-2.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2', instagramUrl: 'https://www.instagram.com/trigx2k/', spotifyUrl: 'https://open.spotify.com/artist/7qtoczsz5l4zGH7MLXiOYn' },
+  { id: 'tentatii', title: 'Tentații', artist: 'TRIG', version: 'MST 3', afterSrc: '/audio/tentatii.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2', instagramUrl: 'https://www.instagram.com/trigx2k/', spotifyUrl: 'https://open.spotify.com/artist/7qtoczsz5l4zGH7MLXiOYn' },
+  { id: 'nui', title: 'Nu-i întâmplător', artist: 'TRIG', version: 'MST 3', afterSrc: '/audio/nui-intamplator.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2', instagramUrl: 'https://www.instagram.com/trigx2k/', spotifyUrl: 'https://open.spotify.com/artist/7qtoczsz5l4zGH7MLXiOYn' },
+  { id: 'fucked-up', title: 'Fucked Up', artist: 'TRIG', version: 'MST 3', afterSrc: '/audio/fucked-up.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2', instagramUrl: 'https://www.instagram.com/trigx2k/', spotifyUrl: 'https://open.spotify.com/artist/7qtoczsz5l4zGH7MLXiOYn' },
+  { id: 'vindecare', title: 'Vindecare', artist: 'TRIG × QAZ', version: 'Master', afterSrc: '/audio/vindecare.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2', instagramUrl: 'https://www.instagram.com/trigx2k/', spotifyUrl: 'https://open.spotify.com/artist/7qtoczsz5l4zGH7MLXiOYn' },
+  { id: 'garduri-inalte', title: 'Garduri Înalte', artist: 'Billy W', version: 'MST Proba', afterSrc: '/audio/garduri-inalte.mp3', cover: '/images/releases/garduri-inalte-sq.webp?v=2', instagramUrl: 'https://www.instagram.com/billynewwave/', spotifyUrl: 'https://open.spotify.com/artist/0qPlMCIWuFilDJQs8SOImj' },
+  { id: 'mamacita', title: 'Mamacita', artist: 'QAZ', version: 'MST Proba', afterSrc: '/audio/mamacita.mp3', cover: '/images/releases/mamacita-sq.webp', instagramUrl: 'https://www.instagram.com/qazhitmaker/', spotifyUrl: 'https://open.spotify.com/artist/3NOF21tgNukoHfSmQlUxBQ' },
 ];
 
 export interface ChatMessage {
