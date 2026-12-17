@@ -674,6 +674,14 @@ export const genres = [
   'Afrotrap',
   'Phunk',
   'Voice-Over',
+  'R&B',
+  'Boom Bap',
+  'Melodic Rap',
+  'Dance-Pop',
+  'House',
+  'Podcast',
+  'Acoustic',
+  'Dubbing',
 ];
 
 export const wsodCollab = {

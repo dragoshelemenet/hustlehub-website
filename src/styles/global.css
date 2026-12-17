@@ -416,6 +416,30 @@
   animation: eqPulse 1.35s ease-in-out infinite;
 }
 
+/* Infinite horizontal genre carousel (full-width line) */
+@keyframes genreMarquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.genre-marquee-mask {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+}
+
+.genre-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: genreMarquee 34s linear infinite;
+}
+
+.genre-marquee-mask:hover .genre-marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .eq-bar,
   .bass-wave-soft,
@@ -424,8 +448,12 @@
   .btn-sheen::after,
   .is-wiggle,
   .lg-glass-hover:hover,
-  .lg-audio-card.is-playing .lg-audio-bar.is-filled {
+  .lg-audio-card.is-playing .lg-audio-bar.is-filled,
+  .genre-marquee-track {
     animation: none !important;
+  }
+  .genre-marquee-mask {
+    overflow-x: auto;
   }
 }
 
