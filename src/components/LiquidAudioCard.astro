@@ -53,7 +53,11 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
           width="46"
           height="46"
           loading="lazy"
-          class="h-11.5 w-11.5 shrink-0 rounded-xl border border-white/15 object-cover"
+          data-lp-cover
+          data-cover-src={track.cover}
+          data-cover-artist={track.artist}
+          data-cover-title={track.title}
+          class="h-11.5 w-11.5 shrink-0 cursor-pointer rounded-xl border border-white/15 object-cover transition-transform duration-200 hover:scale-105"
         />
       ) : (
         <div

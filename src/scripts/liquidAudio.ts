@@ -117,4 +117,95 @@ export function initLiquidAudioPlayers() {
       }
     });
   });
+
+  // Hover pop (elastic wiggle in + balloon burst out) on album covers
+  const covers = Array.from(document.querySelectorAll<HTMLElement>('[data-lp-cover]'));
+  if (!covers.length) return;
+
+  let popEl = document.getElementById('audioCoverPop');
+  if (!popEl) {
+    popEl = document.createElement('div');
+    popEl.id = 'audioCoverPop';
+    popEl.setAttribute('aria-hidden', 'true');
+    popEl.className =
+      'gear-hover-pop hidden w-64 overflow-hidden rounded-2xl border border-white/25 bg-obsidian/95 shadow-[0_24px_65px_rgba(0,0,0,0.85)] backdrop-blur-xl';
+    popEl.innerHTML =
+      '<img id="audioPopImg" src="" alt="" class="aspect-square w-full object-cover" />' +
+      '<div class="border-t border-white/10 bg-obsidian/90 px-3.5 py-2.5 text-center">' +
+      '<div id="audioPopArtist" class="font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-signal"></div>' +
+      '<div id="audioPopTitle" class="mt-0.5 truncate text-xs font-bold text-white"></div>' +
+      '</div>';
+    document.body.appendChild(popEl);
+  }
+
+  const popImg = popEl.querySelector<HTMLImageElement>('#audioPopImg')!;
+  const popArtist = popEl.querySelector<HTMLElement>('#audioPopArtist')!;
+  const popTitle = popEl.querySelector<HTMLElement>('#audioPopTitle')!;
+  let popTimer: ReturnType<typeof setTimeout> | null = null;
+
+  function spawnCoverBurst(cx: number, cy: number) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ring = document.createElement('span');
+    ring.className = 'gear-burst-ring';
+    ring.style.left = `${cx}px`;
+    ring.style.top = `${cy}px`;
+    document.body.appendChild(ring);
+    setTimeout(() => ring.remove(), 380);
+
+    const colors = ['#ffffff', '#f95a1f', '#a78bfa', '#ffffff', '#fb923c', '#ffffff', '#c4b5fd', '#f95a1f'];
+    for (let i = 0; i < 8; i++) {
+      const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.25 - 0.125);
+      const dist = 54 + Math.random() * 34;
+      const dot = document.createElement('span');
+      dot.className = 'gear-burst-spark';
+      dot.style.left = `${cx}px`;
+      dot.style.top = `${cy}px`;
+      dot.style.backgroundColor = colors[i % colors.length];
+      dot.style.setProperty('--bx', `${Math.round(Math.cos(angle) * dist)}px`);
+      dot.style.setProperty('--by', `${Math.round(Math.sin(angle) * dist)}px`);
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 400);
+    }
+  }
+
+  function showCoverPop(el: HTMLElement) {
+    const src = el.dataset.coverSrc;
+    if (!src || !popEl) return;
+    if (popTimer) {
+      clearTimeout(popTimer);
+      popTimer = null;
+    }
+    popImg.src = src;
+    popImg.alt = `${el.dataset.coverArtist || ''} — ${el.dataset.coverTitle || ''}`;
+    popArtist.textContent = el.dataset.coverArtist || '';
+    popTitle.textContent = el.dataset.coverTitle || '';
+
+    const rect = el.getBoundingClientRect();
+    const cx = Math.min(Math.max(rect.left + rect.width / 2, 142), window.innerWidth - 142);
+    const topY = Math.max(rect.top - 322, 16);
+    popEl.style.left = `${cx}px`;
+    popEl.style.top = `${topY}px`;
+
+    popEl.classList.remove('hidden', 'is-popping', 'is-open');
+    void popEl.offsetWidth;
+    popEl.classList.add('is-open');
+  }
+
+  function hideCoverPop() {
+    if (!popEl || popEl.classList.contains('hidden') || popEl.classList.contains('is-popping')) return;
+    const r = popEl.getBoundingClientRect();
+    spawnCoverBurst(r.left + r.width / 2, r.top + r.height / 2);
+    popEl.classList.remove('is-open');
+    void popEl.offsetWidth;
+    popEl.classList.add('is-popping');
+    popTimer = setTimeout(() => {
+      popEl?.classList.add('hidden');
+      popEl?.classList.remove('is-popping');
+    }, 270);
+  }
+
+  covers.forEach((coverEl) => {
+    coverEl.addEventListener('mouseenter', () => showCoverPop(coverEl));
+    coverEl.addEventListener('mouseleave', () => hideCoverPop());
+  });
 }
