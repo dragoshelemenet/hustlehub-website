@@ -44,12 +44,23 @@ export function initLiquidAudioPlayers() {
     const id = card.getAttribute('data-track-id') || Math.random().toString(36);
     const afterSub = card.getAttribute('data-after-sub') || 'După Master';
     const beforeSub = 'Înainte · Voce Brută (fără Mix & Master)';
-    let mode: 'after' | 'before' = 'before';
+    let mode: 'after' | 'before' = 'after';
 
-    // Real-time parallel Web Audio graph: clean Master branch vs. boxy raw mono Vocal branch (exact clip effect)
+    // Real-time parallel Web Audio graph: clean Master branch vs. center-isolated raw unmixed Vocal branch
     let graphReady = false;
     let cleanGain: GainNode | null = null;
     let rawGain: GainNode | null = null;
+
+    function makeRawGritCurve(): Float32Array<ArrayBuffer> {
+      const n = 256;
+      const curve = new Float32Array(new ArrayBuffer(n * 4));
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / n - 1;
+        // Subtle raw mic clipping / lo-fi preamp grit without destroying voice clarity
+        curve[i] = Math.tanh(x * 1.45) * 0.92;
+      }
+      return curve;
+    }
 
     function ensureAudioGraph() {
       if (graphReady) return;
@@ -64,36 +75,75 @@ export function initLiquidAudioPlayers() {
         src.connect(cleanGain);
         cleanGain.connect(ctx.destination);
 
-        // Branch 2: Raw unmixed vocal demo (mono, no beat sub-bass, narrow boxy midrange, quieter)
-        const mono = ctx.createGain();
-        mono.channelCount = 1;
-        mono.channelCountMode = 'explicit';
-        mono.channelInterpretation = 'speakers';
+        // Branch 2: Center-extracted raw vocal (isolates lead vocal from stereo beat, strips 808/hi-hats, raw boxy mic tone)
+        const splitter = ctx.createChannelSplitter(2);
+        const midSum = ctx.createGain();
+        midSum.gain.value = 0.55;
+        midSum.channelCount = 1;
+        midSum.channelCountMode = 'explicit';
+        src.connect(splitter);
+        splitter.connect(midSum, 0);
+        splitter.connect(midSum, 1);
 
-        const hp = ctx.createBiquadFilter();
-        hp.type = 'highpass';
-        hp.frequency.value = 520;
-        hp.Q.value = 0.85;
+        // 4th-order HPF @ 290Hz: removes 808 sub-bass & kick drum completely
+        const hp1 = ctx.createBiquadFilter();
+        hp1.type = 'highpass';
+        hp1.frequency.value = 290;
+        hp1.Q.value = 0.72;
 
-        const lp = ctx.createBiquadFilter();
-        lp.type = 'lowpass';
-        lp.frequency.value = 1850;
-        lp.Q.value = 0.85;
+        const hp2 = ctx.createBiquadFilter();
+        hp2.type = 'highpass';
+        hp2.frequency.value = 290;
+        hp2.Q.value = 0.72;
 
+        // Scoop beat body/mud around 380Hz so voice separates from instrumental
+        const mudCut = ctx.createBiquadFilter();
+        mudCut.type = 'peaking';
+        mudCut.frequency.value = 380;
+        mudCut.Q.value = 1.25;
+        mudCut.gain.value = -5.5;
+
+        // Raw untreated room/boxy resonance
         const boxy = ctx.createBiquadFilter();
         boxy.type = 'peaking';
-        boxy.frequency.value = 920;
-        boxy.Q.value = 1.4;
-        boxy.gain.value = 6;
+        boxy.frequency.value = 760;
+        boxy.Q.value = 1.8;
+        boxy.gain.value = 4.5;
+
+        // Strong vocal presence boost so lyrics stay super clear & intelligible
+        const presence = ctx.createBiquadFilter();
+        presence.type = 'peaking';
+        presence.frequency.value = 1950;
+        presence.Q.value = 1.25;
+        presence.gain.value = 7.5;
+
+        // 4th-order LPF @ 3500Hz: strips master air & crisp trap hi-hats
+        const lp1 = ctx.createBiquadFilter();
+        lp1.type = 'lowpass';
+        lp1.frequency.value = 3500;
+        lp1.Q.value = 0.72;
+
+        const lp2 = ctx.createBiquadFilter();
+        lp2.type = 'lowpass';
+        lp2.frequency.value = 3500;
+        lp2.Q.value = 0.72;
+
+        const grit = ctx.createWaveShaper();
+        grit.curve = makeRawGritCurve();
+        grit.oversample = '2x';
 
         rawGain = ctx.createGain();
-        rawGain.gain.value = mode === 'before' ? 0.36 : 0.0;
+        rawGain.gain.value = mode === 'before' ? 0.62 : 0.0;
 
-        src.connect(mono);
-        mono.connect(hp);
-        hp.connect(lp);
-        lp.connect(boxy);
-        boxy.connect(rawGain);
+        midSum.connect(hp1);
+        hp1.connect(hp2);
+        hp2.connect(mudCut);
+        mudCut.connect(boxy);
+        boxy.connect(presence);
+        presence.connect(lp1);
+        lp1.connect(lp2);
+        lp2.connect(grit);
+        grit.connect(rawGain);
         rawGain.connect(ctx.destination);
 
         graphReady = true;
@@ -107,7 +157,7 @@ export function initLiquidAudioPlayers() {
       if (!ctx || !cleanGain || !rawGain) return;
       const t = ctx.currentTime;
       cleanGain.gain.setTargetAtTime(mode === 'after' ? 1.0 : 0.0, t, 0.025);
-      rawGain.gain.setTargetAtTime(mode === 'before' ? 0.36 : 0.0, t, 0.025);
+      rawGain.gain.setTargetAtTime(mode === 'before' ? 0.62 : 0.0, t, 0.025);
     }
 
     function setPlayingUI(on: boolean) {

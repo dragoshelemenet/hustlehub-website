@@ -77,25 +77,25 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
           {track.artist} — {track.title}
         </h3>
         <span data-lp-sub class="block truncate font-mono text-[10.5px] text-zinc-400">
-          Înainte · Voce Brută (fără Mix &amp; Master)
+          {track.afterLabel ? `După · ${track.afterLabel}` : `După · ${track.version}`}
         </span>
       </div>
     </div>
 
-    <!-- Before / After Liquid Glass Pill Toggle (starts in Înainte by default on all tracks) -->
+    <!-- Before / After Liquid Glass Pill Toggle (starts in După Master by default on all tracks) -->
     <div class="lg-audio-ab-switch" role="group" aria-label="Comparație Înainte și După">
       <button
         type="button"
         data-lp-before
-        title="Ascultă voce brută (înainte de Mix & Master)"
-        class="lg-audio-ab-btn is-active is-before"
+        title="Ascultă voce brută izolată (înainte de Mix & Master)"
+        class="lg-audio-ab-btn"
       >
         Înainte
       </button>
       <button
         type="button"
         data-lp-after
-        class="lg-audio-ab-btn"
+        class="lg-audio-ab-btn is-active is-after"
       >
         După Master
       </button>
@@ -132,7 +132,7 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
       {bars.map((h, i) => (
         <span
           data-lp-bar
-          class="lg-audio-bar is-before block"
+          class="lg-audio-bar is-after block"
           style={`height: ${Math.max(7, Math.round(h * 0.34))}px; animation-delay: ${(i % 7) * 90}ms;`}
         />
       ))}
