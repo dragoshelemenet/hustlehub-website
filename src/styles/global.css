@@ -738,32 +738,29 @@ details[open] .faq-chevron {
 @media (min-width: 1024px) {
   .hero-3d-card[data-hero-idx="0"].is-cycle-front {
     z-index: 32;
-    transform: perspective(1150px) translate3d(0, -4px, 34px) scale(1.02);
+    transform: perspective(1150px) translate3d(0, -4px, 30px) scale(1.015);
   }
   .hero-3d-card[data-hero-idx="0"].is-cycle-back {
     z-index: 10;
-    transform: perspective(1150px) scale(0.97);
-    filter: brightness(0.84);
+    transform: perspective(1150px) scale(0.99);
   }
   .hero-3d-card[data-hero-idx="1"].is-cycle-front {
     z-index: 32;
-    transform: perspective(1150px) translate3d(48px, -22px, 48px) rotate(-1.2deg) scale(1.22);
-    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), 0 0 34px rgba(212, 154, 74, 0.25);
+    transform: perspective(1150px) translate3d(32px, -14px, 44px) rotate(-1deg) scale(1.16);
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), 0 0 34px rgba(212, 154, 74, 0.22);
   }
   .hero-3d-card[data-hero-idx="1"].is-cycle-back {
     z-index: 18;
-    transform: perspective(1150px) translate3d(-4px, 4px, -18px) scale(0.94);
-    filter: brightness(0.82);
+    transform: perspective(1150px) scale(0.98);
   }
   .hero-3d-card[data-hero-idx="2"].is-cycle-front {
     z-index: 32;
-    transform: perspective(1150px) translate3d(-46px, -20px, 48px) rotate(1.2deg) scale(1.2);
-    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), 0 0 34px rgba(249, 90, 31, 0.22);
+    transform: perspective(1150px) translate3d(-32px, -14px, 44px) rotate(1deg) scale(1.15);
+    box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), 0 0 34px rgba(249, 90, 31, 0.2);
   }
   .hero-3d-card[data-hero-idx="2"].is-cycle-back {
     z-index: 18;
-    transform: perspective(1150px) translate3d(4px, 4px, -18px) scale(0.94);
-    filter: brightness(0.82);
+    transform: perspective(1150px) scale(0.98);
   }
 }
 
