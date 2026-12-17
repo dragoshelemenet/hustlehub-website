@@ -229,6 +229,139 @@ export const genres = [
   'Voice-Over',
 ];
 
+export const wsodCollab = {
+  name: 'WSOD.PROD',
+  handle: '@wsod.prod',
+  url: 'https://wsod.cloud',
+  instagramUrl: 'https://www.instagram.com/wsod.prod/',
+  whatsappCoverHref:
+    'https://wa.me/40727205689?text=Salut%20WSOD.PROD!%20Am%20%C3%AEnregistrat%20la%20Studio%20HustleHub%20%C8%99i%20vreau%20s%C4%83%20%C3%AEntreb%20dac%C4%83%20sunt%20eligibil%20pentru%20coperta%20bonus%20gratuit%C4%83!',
+  whatsappVideoHref:
+    'https://wa.me/40727205689?text=Salut%20WSOD.PROD!%20Vin%20din%20partea%20Studio%20HustleHub%20%C8%99i%20vreau%20reducerea%20de%2025%25%20pentru%20primul%20meu%20video%20%2F%20anima%C8%9Bie!',
+};
+
+export interface BeforeAfterTrack {
+  id: string;
+  title: string;
+  artist: string;
+  subtitle: string;
+  beforeLabel: string;
+  afterLabel: string;
+  beforeSrc: string;
+  afterSrc: string;
+}
+
+export const beforeAfterTracks: BeforeAfterTrack[] = [
+  {
+    id: 'blocat-pe-perne',
+    title: 'Blocat pe Perne',
+    artist: 'Cher66 × WSOD',
+    subtitle: 'Exemplu real din wsod.cloud/audio · înregistrare crudă vs. mix & master',
+    beforeLabel: 'Înainte · Crud',
+    afterLabel: 'După · Mix & Master',
+    beforeSrc: '/audio/demo-before-1.mp3',
+    afterSrc: '/audio/demo-after-1.mp3',
+  },
+  {
+    id: 'presto-compare',
+    title: 'PRESTO',
+    artist: 'QAZ · HustleHub',
+    subtitle: 'Comparație directă între varianta de lucru (V2) și Master Final SF',
+    beforeLabel: 'Înainte · Master V2',
+    afterLabel: 'După · Master Final SF',
+    beforeSrc: '/audio/presto-v2.mp3',
+    afterSrc: '/audio/presto.mp3',
+  },
+];
+
+export interface VideoRelease {
+  id: string;
+  title: string;
+  artist: string;
+  format: string;
+  cover: string;
+  audioSrc?: string;
+  videoUrl: string;
+  videoLabel: string;
+  embedType: 'mp4' | 'youtube' | 'link';
+  mp4Src?: string;
+  youtubeId?: string;
+}
+
+export const videoReleases: VideoRelease[] = [
+  {
+    id: 'white',
+    title: 'WHITE',
+    artist: 'QAZ × Billy W',
+    format: 'Copertă & Visualizer Animație',
+    cover: '/images/releases/white-cover.webp',
+    audioSrc: '/audio/white.mp3',
+    videoUrl: 'https://wsod.cloud/visualizer-muzical/proces',
+    videoLabel: 'Vezi procesul pe wsod.cloud →',
+    embedType: 'mp4',
+    mp4Src: 'https://wsod.cloud/media/visualizer/white_full_720p.mp4',
+  },
+  {
+    id: 'barca',
+    title: 'BARCA',
+    artist: 'TRIG',
+    format: 'Lyric Video & Copertă',
+    cover: '/images/releases/barca-cover.webp',
+    audioSrc: '/audio/barca.mp3',
+    videoUrl: 'https://wsod.cloud/lyric-video/proces',
+    videoLabel: 'Vezi procesul pe wsod.cloud →',
+    embedType: 'mp4',
+    mp4Src: 'https://wsod.cloud/media/barca/barca_full_720p.mp4',
+  },
+  {
+    id: 'presto',
+    title: 'PRESTO',
+    artist: 'QAZ',
+    format: 'Video Animație & Copertă',
+    cover: '/images/releases/presto-cover.webp',
+    audioSrc: '/audio/presto.mp3',
+    videoUrl: 'https://drive.google.com/file/d/1q9MSjpvPHlBODo2cqYpVm1mJo-WbSb37/view',
+    videoLabel: 'Deschide video Presto →',
+    embedType: 'link',
+  },
+  {
+    id: 'arme-letale',
+    title: 'ARME LETALE',
+    artist: 'TRIG',
+    format: 'Videoclip Oficial Filmat',
+    cover: '/images/releases/arme-letale-cover.webp',
+    audioSrc: '/audio/arme-letale.mp3',
+    videoUrl: 'https://youtu.be/HXWOcAjC_aI',
+    videoLabel: 'Urmărește pe YouTube →',
+    embedType: 'youtube',
+    youtubeId: 'HXWOcAjC_aI',
+  },
+];
+
+export interface AudioCatalogTrack {
+  id: string;
+  title: string;
+  artist: string;
+  version: string;
+  src: string;
+  cover?: string;
+}
+
+export const audioCatalog: AudioCatalogTrack[] = [
+  { id: 'white', title: 'WHITE', artist: 'QAZ × Billy W', version: 'MST NEW 3 · Final', src: '/audio/white.mp3', cover: '/images/releases/white-cover.webp' },
+  { id: 'presto', title: 'PRESTO', artist: 'QAZ', version: 'MST FINAL SF', src: '/audio/presto.mp3', cover: '/images/releases/presto-cover.webp' },
+  { id: 'barca', title: 'BARCA', artist: 'TRIG', version: 'MASTER FINAL NEW', src: '/audio/barca.mp3', cover: '/images/releases/barca-cover.webp' },
+  { id: 'arme-letale', title: 'ARME LETALE', artist: 'TRIG', version: 'Master Oficial', src: '/audio/arme-letale.mp3', cover: '/images/releases/arme-letale-cover.webp' },
+  { id: 'rational', title: 'Rațional', artist: 'TRIG', version: 'MST 3', src: '/audio/rational.mp3' },
+  { id: 'rational-2', title: 'Rațional II', artist: 'TRIG', version: 'MST 3', src: '/audio/rational-2.mp3' },
+  { id: 'tentatii', title: 'Tentații', artist: 'TRIG', version: 'MST 3', src: '/audio/tentatii.mp3' },
+  { id: 'nui', title: 'Nu-i întâmplător', artist: 'TRIG', version: 'MST 3', src: '/audio/nui-intamplator.mp3' },
+  { id: 'fucked-up', title: 'Fucked Up', artist: 'TRIG', version: 'MST 3', src: '/audio/fucked-up.mp3' },
+  { id: 'vindecare', title: 'Vindecare', artist: 'TRIG × QAZ', version: 'Master', src: '/audio/vindecare.mp3' },
+  { id: 'garduri-inalte', title: 'Garduri Înalte', artist: 'Billy W', version: 'MST Proba', src: '/audio/garduri-inalte.mp3' },
+  { id: 'mamacita', title: 'Mamacita', artist: 'QAZ', version: 'MST Proba', src: '/audio/mamacita.mp3' },
+];
+
 export const faqs = [
   {
     q: 'Unde se află Studio HustleHub București și cum ajung?',
