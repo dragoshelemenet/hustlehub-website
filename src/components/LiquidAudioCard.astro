@@ -7,8 +7,7 @@ interface Props {
 }
 
 const { track, barCount = 34 } = Astro.props;
-// Înainte (raw pre-mix) temporarily unavailable/grayed out on all tracks until raw stems are uploaded
-const hasBefore = false;
+const hasBefore = true;
 
 // Deterministic waveform bars (exact FNV-1a + sine envelope from wsod.cloud LiquidAudioPlayer)
 function generateWaveformBars(seedStr: string, count: number): number[] {
@@ -78,28 +77,25 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
           {track.artist} — {track.title}
         </h3>
         <span data-lp-sub class="block truncate font-mono text-[10.5px] text-zinc-400">
-          {track.afterLabel ? `După · ${track.afterLabel}` : `După · ${track.version}`}
+          Înainte · Voce Brută (fără Mix &amp; Master)
         </span>
       </div>
     </div>
 
-    <!-- Before / After Liquid Glass Pill Toggle (shown on all tracks) -->
+    <!-- Before / After Liquid Glass Pill Toggle (starts in Înainte by default on all tracks) -->
     <div class="lg-audio-ab-switch" role="group" aria-label="Comparație Înainte și După">
       <button
         type="button"
         data-lp-before
-        title="Varianta Înainte — temporar indisponibilă"
-        class:list={[
-          'lg-audio-ab-btn',
-          !hasBefore && 'is-unavailable-btn',
-        ]}
+        title="Ascultă voce brută (înainte de Mix & Master)"
+        class="lg-audio-ab-btn is-active is-before"
       >
         Înainte
       </button>
       <button
         type="button"
         data-lp-after
-        class="lg-audio-ab-btn is-active is-after"
+        class="lg-audio-ab-btn"
       >
         După Master
       </button>
@@ -136,7 +132,7 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
       {bars.map((h, i) => (
         <span
           data-lp-bar
-          class="lg-audio-bar is-after block"
+          class="lg-audio-bar is-before block"
           style={`height: ${Math.max(7, Math.round(h * 0.34))}px; animation-delay: ${(i % 7) * 90}ms;`}
         />
       ))}
@@ -147,16 +143,6 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
       <span class="mx-0.5 text-zinc-600">/</span>
       <span data-lp-dur>0:45</span>
     </div>
-  </div>
-
-  <!-- Gray Diagonal-Striped Unavailable State (shown when Înainte is selected without raw stem) -->
-  <div
-    data-lp-unavailable
-    class="lg-striped-unavailable mt-4 hidden h-12 items-center justify-center rounded-2xl px-4 text-center"
-  >
-    <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-300">
-      Temporar indisponibil
-    </span>
   </div>
 
   <!-- Optional footer hint & Fan Link -->

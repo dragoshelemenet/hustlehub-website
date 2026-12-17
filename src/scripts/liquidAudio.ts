@@ -10,6 +10,23 @@ export function initLiquidAudioPlayers() {
     return `${m}:${s < 10 ? '0' : ''}${s}`;
   }
 
+  // Shared Web Audio context for instant zero-latency Înainte (raw vocal demo) vs După Master switching
+  let sharedCtx: AudioContext | null = null;
+  function getAudioCtx(): AudioContext | null {
+    try {
+      if (!sharedCtx) {
+        const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+        if (Ctx) sharedCtx = new Ctx();
+      }
+      if (sharedCtx && sharedCtx.state === 'suspended') {
+        sharedCtx.resume().catch(() => {});
+      }
+      return sharedCtx;
+    } catch {
+      return null;
+    }
+  }
+
   players.forEach((card) => {
     const audio = card.querySelector('audio') as HTMLAudioElement | null;
     const playBtn = card.querySelector('[data-lp-play]') as HTMLButtonElement | null;
@@ -22,16 +39,76 @@ export function initLiquidAudioPlayers() {
     const bars = Array.from(card.querySelectorAll('[data-lp-bar]'));
     const curEl = card.querySelector('[data-lp-cur]');
     const durEl = card.querySelector('[data-lp-dur]');
-    const deckEl = card.querySelector('[data-lp-deck]');
-    const unavailEl = card.querySelector('[data-lp-unavailable]');
     if (!audio || !playBtn || !waveEl) return;
 
     const id = card.getAttribute('data-track-id') || Math.random().toString(36);
-    const afterSrc = card.getAttribute('data-after-src') || '';
-    const beforeSrc = ''; // Temporarily unavailable on all tracks until raw pre-mix stems are uploaded
     const afterSub = card.getAttribute('data-after-sub') || 'După Master';
-    const beforeSub = 'Înainte · Temporar indisponibil';
-    let mode: 'after' | 'before' = 'after';
+    const beforeSub = 'Înainte · Voce Brută (fără Mix & Master)';
+    let mode: 'after' | 'before' = 'before';
+
+    // Real-time parallel Web Audio graph: clean Master branch vs. boxy raw mono Vocal branch (exact clip effect)
+    let graphReady = false;
+    let cleanGain: GainNode | null = null;
+    let rawGain: GainNode | null = null;
+
+    function ensureAudioGraph() {
+      if (graphReady) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      try {
+        const src = ctx.createMediaElementSource(audio!);
+
+        // Branch 1: Clean Master (untouched full stereo)
+        cleanGain = ctx.createGain();
+        cleanGain.gain.value = mode === 'after' ? 1.0 : 0.0;
+        src.connect(cleanGain);
+        cleanGain.connect(ctx.destination);
+
+        // Branch 2: Raw unmixed vocal demo (mono, no beat sub-bass, narrow boxy midrange, quieter)
+        const mono = ctx.createGain();
+        mono.channelCount = 1;
+        mono.channelCountMode = 'explicit';
+        mono.channelInterpretation = 'speakers';
+
+        const hp = ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 520;
+        hp.Q.value = 0.85;
+
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 1850;
+        lp.Q.value = 0.85;
+
+        const boxy = ctx.createBiquadFilter();
+        boxy.type = 'peaking';
+        boxy.frequency.value = 920;
+        boxy.Q.value = 1.4;
+        boxy.gain.value = 6;
+
+        rawGain = ctx.createGain();
+        rawGain.gain.value = mode === 'before' ? 0.36 : 0.0;
+
+        src.connect(mono);
+        mono.connect(hp);
+        hp.connect(lp);
+        lp.connect(boxy);
+        boxy.connect(rawGain);
+        rawGain.connect(ctx.destination);
+
+        graphReady = true;
+      } catch {
+        // Fallback if Web Audio cannot attach
+      }
+    }
+
+    function applyModeGains() {
+      const ctx = getAudioCtx();
+      if (!ctx || !cleanGain || !rawGain) return;
+      const t = ctx.currentTime;
+      cleanGain.gain.setTargetAtTime(mode === 'after' ? 1.0 : 0.0, t, 0.025);
+      rawGain.gain.setTargetAtTime(mode === 'before' ? 0.36 : 0.0, t, 0.025);
+    }
 
     function setPlayingUI(on: boolean) {
       card.classList.toggle('is-playing', on);
@@ -56,45 +133,19 @@ export function initLiquidAudioPlayers() {
     function switchMode(next: 'after' | 'before') {
       if (next === mode) return;
       mode = next;
+      ensureAudioGraph();
+      applyModeGains();
       btnBefore?.classList.toggle('is-active', mode === 'before');
       btnBefore?.classList.toggle('is-before', mode === 'before');
       btnAfter?.classList.toggle('is-active', mode === 'after');
       btnAfter?.classList.toggle('is-after', mode === 'after');
       if (subEl) subEl.textContent = mode === 'after' ? afterSub : beforeSub;
-
-      if (mode === 'before' && !beforeSrc) {
-        audio!.pause();
-        setPlayingUI(false);
-        deckEl?.classList.add('hidden');
-        unavailEl?.classList.remove('hidden');
-        unavailEl?.classList.add('flex');
-        return;
-      }
-
-      unavailEl?.classList.add('hidden');
-      unavailEl?.classList.remove('flex');
-      deckEl?.classList.remove('hidden');
-
-      const wasPlaying = !audio!.paused;
-      const savedTime = audio!.currentTime || 0;
-      audio!.src = mode === 'after' ? afterSrc : beforeSrc;
-
-      const onMeta = () => {
-        if (savedTime > 0 && Number.isFinite(audio!.duration) && savedTime < audio!.duration) {
-          audio!.currentTime = savedTime;
-        }
-        updateBars();
-        if (wasPlaying) {
-          window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: id }));
-          audio!.play().then(() => setPlayingUI(true)).catch(() => setPlayingUI(false));
-        }
-        audio!.removeEventListener('loadedmetadata', onMeta);
-      };
-      audio!.addEventListener('loadedmetadata', onMeta);
-      audio!.load();
+      updateBars();
     }
 
     playBtn.addEventListener('click', () => {
+      ensureAudioGraph();
+      applyModeGains();
       if (audio.paused) {
         window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: id }));
         audio.play().then(() => setPlayingUI(true)).catch(() => setPlayingUI(false));
