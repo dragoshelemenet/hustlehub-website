@@ -22,13 +22,15 @@ export function initLiquidAudioPlayers() {
     const bars = Array.from(card.querySelectorAll('[data-lp-bar]'));
     const curEl = card.querySelector('[data-lp-cur]');
     const durEl = card.querySelector('[data-lp-dur]');
+    const deckEl = card.querySelector('[data-lp-deck]');
+    const unavailEl = card.querySelector('[data-lp-unavailable]');
     if (!audio || !playBtn || !waveEl) return;
 
     const id = card.getAttribute('data-track-id') || Math.random().toString(36);
     const afterSrc = card.getAttribute('data-after-src') || '';
-    const beforeSrc = card.getAttribute('data-before-src') || '';
+    const beforeSrc = ''; // Temporarily unavailable on all tracks until raw pre-mix stems are uploaded
     const afterSub = card.getAttribute('data-after-sub') || 'După Master';
-    const beforeSub = card.getAttribute('data-before-sub') || 'Înainte';
+    const beforeSub = 'Înainte · Temporar indisponibil';
     let mode: 'after' | 'before' = 'after';
 
     function setPlayingUI(on: boolean) {
@@ -53,16 +55,29 @@ export function initLiquidAudioPlayers() {
 
     function switchMode(next: 'after' | 'before') {
       if (next === mode) return;
-      if (next === 'before' && !beforeSrc) return;
-      const wasPlaying = !audio!.paused;
-      const savedTime = audio!.currentTime || 0;
       mode = next;
-      audio!.src = mode === 'after' ? afterSrc : beforeSrc;
       btnBefore?.classList.toggle('is-active', mode === 'before');
       btnBefore?.classList.toggle('is-before', mode === 'before');
       btnAfter?.classList.toggle('is-active', mode === 'after');
       btnAfter?.classList.toggle('is-after', mode === 'after');
       if (subEl) subEl.textContent = mode === 'after' ? afterSub : beforeSub;
+
+      if (mode === 'before' && !beforeSrc) {
+        audio!.pause();
+        setPlayingUI(false);
+        deckEl?.classList.add('hidden');
+        unavailEl?.classList.remove('hidden');
+        unavailEl?.classList.add('flex');
+        return;
+      }
+
+      unavailEl?.classList.add('hidden');
+      unavailEl?.classList.remove('flex');
+      deckEl?.classList.remove('hidden');
+
+      const wasPlaying = !audio!.paused;
+      const savedTime = audio!.currentTime || 0;
+      audio!.src = mode === 'after' ? afterSrc : beforeSrc;
 
       const onMeta = () => {
         if (savedTime > 0 && Number.isFinite(audio!.duration) && savedTime < audio!.duration) {
