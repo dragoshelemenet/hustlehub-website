@@ -297,7 +297,7 @@ export const videoReleases: VideoRelease[] = [
     title: 'PRESTO',
     artist: 'QAZ',
     format: 'Video Animație & Copertă',
-    cover: '/images/releases/presto-cover.webp',
+    cover: '/images/releases/presto-cover.webp?v=2',
     youtubeUrl: 'https://www.youtube.com/@HustleHubMusic',
     fanLink: 'https://qaz.bfan.link/presto',
     embedType: 'link',
