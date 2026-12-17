@@ -826,7 +826,7 @@ export const audioCatalog: AudioCatalogTrack[] = [
   { id: 'nui', title: 'Nu-i întâmplător', artist: 'TRIG', version: 'MST 3', afterSrc: '/audio/nui-intamplator.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2' },
   { id: 'fucked-up', title: 'Fucked Up', artist: 'TRIG', version: 'MST 3', afterSrc: '/audio/fucked-up.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2' },
   { id: 'vindecare', title: 'Vindecare', artist: 'TRIG × QAZ', version: 'Master', afterSrc: '/audio/vindecare.mp3', cover: '/images/releases/ratiune-vs-iubire-sq.webp?v=2' },
-  { id: 'garduri-inalte', title: 'Garduri Înalte', artist: 'Billy W', version: 'MST Proba', afterSrc: '/audio/garduri-inalte.mp3', cover: '/images/releases/garduri-inalte-sq.webp' },
+  { id: 'garduri-inalte', title: 'Garduri Înalte', artist: 'Billy W', version: 'MST Proba', afterSrc: '/audio/garduri-inalte.mp3', cover: '/images/releases/garduri-inalte-sq.webp?v=2' },
   { id: 'mamacita', title: 'Mamacita', artist: 'QAZ', version: 'MST Proba', afterSrc: '/audio/mamacita.mp3', cover: '/images/releases/mamacita-sq.webp' },
 ];
 
