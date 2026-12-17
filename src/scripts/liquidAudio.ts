@@ -128,10 +128,10 @@ export function initLiquidAudioPlayers() {
     popEl.id = 'audioCoverPop';
     popEl.setAttribute('aria-hidden', 'true');
     popEl.className =
-      'gear-hover-pop hidden w-64 overflow-hidden rounded-2xl border border-white/25 bg-obsidian/95 shadow-[0_24px_65px_rgba(0,0,0,0.85)] backdrop-blur-xl';
+      'gear-hover-pop hidden w-56 overflow-hidden rounded-2xl border border-white/25 bg-obsidian/95 shadow-[0_24px_65px_rgba(0,0,0,0.85)] backdrop-blur-xl';
     popEl.innerHTML =
       '<img id="audioPopImg" src="" alt="" class="aspect-square w-full object-cover" />' +
-      '<div class="border-t border-white/10 bg-obsidian/90 px-3.5 py-2.5 text-center">' +
+      '<div class="border-t border-white/10 bg-obsidian/90 px-3 py-2 text-center">' +
       '<div id="audioPopArtist" class="font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-signal"></div>' +
       '<div id="audioPopTitle" class="mt-0.5 truncate text-xs font-bold text-white"></div>' +
       '</div>';
@@ -181,8 +181,19 @@ export function initLiquidAudioPlayers() {
     popTitle.textContent = el.dataset.coverTitle || '';
 
     const rect = el.getBoundingClientRect();
-    const cx = Math.min(Math.max(rect.left + rect.width / 2, 142), window.innerWidth - 142);
-    const topY = Math.max(rect.top - 322, 16);
+    const card = el.closest<HTMLElement>('[data-lg-player]');
+    const cardRect = card ? card.getBoundingClientRect() : rect;
+    const popH = 282;
+    const cx = Math.min(Math.max(rect.left + rect.width / 2, 128), window.innerWidth - 128);
+    // Always float completely ABOVE the player card, or completely BELOW it — never over the Play button!
+    let topY: number;
+    if (cardRect.top - popH - 12 >= 76) {
+      topY = cardRect.top - popH - 12;
+      popEl.style.transformOrigin = 'center bottom';
+    } else {
+      topY = Math.min(cardRect.bottom + 12, window.innerHeight - popH - 12);
+      popEl.style.transformOrigin = 'center top';
+    }
     popEl.style.left = `${cx}px`;
     popEl.style.top = `${topY}px`;
 

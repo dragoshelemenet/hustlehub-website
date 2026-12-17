@@ -205,9 +205,15 @@ const featuredAudio = audioCatalog.slice(0, 4);
 
             <!-- Right Hero Overlapping Real High-Res Google Maps Photos Collage -->
             <div class="relative lg:col-span-7">
-              <div class="relative mx-auto max-w-[740px] lg:pb-16 lg:pl-14">
+              <div class="hero-3d-stage relative mx-auto max-w-[740px] lg:pb-16 lg:pl-14">
                 <!-- Main Frame: Control Room Neon (High-Res Google Maps) -->
-                <figure data-sheen-card class="group relative overflow-hidden rounded-2xl border border-studio-violet/35 bg-surface shadow-[0_24px_70px_rgba(0,0,0,0.7),0_0_50px_rgba(139,92,246,0.1)]">
+                <figure
+                  data-sheen-card
+                  data-hero-3d
+                  data-hero-scale="1.035"
+                  data-hero-rot="0.4"
+                  class="hero-3d-card group relative overflow-hidden rounded-2xl border border-studio-violet/35 bg-surface shadow-[0_24px_70px_rgba(0,0,0,0.7),0_0_50px_rgba(139,92,246,0.1)]"
+                >
                   <img
                     src="/images/gmaps_07_control_neon.webp"
                     alt="Control Room Studio HustleHub București cu iluminare LED violet, monitoare EVE Audio SC207 și stație Ableton 12"
@@ -248,7 +254,12 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 <!-- Secondary Overlapping Cards -->
                 <div class="mt-4 grid grid-cols-2 gap-4 lg:mt-0 lg:block">
                   <!-- Vocal Booth (Bottom-Left) -->
-                  <figure class="relative overflow-hidden rounded-xl border border-studio-wood/40 bg-surface shadow-[0_20px_50px_rgba(0,0,0,0.8)] lg:absolute lg:bottom-0 lg:left-0 lg:z-20 lg:w-[205px]">
+                  <figure
+                    data-hero-3d
+                    data-hero-scale="1.12"
+                    data-hero-rot="-2.4"
+                    class="hero-3d-card relative overflow-hidden rounded-xl border border-studio-wood/40 bg-surface shadow-[0_20px_50px_rgba(0,0,0,0.8)] lg:absolute lg:bottom-0 lg:left-0 lg:z-20 lg:w-[205px]"
+                  >
                     <img
                       src="/images/gmaps_08_vocal_booth.webp"
                       alt="Cabină vocală tratată acustic cu panouri din lemn și microfon condenser Lewitt LCT 540 S la HustleHub București"
@@ -263,7 +274,12 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   </figure>
 
                   <!-- Mix & Master Desk (Bottom-Right) -->
-                  <figure class="relative overflow-hidden rounded-xl border border-white/15 bg-surface shadow-[0_20px_50px_rgba(0,0,0,0.8)] lg:absolute lg:bottom-2 lg:-right-2 lg:z-20 lg:w-[252px]">
+                  <figure
+                    data-hero-3d
+                    data-hero-scale="1.12"
+                    data-hero-rot="2.2"
+                    class="hero-3d-card relative overflow-hidden rounded-xl border border-white/15 bg-surface shadow-[0_20px_50px_rgba(0,0,0,0.8)] lg:absolute lg:bottom-2 lg:-right-2 lg:z-20 lg:w-[252px]"
+                  >
                     <img
                       src="/images/gmaps_06_daw_amber.webp"
                       alt="Stație Mix & Master Ableton Live 12 cu interfață Universal Audio Apollo Twin X Heritage"
@@ -1317,22 +1333,22 @@ const featuredAudio = audioCatalog.slice(0, 4);
         apollo: {
           cat: 'INTERFAȚĂ AUDIO',
           title: 'Universal Audio Apollo Twin X Heritage',
-          img: '/images/gear/apollo-twin-x.webp?v=2'
+          img: '/images/gear/apollo-twin-x.webp?v=3'
         },
         lewitt: {
           cat: 'MICROFON VOCAL',
           title: 'Lewitt LCT 540 S',
-          img: '/images/gear/lewitt-lct-540s.webp?v=2'
+          img: '/images/gear/lewitt-lct-540s.webp?v=3'
         },
         eve: {
           cat: 'MONITORIZARE STUDIO',
           title: 'EVE Audio SC207',
-          img: '/images/gear/eve-sc207.webp?v=2'
+          img: '/images/gear/eve-sc207.webp?v=3'
         },
         ableton: {
           cat: 'DAW & PRODUCȚIE',
           title: 'Ableton Live 12 Suite',
-          img: '/images/gear/ableton-live-12.webp?v=2'
+          img: '/images/gear/ableton-live-12.webp?v=3'
         }
       };
 
@@ -1481,8 +1497,26 @@ const featuredAudio = audioCatalog.slice(0, 4);
         if (e.key === 'Escape') { closeVideo(); closeInfo(); closeServiceChat(); popGearBalloon(); }
       });
 
-      // 3. Random white feathered light-slide sheen + subtle wiggle (from wsod.cloud)
+      // 3. Random white feathered light-slide sheen + subtle wiggle + Hero 3D interactive tilt
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('[data-hero-3d]').forEach((card) => {
+          const baseScale = parseFloat(card.dataset.heroScale || '1.06');
+          const baseRot = parseFloat(card.dataset.heroRot || '0');
+          card.addEventListener('mousemove', (e) => {
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            const rx = (-py * 12).toFixed(2);
+            const ry = (px * 14).toFixed(2);
+            card.classList.add('is-tilting');
+            card.style.transform =
+              'perspective(1000px) translateY(-8px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) rotateZ(' + baseRot + 'deg) scale(' + baseScale + ')';
+          });
+          card.addEventListener('mouseleave', () => {
+            card.classList.remove('is-tilting');
+            card.style.transform = '';
+          });
+        });
         const sheenEls = Array.from(document.querySelectorAll('[data-sheen-card]'));
         function triggerSheen() {
           const visible = sheenEls.filter((el) => {
