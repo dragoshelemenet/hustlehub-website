@@ -88,10 +88,10 @@ const featuredAudio = audioCatalog.slice(0, 4);
           <div class="flex items-center gap-2.5 sm:gap-3">
             <!-- Status Badge -->
             <div
-              class="hidden items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1.5 font-mono text-[10px] font-medium tracking-[0.08em] text-amber-300 md:inline-flex"
+              class="hidden items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.08em] text-emerald-300 md:inline-flex"
             >
-              <span class="h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.9)]"></span>
-              {studio.hoursLabel}
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.95)]"></span>
+              24/7
             </div>
 
             <!-- Primary Orange CTA -->
@@ -394,17 +394,29 @@ const featuredAudio = audioCatalog.slice(0, 4);
 
                     <h3 class="text-base font-bold text-white">{service.title}</h3>
                     <p class="mt-2 text-xs leading-relaxed text-zinc-300/90">{service.shortDesc}</p>
-                    <p class="mt-3 border-t border-white/[0.07] pt-3 text-[11.5px] leading-relaxed text-zinc-400">
-                      {service.details}
-                    </p>
+                    <span class="sr-only">{service.details}</span>
                   </div>
 
-                  <span
-                    class="mt-4 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-zinc-300 transition group-hover:text-white"
-                  >
-                    Vezi cum decurge
-                    <span aria-hidden="true" class="text-signal">→</span>
-                  </span>
+                  <div class="mt-4 flex items-center justify-between gap-2">
+                    <span
+                      class="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-zinc-300 transition group-hover:text-white"
+                    >
+                      Vezi cum decurge
+                      <span aria-hidden="true" class="text-signal">→</span>
+                    </span>
+                    <button
+                      type="button"
+                      data-open-info
+                      data-info-tag={`DETALII TEHNICE · ${service.number}`}
+                      data-info-title={service.title}
+                      data-info-body={service.details}
+                      aria-label={`Detalii tehnice ${service.title}`}
+                      title="Detalii tehnice"
+                      class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-[11px] font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white"
+                    >
+                      i
+                    </button>
+                  </div>
                 </article>
               ))}
             </div>
@@ -503,15 +515,29 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 class="lg-glass lg-glass-hover flex flex-col justify-between rounded-2xl border-signal/45 p-6"
               >
                 <div>
-                  <span class="inline-flex rounded-full bg-signal px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-white">
-                    BONUS ARTIȘTI HUSTLEHUB · 0 LEI
-                  </span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex rounded-full bg-signal px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-white">
+                      BONUS ARTIȘTI HUSTLEHUB · 0 LEI
+                    </span>
+                    <button
+                      type="button"
+                      data-open-info
+                      data-info-tag="BONUS ARTIȘTI HUSTLEHUB"
+                      data-info-title="Copertă grafică bonus GRATUITĂ"
+                      data-info-body="Dacă înregistrezi piesa la Studio HustleHub, poți fi eligibil pentru o copertă (cover image) gratuită realizată de WSOD.PROD. Trebuie doar să le scrii direct pe @wsod.prod și să întrebi — îți pregătesc ei una!"
+                      aria-label="Detalii copertă gratuită WSOD.PROD"
+                      title="Detalii"
+                      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-xs font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white"
+                    >
+                      i
+                    </button>
+                  </div>
                   <h3 class="mt-3 text-xl font-bold text-white">
                     Copertă grafică bonus GRATUITĂ de la WSOD.PROD
                   </h3>
-                  <p class="mt-2 text-sm leading-relaxed text-zinc-300">
-                    Dacă înregistrezi piesa la Studio HustleHub, poți fi eligibil pentru o <strong class="text-white">copertă (cover image) gratuită</strong> realizată de WSOD.PROD. Trebuie doar să le scrii direct pe <strong class="text-white">@wsod.prod</strong> și să întrebi — îți pregătesc ei una!
-                  </p>
+                  <span class="sr-only">
+                    Dacă înregistrezi piesa la Studio HustleHub, poți fi eligibil pentru o copertă (cover image) gratuită realizată de WSOD.PROD. Trebuie doar să le scrii direct pe @wsod.prod și să întrebi — îți pregătesc ei una!
+                  </span>
                 </div>
                 <div class="mt-5 flex flex-wrap gap-3">
                   <a
@@ -538,15 +564,29 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 class="lg-glass lg-glass-hover flex flex-col justify-between rounded-2xl border-studio-violet/45 p-6"
               >
                 <div>
-                  <span class="inline-flex rounded-full bg-studio-violet px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-white">
-                    −25% REDUCERE · PRIMUL VIDEO
-                  </span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="inline-flex rounded-full bg-studio-violet px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-white">
+                      −25% REDUCERE · PRIMUL VIDEO
+                    </span>
+                    <button
+                      type="button"
+                      data-open-info
+                      data-info-tag="PARTENERIAT WSOD.PROD"
+                      data-info-title="25% reducere la primul video"
+                      data-info-body="Vrei un visualizer, lyric video animat sau videoclip complet filmat? Clienții care vin din partea Studio HustleHub la WSOD.PROD primesc automat 25% reducere la primul proiect video animat sau filmat."
+                      aria-label="Detalii reducere 25% video WSOD.PROD"
+                      title="Detalii"
+                      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-xs font-bold text-zinc-300 transition hover:border-studio-violet hover:bg-studio-violet/25 hover:text-white"
+                    >
+                      i
+                    </button>
+                  </div>
                   <h3 class="mt-3 text-xl font-bold text-white">
                     25% reducere la primul video animat sau videoclip filmat
                   </h3>
-                  <p class="mt-2 text-sm leading-relaxed text-zinc-300">
-                    Vrei un visualizer, lyric video animat sau videoclip complet filmat? Clienții care vin din partea <strong class="text-white">Studio HustleHub</strong> la <strong class="text-white">WSOD.PROD</strong> primesc automat <strong class="text-white">25% reducere</strong> la primul proiect video animat sau filmat.
-                  </p>
+                  <span class="sr-only">
+                    Vrei un visualizer, lyric video animat sau videoclip complet filmat? Clienții care vin din partea Studio HustleHub la WSOD.PROD primesc automat 25% reducere la primul proiect video animat sau filmat.
+                  </span>
                 </div>
                 <div class="mt-5 flex flex-wrap gap-3">
                   <a
@@ -753,15 +793,29 @@ const featuredAudio = audioCatalog.slice(0, 4);
               <!-- Right: Hardware Spec Matrix -->
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
                 {gearList.map((item, idx) => (
-                  <div class="lg-glass lg-glass-hover rounded-2xl p-5">
-                    <div class="flex items-center justify-between">
+                  <div class="lg-glass lg-glass-hover flex flex-col justify-between rounded-2xl p-5">
+                    <div class="flex items-center justify-between gap-2">
                       <span class="font-mono text-[10px] font-semibold tracking-[0.16em] text-signal">
                         {item.category}
                       </span>
-                      <span class="font-mono text-[11px] text-zinc-600">0{idx + 1}</span>
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono text-[11px] text-zinc-600">0{idx + 1}</span>
+                        <button
+                          type="button"
+                          data-open-info
+                          data-info-tag={item.category}
+                          data-info-title={item.name}
+                          data-info-body={item.spec}
+                          aria-label={`Specificații tehnice ${item.name}`}
+                          title="Specificații tehnice"
+                          class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] font-mono text-[11px] font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white"
+                        >
+                          i
+                        </button>
+                      </div>
                     </div>
-                    <h3 class="mt-2.5 text-base font-bold text-white">{item.name}</h3>
-                    <p class="mt-2 text-xs leading-relaxed text-zinc-400">{item.spec}</p>
+                    <h3 class="mt-3 text-base font-bold text-white">{item.name}</h3>
+                    <span class="sr-only">{item.spec}</span>
                   </div>
                 ))}
               </div>
@@ -800,7 +854,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                         +
                       </span>
                     </summary>
-                    <div class="border-t border-white/[0.06] px-5 py-4 text-sm leading-relaxed text-zinc-400">
+                    <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
                       {faq.a}
                     </div>
                   </details>
@@ -834,9 +888,9 @@ const featuredAudio = audioCatalog.slice(0, 4);
               <div class="lg-glass flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-5">
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 font-mono text-[11px] text-amber-300">
-                      <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
-                      {studio.hoursLabel}
+                    <span class="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300">
+                      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
+                      24/7
                     </span>
                     <span class="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-zinc-300">
                       ★ {studio.rating.value} / 5 ({studio.rating.count})
@@ -1048,28 +1102,38 @@ const featuredAudio = audioCatalog.slice(0, 4);
     </div>
   </div>
 
-  <!-- Equipment Product Popup Modal (Pure White Background) -->
+  <!-- Equipment Hover Pop Card (Elastic Wiggle In + Balloon Burst Out) -->
   <div
-    id="gearModal"
+    id="gearHoverPop"
+    aria-hidden="true"
+    class="gear-hover-pop hidden w-64 overflow-hidden rounded-2xl border border-white/25 bg-white shadow-[0_24px_65px_rgba(0,0,0,0.75)]"
+  >
+    <div class="flex items-center justify-center bg-white p-4">
+      <img id="gearPopImg" src="" alt="" width="400" height="400" class="h-40 w-40 object-contain" />
+    </div>
+    <div class="border-t border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-center">
+      <div id="gearPopCat" class="font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-signal"></div>
+      <div id="gearPopTitle" class="mt-0.5 text-xs font-bold text-zinc-900"></div>
+    </div>
+  </div>
+
+  <!-- Compact Liquid Glass (i) Info Modal for Technical Details -->
+  <div
+    id="infoModal"
     role="dialog"
     aria-modal="true"
-    aria-labelledby="gearModalTitle"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/85 p-4 backdrop-blur-md"
+    aria-labelledby="infoModalTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/80 p-4 backdrop-blur-md"
   >
-    <div class="lg-glass w-full max-w-md overflow-hidden rounded-3xl shadow-2xl">
-      <div class="flex items-center justify-between gap-4 border-b border-white/[0.1] px-5 py-3.5">
+    <div class="lg-glass w-full max-w-sm overflow-hidden rounded-2xl p-5 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
         <div>
-          <div id="gearModalCat" class="font-mono text-[10px] uppercase tracking-[0.16em] text-signal"></div>
-          <h3 id="gearModalTitle" class="text-sm font-bold text-white"></h3>
+          <div id="infoModalTag" class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-signal"></div>
+          <h3 id="infoModalTitle" class="mt-1 text-base font-bold text-white"></h3>
         </div>
-        <button type="button" id="gearModalClose" aria-label="Închide" class="text-2xl leading-none text-zinc-300 hover:text-white">&times;</button>
+        <button type="button" id="infoModalClose" aria-label="Închide" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xl leading-none text-zinc-300 hover:bg-white/10 hover:text-white">&times;</button>
       </div>
-      <div class="flex items-center justify-center bg-white p-6">
-        <img id="gearModalImg" src="" alt="" width="720" height="720" class="max-h-72 w-auto object-contain" />
-      </div>
-      <div class="px-5 py-4 text-xs leading-relaxed text-zinc-300">
-        <p id="gearModalSpec"></p>
-      </div>
+      <p id="infoModalBody" class="mt-3 text-sm leading-relaxed text-zinc-200"></p>
     </div>
   </div>
 
@@ -1245,61 +1309,136 @@ const featuredAudio = audioCatalog.slice(0, 4);
         if (trigger) trigger.click();
       });
 
-      // 1. Equipment white-background popup modal
+      // 1. Equipment Hover Pop (Elastic Wiggle In + Balloon Burst Out)
       const GEAR_MAP = {
         apollo: {
           cat: 'INTERFAȚĂ AUDIO',
           title: 'Universal Audio Apollo Twin X Heritage',
-          img: '/images/gear/apollo-twin-x.webp',
-          spec: 'Conversie AD/DA 24-bit/192 kHz, procesare UAD-2 DSP în timp real și 2 preamplificatoare de microfon Unison cu latență aproape zero.'
+          img: '/images/gear/apollo-twin-x.webp'
         },
         lewitt: {
           cat: 'MICROFON VOCAL',
           title: 'Lewitt LCT 540 S',
-          img: '/images/gear/lewitt-lct-540s.webp',
-          spec: 'Microfon condenser cu diafragmă mare, sub-zero self-noise și transparență extremă — ideal pentru rap, trap, pop și voice-over.'
+          img: '/images/gear/lewitt-lct-540s.webp'
         },
         eve: {
           cat: 'MONITORIZARE STUDIO',
           title: 'EVE Audio SC207',
-          img: '/images/gear/eve-sc207.webp',
-          spec: 'Monitoare active pe 2 căi (150 W) cu woofer de 6.5" și tweeter AMT RS2, răspuns 44 Hz – 21 kHz pentru mixaj și masterizare precise.'
+          img: '/images/gear/eve-sc207.webp'
         },
         ableton: {
           cat: 'DAW & PRODUCȚIE',
           title: 'Ableton Live 12 Suite',
-          img: '/images/gear/ableton-live-12.webp',
-          spec: 'Workflow rapid de producție, înregistrare vocală și mixaj/masterizare împreună cu inginerul de sunet inclus în fiecare sesiune.'
+          img: '/images/gear/ableton-live-12.webp'
         }
       };
 
-      const gModal = document.getElementById('gearModal');
-      const gCat = document.getElementById('gearModalCat');
-      const gTitle = document.getElementById('gearModalTitle');
-      const gImg = document.getElementById('gearModalImg');
-      const gSpec = document.getElementById('gearModalSpec');
-      const gClose = document.getElementById('gearModalClose');
+      const gPop = document.getElementById('gearHoverPop');
+      const gPopCat = document.getElementById('gearPopCat');
+      const gPopTitle = document.getElementById('gearPopTitle');
+      const gPopImg = document.getElementById('gearPopImg');
+      let gearPopTimer = null;
+      let activeGearBtn = null;
 
-      function closeGear() {
-        gModal.classList.add('hidden');
-        gModal.classList.remove('flex');
+      function spawnBalloonBurst(cx, cy) {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const ring = document.createElement('span');
+        ring.className = 'gear-burst-ring';
+        ring.style.left = cx + 'px';
+        ring.style.top = cy + 'px';
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 380);
+
+        const colors = ['#ffffff', '#f95a1f', '#a78bfa', '#ffffff', '#fb923c', '#ffffff', '#c4b5fd', '#f95a1f'];
+        for (let i = 0; i < 8; i++) {
+          const angle = (Math.PI * 2 * i) / 8 + (Math.random() * 0.25 - 0.125);
+          const dist = 54 + Math.random() * 34;
+          const dot = document.createElement('span');
+          dot.className = 'gear-burst-spark';
+          dot.style.left = cx + 'px';
+          dot.style.top = cy + 'px';
+          dot.style.backgroundColor = colors[i % colors.length];
+          dot.style.setProperty('--bx', Math.round(Math.cos(angle) * dist) + 'px');
+          dot.style.setProperty('--by', Math.round(Math.sin(angle) * dist) + 'px');
+          document.body.appendChild(dot);
+          setTimeout(() => dot.remove(), 400);
+        }
+      }
+
+      function showGearPop(btn) {
+        const item = GEAR_MAP[btn.dataset.openGear];
+        if (!item) return;
+        if (gearPopTimer) { clearTimeout(gearPopTimer); gearPopTimer = null; }
+        activeGearBtn = btn;
+        gPopCat.textContent = item.cat;
+        gPopTitle.textContent = item.title;
+        gPopImg.src = item.img;
+        gPopImg.alt = item.title;
+
+        const rect = btn.getBoundingClientRect();
+        const cx = Math.min(Math.max(rect.left + rect.width / 2, 140), window.innerWidth - 140);
+        const topY = Math.max(rect.top - 246, 16);
+        gPop.style.left = cx + 'px';
+        gPop.style.top = topY + 'px';
+
+        gPop.classList.remove('hidden', 'is-popping', 'is-open');
+        void gPop.offsetWidth;
+        gPop.classList.add('is-open');
+      }
+
+      function popGearBalloon() {
+        if (gPop.classList.contains('hidden') || gPop.classList.contains('is-popping')) return;
+        const r = gPop.getBoundingClientRect();
+        spawnBalloonBurst(r.left + r.width / 2, r.top + r.height / 2);
+        gPop.classList.remove('is-open');
+        void gPop.offsetWidth;
+        gPop.classList.add('is-popping');
+        activeGearBtn = null;
+        gearPopTimer = setTimeout(() => {
+          gPop.classList.add('hidden');
+          gPop.classList.remove('is-popping');
+        }, 270);
       }
 
       document.querySelectorAll('[data-open-gear]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const item = GEAR_MAP[btn.dataset.openGear];
-          if (!item) return;
-          gCat.textContent = item.cat;
-          gTitle.textContent = item.title;
-          gImg.src = item.img;
-          gImg.alt = item.title;
-          gSpec.textContent = item.spec;
-          gModal.classList.remove('hidden');
-          gModal.classList.add('flex');
+        btn.addEventListener('mouseenter', () => showGearPop(btn));
+        btn.addEventListener('mouseleave', () => popGearBalloon());
+        btn.addEventListener('focus', () => showGearPop(btn));
+        btn.addEventListener('blur', () => popGearBalloon());
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (activeGearBtn === btn && !gPop.classList.contains('hidden')) {
+            popGearBalloon();
+          } else {
+            showGearPop(btn);
+          }
         });
       });
-      gClose.addEventListener('click', closeGear);
-      gModal.addEventListener('click', (e) => { if (e.target === gModal) closeGear(); });
+
+      // 1b. Compact (i) Info Modal for Technical Details
+      const iModal = document.getElementById('infoModal');
+      const iTag = document.getElementById('infoModalTag');
+      const iTitle = document.getElementById('infoModalTitle');
+      const iBody = document.getElementById('infoModalBody');
+      const iClose = document.getElementById('infoModalClose');
+
+      function closeInfo() {
+        iModal.classList.add('hidden');
+        iModal.classList.remove('flex');
+      }
+
+      document.querySelectorAll('[data-open-info]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          iTag.textContent = btn.dataset.infoTag || 'DETALII';
+          iTitle.textContent = btn.dataset.infoTitle || '';
+          iBody.textContent = btn.dataset.infoBody || '';
+          iModal.classList.remove('hidden');
+          iModal.classList.add('flex');
+        });
+      });
+      iClose.addEventListener('click', closeInfo);
+      iModal.addEventListener('click', (e) => { if (e.target === iModal) closeInfo(); });
 
       // 2. Video Preview Modal
       const vModal = document.getElementById('videoModal');
@@ -1336,7 +1475,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
       vClose.addEventListener('click', closeVideo);
       vModal.addEventListener('click', (e) => { if (e.target === vModal) closeVideo(); });
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { closeVideo(); closeGear(); closeServiceChat(); }
+        if (e.key === 'Escape') { closeVideo(); closeInfo(); closeServiceChat(); popGearBalloon(); }
       });
 
       // 3. Random white feathered light-slide sheen + subtle wiggle (from wsod.cloud)
