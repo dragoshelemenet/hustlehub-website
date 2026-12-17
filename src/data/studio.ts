@@ -381,6 +381,9 @@ export interface ChatMessage {
   text?: string;
   img?: string;
   imgAlt?: string;
+  videoId?: string;
+  imgHref?: string;
+  imgBadge?: string;
   time: string;
 }
 
@@ -407,7 +410,7 @@ export const serviceChats: ServiceChatFlow[] = [
     messages: [
       { from: 'client', text: 'Salut! Vreau să vin să trag o piesă la voi. Trebuie să aduc ceva?', time: '14:12' },
       { from: 'studio', text: 'Salut! 🎙️ Doar instrumentalul (WAV sau MP3) și versurile. De restul ne ocupăm noi.', time: '14:12' },
-      { from: 'studio', img: '/images/gmaps_08_vocal_booth.webp', imgAlt: 'Cabină vocală HustleHub', text: 'Tragi în cabină tratată acustic cu microfon Lewitt LCT 540 S + Apollo Twin X Heritage, iar inginerul nostru stă cu tine pe toată sesiunea (Ableton 12).', time: '14:13' },
+      { from: 'studio', img: '/images/gmaps_08_vocal_booth.webp', imgAlt: 'Cabină vocală HustleHub', imgHref: '/tur-360', imgBadge: 'Vezi în Tur 360° ↗', text: 'Tragi în cabină tratată acustic cu microfon Lewitt LCT 540 S + Apollo Twin X Heritage, iar inginerul nostru stă cu tine pe toată sesiunea (Ableton 12).', time: '14:13' },
       { from: 'client', text: 'Super! Când aveți liber și unde sunteți exact?', time: '14:13' },
       { from: 'studio', text: 'Lucrăm 24/7 cu programare pe Intrarea Crișul Alb 17 (lângă metrou Constantin Brâncoveanu, ai și parcare gratuită). Zi-mi ziua și ora și te trecem! 🔥', time: '14:14' },
     ],
@@ -471,8 +474,8 @@ export const serviceChats: ServiceChatFlow[] = [
     messages: [
       { from: 'client', text: 'Salut! Am tras piesa la HustleHub, mă puteți ajuta și cu copertă sau videoclip?', time: '20:10' },
       { from: 'studio', text: 'Da! Partea de grafică, coperți și video o facem în colaborare directă cu WSOD.PROD (@wsod.prod).', time: '20:10' },
-      { from: 'studio', img: '/images/releases/white-cover.webp', imgAlt: 'WHITE visualizer', text: '🎁 Bonus: dacă înregistrezi la HustleHub, poți fi eligibil pentru o copertă (cover image) GRATUITĂ de la WSOD.PROD — doar le scrii și întrebi!', time: '20:11' },
-      { from: 'studio', img: '/images/releases/arme-letale-cover.webp', imgAlt: 'ARME LETALE videoclip', text: '🎬 În plus, ai −25% reducere la primul tău video animat (visualizer / lyric video) sau videoclip filmat dacă vii din partea HustleHub.', time: '20:11' },
+      { from: 'studio', img: '/images/releases/white-cover.webp', imgAlt: 'WHITE visualizer', videoId: 'white', imgBadge: 'Redă video ▶', text: '🎁 Bonus: dacă înregistrezi la HustleHub, poți fi eligibil pentru o copertă (cover image) GRATUITĂ de la WSOD.PROD — doar le scrii și întrebi!', time: '20:11' },
+      { from: 'studio', img: '/images/releases/arme-letale-cover.webp', imgAlt: 'ARME LETALE videoclip', videoId: 'arme-letale', imgBadge: 'Redă video ▶', text: '🎬 În plus, ai −25% reducere la primul tău video animat (visualizer / lyric video) sau videoclip filmat dacă vii din partea HustleHub.', time: '20:11' },
       { from: 'client', text: 'Tare! Scriu direct acum.', time: '20:12' },
     ],
   },

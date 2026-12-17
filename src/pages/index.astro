@@ -1030,19 +1030,6 @@ const featuredAudio = audioCatalog.slice(0, 4);
         </div>
       </div>
 
-      <!-- Compact Service Switcher Strip (01–06) -->
-      <div class="flex items-center gap-1.5 overflow-x-auto border-b border-white/[0.08] bg-[#0d1419] px-3 py-2">
-        {serviceChats.map((sc) => (
-          <button
-            type="button"
-            data-wa-switch={sc.serviceId}
-            class="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-zinc-300 transition hover:border-white/30 hover:text-white"
-          >
-            {sc.number}. {sc.title.split(' ')[0]}
-          </button>
-        ))}
-      </div>
-
       <!-- Animated Chat Thread -->
       <div id="waThread" class="wa-chat-bg flex min-h-[300px] flex-1 flex-col gap-2.5 overflow-y-auto px-4 py-4"></div>
 
@@ -1157,7 +1144,15 @@ const featuredAudio = audioCatalog.slice(0, 4);
         el.className = 'wa-bubble ' + (msg.from === 'client' ? 'wa-bubble--client' : 'wa-bubble--studio');
         let inner = '';
         if (msg.img) {
-          inner += '<img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="mb-2 max-h-40 w-full rounded-xl object-cover" />';
+          const badge = msg.imgBadge ? '<span class="absolute bottom-2 right-2 rounded-full border border-white/25 bg-obsidian/80 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-white backdrop-blur-md">' + msg.imgBadge + '</span>' : '';
+          const playRing = msg.videoId ? '<span class="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-obsidian/70 text-white shadow-lg backdrop-blur-md transition group-hover:scale-110 group-hover:bg-signal"><svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg></span>' : '';
+          if (msg.videoId) {
+            inner += '<button type="button" data-wa-play-video="' + msg.videoId + '" class="group relative mb-2 block w-full cursor-pointer overflow-hidden rounded-xl focus:outline-none"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="max-h-44 w-full object-cover transition duration-300 group-hover:scale-105" />' + playRing + badge + '</button>';
+          } else if (msg.imgHref) {
+            inner += '<a href="' + msg.imgHref + '" class="group relative mb-2 block w-full overflow-hidden rounded-xl"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="max-h-44 w-full object-cover transition duration-300 group-hover:scale-105" />' + badge + '</a>';
+          } else {
+            inner += '<img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="mb-2 max-h-44 w-full rounded-xl object-cover" />';
+          }
         }
         if (msg.text) {
           inner += '<div>' + msg.text + '</div>';
@@ -1247,6 +1242,14 @@ const featuredAudio = audioCatalog.slice(0, 4);
       waSkip.addEventListener('click', () => { if (activeFlow) renderServiceChat(activeFlow.serviceId, true); });
       waClose.addEventListener('click', closeServiceChat);
       waModal.addEventListener('click', (e) => { if (e.target === waModal) closeServiceChat(); });
+      waThread.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-wa-play-video]');
+        if (!btn) return;
+        const vid = btn.getAttribute('data-wa-play-video');
+        closeServiceChat();
+        const trigger = document.querySelector('[data-open-video="' + vid + '"]');
+        if (trigger) trigger.click();
+      });
 
       // 1. Equipment white-background popup modal
       const GEAR_MAP = {
