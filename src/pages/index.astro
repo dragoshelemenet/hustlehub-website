@@ -1175,21 +1175,42 @@ const featuredAudio = audioCatalog.slice(0, 4);
     role="dialog"
     aria-modal="true"
     aria-labelledby="waModalTitle"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/88 p-3 backdrop-blur-md sm:p-5"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/86 p-3 backdrop-blur-md sm:p-5"
   >
-    <div class="wa-modal-card relative flex h-[min(680px,88vh)] w-full max-w-[490px] flex-col overflow-hidden rounded-2xl">
-      <!-- Subtle Studio Logo Watermark -->
+    <div class="wa-modal-card relative flex max-h-[92vh] w-full max-w-[520px] flex-col overflow-hidden rounded-2xl">
+      <!-- Subtle Studio Logo + Audio Waveform Watermark -->
       <img
         src="/images/logo-hustlehub.png"
         alt=""
         aria-hidden="true"
-        class="pointer-events-none absolute left-1/2 top-1/2 z-0 h-64 w-64 -translate-x-1/2 -translate-y-1/2 select-none object-contain opacity-[0.045]"
+        class="pointer-events-none absolute left-1/2 top-1/2 z-0 h-80 w-80 -translate-x-1/2 -translate-y-1/2 select-none object-contain opacity-[0.055]"
       />
+      <svg
+        viewBox="0 0 520 80"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 top-1/2 z-0 h-20 w-full -translate-y-1/2 select-none text-white/[0.08]"
+        fill="currentColor"
+      >
+        <rect x="8" y="34" width="3" height="12" rx="1.5" />
+        <rect x="16" y="28" width="3" height="24" rx="1.5" />
+        <rect x="24" y="20" width="3" height="40" rx="1.5" />
+        <rect x="32" y="30" width="3" height="20" rx="1.5" />
+        <rect x="40" y="14" width="3" height="52" rx="1.5" />
+        <rect x="48" y="26" width="3" height="28" rx="1.5" />
+        <rect x="56" y="34" width="3" height="12" rx="1.5" />
+        <rect x="458" y="34" width="3" height="12" rx="1.5" />
+        <rect x="466" y="22" width="3" height="36" rx="1.5" />
+        <rect x="474" y="10" width="3" height="60" rx="1.5" />
+        <rect x="482" y="18" width="3" height="44" rx="1.5" />
+        <rect x="490" y="26" width="3" height="28" rx="1.5" />
+        <rect x="498" y="16" width="3" height="48" rx="1.5" />
+        <rect x="506" y="30" width="3" height="20" rx="1.5" />
+      </svg>
 
       <!-- WhatsApp-style Header -->
-      <div class="relative z-10 flex items-center justify-between gap-3 border-b border-white/[0.08] bg-[#121620]/85 px-5 py-3.5 backdrop-blur-md">
+      <div class="relative z-10 flex items-center justify-between gap-3 border-b border-white/[0.12] bg-white/[0.03] px-5 py-3.5 backdrop-blur-md">
         <div class="flex min-w-0 items-center gap-3">
-          <img id="waAvatar" src="/images/logo-hustlehub-sm.webp" alt="HustleHub" width="42" height="42" class="h-10 w-10 shrink-0 rounded-full border border-white/25 bg-black object-contain p-0.5" />
+          <img id="waAvatar" src="/images/logo-hustlehub-sm.webp" alt="HustleHub" width="42" height="42" class="h-10 w-10 shrink-0 rounded-full border border-white/30 bg-black object-contain p-0.5 shadow-inner" />
           <div class="min-w-0">
             <h3 id="waModalTitle" class="truncate text-[15px] font-bold tracking-tight text-white">Studio HustleHub</h3>
             <div class="flex items-center gap-1.5 font-mono text-[11px] text-[#34d399]">
@@ -1199,29 +1220,23 @@ const featuredAudio = audioCatalog.slice(0, 4);
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" id="waModalClose" aria-label="Închide" class="flex h-8 w-8 items-center justify-center rounded-md text-xl leading-none text-zinc-400 transition hover:bg-white/10 hover:text-white">&times;</button>
+          <button type="button" id="waModalClose" aria-label="Închide" class="flex h-8 w-8 items-center justify-center rounded-md text-xl leading-none text-zinc-300 transition hover:bg-white/10 hover:text-white">&times;</button>
         </div>
       </div>
 
-      <!-- Top-Right Trust Badges Bar inside Chat -->
-      <div class="relative z-10 flex items-center justify-end gap-2 bg-[#0b0e15]/50 px-4 pt-3 pb-0.5">
-        <span class="inline-flex items-center rounded-md border border-emerald-400/30 bg-emerald-500/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-300">DESCHIS 24/7</span>
-        <span class="inline-flex items-center gap-1 rounded-md border border-amber-400/35 bg-amber-500/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-amber-300">★ 5.0</span>
-      </div>
-
       <!-- Animated Chat Thread -->
-      <div id="waThread" class="wa-chat-bg relative z-10 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 pt-2.5 pb-4" style="background-color: transparent;"></div>
+      <div id="waThread" class="wa-chat-bg relative z-10 flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-5 pt-3 pb-4"></div>
 
       <!-- Pre-filled WhatsApp Input Bar -->
-      <div class="relative z-10 flex items-center gap-2.5 border-t border-white/[0.08] bg-[#10131c]/90 px-4 py-3.5 backdrop-blur-md">
-        <div class="flex min-w-0 flex-1 items-center gap-2.5 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3.5 py-2.5">
+      <div class="relative z-10 flex items-center gap-3 border-t border-white/[0.12] bg-white/[0.025] px-5 py-3.5 backdrop-blur-md">
+        <div class="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl border border-white/[0.18] bg-white/[0.05] px-3.5 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
           <svg class="h-4 w-4 shrink-0 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="2" width="6" height="11" rx="3" />
             <path d="M5 10v1a7 7 0 0 0 14 0v-1" />
             <line x1="12" y1="18" x2="12" y2="22" />
             <line x1="8" y1="22" x2="16" y2="22" />
           </svg>
-          <div id="waDraft" class="min-w-0 flex-1 truncate text-xs text-zinc-200">
+          <div id="waDraft" class="min-w-0 flex-1 truncate text-[13px] text-zinc-200">
             Salut! Vreau o sesiune...
           </div>
         </div>
@@ -1230,7 +1245,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
           href={studio.whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn-sheen inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-xs font-bold text-[#041d0c] shadow-[0_0_24px_rgba(37,211,102,0.4)] transition hover:bg-[#2ee272]"
+          class="btn-sheen inline-flex shrink-0 items-center gap-2 rounded-xl bg-gradient-to-b from-[#2ee574] to-[#1fc25b] px-4 py-2.5 text-[13px] font-bold text-[#041d0c] shadow-[0_0_26px_rgba(37,211,102,0.42),inset_0_1px_0_rgba(255,255,255,0.35)] transition hover:brightness-105"
         >
           <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
@@ -1339,14 +1354,14 @@ const featuredAudio = audioCatalog.slice(0, 4);
         el.className = 'wa-bubble ' + (msg.from === 'client' ? 'wa-bubble--client' : 'wa-bubble--studio');
         let inner = '';
         if (msg.img) {
-          const badge = msg.imgBadge ? '<span class="absolute bottom-2.5 left-2.5 rounded-md border border-white/20 bg-black/75 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-white uppercase backdrop-blur-md">' + msg.imgBadge + '</span>' : '';
+          const badge = msg.imgBadge ? '<span class="absolute bottom-2.5 left-2.5 rounded-lg border border-white/25 bg-black/65 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-white uppercase backdrop-blur-md">' + msg.imgBadge + '</span>' : '';
           const playRing = msg.videoId ? '<span class="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-obsidian/70 text-white shadow-lg backdrop-blur-md transition group-hover:scale-110 group-hover:bg-signal"><svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg></span>' : '';
           if (msg.videoId) {
-            inner += '<button type="button" data-wa-play-video="' + msg.videoId + '" class="group relative mb-2.5 block h-48 w-full cursor-pointer overflow-hidden rounded-lg border border-white/15 bg-obsidian focus:outline-none"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="h-48 w-full object-cover transition duration-300 group-hover:scale-105" />' + playRing + badge + '</button>';
+            inner += '<button type="button" data-wa-play-video="' + msg.videoId + '" class="group relative mb-2.5 block h-44 w-full cursor-pointer overflow-hidden rounded-xl border border-white/22 bg-obsidian focus:outline-none"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="h-44 w-full object-cover transition duration-300 group-hover:scale-105" />' + playRing + badge + '</button>';
           } else if (msg.imgHref) {
-            inner += '<a href="' + msg.imgHref + '" class="group relative mb-2.5 block h-48 w-full overflow-hidden rounded-lg border border-white/15 bg-obsidian"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="h-48 w-full object-cover transition duration-300 group-hover:scale-105" />' + badge + '</a>';
+            inner += '<a href="' + msg.imgHref + '" class="group relative mb-2.5 block h-44 w-full overflow-hidden rounded-xl border border-white/22 bg-obsidian"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="h-44 w-full object-cover transition duration-300 group-hover:scale-105" />' + badge + '</a>';
           } else {
-            inner += '<div class="relative mb-2.5 overflow-hidden rounded-lg border border-white/15 bg-obsidian"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="h-48 w-full object-cover" />' + badge + '</div>';
+            inner += '<div class="relative mb-2.5 overflow-hidden rounded-xl border border-white/22 bg-obsidian"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="h-44 w-full object-cover" />' + badge + '</div>';
           }
         }
         if (msg.text) {
@@ -1380,6 +1395,14 @@ const featuredAudio = audioCatalog.slice(0, 4);
           btn.classList.toggle('border-white/10', !on);
           btn.classList.toggle('text-zinc-300', !on);
         });
+
+        // Trust badges inside top of scrollable thread so they never clip scrolled bubbles
+        const badgesRow = document.createElement('div');
+        badgesRow.className = 'flex items-center justify-end gap-2 pb-0.5';
+        badgesRow.innerHTML =
+          '<span class="inline-flex items-center rounded-lg border border-emerald-400/35 bg-emerald-500/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-emerald-300">DESCHIS 24/7</span>' +
+          '<span class="inline-flex items-center gap-1 rounded-lg border border-amber-400/40 bg-amber-500/12 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-amber-300">★ 5.0</span>';
+        waThread.appendChild(badgesRow);
 
         if (instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           flow.messages.forEach(appendBubble);
