@@ -1,0 +1,154 @@
+---
+import '../styles/global.css';
+import { studio, services, faqs } from '../data/studio';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+  includeFaqSchema?: boolean;
+}
+
+const {
+  title = 'Studio HustleHub București — Înregistrări Vocale, Mix & Master, Producție Muzicală',
+  description = studio.description,
+  canonicalPath = '/',
+  includeFaqSchema = true,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, studio.domain).toString();
+const ogImage = new URL('/images/og-hustlehub.jpg', studio.domain).toString();
+
+const localBusinessSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicRecordingStudio',
+  '@id': `${studio.domain}/#studio`,
+  name: studio.mapsName,
+  alternateName: [studio.brandName, 'HustleHub Music Romania', 'HustleHub'],
+  url: studio.domain,
+  logo: `${studio.domain}/images/logo-hustlehub.png`,
+  image: [
+    `${studio.domain}/images/control_room.webp`,
+    `${studio.domain}/images/vocal_booth.webp`,
+    `${studio.domain}/images/daw_closeup.webp`,
+    `${studio.domain}/images/lounge.webp`,
+  ],
+  description: studio.description,
+  telephone: '+40790758134',
+  priceRange: '$$',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: studio.address.street,
+    addressLocality: studio.address.city,
+    addressRegion: studio.address.sector,
+    postalCode: studio.address.postalCode,
+    addressCountry: studio.address.country,
+  },
+  areaServed: {
+    '@type': 'City',
+    name: 'București',
+  },
+  hasMap: studio.mapsUrl,
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens: '00:00',
+      closes: '23:59',
+    },
+  ],
+  sameAs: [
+    studio.socials.instagramUrl,
+    studio.socials.tiktokUrl,
+    studio.socials.facebookUrl,
+    studio.mapsUrl,
+  ],
+  legalName: studio.legal.company,
+  taxID: studio.legal.cui,
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicii Studio HustleHub București',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: s.title,
+        description: s.details,
+      },
+    })),
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0b0b0f" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ro_RO" />
+    <meta property="og:site_name" content={studio.brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Control Room — Studio HustleHub București" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+    {includeFaqSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    )}
+  </head>
+  <body class="bg-obsidian text-zinc-100 antialiased selection:bg-signal/35 selection:text-white">
+    <slot />
+  </body>
+</html>
