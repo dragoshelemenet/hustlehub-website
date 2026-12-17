@@ -1023,9 +1023,6 @@ const featuredAudio = audioCatalog.slice(0, 4);
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" id="waSkipBtn" class="hidden rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono text-[10px] text-zinc-300 hover:text-white">
-            Arată tot
-          </button>
           <button type="button" id="waModalClose" aria-label="Închide" class="flex h-8 w-8 items-center justify-center rounded-full text-xl leading-none text-zinc-300 hover:bg-white/10 hover:text-white">&times;</button>
         </div>
       </div>
@@ -1109,7 +1106,6 @@ const featuredAudio = audioCatalog.slice(0, 4);
       const waDraft = document.getElementById('waDraft');
       const waSendBtn = document.getElementById('waSendBtn');
       const waClose = document.getElementById('waModalClose');
-      const waSkip = document.getElementById('waSkipBtn');
       const waSwitchBtns = document.querySelectorAll('[data-wa-switch]');
 
       let waTimers = [];
@@ -1194,13 +1190,11 @@ const featuredAudio = audioCatalog.slice(0, 4);
 
         if (instant || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
           flow.messages.forEach(appendBubble);
-          waSkip.classList.add('hidden');
           return;
         }
 
-        waSkip.classList.remove('hidden');
         let delay = 140;
-        flow.messages.forEach((msg, idx) => {
+        flow.messages.forEach((msg) => {
           if (msg.from === 'studio') {
             waTimers.push(setTimeout(() => {
               waSub.textContent = 'scrie...';
@@ -1211,7 +1205,6 @@ const featuredAudio = audioCatalog.slice(0, 4);
           waTimers.push(setTimeout(() => {
             waSub.textContent = 'online · răspunde rapid';
             appendBubble(msg);
-            if (idx === flow.messages.length - 1) waSkip.classList.add('hidden');
           }, delay));
           delay += msg.img ? 780 : 620;
         });
@@ -1241,7 +1234,6 @@ const featuredAudio = audioCatalog.slice(0, 4);
         });
       });
       waSwitchBtns.forEach((btn) => btn.addEventListener('click', () => renderServiceChat(btn.dataset.waSwitch, false)));
-      waSkip.addEventListener('click', () => { if (activeFlow) renderServiceChat(activeFlow.serviceId, true); });
       waClose.addEventListener('click', closeServiceChat);
       waModal.addEventListener('click', (e) => { if (e.target === waModal) closeServiceChat(); });
       waThread.addEventListener('click', (e) => {
