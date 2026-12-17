@@ -153,7 +153,7 @@ import { studio } from '../data/studio';
       <!-- Bottom Actions & Transparency Note -->
       <div class="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <p class="font-mono text-[11px] text-zinc-500">
-          Notă: Panoramele 360° sunt reconstruite din fotografiile reale Google Maps ale studioului, cu estompare discretă (depth-of-field) pe cusătura din spate.
+          Notă: Panoramele 360° sunt reconstruite din fotografiile reale Google Maps ale studioului. Zona nefotografiată din spatele cabinei vocale (ieșirea / holul) și peretele din spate al cabinei sunt estompate intenționat cu depth-of-field pentru a nu inventa elemente.
         </p>
         <div class="flex shrink-0 gap-3">
           <a
@@ -193,6 +193,11 @@ import { studio } from '../data/studio';
               pitch: -2, yaw: 56, type: 'info',
               title: 'Fereastră & Comunicare Vocal Booth',
               body: 'Vizibilitate directă către artist și comunicare instantă în căști Audio-Technica pe toată durata sesiunii.'
+            },
+            {
+              pitch: -4, yaw: 136, type: 'info',
+              title: 'Ieșire / Hol (zonă nefotografiată)',
+              body: 'Încăperea continuă aici spre zona de ieșire și holul studioului (etajul superior, Intrarea Crișul Alb 17). Zona este estompată intenționat până la fotografierea ei.'
             }
           ]
         },
@@ -233,6 +238,11 @@ import { studio } from '../data/studio';
               pitch: 4, yaw: 0, type: 'info',
               title: 'Zonă Confortabilă pentru Artiști',
               body: 'Spațiu dedicat pregătirii versurilor, audițiilor de mix și colaborărilor în echipă, cu Wi-Fi gratuit și parcare gratuită.'
+            },
+            {
+              pitch: -4, yaw: -42, type: 'info',
+              title: 'Ieșire / Hol (zonă nefotografiată)',
+              body: 'Între cabina vocală și zona de fotolii se află continuarea încăperii și ieșirea spre hol (etajul superior). Zona este estompată intenționat până la fotografierea ei.'
             }
           ]
         }
@@ -274,7 +284,7 @@ import { studio } from '../data/studio';
         hotSpotDiv.addEventListener('click', function (e) {
           e.stopPropagation();
           hideInfo();
-          if (viewer) viewer.loadScene(args.sceneId, args.targetPitch, args.targetYaw, 108);
+          if (viewer) viewer.loadScene(args.sceneId, args.targetPitch, args.targetYaw, 116);
         });
       }
 
@@ -295,7 +305,7 @@ import { studio } from '../data/studio';
           panorama: m.img,
           yaw: m.yaw,
           pitch: m.pitch,
-          hfov: 108,
+          hfov: 116,
           minHfov: 60,
           maxHfov: 120,
           hotSpots: m.hotSpots.map(function (hs) {
@@ -348,7 +358,7 @@ import { studio } from '../data/studio';
           '</div>';
         btn.addEventListener('click', function () {
           hideInfo();
-          if (viewer) viewer.loadScene(id, m.pitch, m.yaw, 108);
+          if (viewer) viewer.loadScene(id, m.pitch, m.yaw, 116);
         });
         thumbsEl.appendChild(btn);
       });
@@ -379,7 +389,7 @@ import { studio } from '../data/studio';
       });
       document.getElementById('pnReset').addEventListener('click', function () {
         const m = SCENES[viewer.getScene()] || SCENES.control;
-        viewer.lookAt(m.pitch, m.yaw, 108, 450);
+        viewer.lookAt(m.pitch, m.yaw, 116, 450);
       });
       document.getElementById('pnFullscreen').addEventListener('click', function () {
         viewer.toggleFullscreen();
