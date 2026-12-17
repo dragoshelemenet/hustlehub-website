@@ -168,6 +168,9 @@ export function initLiquidAudioPlayers() {
     }
   }
 
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let activeCoverEl: HTMLElement | null = null;
+
   function showCoverPop(el: HTMLElement) {
     const src = el.dataset.coverSrc;
     if (!src || !popEl) return;
@@ -175,6 +178,7 @@ export function initLiquidAudioPlayers() {
       clearTimeout(popTimer);
       popTimer = null;
     }
+    activeCoverEl = el;
     popImg.src = src;
     popImg.alt = `${el.dataset.coverArtist || ''} — ${el.dataset.coverTitle || ''}`;
     popArtist.textContent = el.dataset.coverArtist || '';
@@ -183,8 +187,12 @@ export function initLiquidAudioPlayers() {
     const rect = el.getBoundingClientRect();
     const card = el.closest<HTMLElement>('[data-lg-player]');
     const cardRect = card ? card.getBoundingClientRect() : rect;
-    const popH = 282;
-    const cx = Math.min(Math.max(rect.left + rect.width / 2, 128), window.innerWidth - 128);
+    const popW = Math.min(224, window.innerWidth - 32);
+    const popH = popW + 56;
+    popEl.style.width = `${popW}px`;
+    const cx = isFinePointer
+      ? Math.min(Math.max(rect.left + rect.width / 2, popW / 2 + 12), window.innerWidth - popW / 2 - 12)
+      : window.innerWidth / 2;
     // Always float completely ABOVE the player card, or completely BELOW it — never over the Play button!
     let topY: number;
     if (cardRect.top - popH - 12 >= 76) {
@@ -195,7 +203,7 @@ export function initLiquidAudioPlayers() {
       popEl.style.transformOrigin = 'center top';
     }
     popEl.style.left = `${cx}px`;
-    popEl.style.top = `${topY}px`;
+    popEl.style.top = `${Math.max(12, topY)}px`;
 
     popEl.classList.remove('hidden', 'is-popping', 'is-open');
     void popEl.offsetWidth;
@@ -209,6 +217,7 @@ export function initLiquidAudioPlayers() {
     popEl.classList.remove('is-open');
     void popEl.offsetWidth;
     popEl.classList.add('is-popping');
+    activeCoverEl = null;
     popTimer = setTimeout(() => {
       popEl?.classList.add('hidden');
       popEl?.classList.remove('is-popping');
@@ -216,7 +225,35 @@ export function initLiquidAudioPlayers() {
   }
 
   covers.forEach((coverEl) => {
-    coverEl.addEventListener('mouseenter', () => showCoverPop(coverEl));
-    coverEl.addEventListener('mouseleave', () => hideCoverPop());
+    if (isFinePointer) {
+      coverEl.addEventListener('mouseenter', () => showCoverPop(coverEl));
+      coverEl.addEventListener('mouseleave', () => hideCoverPop());
+    } else {
+      coverEl.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (activeCoverEl === coverEl && popEl && !popEl.classList.contains('hidden')) {
+          hideCoverPop();
+        } else {
+          showCoverPop(coverEl);
+        }
+      });
+    }
   });
+
+  if (!isFinePointer) {
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (activeCoverEl && !target?.closest('[data-lp-cover]')) {
+        hideCoverPop();
+      }
+    });
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (activeCoverEl) hideCoverPop();
+      },
+      { passive: true }
+    );
+  }
 }

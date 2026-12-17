@@ -1385,6 +1385,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
         }
       }
 
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
       function showGearPop(btn) {
         const item = GEAR_MAP[btn.dataset.openGear];
         if (!item) return;
@@ -1396,10 +1398,22 @@ const featuredAudio = audioCatalog.slice(0, 4);
         gPopImg.alt = item.title;
 
         const rect = btn.getBoundingClientRect();
-        const cx = Math.min(Math.max(rect.left + rect.width / 2, 172), window.innerWidth - 172);
-        const topY = Math.max(rect.top - 308, 16);
+        const popW = Math.min(320, window.innerWidth - 24);
+        const popH = 304;
+        gPop.style.width = popW + 'px';
+        const cx = isFinePointer
+          ? Math.min(Math.max(rect.left + rect.width / 2, popW / 2 + 12), window.innerWidth - popW / 2 - 12)
+          : window.innerWidth / 2;
+        let topY;
+        if (rect.top - popH - 12 >= 72) {
+          topY = rect.top - popH - 12;
+          gPop.style.transformOrigin = 'center bottom';
+        } else {
+          topY = Math.min(rect.bottom + 12, window.innerHeight - popH - 12);
+          gPop.style.transformOrigin = 'center top';
+        }
         gPop.style.left = cx + 'px';
-        gPop.style.top = topY + 'px';
+        gPop.style.top = Math.max(12, topY) + 'px';
 
         gPop.classList.remove('hidden', 'is-popping', 'is-open');
         void gPop.offsetWidth;
@@ -1421,19 +1435,34 @@ const featuredAudio = audioCatalog.slice(0, 4);
       }
 
       document.querySelectorAll('[data-open-gear]').forEach((btn) => {
-        btn.addEventListener('mouseenter', () => showGearPop(btn));
-        btn.addEventListener('mouseleave', () => popGearBalloon());
-        btn.addEventListener('focus', () => showGearPop(btn));
-        btn.addEventListener('blur', () => popGearBalloon());
-        btn.addEventListener('click', (e) => {
-          e.preventDefault();
-          if (activeGearBtn === btn && !gPop.classList.contains('hidden')) {
+        if (isFinePointer) {
+          btn.addEventListener('mouseenter', () => showGearPop(btn));
+          btn.addEventListener('mouseleave', () => popGearBalloon());
+          btn.addEventListener('focus', () => showGearPop(btn));
+          btn.addEventListener('blur', () => popGearBalloon());
+        } else {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (activeGearBtn === btn && !gPop.classList.contains('hidden')) {
+              popGearBalloon();
+            } else {
+              showGearPop(btn);
+            }
+          });
+        }
+      });
+
+      if (!isFinePointer) {
+        document.addEventListener('click', (e) => {
+          if (activeGearBtn && !e.target.closest('[data-open-gear]')) {
             popGearBalloon();
-          } else {
-            showGearPop(btn);
           }
         });
-      });
+        window.addEventListener('scroll', () => {
+          if (activeGearBtn) popGearBalloon();
+        }, { passive: true });
+      }
 
       // 1b. Compact (i) Info Modal for Technical Details
       const iModal = document.getElementById('infoModal');
