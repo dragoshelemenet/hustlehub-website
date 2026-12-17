@@ -325,7 +325,7 @@ export const audioCatalog: AudioCatalogTrack[] = [
     afterLabel: 'Master Final',
     beforeSrc: '/audio/white-v2.mp3',
     afterSrc: '/audio/white.mp3',
-    cover: '/images/releases/white-cover.webp',
+    cover: '/images/releases/white-sq.webp',
     fanLink: 'https://hustlehub.bfan.link/white',
     youtubeUrl: 'https://www.youtube.com/@HustleHubMusic',
   },
@@ -338,7 +338,7 @@ export const audioCatalog: AudioCatalogTrack[] = [
     afterLabel: 'Master Final SF',
     beforeSrc: '/audio/presto-v2.mp3',
     afterSrc: '/audio/presto.mp3',
-    cover: '/images/releases/presto-cover.webp',
+    cover: '/images/releases/presto-sq.webp',
     fanLink: 'https://qaz.bfan.link/presto',
     youtubeUrl: 'https://www.youtube.com/@HustleHubMusic',
   },
@@ -351,7 +351,7 @@ export const audioCatalog: AudioCatalogTrack[] = [
     afterLabel: 'Master Final',
     beforeSrc: '/audio/barca-v2.mp3',
     afterSrc: '/audio/barca.mp3',
-    cover: '/images/releases/barca-cover.webp',
+    cover: '/images/releases/barca-sq.webp',
     fanLink: 'https://trig.bfan.link/barca',
     youtubeUrl: 'https://www.youtube.com/@HustleHubMusic',
   },
@@ -362,7 +362,7 @@ export const audioCatalog: AudioCatalogTrack[] = [
     version: 'Master Oficial',
     afterLabel: 'Master Oficial',
     afterSrc: '/audio/arme-letale.mp3',
-    cover: '/images/releases/arme-letale-cover.webp',
+    cover: '/images/releases/arme-letale-sq.webp',
     fanLink: 'https://trig.bfan.link/arme-letale',
     youtubeUrl: 'https://youtu.be/HXWOcAjC_aI',
   },
@@ -374,6 +374,124 @@ export const audioCatalog: AudioCatalogTrack[] = [
   { id: 'vindecare', title: 'Vindecare', artist: 'TRIG × QAZ', version: 'Master', afterSrc: '/audio/vindecare.mp3' },
   { id: 'garduri-inalte', title: 'Garduri Înalte', artist: 'Billy W', version: 'MST Proba', afterSrc: '/audio/garduri-inalte.mp3' },
   { id: 'mamacita', title: 'Mamacita', artist: 'QAZ', version: 'MST Proba', afterSrc: '/audio/mamacita.mp3' },
+];
+
+export interface ChatMessage {
+  from: 'client' | 'studio';
+  text?: string;
+  img?: string;
+  imgAlt?: string;
+  time: string;
+}
+
+export interface ServiceChatFlow {
+  serviceId: string;
+  number: string;
+  title: string;
+  contactName: string;
+  avatar: string;
+  draft: string;
+  whatsappHref: string;
+  messages: ChatMessage[];
+}
+
+export const serviceChats: ServiceChatFlow[] = [
+  {
+    serviceId: 'inregistrari-vocale',
+    number: '01',
+    title: 'Înregistrări Vocale',
+    contactName: 'Studio HustleHub',
+    avatar: '/images/logo-hustlehub-sm.webp',
+    draft: 'Salut! Vreau să rezerv o sesiune de înregistrări vocale.',
+    whatsappHref: 'https://wa.me/40790758134?text=Salut!%20Vreau%20s%C4%83%20rezerv%20o%20sesiune%20de%20%C3%AEnregistr%C4%83ri%20vocale%20la%20Studio%20HustleHub.',
+    messages: [
+      { from: 'client', text: 'Salut! Vreau să vin să trag o piesă la voi. Trebuie să aduc ceva?', time: '14:12' },
+      { from: 'studio', text: 'Salut! 🎙️ Doar instrumentalul (WAV sau MP3) și versurile. De restul ne ocupăm noi.', time: '14:12' },
+      { from: 'studio', img: '/images/gmaps_08_vocal_booth.webp', imgAlt: 'Cabină vocală HustleHub', text: 'Tragi în cabină tratată acustic cu microfon Lewitt LCT 540 S + Apollo Twin X Heritage, iar inginerul nostru stă cu tine pe toată sesiunea (Ableton 12).', time: '14:13' },
+      { from: 'client', text: 'Super! Când aveți liber și unde sunteți exact?', time: '14:13' },
+      { from: 'studio', text: 'Lucrăm 24/7 cu programare pe Intrarea Crișul Alb 17 (lângă metrou Constantin Brâncoveanu, ai și parcare gratuită). Zi-mi ziua și ora și te trecem! 🔥', time: '14:14' },
+    ],
+  },
+  {
+    serviceId: 'productie-beaturi',
+    number: '02',
+    title: 'Producție & Beat-uri',
+    contactName: 'Studio HustleHub',
+    avatar: '/images/logo-hustlehub-sm.webp',
+    draft: 'Salut! Vreau un beat custom / instrumental original.',
+    whatsappHref: 'https://wa.me/40790758134?text=Salut!%20Vreau%20un%20beat%20custom%20%2F%20instrumental%20original%20la%20Studio%20HustleHub.',
+    messages: [
+      { from: 'client', text: 'Salut! Faceți și beat-uri custom de la zero? Am un vibe gen trap/drill.', time: '16:04' },
+      { from: 'studio', text: 'Da, facem! Trap, Drill, Hip-Hop, Pop, Reggaeton, Afrotrap, Phunk — plus muzică originală pt aplicații sau social media.', time: '16:04' },
+      { from: 'studio', img: '/images/gmaps_06_daw_amber.webp', imgAlt: 'Stație producție Ableton 12', text: 'Ne trimiți 1–2 piese de referință sau o idee trasă pe telefon, iar producătorul nostru construiește instrumentalul exact pe vocea ta.', time: '16:05' },
+      { from: 'client', text: 'Pot să fiu și în studio când îl facem?', time: '16:05' },
+      { from: 'studio', text: 'Normal! Putem lucra live în studio sau remote. La final primești WAV + stem-uri separate gata de tras voce și lansare.', time: '16:06' },
+    ],
+  },
+  {
+    serviceId: 'mix-master',
+    number: '03',
+    title: 'Mix & Master',
+    contactName: 'Studio HustleHub',
+    avatar: '/images/logo-hustlehub-sm.webp',
+    draft: 'Salut! Am o piesă de mixat și masterizat.',
+    whatsappHref: 'https://wa.me/40790758134?text=Salut!%20Am%20o%20pies%C4%83%20de%20mixat%20%C8%99i%20masterizat.%20Cum%20proced%C4%83m%3F',
+    messages: [
+      { from: 'client', text: 'Salut! Faceți mix & master și remote dacă am tras vocile acasă sau în alt studio?', time: '18:20' },
+      { from: 'studio', text: 'Da, 100%! Lucrăm atât în studio, cât și remote cu artiști din toată țara.', time: '18:20' },
+      { from: 'studio', img: '/images/gmaps_01_control_wide.webp', imgAlt: 'Control Room HustleHub', text: 'Ne trimiți stem-urile (piste separate WAV, fără efecte) pe Drive/WeTransfer. Facem curățare, EQ, compresie, spațializare și master pe monitoare EVE Audio SC207.', time: '18:21' },
+      { from: 'client', text: 'Și dacă vreau o mică modificare după?', time: '18:21' },
+      { from: 'studio', text: 'Primești varianta de probă, ne zici feedback-ul și livrăm masterul final la loudness competitiv pentru Spotify, Apple Music și YouTube. Poți asculta exemple chiar mai jos la secțiunea Audio! 🎧', time: '18:22' },
+    ],
+  },
+  {
+    serviceId: 'voice-over-podcast',
+    number: '04',
+    title: 'Voice-Over & Podcast',
+    contactName: 'Studio HustleHub',
+    avatar: '/images/logo-hustlehub-sm.webp',
+    draft: 'Salut! Vreau o sesiune de voice-over / podcast.',
+    whatsappHref: 'https://wa.me/40790758134?text=Salut!%20Vreau%20o%20sesiune%20de%20voice-over%20%2F%20podcast%20la%20Studio%20HustleHub.',
+    messages: [
+      { from: 'client', text: 'Salut! Pot înregistra la voi un voice-over pentru o reclamă / episod de podcast?', time: '11:30' },
+      { from: 'studio', text: 'Sigur! Înregistrăm voice-over pt reclame TV/radio, YouTube, podcasturi, audiobook-uri și mesaje telefonice (IVR).', time: '11:30' },
+      { from: 'studio', img: '/images/gmaps_08_vocal_booth.webp', imgAlt: 'Cabină vocală izolată acustic', text: 'Cabina e izolată complet (fără ecou sau zgomot de fond), iar cu Lewitt LCT 540 S vocea iese extrem de clară din prima.', time: '11:31' },
+      { from: 'client', text: 'Îmi și curățați audio-ul la final?', time: '11:31' },
+      { from: 'studio', text: 'Da — îți livrăm fișierul WAV/MP3 curățat, egalizat și gata de urcat pe platforme sau trimis la montaj.', time: '11:32' },
+    ],
+  },
+  {
+    serviceId: 'video-foto-artisti',
+    number: '05',
+    title: 'Video & Foto Artiști',
+    contactName: 'HustleHub × WSOD.PROD',
+    avatar: '/images/logo-wsod.webp',
+    draft: 'Salut! Vin de la HustleHub și vreau copertă / video.',
+    whatsappHref: 'https://wa.me/40727205689?text=Salut%20WSOD.PROD!%20Vin%20din%20partea%20Studio%20HustleHub%20%C8%99i%20m%C4%83%20intereseaz%C4%83%20coperta%20bonus%20%2F%20reducerea%20de%2025%25%20la%20video!',
+    messages: [
+      { from: 'client', text: 'Salut! Am tras piesa la HustleHub, mă puteți ajuta și cu copertă sau videoclip?', time: '20:10' },
+      { from: 'studio', text: 'Da! Partea de grafică, coperți și video o facem în colaborare directă cu WSOD.PROD (@wsod.prod).', time: '20:10' },
+      { from: 'studio', img: '/images/releases/white-cover.webp', imgAlt: 'WHITE visualizer', text: '🎁 Bonus: dacă înregistrezi la HustleHub, poți fi eligibil pentru o copertă (cover image) GRATUITĂ de la WSOD.PROD — doar le scrii și întrebi!', time: '20:11' },
+      { from: 'studio', img: '/images/releases/arme-letale-cover.webp', imgAlt: 'ARME LETALE videoclip', text: '🎬 În plus, ai −25% reducere la primul tău video animat (visualizer / lyric video) sau videoclip filmat dacă vii din partea HustleHub.', time: '20:11' },
+      { from: 'client', text: 'Tare! Scriu direct acum.', time: '20:12' },
+    ],
+  },
+  {
+    serviceId: 'workshop-uri',
+    number: '06',
+    title: 'Workshop-uri 1:1',
+    contactName: 'Studio HustleHub',
+    avatar: '/images/logo-hustlehub-sm.webp',
+    draft: 'Salut! Vreau detalii despre workshop-urile 1:1.',
+    whatsappHref: 'https://wa.me/40790758134?text=Salut!%20Vreau%20detalii%20despre%20workshop-urile%201%3A1%20de%20produc%C8%9Bie%20%2F%20mix%20%26%20master.',
+    messages: [
+      { from: 'client', text: 'Salut! Sunt la început pe Ableton și vreau să învăț să fac beat-uri și să-mi mixez vocea.', time: '15:40' },
+      { from: 'studio', text: 'Super! Facem ședințe practice 1:1 direct în studio pe Ableton Live 12, exact pe nivelul tău (începător sau intermediar).', time: '15:40' },
+      { from: 'studio', img: '/images/gmaps_03_control_warm.webp', imgAlt: 'Studio HustleHub București', text: 'Lucrăm aplicat pe o piesă reală: structură de beat, cum tragi vocea corect, lanț de mixaj vocal și pregătire de master.', time: '15:41' },
+      { from: 'client', text: 'Pot să aduc și un proiect început de mine?', time: '15:41' },
+      { from: 'studio', text: 'Chiar recomandăm! Așa pleci acasă cu proiectul tău sunând mult mai bine și cu pașii clari de aplicat pe viitor.', time: '15:42' },
+    ],
+  },
 ];
 
 export const faqs = [

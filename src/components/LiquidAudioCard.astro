@@ -129,8 +129,8 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
       {bars.map((h, i) => (
         <span
           data-lp-bar
-          class="lg-audio-bar is-after"
-          style={`height: ${h}%; animation-delay: ${(i % 7) * 90}ms;`}
+          class="lg-audio-bar is-after block"
+          style={`height: ${Math.max(7, Math.round(h * 0.34))}px; animation-delay: ${(i % 7) * 90}ms;`}
         />
       ))}
     </div>
