@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import BassBackdrop from '../../components/BassBackdrop.astro';
+import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
 import { services, studio } from '../../data/studio';
 
 export const prerender = true;
@@ -38,6 +39,7 @@ const breadcrumbLd = {
           <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
             ← Acasă
           </a>
+          <LanguageSwitcher compact />
           <a
             href={studio.whatsappHref}
             target="_blank"

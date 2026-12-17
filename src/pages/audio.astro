@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import BassBackdrop from '../components/BassBackdrop.astro';
 import LiquidAudioCard from '../components/LiquidAudioCard.astro';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { studio, audioCatalog, wsodCollab } from '../data/studio';
 ---
 
@@ -22,6 +23,7 @@ import { studio, audioCatalog, wsodCollab } from '../data/studio';
         </a>
         <div class="flex items-center gap-3">
           <a href="/#audio" class="font-mono text-xs text-zinc-400 hover:text-white">← Înapoi la site</a>
+          <LanguageSwitcher compact />
           <a
             href={studio.whatsappHref}
             target="_blank"

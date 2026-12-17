@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { studio, studioGallery } from '../data/studio';
 ---
 
@@ -18,6 +19,7 @@ import { studio, studioGallery } from '../data/studio';
         </a>
         <div class="flex items-center gap-3">
           <a href="/" class="font-mono text-xs text-zinc-400 hover:text-white">← Înapoi la site</a>
+          <LanguageSwitcher compact />
           <a href="/tur-360" class="rounded-lg bg-signal px-3.5 py-2 text-xs font-bold text-white hover:bg-signal-hover">
             TUR 360° →
           </a>

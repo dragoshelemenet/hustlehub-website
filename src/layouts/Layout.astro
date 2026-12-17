@@ -166,5 +166,9 @@ const faqSchema = {
   </head>
   <body class="bg-obsidian text-zinc-100 antialiased selection:bg-signal/35 selection:text-white">
     <slot />
+    <script>
+      import { initI18n } from '../scripts/i18n';
+      initI18n();
+    </script>
   </body>
 </html>

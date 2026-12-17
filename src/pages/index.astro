@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import BassBackdrop from '../components/BassBackdrop.astro';
 import LiquidAudioCard from '../components/LiquidAudioCard.astro';
+import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import {
   studio,
   services,
@@ -93,6 +94,9 @@ const featuredAudio = audioCatalog.slice(0, 4);
               <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.95)]"></span>
               24/7
             </div>
+
+            <!-- 5-Language Switcher (RO / EN / FR / ES / RU) -->
+            <LanguageSwitcher />
 
             <!-- Primary Orange CTA -->
             <a
@@ -264,7 +268,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     />
                     <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
                     <figcaption class="absolute bottom-2.5 left-2.5 right-2.5 font-mono text-[9.5px] leading-snug tracking-[0.1em] text-zinc-200">
-                      VOCAL BOOTH<br />ACOUSTIC TREATMENT
+                      CABINĂ VOCALĂ<br />TRATAMENT ACUSTIC
                     </figcaption>
                   </figure>
 
@@ -295,7 +299,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
           <!-- Technical Equipment Bar (Clickable -> opens crisp white-bg product popup) -->
           <div class="border-t border-white/[0.06] bg-white/[0.02] backdrop-blur-md">
             <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-3 font-mono text-[10.5px] tracking-[0.14em] text-zinc-400 sm:gap-x-6 sm:px-6 lg:px-10">
-              <span class="text-zinc-500">EQUIPMENT //</span>
+              <span class="text-zinc-500">ECHIPAMENTE //</span>
               <button type="button" data-open-gear="apollo" class="cursor-pointer rounded-md px-2.5 py-1 text-zinc-200 transition hover:bg-white/10 hover:text-white">
                 ● APOLLO TWIN X
               </button>
@@ -313,7 +317,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
         </section>
 
         <!-- 02. SERVICII ȘI PRODUCȚIE AUDIO (Gradient-Glow Cards from Variants 2 & 3) -->
-        <section id="servicii" class="border-b border-white/[0.07] bg-obsidian/60 py-16 lg:py-20">
+        <section id="servicii" class="border-b border-white/[0.07] bg-obsidian/60 py-10 lg:py-12">
           <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
             <div class="mb-8 flex items-end justify-between gap-4">
               <div>
@@ -419,7 +423,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       href={`/servicii/${service.slug}`}
                       onclick="event.stopPropagation()"
                       aria-label={`Pagina completă SEO: ${service.title}`}
-                      title={`Detalii complete: ${service.title}`}
+                      data-info-tip={`Detalii complete: ${service.title} →`}
                       class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-[11px] font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white"
                     >
                       i
@@ -447,7 +451,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
         </section>
 
         <!-- AUDIO BEFORE / AFTER SHOWCASE (wsod.cloud Liquid Glass Player) -->
-        <section id="audio" class="relative z-10 border-b border-white/[0.07] py-16 lg:py-24">
+        <section id="audio" class="relative z-10 border-b border-white/[0.07] py-10 lg:py-14">
           <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
             <div class="mb-8">
               <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">AUDIO // ÎNAINTE &amp; DUPĂ MASTER</p>
@@ -479,7 +483,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
         </section>
 
         <!-- VIDEO, GRAFICĂ & COLABORARE HUSTLEHUB × WSOD.PROD -->
-        <section id="video-collab" class="relative z-10 border-b border-white/[0.07] bg-obsidian/65 py-16 lg:py-24">
+        <section id="video-collab" class="relative z-10 border-b border-white/[0.07] bg-obsidian/65 py-12 lg:py-16">
           <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
             <!-- Header + Collab Lockup Logo -->
             <div class="mb-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
@@ -530,12 +534,9 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     </span>
                     <button
                       type="button"
-                      data-open-info
-                      data-info-tag="BONUS ARTIȘTI HUSTLEHUB"
-                      data-info-title="Copertă grafică bonus GRATUITĂ"
-                      data-info-body="Dacă înregistrezi piesa la Studio HustleHub, poți fi eligibil pentru o copertă (cover image) gratuită realizată de WSOD.PROD. Trebuie doar să le scrii direct pe @wsod.prod și să întrebi — îți pregătesc ei una!"
+                      data-info-tip-tag="BONUS ARTIȘTI HUSTLEHUB"
+                      data-info-tip="Dacă înregistrezi piesa la Studio HustleHub, poți primi o copertă grafică gratuită de la @wsod.prod."
                       aria-label="Detalii copertă gratuită WSOD.PROD"
-                      title="Detalii"
                       class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-xs font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white"
                     >
                       i
@@ -582,12 +583,9 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     </span>
                     <button
                       type="button"
-                      data-open-info
-                      data-info-tag="PARTENERIAT WSOD.PROD"
-                      data-info-title="25% reducere la primul video"
-                      data-info-body="Vrei un visualizer, lyric video animat sau videoclip complet filmat? Clienții care vin din partea Studio HustleHub la WSOD.PROD primesc automat 25% reducere la primul proiect video animat sau filmat."
+                      data-info-tip-tag="PARTENERIAT WSOD.PROD"
+                      data-info-tip="Clienții care vin din partea Studio HustleHub primesc −25% reducere la primul video animat sau filmat."
                       aria-label="Detalii reducere 25% video WSOD.PROD"
-                      title="Detalii"
                       class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-xs font-bold text-zinc-300 transition hover:border-studio-violet hover:bg-studio-violet/25 hover:text-white"
                     >
                       i
@@ -660,12 +658,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       </div>
                       <button
                         type="button"
-                        data-open-info
-                        data-info-tag={`${rel.artist} — ${rel.title}`}
-                        data-info-title="Format proiect WSOD.PROD"
-                        data-info-body={rel.format}
+                        data-info-tip={rel.format}
                         aria-label={`Format proiect: ${rel.format}`}
-                        title={rel.format}
                         class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-[11px] font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white"
                       >
                         i
@@ -697,7 +691,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
         </section>
 
         <!-- GALERIE REALĂ GOOGLE MAPS + TUR VIRTUAL 360° -->
-        <section id="galerie" class="border-b border-white/[0.07] py-16 lg:py-24">
+        <section id="galerie" class="border-b border-white/[0.07] py-12 lg:py-16">
           <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
             <div class="mb-10 flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end">
               <div>
@@ -761,7 +755,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
         </section>
 
         <!-- 03. DOTĂRI & SPAȚIU ACUSTIC -->
-        <section id="dotari" class="border-b border-white/[0.07] bg-obsidian/55 py-16 lg:py-24">
+        <section id="dotari" class="border-b border-white/[0.07] bg-obsidian/55 py-12 lg:py-16">
           <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
             <div class="mb-6">
               <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">03. DOTĂRI &amp; TEHNIC</p>
@@ -778,14 +772,20 @@ const featuredAudio = audioCatalog.slice(0, 4);
               <div class="genre-marquee-track">
                 <div class="flex shrink-0 items-center gap-2.5 pr-2.5">
                   {genres.map((genre) => (
-                    <span class="shrink-0 rounded-md border border-white/10 bg-obsidian/70 px-3.5 py-1.5 font-mono text-[11px] font-medium text-zinc-200 transition hover:border-signal/60 hover:text-white">
+                    <span
+                      data-sheen-chip
+                      class="shrink-0 rounded-md border border-white/10 bg-obsidian/70 px-3.5 py-1.5 font-mono text-[11px] font-medium text-zinc-200 transition hover:border-signal/60 hover:text-white"
+                    >
                       {genre}
                     </span>
                   ))}
                 </div>
                 <div aria-hidden="true" class="flex shrink-0 items-center gap-2.5 pr-2.5">
                   {genres.map((genre) => (
-                    <span class="shrink-0 rounded-md border border-white/10 bg-obsidian/70 px-3.5 py-1.5 font-mono text-[11px] font-medium text-zinc-200 transition hover:border-signal/60 hover:text-white">
+                    <span
+                      data-sheen-chip
+                      class="shrink-0 rounded-md border border-white/10 bg-obsidian/70 px-3.5 py-1.5 font-mono text-[11px] font-medium text-zinc-200 transition hover:border-signal/60 hover:text-white"
+                    >
                       {genre}
                     </span>
                   ))}
@@ -835,20 +835,20 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     class="lg-glass lg-glass-hover group flex flex-col justify-between rounded-2xl p-5 transition"
                   >
                     <div class="flex items-center justify-between gap-2">
-                      <span class="font-mono text-[10px] font-semibold tracking-[0.16em] text-signal">
+                      <span class="font-mono text-[11px] font-semibold tracking-[0.16em] text-signal">
                         {item.category}
                       </span>
                       <div class="flex items-center gap-2">
                         <span class="font-mono text-[11px] text-zinc-600">0{idx + 1}</span>
                         <span
-                          title={`Pagina completă SEO: ${item.name}`}
+                          data-info-tip={`Specificații complete: ${item.name} →`}
                           class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-[11px] font-bold text-zinc-300 transition group-hover:border-signal group-hover:bg-signal/20 group-hover:text-white"
                         >
                           i
                         </span>
                       </div>
                     </div>
-                    <h3 class="mt-3 text-base font-bold text-white transition group-hover:text-signal">{item.name}</h3>
+                    <h3 class="mt-4 text-xl font-bold leading-snug tracking-tight text-white transition group-hover:text-signal sm:text-2xl">{item.name}</h3>
                     <span class="sr-only">{item.spec}</span>
                   </a>
                 ))}
@@ -858,7 +858,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
         </section>
 
         <!-- FAQ SECTION (SEO + AI Visibility) -->
-        <section id="intrebari" class="border-b border-white/[0.07] py-16 lg:py-20">
+        <section id="intrebari" class="border-b border-white/[0.07] py-12 lg:py-14">
           <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
             <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div class="lg:col-span-4">
@@ -899,7 +899,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
         </section>
 
         <!-- 04. CONTACT & LOCAȚIE -->
-        <section id="contact" class="py-16 lg:py-24">
+        <section id="contact" class="py-12 lg:py-16">
           <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
             <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
               <div>
@@ -926,9 +926,14 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
                       24/7
                     </span>
-                    <span class="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-zinc-300">
-                      ★ {studio.rating.value} / 5 ({studio.rating.count})
-                    </span>
+                    <a
+                      href={studio.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 rounded-md border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-amber-300 transition hover:bg-amber-400/20"
+                    >
+                      ★ {studio.rating.value} / 5 ({studio.rating.count} Google)
+                    </a>
                   </div>
 
                   <dl class="mt-6 space-y-5 text-sm">
@@ -945,8 +950,11 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     <div>
                       <dt class="font-mono text-[11px] uppercase tracking-[0.15em] text-zinc-500">Telefon &amp; WhatsApp Studio</dt>
                       <dd class="mt-1">
-                        <a href={studio.phoneHref} class="font-mono text-lg font-bold text-white hover:text-signal">
-                          {studio.phoneDisplay}
+                        <a href={studio.phoneHref} class="inline-flex items-center gap-2 font-mono text-lg font-bold text-white transition hover:text-signal">
+                          <svg class="h-4 w-4 text-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                          </svg>
+                          <span>{studio.phoneDisplay}</span>
                         </a>
                       </dd>
                     </div>
@@ -958,7 +966,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                           href={studio.socials.instagramUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
+                          class="lg-pill rounded-lg px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
                         >
                           Instagram {studio.socials.instagramHandle}
                         </a>
@@ -966,7 +974,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                           href={studio.socials.tiktokUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
+                          class="lg-pill rounded-lg px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
                         >
                           TikTok {studio.socials.tiktokHandle}
                         </a>
@@ -974,7 +982,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                           href={studio.socials.youtubeUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
+                          class="lg-pill rounded-lg px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
                         >
                           YouTube {studio.socials.youtubeHandle}
                         </a>
@@ -982,7 +990,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                           href={studio.socials.facebookUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
+                          class="lg-pill rounded-lg px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
                         >
                           Facebook
                         </a>
@@ -997,22 +1005,23 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     href={studio.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-signal px-5 py-3.5 text-sm font-bold text-white transition hover:bg-signal-hover"
+                    data-wiggle
+                    class="btn-sheen flex w-full items-center justify-center gap-2 rounded-lg bg-signal px-5 py-3.5 text-xs font-bold uppercase tracking-[0.06em] text-white shadow-[0_0_24px_rgba(249,90,31,0.3)] transition hover:bg-signal-hover"
                   >
-                    Rezervă sesiune pe WhatsApp
+                    Rezervă sesiune pe WhatsApp →
                   </a>
                   <div class="grid grid-cols-2 gap-3">
                     <a
                       href={studio.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.04] px-3 py-3 font-mono text-[11px] font-medium text-zinc-200 transition hover:border-white/30 hover:text-white"
+                      class="lg-pill flex items-center justify-center gap-1.5 rounded-lg px-3 py-3 font-mono text-[11px] font-medium text-zinc-200 transition hover:border-white/30 hover:text-white"
                     >
                       Google Maps →
                     </a>
                     <a
                       href="/tur-360"
-                      class="flex items-center justify-center gap-1.5 rounded-xl border border-signal/35 bg-signal/10 px-3 py-3 font-mono text-[11px] font-semibold text-white transition hover:bg-signal"
+                      class="flex items-center justify-center gap-1.5 rounded-lg border border-signal/40 bg-signal/12 px-3 py-3 font-mono text-[11px] font-semibold text-white transition hover:bg-signal"
                     >
                       Tur 360° →
                     </a>
@@ -1025,60 +1034,124 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 </div>
               </div>
 
-              <!-- Google Maps Embed -->
-              <div class="overflow-hidden rounded-2xl border border-white/10 bg-surface lg:col-span-7">
+              <!-- Styled Dark Obsidian Google Maps Embed + Custom Liquid Glass Studio Overlay -->
+              <div class="relative overflow-hidden rounded-2xl border border-white/12 bg-obsidian shadow-2xl lg:col-span-7">
                 <iframe
                   title="Hartă Google Maps — Studio Inregistrari HustleHub Music Romania, Intrarea Crișul Alb 17, București"
                   src={studio.mapsEmbedUrl}
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
+                  style="filter: invert(90%) hue-rotate(180deg) contrast(1.06) brightness(0.92) saturate(0.85);"
                   class="h-[360px] w-full border-0 lg:h-full lg:min-h-[480px]"
                 ></iframe>
+                <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10"></div>
+
+                <!-- Custom HustleHub Brand Card over Google's generic map corner -->
+                <div class="lg-glass absolute left-3 top-3 z-10 w-[290px] max-w-[calc(100%-24px)] rounded-lg p-3.5 shadow-2xl">
+                  <div class="flex items-center gap-2.5">
+                    <img
+                      src="/images/logo-hustlehub-sm.webp"
+                      alt="Studio HustleHub"
+                      width="36"
+                      height="36"
+                      class="h-9 w-9 shrink-0 rounded-full border border-white/20 bg-obsidian object-contain p-0.5"
+                    />
+                    <div class="min-w-0">
+                      <div class="truncate text-xs font-bold tracking-[0.04em] text-white">STUDIO HUSTLEHUB</div>
+                      <div class="truncate font-mono text-[10px] text-zinc-300">Intrarea Crișul Alb 17 · Sector 4</div>
+                    </div>
+                  </div>
+                  <div class="mt-2.5 flex items-center gap-2">
+                    <a
+                      href={studio.mapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex flex-1 items-center justify-center rounded-md bg-signal px-3 py-1.5 font-mono text-[10.5px] font-bold text-white transition hover:bg-signal-hover"
+                    >
+                      Deschide în Maps ↗
+                    </a>
+                    <a
+                      href="/tur-360"
+                      class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/[0.06] px-2.5 py-1.5 font-mono text-[10.5px] font-medium text-zinc-100 transition hover:border-signal hover:text-white"
+                    >
+                      360°
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </section>
       </main>
 
-      <!-- Footer with Pro-Audio Telemetry Strip (from Variant 3) -->
+      <!-- Organized Footer -->
       <footer class="border-t border-white/[0.08] bg-obsidian">
         <div class="border-b border-white/[0.05] bg-surface/40">
-          <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-4 py-2 font-mono text-[10px] tracking-[0.14em] text-zinc-500 sm:px-6 lg:px-10">
+          <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 font-mono text-[10px] tracking-[0.14em] text-zinc-500 sm:px-6 lg:px-10">
             <span>{studio.coords.dms}</span>
-            <span class="hidden sm:inline">● DAW ABLETON 12 &nbsp; ● APOLLO TWIN X &nbsp; ● STATUS ONLINE</span>
+            <span class="hidden sm:inline">● DAW ABLETON 12 &nbsp; ● APOLLO TWIN X &nbsp; ● DISPONIBIL 24/7</span>
             <span>SECTOR 4 · BUCUREȘTI</span>
           </div>
         </div>
-        <div class="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-4 px-4 py-6 text-xs text-zinc-400 sm:px-6 lg:flex-row lg:items-center lg:px-10">
-          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>Locație: {studio.address.street}, {studio.address.city} ({studio.address.metro})</span>
-            <span aria-hidden="true" class="text-zinc-600">•</span>
-            <a href={studio.socials.instagramUrl} target="_blank" rel="noopener noreferrer" class="hover:text-white">
-              {studio.socials.instagramHandle}
-            </a>
-            <span aria-hidden="true" class="text-zinc-600">•</span>
-            <a href={studio.phoneHref} class="font-mono hover:text-white">
-              Tel: {studio.phoneShort}
-            </a>
+
+        <div class="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-10">
+          <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+            <!-- Brand & Address -->
+            <div class="md:col-span-5">
+              <div class="flex items-center gap-3">
+                <img
+                  src="/images/logo-hustlehub-sm.webp"
+                  alt="Logo Studio HustleHub București"
+                  width="36"
+                  height="36"
+                  class="h-9 w-9 rounded-full object-contain"
+                />
+                <div>
+                  <div class="text-sm font-bold tracking-[0.06em] text-white">STUDIO HUSTLEHUB</div>
+                  <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">SECTOR 4 · BUCUREȘTI</div>
+                </div>
+              </div>
+              <p class="mt-3 text-xs leading-relaxed text-zinc-400">
+                {studio.address.street}, {studio.address.city} ({studio.address.metro})
+              </p>
+              <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-zinc-300">
+                <a href={studio.phoneHref} class="hover:text-signal">Tel: {studio.phoneShort}</a>
+                <a href={studio.socials.instagramUrl} target="_blank" rel="noopener noreferrer" class="hover:text-signal">
+                  {studio.socials.instagramHandle}
+                </a>
+              </div>
+            </div>
+
+            <!-- Studio & Servicii Links -->
+            <div class="md:col-span-4">
+              <div class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
+                Studio &amp; Servicii
+              </div>
+              <div class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+                <a href="/servicii" class="text-zinc-300 transition hover:text-signal">Servicii</a>
+                <a href="/audio" class="text-zinc-300 transition hover:text-signal">Piese Audio</a>
+                <a href="/echipamente" class="text-zinc-300 transition hover:text-signal">Echipamente</a>
+                <a href="/tur-360" class="text-zinc-300 transition hover:text-signal">Tur 360°</a>
+                <a href="/tur-virtual" class="text-zinc-300 transition hover:text-signal">Tur Poze</a>
+              </div>
+            </div>
+
+            <!-- Legal & Contact -->
+            <div class="md:col-span-3">
+              <div class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-zinc-500">
+                Informații &amp; Legal
+              </div>
+              <div class="mt-3 grid grid-cols-1 gap-y-2 text-xs">
+                <a href="/confidentialitate" class="text-zinc-300 transition hover:text-signal">Confidențialitate</a>
+                <a href="/termeni" class="text-zinc-300 transition hover:text-signal">Termeni și condiții</a>
+                <a href={studio.mapsUrl} target="_blank" rel="noopener noreferrer" class="text-zinc-300 transition hover:text-signal">Google Maps ↗</a>
+                <a href={studio.whatsappHref} target="_blank" rel="noopener noreferrer" class="text-zinc-300 transition hover:text-signal">WhatsApp 24/7 ↗</a>
+              </div>
+            </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <a href="/servicii" class="text-zinc-200 hover:text-signal">Servicii</a>
-            <span aria-hidden="true" class="text-zinc-600">•</span>
-            <a href="/audio" class="text-zinc-200 hover:text-signal">Piese Audio</a>
-            <span aria-hidden="true" class="text-zinc-600">•</span>
-            <a href="/echipamente" class="text-zinc-200 hover:text-signal">Echipamente</a>
-            <span aria-hidden="true" class="text-zinc-600">•</span>
-            <a href="/tur-360" class="text-zinc-200 hover:text-signal">Tur 360°</a>
-            <span aria-hidden="true" class="text-zinc-600">•</span>
-            <a href="/tur-virtual" class="hover:text-white">Tur Poze</a>
-            <span aria-hidden="true" class="text-zinc-600">•</span>
-            <a href="/confidentialitate" class="hover:text-white">Confidențialitate</a>
-            <span aria-hidden="true" class="text-zinc-600">•</span>
-            <a href="/termeni" class="hover:text-white">Termeni</a>
-            <span aria-hidden="true" class="text-zinc-600">•</span>
-            <span>HUSTLEHUB © {new Date().getFullYear()}</span>
-            <span aria-hidden="true" class="text-zinc-600">•</span>
+          <div class="mt-8 flex flex-col items-start justify-between gap-2 border-t border-white/[0.06] pt-5 text-xs text-zinc-500 sm:flex-row sm:items-center">
+            <span>HUSTLEHUB © {new Date().getFullYear()} · {studio.legal.company}</span>
             <a
               href="https://wsod.cloud"
               target="_blank"
@@ -1159,24 +1232,15 @@ const featuredAudio = audioCatalog.slice(0, 4);
     </div>
   </div>
 
-  <!-- Compact Liquid Glass (i) Info Modal for Technical Details -->
+  <!-- Compact Liquid Glass Hover Tooltip for (i) icons -->
   <div
-    id="infoModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="infoModalTitle"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/80 p-4 backdrop-blur-md"
+    id="infoTipPop"
+    role="tooltip"
+    aria-hidden="true"
+    class="info-tip-pop hidden max-w-[260px] px-3 py-2 text-left opacity-0"
   >
-    <div class="lg-glass w-full max-w-sm overflow-hidden rounded-2xl p-5 shadow-2xl">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <div id="infoModalTag" class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-signal"></div>
-          <h3 id="infoModalTitle" class="mt-1 text-base font-bold text-white"></h3>
-        </div>
-        <button type="button" id="infoModalClose" aria-label="Închide" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xl leading-none text-zinc-300 hover:bg-white/10 hover:text-white">&times;</button>
-      </div>
-      <p id="infoModalBody" class="mt-3 text-sm leading-relaxed text-zinc-200"></p>
-    </div>
+    <div id="infoTipTag" class="hidden mb-0.5 font-mono text-[9.5px] font-semibold uppercase tracking-[0.14em] text-signal"></div>
+    <div id="infoTipText" class="text-xs font-medium leading-snug text-zinc-100"></div>
   </div>
 
   <!-- Lightweight Video Preview Modal -->
@@ -1486,30 +1550,71 @@ const featuredAudio = audioCatalog.slice(0, 4);
         }, { passive: true });
       }
 
-      // 1b. Compact (i) Info Modal for Technical Details
-      const iModal = document.getElementById('infoModal');
-      const iTag = document.getElementById('infoModalTag');
-      const iTitle = document.getElementById('infoModalTitle');
-      const iBody = document.getElementById('infoModalBody');
-      const iClose = document.getElementById('infoModalClose');
+      // 1b. Compact Liquid Glass Hover Tooltip for (i) icons
+      const tipPop = document.getElementById('infoTipPop');
+      const tipTag = document.getElementById('infoTipTag');
+      const tipText = document.getElementById('infoTipText');
+      let activeTipEl = null;
 
-      function closeInfo() {
-        iModal.classList.add('hidden');
-        iModal.classList.remove('flex');
+      function hideInfoTip() {
+        if (!tipPop) return;
+        tipPop.classList.add('opacity-0');
+        tipPop.classList.add('hidden');
+        activeTipEl = null;
       }
 
-      document.querySelectorAll('[data-open-info]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          iTag.textContent = btn.dataset.infoTag || 'DETALII';
-          iTitle.textContent = btn.dataset.infoTitle || '';
-          iBody.textContent = btn.dataset.infoBody || '';
-          iModal.classList.remove('hidden');
-          iModal.classList.add('flex');
-        });
+      function showInfoTip(el) {
+        if (!tipPop || !tipText || !tipTag) return;
+        const msg = el.getAttribute('data-info-tip') || '';
+        if (!msg) return;
+        const tag = el.getAttribute('data-info-tip-tag') || '';
+        if (tag) {
+          tipTag.textContent = tag;
+          tipTag.classList.remove('hidden');
+        } else {
+          tipTag.textContent = '';
+          tipTag.classList.add('hidden');
+        }
+        tipText.textContent = msg;
+        activeTipEl = el;
+
+        tipPop.classList.remove('hidden', 'opacity-0');
+        const r = el.getBoundingClientRect();
+        const pw = tipPop.offsetWidth || 220;
+        const ph = tipPop.offsetHeight || 48;
+        const left = Math.min(Math.max(r.left + r.width / 2 - pw / 2, 12), window.innerWidth - pw - 12);
+        let top = r.top - ph - 8;
+        if (top < 72) top = Math.min(r.bottom + 8, window.innerHeight - ph - 12);
+        tipPop.style.left = Math.round(left) + 'px';
+        tipPop.style.top = Math.round(top) + 'px';
+      }
+
+      document.querySelectorAll('[data-info-tip]').forEach((el) => {
+        if (isFinePointer) {
+          el.addEventListener('mouseenter', () => showInfoTip(el));
+          el.addEventListener('mouseleave', () => hideInfoTip());
+          el.addEventListener('focus', () => showInfoTip(el));
+          el.addEventListener('blur', () => hideInfoTip());
+        } else {
+          el.addEventListener('click', (e) => {
+            if (el.tagName !== 'A') {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+            if (activeTipEl === el && !tipPop.classList.contains('hidden')) {
+              hideInfoTip();
+            } else {
+              showInfoTip(el);
+            }
+          });
+        }
       });
-      iClose.addEventListener('click', closeInfo);
-      iModal.addEventListener('click', (e) => { if (e.target === iModal) closeInfo(); });
+      if (!isFinePointer) {
+        document.addEventListener('click', (e) => {
+          if (activeTipEl && !e.target.closest('[data-info-tip]')) hideInfoTip();
+        });
+        window.addEventListener('scroll', () => { if (activeTipEl) hideInfoTip(); }, { passive: true });
+      }
 
       // 2. Video Preview Modal
       const vModal = document.getElementById('videoModal');
@@ -1546,7 +1651,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
       vClose.addEventListener('click', closeVideo);
       vModal.addEventListener('click', (e) => { if (e.target === vModal) closeVideo(); });
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { closeVideo(); closeInfo(); closeServiceChat(); popGearBalloon(); }
+        if (e.key === 'Escape') { closeVideo(); hideInfoTip(); closeServiceChat(); popGearBalloon(); }
       });
 
       // 3. Random white feathered light-slide sheen + subtle wiggle + Hero 3D interactive tilt
@@ -1585,6 +1690,23 @@ const featuredAudio = audioCatalog.slice(0, 4);
           setTimeout(triggerSheen, 2400 + Math.random() * 2200);
         }
         setTimeout(triggerSheen, 1800);
+
+        const chipEls = Array.from(document.querySelectorAll('[data-sheen-chip]'));
+        function triggerChipSheen() {
+          const visible = chipEls.filter((el) => {
+            const r = el.getBoundingClientRect();
+            return r.right > 20 && r.left < window.innerWidth - 20 && r.bottom > 20 && r.top < window.innerHeight - 20;
+          });
+          if (visible.length > 0) {
+            const picked = visible[Math.floor(Math.random() * visible.length)];
+            picked.classList.remove('is-chip-sheen');
+            void picked.offsetWidth;
+            picked.classList.add('is-chip-sheen');
+            setTimeout(() => picked.classList.remove('is-chip-sheen'), 1100);
+          }
+          setTimeout(triggerChipSheen, 650 + Math.random() * 750);
+        }
+        setTimeout(triggerChipSheen, 900);
 
         const wiggleEls = Array.from(document.querySelectorAll('[data-wiggle]'));
         function triggerWiggle() {

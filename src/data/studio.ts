@@ -359,7 +359,7 @@ export const services: ServiceItem[] = [
 export const studioGallery = [
   {
     src: '/images/gmaps_07_control_neon.webp',
-    tag: 'CONTROL ROOM NEON',
+    tag: 'CAMERĂ CONTROL · NEON',
     title: 'Control Room · Mod Sesiune Nocturnă',
     alt: 'Control Room Studio HustleHub București cu iluminare LED violet, monitoare EVE Audio SC207 și stație Ableton 12',
     width: 1400,
@@ -367,7 +367,7 @@ export const studioGallery = [
   },
   {
     src: '/images/gmaps_01_control_wide.webp',
-    tag: 'HYBRID LIGHTING',
+    tag: 'ILUMINARE HIBRIDĂ',
     title: 'Control Room & Acces Cabină Vocală',
     alt: 'Vedere panoramică Control Room HustleHub cu panouri acustice iluminate LED portocaliu și ușă spre cabina vocală',
     width: 1400,
@@ -375,7 +375,7 @@ export const studioGallery = [
   },
   {
     src: '/images/gmaps_08_vocal_booth.webp',
-    tag: 'VOCAL BOOTH',
+    tag: 'CABINĂ VOCALĂ',
     title: 'Cabină Vocală Tratată Acustic',
     alt: 'Cabină vocală Studio HustleHub cu microfon condenser Lewitt LCT 540 S, căști Audio-Technica și panouri acustice',
     width: 1050,
@@ -383,7 +383,7 @@ export const studioGallery = [
   },
   {
     src: '/images/gmaps_06_daw_amber.webp',
-    tag: 'MIX & MASTER DESK',
+    tag: 'STAȚIE MIX & MASTER',
     title: 'Stație Mix & Master · Apollo Twin X',
     alt: 'Birou producție muzicală HustleHub cu monitor DAW Ableton 12, interfață Apollo Twin X și monitoare EVE Audio',
     width: 1400,
@@ -391,7 +391,7 @@ export const studioGallery = [
   },
   {
     src: '/images/gmaps_04_lounge.webp',
-    tag: 'ARTIST LOUNGE',
+    tag: 'LOUNGE ARTIȘTI',
     title: 'Zonă Lounge & Tratament Acustic',
     alt: 'Zonă de relaxare artiști cu canapea, fotolii și panouri acustice cu iluminare ambientală la Studio HustleHub București',
     width: 1400,
@@ -399,7 +399,7 @@ export const studioGallery = [
   },
   {
     src: '/images/gmaps_03_control_warm.webp',
-    tag: 'STUDIO WIDE',
+    tag: 'VEDERE DE ANSAMBLU',
     title: 'Spațiu Complet Tratat Acustic',
     alt: 'Vedere de ansamblu Studio HustleHub București cu panouri acustice iluminare caldă și zonă de lucru',
     width: 1400,
@@ -585,7 +585,7 @@ export const gearList: GearItem[] = [
   },
   {
     slug: 'ableton-live-12-inginer',
-    category: 'DAW & WORKFLOW',
+    category: 'DAW & PRODUCȚIE',
     name: 'Ableton Live 12 + Inginer Dedicat',
     spec: 'Fiecare sesiune include inginer de sunet specializat și pachet complet de procesare analog & digital.',
     seoTitle: 'Sesiuni Ableton Live 12 cu Inginer de Sunet Dedicat București | Studio HustleHub',
@@ -626,7 +626,7 @@ export const gearList: GearItem[] = [
   {
     slug: 'acustica-control-room-vocal-booth',
     category: 'ACUSTICĂ',
-    name: 'Control Room & Vocal Booth Tratate',
+    name: 'Control Room & Cabină Vocală Tratate',
     spec: 'Spațiu complet tratat acustic, cu panouri din lemn și absorbție calibrată, plus zonă de lounge.',
     seoTitle: 'Cabină Vocală & Control Room Tratate Acustic București Sector 4 | Studio HustleHub',
     seoDescription:
