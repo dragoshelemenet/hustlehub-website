@@ -7,7 +7,8 @@ interface Props {
 }
 
 const { track, barCount = 34 } = Astro.props;
-const hasBefore = Boolean(track.beforeSrc);
+// Înainte (raw pre-mix) temporarily unavailable/grayed out on all tracks until raw stems are uploaded
+const hasBefore = false;
 
 // Deterministic waveform bars (exact FNV-1a + sine envelope from wsod.cloud LiquidAudioPlayer)
 function generateWaveformBars(seedStr: string, count: number): number[] {
@@ -88,8 +89,8 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
         type="button"
         data-lp-before
         disabled={!hasBefore}
-        title={hasBefore ? 'Ascultă varianta anterioară' : 'Varianta crudă în curs de încărcare'}
-        class="lg-audio-ab-btn"
+        title={hasBefore ? 'Ascultă varianta anterioară' : 'Varianta Înainte va fi disponibilă în curând'}
+        class="lg-audio-ab-btn disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:text-zinc-400"
       >
         Înainte
       </button>
