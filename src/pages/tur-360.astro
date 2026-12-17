@@ -153,7 +153,7 @@ import { studio } from '../data/studio';
       <!-- Bottom Actions & Transparency Note -->
       <div class="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <p class="font-mono text-[11px] text-zinc-500">
-          Notă: Panoramele 360° sunt reconstruite din fotografiile reale Google Maps ale studioului. Zona nefotografiată din spatele cabinei vocale (ieșirea / holul) și peretele din spate al cabinei sunt estompate intenționat cu depth-of-field pentru a nu inventa elemente.
+          Notă: Panoramele 360° sunt generate din fotografiile reale Google Maps ale studioului.
         </p>
         <div class="flex shrink-0 gap-3">
           <a
@@ -175,75 +175,40 @@ import { studio } from '../data/studio';
       const SCENES = {
         control: {
           order: 1,
-          img: '/images/pano360-control.webp',
+          img: '/images/pano360-control.webp?v=2',
           thumb: '/images/gmaps_01_control_wide.webp',
           title: 'Control Room A · Desk & Monitoring',
           desc: 'Birou producție Ableton 12, monitoare EVE Audio SC207, Apollo Twin X și acces direct spre cabina vocală.',
-          yaw: -14,
+          yaw: 0,
           pitch: -3,
           hotSpots: [
-            { pitch: -6, yaw: 68, type: 'scene', sceneId: 'vocal', targetYaw: 0, targetPitch: -2, label: 'Intră în Cabina Vocală' },
-            { pitch: -8, yaw: -155, type: 'scene', sceneId: 'lounge', targetYaw: 28, targetPitch: -4, label: 'Spre Artist Lounge' },
-            {
-              pitch: -10, yaw: -22, type: 'info',
-              title: 'Stație Producție & Mix/Master',
-              body: 'Universal Audio Apollo Twin X Heritage, monitoare active EVE Audio SC207, clapă MIDI și Ableton Live 12 cu inginer de sunet inclus.'
-            },
-            {
-              pitch: -2, yaw: 34, type: 'info',
-              title: 'Fereastră & Comunicare Vocal Booth',
-              body: 'Vizibilitate directă către artist și comunicare instantă în căști Audio-Technica pe toată durata sesiunii.'
-            },
-            {
-              pitch: -4, yaw: 105, type: 'info',
-              title: 'Ieșire / Hol (zonă nefotografiată)',
-              body: 'Încăperea continuă aici spre zona de ieșire și holul studioului (etajul superior, Intrarea Crișul Alb 17). Zona este estompată intenționat până la fotografierea ei.'
-            }
+            { pitch: -6, yaw: 94, type: 'scene', sceneId: 'vocal', targetYaw: 0, targetPitch: -2, label: 'Intră în Cabina Vocală' },
+            { pitch: -8, yaw: -125, type: 'scene', sceneId: 'lounge', targetYaw: 10, targetPitch: -4, label: 'Spre Artist Lounge' }
           ]
         },
         vocal: {
           order: 2,
-          img: '/images/pano360-vocal.webp',
+          img: '/images/pano360-vocal.webp?v=2',
           thumb: '/images/gmaps_08_vocal_booth.webp',
           title: 'Cabină Vocală · Vocal Booth',
           desc: 'Cabină tratată acustic cu microfon condenser Lewitt LCT 540 S, panouri din lemn și absorbție calibrată.',
           yaw: 0,
           pitch: -2,
           hotSpots: [
-            { pitch: -8, yaw: 178, type: 'scene', sceneId: 'control', targetYaw: 0, targetPitch: -3, label: 'Înapoi în Control Room' },
-            {
-              pitch: -8, yaw: 0, type: 'info',
-              title: 'Lewitt LCT 540 S & Audio-Technica',
-              body: 'Microfon condenser sub-zero self-noise, ideal pentru înregistrări vocale curate (rap, trap, pop) și voice-over profesional.'
-            },
-            {
-              pitch: 2, yaw: 50, type: 'info',
-              title: 'Tratament Acustic Dedicat',
-              body: 'Panouri broadband cu ramă din lemn natural și burete piramidal pentru control precis al reflexiilor.'
-            }
+            { pitch: -8, yaw: 180, type: 'scene', sceneId: 'control', targetYaw: -85, targetPitch: -3, label: 'Ieși în Control Room' }
           ]
         },
         lounge: {
           order: 3,
-          img: '/images/pano360-lounge.webp',
+          img: '/images/pano360-lounge.webp?v=2',
           thumb: '/images/gmaps_04_lounge.webp',
           title: 'Artist Lounge & Relaxare',
           desc: 'Canapea și fotolii confortabile, panouri acustice cu iluminare ambientală LED și atmosferă de studio 24/7.',
-          yaw: 28,
+          yaw: 10,
           pitch: -4,
           hotSpots: [
-            { pitch: -6, yaw: -86, type: 'scene', sceneId: 'vocal', targetYaw: 0, targetPitch: -2, label: 'Intră în Cabina Vocală' },
-            { pitch: -6, yaw: 168, type: 'scene', sceneId: 'control', targetYaw: -14, targetPitch: -3, label: 'Înapoi la Desk / Control Room' },
-            {
-              pitch: 4, yaw: 24, type: 'info',
-              title: 'Zonă Confortabilă pentru Artiști',
-              body: 'Spațiu dedicat pregătirii versurilor, audițiilor de mix și colaborărilor în echipă, cu Wi-Fi gratuit și parcare gratuită.'
-            },
-            {
-              pitch: -4, yaw: -44, type: 'info',
-              title: 'Ieșire / Hol (zonă nefotografiată)',
-              body: 'Între cabina vocală și zona de fotolii se află continuarea încăperii și ieșirea spre hol (etajul superior). Zona este estompată intenționat până la fotografierea ei.'
-            }
+            { pitch: -6, yaw: -70, type: 'scene', sceneId: 'vocal', targetYaw: 0, targetPitch: -2, label: 'Intră în Cabina Vocală' },
+            { pitch: -6, yaw: 170, type: 'scene', sceneId: 'control', targetYaw: 0, targetPitch: -3, label: 'Înapoi în Control Room' }
           ]
         }
       };
@@ -305,7 +270,7 @@ import { studio } from '../data/studio';
           panorama: m.img,
           yaw: m.yaw,
           pitch: m.pitch,
-          hfov: 116,
+          hfov: 120,
           minHfov: 60,
           maxHfov: 120,
           hotSpots: m.hotSpots.map(function (hs) {
