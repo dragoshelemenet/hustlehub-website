@@ -214,6 +214,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 <figure
                   data-sheen-card
                   data-hero-3d
+                  data-hero-idx="0"
                   data-hero-scale="1.035"
                   data-hero-rot="0.4"
                   class="hero-3d-card group relative overflow-hidden rounded-2xl border border-studio-violet/35 bg-surface shadow-[0_24px_70px_rgba(0,0,0,0.7),0_0_50px_rgba(139,92,246,0.1)]"
@@ -255,6 +256,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   <!-- Vocal Booth (Bottom-Left) -->
                   <figure
                     data-hero-3d
+                    data-hero-idx="1"
                     data-hero-scale="1.12"
                     data-hero-rot="-2.4"
                     class="hero-3d-card relative overflow-hidden rounded-xl border border-studio-wood/40 bg-surface shadow-[0_20px_50px_rgba(0,0,0,0.8)] lg:absolute lg:bottom-0 lg:left-0 lg:z-20 lg:w-[205px]"
@@ -275,6 +277,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   <!-- Mix & Master Desk (Bottom-Right) -->
                   <figure
                     data-hero-3d
+                    data-hero-idx="2"
                     data-hero-scale="1.12"
                     data-hero-rot="2.2"
                     class="hero-3d-card relative overflow-hidden rounded-xl border border-white/15 bg-surface shadow-[0_20px_50px_rgba(0,0,0,0.8)] lg:absolute lg:bottom-2 lg:-right-2 lg:z-20 lg:w-[252px]"
@@ -1654,9 +1657,35 @@ const featuredAudio = audioCatalog.slice(0, 4);
         if (e.key === 'Escape') { closeVideo(); hideInfoTip(); closeServiceChat(); popGearBalloon(); }
       });
 
-      // 3. Random white feathered light-slide sheen + subtle wiggle + Hero 3D interactive tilt
+      // 3. Random white feathered light-slide sheen + subtle wiggle + Hero 3D interactive tilt & auto depth-cycle
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.querySelectorAll('[data-hero-3d]').forEach((card) => {
+        const heroStage = document.querySelector('.hero-3d-stage');
+        const heroCards = Array.from(document.querySelectorAll('[data-hero-3d]'));
+        let heroCycleIdx = 0;
+        let heroPaused = false;
+
+        function applyHeroCycle(idx) {
+          heroCards.forEach((c, i) => {
+            c.classList.toggle('is-cycle-front', i === idx);
+            c.classList.toggle('is-cycle-back', i !== idx);
+          });
+        }
+
+        if (heroCards.length === 3) {
+          applyHeroCycle(0);
+          setInterval(() => {
+            if (heroPaused || document.hidden) return;
+            heroCycleIdx = (heroCycleIdx + 1) % 3;
+            applyHeroCycle(heroCycleIdx);
+          }, 3600);
+        }
+
+        if (heroStage) {
+          heroStage.addEventListener('mouseenter', () => { heroPaused = true; });
+          heroStage.addEventListener('mouseleave', () => { heroPaused = false; });
+        }
+
+        heroCards.forEach((card, idx) => {
           const baseScale = parseFloat(card.dataset.heroScale || '1.06');
           const baseRot = parseFloat(card.dataset.heroRot || '0');
           card.addEventListener('mousemove', (e) => {
@@ -1672,6 +1701,10 @@ const featuredAudio = audioCatalog.slice(0, 4);
           card.addEventListener('mouseleave', () => {
             card.classList.remove('is-tilting');
             card.style.transform = '';
+          });
+          card.addEventListener('click', () => {
+            heroCycleIdx = idx;
+            applyHeroCycle(idx);
           });
         });
         const sheenEls = Array.from(document.querySelectorAll('[data-sheen-card]'));
