@@ -309,24 +309,27 @@ export function initLiquidAudioPlayers() {
     popTitle.textContent = el.dataset.coverTitle || '';
 
     const rect = el.getBoundingClientRect();
-    const card = el.closest<HTMLElement>('[data-lg-player]');
-    const cardRect = card ? card.getBoundingClientRect() : rect;
-    const popW = Math.min(256, window.innerWidth - 32);
+    const popW = Math.min(isFinePointer ? 256 : 284, window.innerWidth - 32);
     const popH = popW + 58;
     popEl.style.width = `${popW}px`;
-    const cx = isFinePointer
-      ? Math.min(Math.max(rect.left + rect.width / 2, popW / 2 + 12), window.innerWidth - popW / 2 - 12)
-      : window.innerWidth / 2;
-    // Always float completely ABOVE the player card, or completely BELOW it — never over the Play button!
-    let topY: number;
-    if (cardRect.top - popH - 12 >= 76) {
-      topY = cardRect.top - popH - 12;
-      popEl.style.transformOrigin = 'center bottom';
+
+    let cx: number;
+    let finalTop: number;
+    if (isFinePointer) {
+      // Float right beside the hovered cover thumbnail (keeps thumbnail visible, never overhangs left margin or jumps to other cards)
+      const fitsRight = rect.right + 14 + popW <= window.innerWidth - 16;
+      cx = fitsRight
+        ? rect.right + 14 + popW / 2
+        : Math.max(popW / 2 + 16, rect.left - 14 - popW / 2);
+      finalTop = Math.max(84, Math.min(rect.top - 12, window.innerHeight - popH - 16));
+      popEl.style.transformOrigin = fitsRight ? 'left top' : 'right top';
     } else {
-      topY = Math.min(cardRect.bottom + 12, window.innerHeight - popH - 12);
-      popEl.style.transformOrigin = 'center top';
+      // On mobile/touch, center cleanly over the bokeh backdrop like an artwork lightbox
+      cx = window.innerWidth / 2;
+      finalTop = Math.max(84, Math.round((window.innerHeight - popH) / 2));
+      popEl.style.transformOrigin = 'center center';
     }
-    const finalTop = Math.max(12, topY);
+
     popEl.style.left = `${cx}px`;
     popEl.style.top = `${finalTop}px`;
     backdropEl?.style.setProperty('--gx', `${cx}px`);
