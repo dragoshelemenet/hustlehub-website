@@ -880,7 +880,7 @@ export const serviceChats: ServiceChatFlow[] = [
     messages: [
       { from: 'client', text: 'Salut! Faceți și beat-uri custom de la zero? Am un vibe gen trap/drill.', time: '16:04' },
       { from: 'studio', text: 'Da, facem! Trap, Drill, Hip-Hop, Pop, Reggaeton, Afrotrap, Phunk — plus muzică originală pt aplicații sau social media.', time: '16:04' },
-      { from: 'studio', img: '/images/gmaps_06_daw_amber.webp', imgAlt: 'Stație producție Ableton 12', text: 'Ne trimiți 1–2 piese de referință sau o idee trasă pe telefon, iar producătorul nostru construiește instrumentalul exact pe vocea ta.', time: '16:05' },
+      { from: 'studio', img: '/images/gmaps_06_daw_amber.webp', imgAlt: 'Stație producție Ableton 12', imgBadge: 'STUDIO BUCUREȘTI', text: 'Ne trimiți 1–2 piese de referință sau o idee trasă pe telefon, iar producătorul nostru construiește instrumentalul exact pe vocea ta.', time: '16:05' },
       { from: 'client', text: 'Pot să fiu și în studio când îl facem?', time: '16:05' },
       { from: 'studio', text: 'Normal! Putem lucra live în studio sau remote. La final primești WAV + stem-uri separate gata de tras voce și lansare.', time: '16:06' },
     ],
@@ -896,7 +896,7 @@ export const serviceChats: ServiceChatFlow[] = [
     messages: [
       { from: 'client', text: 'Salut! Faceți mix & master și remote dacă am tras vocile acasă sau în alt studio?', time: '18:20' },
       { from: 'studio', text: 'Da, 100%! Lucrăm atât în studio, cât și remote cu artiști din toată țara.', time: '18:20' },
-      { from: 'studio', img: '/images/gmaps_01_control_wide.webp', imgAlt: 'Control Room HustleHub', text: 'Ne trimiți stem-urile (piste separate WAV, fără efecte) pe Drive/WeTransfer. Facem curățare, EQ, compresie, spațializare și master pe monitoare EVE Audio SC207.', time: '18:21' },
+      { from: 'studio', img: '/images/gmaps_01_control_wide.webp', imgAlt: 'Control Room HustleHub', imgBadge: 'STUDIO BUCUREȘTI', text: 'Ne trimiți stem-urile (piste separate WAV, fără efecte) pe Drive/WeTransfer. Facem curățare, EQ, compresie, spațializare și master pe monitoare EVE Audio SC207.', time: '18:21' },
       { from: 'client', text: 'Și dacă vreau o mică modificare după?', time: '18:21' },
       { from: 'studio', text: 'Primești varianta de probă, ne zici feedback-ul și livrăm masterul final la loudness competitiv pentru Spotify, Apple Music și YouTube. Poți asculta exemple chiar mai jos la secțiunea Audio! 🎧', time: '18:22' },
     ],
@@ -912,7 +912,7 @@ export const serviceChats: ServiceChatFlow[] = [
     messages: [
       { from: 'client', text: 'Salut! Pot înregistra la voi un voice-over pentru o reclamă / episod de podcast?', time: '11:30' },
       { from: 'studio', text: 'Sigur! Înregistrăm voice-over pt reclame TV/radio, YouTube, podcasturi, audiobook-uri și mesaje telefonice (IVR).', time: '11:30' },
-      { from: 'studio', img: '/images/gmaps_08_vocal_booth.webp', imgAlt: 'Cabină vocală izolată acustic', text: 'Cabina e izolată complet (fără ecou sau zgomot de fond), iar cu Lewitt LCT 540 S vocea iese extrem de clară din prima.', time: '11:31' },
+      { from: 'studio', img: '/images/gmaps_08_vocal_booth.webp', imgAlt: 'Cabină vocală izolată acustic', imgBadge: 'STUDIO BUCUREȘTI', text: 'Cabina e izolată complet (fără ecou sau zgomot de fond), iar cu Lewitt LCT 540 S vocea iese extrem de clară din prima.', time: '11:31' },
       { from: 'client', text: 'Îmi și curățați audio-ul la final?', time: '11:31' },
       { from: 'studio', text: 'Da — îți livrăm fișierul WAV/MP3 curățat, egalizat și gata de urcat pe platforme sau trimis la montaj.', time: '11:32' },
     ],
@@ -944,7 +944,7 @@ export const serviceChats: ServiceChatFlow[] = [
     messages: [
       { from: 'client', text: 'Salut! Sunt la început pe Ableton și vreau să învăț să fac beat-uri și să-mi mixez vocea.', time: '15:40' },
       { from: 'studio', text: 'Super! Facem ședințe practice 1:1 direct în studio pe Ableton Live 12, exact pe nivelul tău (începător sau intermediar).', time: '15:40' },
-      { from: 'studio', img: '/images/gmaps_03_control_warm.webp', imgAlt: 'Studio HustleHub București', text: 'Lucrăm aplicat pe o piesă reală: structură de beat, cum tragi vocea corect, lanț de mixaj vocal și pregătire de master.', time: '15:41' },
+      { from: 'studio', img: '/images/gmaps_03_control_warm.webp', imgAlt: 'Studio HustleHub București', imgBadge: 'STUDIO BUCUREȘTI', text: 'Lucrăm aplicat pe o piesă reală: structură de beat, cum tragi vocea corect, lanț de mixaj vocal și pregătire de master.', time: '15:41' },
       { from: 'client', text: 'Pot să aduc și un proiect început de mine?', time: '15:41' },
       { from: 'studio', text: 'Chiar recomandăm! Așa pleci acasă cu proiectul tău sunând mult mai bine și cu pașii clari de aplicat pe viitor.', time: '15:42' },
     ],

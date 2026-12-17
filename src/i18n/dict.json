@@ -4048,5 +4048,17 @@
     "fr": "360° Extérieur (Le Bâtiment)",
     "es": "360° exterior (el edificio)",
     "ru": "360° снаружи (здание)"
+  },
+  "DESCHIS 24/7": {
+    "en": "OPEN 24/7",
+    "fr": "OUVERT 24/7",
+    "es": "ABIERTO 24/7",
+    "ru": "ОТКРЫТО 24/7"
+  },
+  "STUDIO BUCUREȘTI": {
+    "en": "BUCHAREST STUDIO",
+    "fr": "STUDIO BUCAREST",
+    "es": "ESTUDIO BUCAREST",
+    "ru": "СТУДИЯ БУХАРЕСТ"
   }
 }
