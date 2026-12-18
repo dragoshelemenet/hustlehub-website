@@ -170,5 +170,148 @@ const faqSchema = {
       import { initI18n } from '../scripts/i18n';
       initI18n();
     </script>
+
+    <!-- Hover-intent guard: cards/images only lift & zoom after intentional dwell, never while scrolling past -->
+    <script is:inline>
+      (() => {
+        const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (!fine) return;
+        const DELAY = 460;
+        const FAST_SCROLL = 1.35; // px/ms — fast scroll never pops
+        const SCROLL_IDLE_MS = 260;
+        const FAST_POINTER = 0.85; // px/ms — fast mouse movement never pops
+        const POINTER_SETTLE_MS = 180;
+        const targets = Array.from(document.querySelectorAll('.lg-glass-hover, .group'));
+        if (!targets.length) return;
+
+        const timers = new Map();
+        const blocked = new Set();
+        let lastScrollAt = -1e9;
+        let fastLockedUntil = -1e9;
+        let lastPointerFastAt = -1e9;
+        let lastY = window.scrollY;
+        let lastT = performance.now();
+        let pmX = 0;
+        let pmY = 0;
+        let pmT = 0;
+
+        const cancel = (el) => {
+          const t = timers.get(el);
+          if (t) { clearTimeout(t); timers.delete(el); }
+        };
+
+        const arm = (el) => {
+          if (blocked.has(el) || timers.has(el) || el.classList.contains('hh-hover-stay')) return;
+          if (performance.now() < fastLockedUntil) return;
+          const t = setTimeout(() => {
+            timers.delete(el);
+            const now = performance.now();
+            if (!el.matches(':hover')) return;
+            if (now < fastLockedUntil) return;
+            const sinceFast = now - lastPointerFastAt;
+            if (sinceFast < POINTER_SETTLE_MS) {
+              // Mouse just stopped after moving fast: wait for it to settle, then pop.
+              const t2 = setTimeout(() => {
+                timers.delete(el);
+                const n2 = performance.now();
+                if (el.matches(':hover') && n2 >= fastLockedUntil && n2 - lastPointerFastAt >= POINTER_SETTLE_MS) {
+                  el.classList.add('hh-hover-stay');
+                }
+              }, POINTER_SETTLE_MS - sinceFast);
+              timers.set(el, t2);
+              return;
+            }
+            el.classList.add('hh-hover-stay');
+          }, DELAY);
+          timers.set(el, t);
+        };
+
+        const scheduleSettle = (el) => {
+          const t = setTimeout(() => {
+            timers.delete(el);
+            if (performance.now() - lastPointerFastAt >= POINTER_SETTLE_MS && el.matches(':hover') && !blocked.has(el)) {
+              arm(el);
+            }
+          }, POINTER_SETTLE_MS);
+          timers.set(el, t);
+        };
+
+        const unhover = (el) => {
+          cancel(el);
+          blocked.delete(el);
+          el.classList.remove('hh-hover-stay');
+        };
+
+        targets.forEach((el) => {
+          el.addEventListener('mouseenter', () => {
+            if (performance.now() < fastLockedUntil) return;
+            arm(el);
+          });
+          el.addEventListener('mouseleave', () => unhover(el));
+        });
+
+        // Pointer speed + slow-hover intent. Fast mouse motion cancels/defers the pop;
+        // slow arrival or staying still lets it pop after the dwell delay.
+        document.addEventListener('mousemove', (e) => {
+          const now = performance.now();
+          let moveSpeed = 0;
+          if (pmT) {
+            const dt = Math.max(4, now - pmT);
+            moveSpeed = Math.hypot(e.clientX - pmX, e.clientY - pmY) / dt;
+          }
+          pmX = e.clientX;
+          pmY = e.clientY;
+          pmT = now;
+
+          if (moveSpeed > FAST_POINTER) {
+            lastPointerFastAt = now;
+            timers.forEach((t) => clearTimeout(t));
+            timers.clear();
+            targets.forEach((el) => {
+              if (el.classList.contains('hh-hover-stay')) {
+                blocked.add(el);
+                el.classList.remove('hh-hover-stay');
+              }
+            });
+            const hovered = e.target && e.target.closest ? e.target.closest('.lg-glass-hover, .group') : null;
+            if (hovered && targets.includes(hovered)) {
+              blocked.delete(hovered);
+              scheduleSettle(hovered);
+            }
+            return;
+          }
+
+          if (now < fastLockedUntil) return;
+          const el = e.target && e.target.closest ? e.target.closest('.lg-glass-hover, .group') : null;
+          if (!el || !targets.includes(el)) return;
+          blocked.delete(el);
+          arm(el);
+        }, { passive: true });
+
+        const onScroll = () => {
+          const now = performance.now();
+          const y = window.scrollY;
+          const dt = Math.max(8, now - lastT);
+          const speed = Math.abs(y - lastY) / dt;
+          lastY = y;
+          lastT = now;
+          lastScrollAt = now;
+          if (speed <= FAST_SCROLL) return; // slow scroll: let dwell timer decide
+          fastLockedUntil = now + SCROLL_IDLE_MS;
+          timers.forEach((t, el) => {
+            clearTimeout(t);
+            blocked.add(el);
+          });
+          timers.clear();
+          targets.forEach((el) => {
+            if (el.classList.contains('hh-hover-stay')) blocked.add(el);
+            el.classList.remove('hh-hover-stay');
+          });
+        };
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('touchmove', onScroll, { passive: true });
+      })();
+    </script>
   </body>
 </html>

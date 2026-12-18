@@ -43,8 +43,8 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
 >
   <audio preload="none" src={track.afterSrc}></audio>
 
-  <!-- Header: Cover + Title + Înainte/După Switch -->
-  <div class="flex items-start justify-between gap-3">
+  <!-- Header: Cover + Title + Înainte/După Switch (stacks cleanly on mobile so title is never truncated!) -->
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
     <div class="flex min-w-0 flex-1 items-center gap-3">
       {track.cover ? (
         <img
@@ -84,20 +84,20 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
       </div>
     </div>
 
-    <!-- Before / After Switch (fixed position, never wraps on label change) -->
-    <div class="lg-audio-ab-switch shrink-0" role="group" aria-label="Comparație Înainte și După">
+    <!-- Before / After Switch (full-width 50/50 on mobile, compact inline on desktop) -->
+    <div class="lg-audio-ab-switch grid w-full grid-cols-2 sm:inline-flex sm:w-auto sm:shrink-0" role="group" aria-label="Comparație Înainte și După">
       <button
         type="button"
         data-lp-before
         title="Ascultă voce brută izolată (înainte de Mix & Master)"
-        class="lg-audio-ab-btn"
+        class="lg-audio-ab-btn flex items-center justify-center"
       >
         Înainte
       </button>
       <button
         type="button"
         data-lp-after
-        class="lg-audio-ab-btn is-active is-after"
+        class="lg-audio-ab-btn is-active is-after flex items-center justify-center"
       >
         După Master
       </button>
@@ -147,10 +147,10 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
     </div>
   </div>
 
-  <!-- Optional footer hint & Fan Link -->
-  <div class="mt-3 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-2.5 text-[10.5px]">
-    <span class="font-mono text-zinc-500">
-      {hasBefore ? 'Comută Înainte / După în timp ce asculți' : 'Mix & Master HustleHub'}
+  <!-- Compact footer (clean on both mobile & desktop — no repetitive sentence) -->
+  <div class="mt-2.5 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-2 text-[11px] sm:mt-3 sm:pt-2.5 sm:text-[10.5px]">
+    <span class="font-mono text-[10px] text-zinc-500">
+      Înainte / După
     </span>
     {track.fanLink && (
       <a

@@ -39,8 +39,6 @@ export const studio = {
   mapsUrl: 'https://maps.app.goo.gl/sF3QXjNpRQnsJALJA',
   mapsEmbedUrl:
     'https://maps.google.com/maps?q=Intrarea+Crisul+Alb+17,+040726+Bucuresti&t=&z=16&ie=UTF8&iwloc=&output=embed',
-  streetViewEmbedUrl:
-    'https://maps.google.com/maps?q=44.3935919,26.098078&layer=c&cbll=44.3935919,26.098078&cbp=12,90,0,0,0&output=svembed',
   socials: {
     instagramHandle: '@hustlehubmusic.ro',
     instagramUrl: 'https://www.instagram.com/hustlehubmusic.ro/',

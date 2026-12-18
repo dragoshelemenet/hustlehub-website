@@ -37,49 +37,49 @@ const featuredAudio = audioCatalog.slice(0, 4);
     <!-- Main Page Wrapper -->
     <div class="xl:pl-12">
       <!-- Top Header / Navigation (Clean — no separate 360° link in top navbar per WSOD rule) -->
-      <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-        <div class="mx-auto flex h-18 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+      <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/90 backdrop-blur-md">
+        <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-2 px-3.5 sm:h-18 sm:gap-4 sm:px-6 lg:px-10">
           <!-- Brand Logo -->
-          <a href="#studio" class="group flex items-center gap-3 focus:outline-none">
+          <a href="#studio" class="group flex min-w-0 items-center gap-2.5 focus:outline-none sm:gap-3">
             <img
               src="/images/logo-hustlehub-sm.webp"
               alt="Logo Studio HustleHub București"
               width="40"
               height="40"
-              class="h-10 w-10 rounded-full object-contain transition-transform duration-200 group-hover:scale-105"
+              class="hh-media-pop h-9 w-9 shrink-0 rounded-full object-contain sm:h-10 sm:w-10" style="--hh-pop: 1.05;"
             />
-            <div class="leading-tight">
-              <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-              <div class="font-mono text-[10px] tracking-[0.18em] text-zinc-400">BUCUREȘTI</div>
+            <div class="min-w-0 leading-tight">
+              <div class="truncate text-[13px] font-bold tracking-[0.06em] text-white sm:text-sm">HUSTLEHUB</div>
+              <div class="truncate font-mono text-[9.5px] tracking-[0.16em] text-zinc-400 sm:text-[10px]">BUCUREȘTI</div>
             </div>
           </a>
 
           <!-- Center Floating Nav (Liquid Glass, Square) -->
           <nav
             aria-label="Navigație principală"
-            class="lg-pill hidden items-center gap-1 rounded-lg p-1 lg:flex"
+            class="lg-pill hidden items-center gap-1 rounded-lg p-1 min-[900px]:flex"
           >
             <a
               href="#studio"
-              class="rounded-md bg-white/[0.08] px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-white transition hover:bg-white/[0.12]"
+              class="rounded-md bg-white/[0.08] px-2.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-white transition hover:bg-white/[0.12] min-[1024px]:px-3.5 min-[1024px]:text-[11px]"
             >
               01. STUDIO
             </a>
             <a
               href="#servicii"
-              class="rounded-md px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
+              class="rounded-md px-2.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white min-[1024px]:px-3.5 min-[1024px]:text-[11px]"
             >
               02. SERVICII
             </a>
             <a
               href="/audio"
-              class="rounded-md px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
+              class="rounded-md px-2.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white min-[1024px]:px-3.5 min-[1024px]:text-[11px]"
             >
               03. AUDIO
             </a>
             <a
               href="#contact"
-              class="rounded-md px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white"
+              class="rounded-md px-2.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white min-[1024px]:px-3.5 min-[1024px]:text-[11px]"
             >
               04. CONTACT
             </a>
@@ -96,17 +96,21 @@ const featuredAudio = audioCatalog.slice(0, 4);
               target="_blank"
               rel="noopener noreferrer"
               data-wiggle
-              class="btn-sheen inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-signal px-3.5 py-2 text-xs font-bold tracking-[0.04em] text-white shadow-[0_0_24px_rgba(249,90,31,0.3)] transition hover:bg-signal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:px-4"
+              class="btn-sheen inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-signal px-3 py-2 text-[11px] font-bold tracking-[0.04em] text-white shadow-[0_0_24px_rgba(249,90,31,0.3)] transition hover:bg-signal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:px-4 sm:text-xs"
             >
-              REZERVĂ SESIUNE
+              <span class="sm:hidden">REZERVĂ</span>
+              <span class="hidden sm:inline">REZERVĂ SESIUNE</span>
             </a>
 
-            <!-- Status Badge -->
+            <!-- Status Badge (refined neutral pill + subtle live dot) -->
             <div
-              class="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-emerald-500/35 bg-emerald-500/12 px-3 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.08em] text-emerald-300 md:inline-flex"
+              class="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-md border border-white/15 bg-white/[0.06] px-3 py-1.5 font-mono text-[10.5px] font-semibold tracking-[0.12em] text-zinc-100 backdrop-blur-md lg:inline-flex"
             >
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.95)]"></span>
-              24/7
+              <span class="relative flex h-2 w-2">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+              </span>
+              <span>24/7</span>
             </div>
 
             <!-- Phone Number -->
@@ -122,15 +126,15 @@ const featuredAudio = audioCatalog.slice(0, 4);
           </div>
         </div>
 
-        <!-- Mobile Quick Nav Strip -->
+        <!-- Mobile Quick Nav Strip (44px ergonomic tap targets) -->
         <nav
           aria-label="Navigație mobil"
-          class="flex items-center justify-between border-t border-white/[0.06] bg-obsidian/95 px-4 py-2 font-mono text-[10px] tracking-[0.08em] text-zinc-400 lg:hidden"
+          class="grid grid-cols-4 border-t border-white/[0.06] bg-obsidian/95 px-2 font-mono text-[10.5px] font-medium tracking-[0.06em] text-zinc-300 min-[900px]:hidden"
         >
-          <a href="#studio" class="hover:text-white">01. STUDIO</a>
-          <a href="#servicii" class="hover:text-white">02. SERVICII</a>
-          <a href="/audio" class="hover:text-white">03. AUDIO</a>
-          <a href="#contact" class="hover:text-white">04. CONTACT</a>
+          <a href="#studio" class="flex min-h-[42px] items-center justify-center transition active:text-signal">01. STUDIO</a>
+          <a href="#servicii" class="flex min-h-[42px] items-center justify-center transition active:text-signal">02. SERVICII</a>
+          <a href="/audio" class="flex min-h-[42px] items-center justify-center transition active:text-signal">03. AUDIO</a>
+          <a href="#contact" class="flex min-h-[42px] items-center justify-center transition active:text-signal">04. CONTACT</a>
         </nav>
       </header>
 
@@ -144,16 +148,16 @@ const featuredAudio = audioCatalog.slice(0, 4);
             aria-hidden="true"
             width="520"
             height="520"
-            class="pointer-events-none absolute -bottom-24 left-[36%] hidden h-[520px] w-[520px] -translate-x-1/2 select-none opacity-[0.075] lg:block"
+            class="pointer-events-none absolute -bottom-24 left-[36%] hidden h-[420px] w-[420px] -translate-x-1/2 select-none opacity-[0.075] min-[900px]:block lg:h-[520px] lg:w-[520px]"
           />
-          <div class="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-10 px-4 pt-10 pb-12 sm:px-6 sm:pt-11 md:pb-14 lg:grid-cols-12 lg:gap-8 lg:px-10 lg:pt-12 lg:pb-14">
+          <div class="mx-auto grid max-w-[1360px] grid-cols-1 items-center gap-8 px-4 pt-10 pb-12 sm:px-6 sm:pt-11 md:grid-cols-12 md:gap-6 md:pt-10 md:pb-14 lg:gap-8 lg:px-10 lg:pt-12 lg:pb-14">
             <!-- Left Hero Copy -->
-            <div class="relative z-10 lg:col-span-5">
+            <div class="relative z-10 md:col-span-5">
 
               <!-- Location & Rating Tag Row -->
-              <div class="relative mb-5 flex flex-wrap items-center gap-2 sm:flex-nowrap">
-                <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-white/10 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.05em] text-zinc-300">
-                  <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>
+              <div class="relative mb-4 flex flex-wrap items-center gap-2 sm:mb-5 sm:flex-nowrap">
+                <span class="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.04em] text-zinc-300 sm:whitespace-nowrap">
+                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-signal"></span>
                   BRÂNCOVEANU · INTRAREA CRIȘUL ALB 17
                 </span>
                 <a
@@ -166,50 +170,61 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 </a>
               </div>
 
-              <h1 class="relative text-[2.85rem] font-bold uppercase leading-[0.94] tracking-[-0.03em] text-white sm:text-6xl xl:text-[4.25rem]">
+              <h1 class="relative text-[clamp(2.3rem,8vw,3.75rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em] text-white md:text-[clamp(2.25rem,4.8vw,4.25rem)]">
                 <span class="block">STUDIO</span>
                 <span class="block">HUSTLEHUB</span>
                 <span class="text-outline-hero block">BUCUREȘTI</span>
               </h1>
 
-              <p class="mt-6 max-w-md text-base leading-relaxed text-zinc-300 sm:text-[17px]">
-                <strong class="font-semibold text-white">{studio.tagline}</strong><br />
-                Înregistrări vocale, beat-uri custom, mix &amp; master și voice-over. Spațiu acustic de top, lângă metrou Constantin Brâncoveanu.
-              </p>
+              <div class="mt-5 flex items-center gap-2.5">
+                <p class="max-w-md text-[15px] leading-relaxed text-zinc-200 sm:text-[17px]">
+                  <strong class="font-semibold text-white">{studio.tagline}</strong>
+                  <span class="sr-only"> Înregistrări vocale, beat-uri custom, mix &amp; master și voice-over. Spațiu acustic de top, lângă metrou Constantin Brâncoveanu. 24-BIT / 96KHZ • APOLLO X • ABLETON 12.</span>
+                </p>
+                <button
+                  type="button"
+                  data-info-tip-tag="STUDIO HUSTLEHUB"
+                  data-info-tip="Înregistrări vocale, beat-uri custom, mix & master și voice-over. 24-BIT / 96KHZ • APOLLO X • ABLETON 12 • 10+ ani experiență, lângă metrou Constantin Brâncoveanu."
+                  aria-label="Detalii studio și specificații"
+                  class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/20 bg-white/[0.08] font-mono text-xs font-bold text-zinc-200 transition hover:border-signal hover:text-white"
+                >
+                  i
+                </button>
+              </div>
 
-              <!-- Hero CTAs -->
-              <div class="mt-8 flex flex-wrap items-center gap-3">
+              <!-- Hero CTAs (ergonomic 2-col thumb grid on mobile) -->
+              <div class="mt-6 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <a
                   href={studio.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-bold text-obsidian transition hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-obsidian transition hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:rounded-lg sm:px-6"
                 >
                   Rezervă sesiune
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
                   </svg>
                 </a>
 
                 <a
                   href={studio.phoneHref}
-                  class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-surface/90 px-5 py-3 font-mono text-sm font-medium text-zinc-100 transition hover:border-white/30 hover:bg-surface-elevated"
+                  class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-surface/90 px-3.5 py-3 font-mono text-[13px] font-semibold text-zinc-100 transition hover:border-white/30 hover:bg-surface-elevated sm:rounded-lg sm:px-5 sm:text-sm sm:font-medium"
                 >
-                  <svg class="h-4 w-4 text-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <svg class="h-4 w-4 shrink-0 text-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                   {studio.phoneShort}
                 </a>
               </div>
 
-              <p class="mt-5 font-mono text-[10.5px] tracking-[0.04em] text-zinc-400 sm:whitespace-nowrap">
+              <p class="sr-only">
                 24-BIT / 96KHZ • APOLLO X • ABLETON 12 • {studio.experience.toUpperCase()}
               </p>
             </div>
 
             <!-- Right Hero Overlapping Real High-Res Google Maps Photos Collage -->
-            <div class="relative lg:col-span-7">
-              <div class="hero-3d-stage relative mx-auto max-w-[740px] lg:pb-16 lg:pl-14">
+            <div class="relative md:col-span-7">
+              <div class="hero-3d-stage relative mx-auto max-w-[740px] md:pb-12 md:pl-8 lg:pb-16 lg:pl-14">
                 <!-- Main Frame: Control Room Neon (High-Res Google Maps) -->
                 <figure
                   data-sheen-card
@@ -225,7 +240,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     width="1400"
                     height="1050"
                     fetchpriority="high"
-                    class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+                    class="hh-media-pop aspect-[16/10] w-full object-cover" style="--hh-pop: 1.02;"
                   />
                   <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/20"></div>
                   <!-- Subtle interactive 360° entry tag on hero photo -->
@@ -252,14 +267,14 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 </figure>
 
                 <!-- Secondary Overlapping Cards -->
-                <div class="mt-4 grid grid-cols-2 gap-4 lg:mt-0 lg:block">
+                <div class="mt-4 grid grid-cols-2 gap-4 md:mt-0 md:block">
                   <!-- Vocal Booth (Bottom-Left) -->
                   <figure
                     data-hero-3d
                     data-hero-idx="1"
                     data-hero-scale="1.12"
                     data-hero-rot="-2.4"
-                    class="hero-3d-card relative overflow-hidden rounded-xl border border-studio-wood/40 bg-surface shadow-[0_20px_50px_rgba(0,0,0,0.8)] lg:absolute lg:bottom-0 lg:left-0 lg:z-20 lg:w-[205px]"
+                    class="hero-3d-card relative overflow-hidden rounded-xl border border-studio-wood/40 bg-surface shadow-[0_20px_50px_rgba(0,0,0,0.8)] md:absolute md:bottom-0 md:left-0 md:z-20 md:w-[150px] lg:w-[205px]"
                   >
                     <img
                       src="/images/gmaps_08_vocal_booth.webp"
@@ -280,14 +295,14 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     data-hero-idx="2"
                     data-hero-scale="1.12"
                     data-hero-rot="2.2"
-                    class="hero-3d-card relative overflow-hidden rounded-xl border border-white/15 bg-surface shadow-[0_20px_50px_rgba(0,0,0,0.8)] lg:absolute lg:bottom-2 lg:-right-2 lg:z-20 lg:w-[252px]"
+                    class="hero-3d-card relative overflow-hidden rounded-xl border border-white/15 bg-surface shadow-[0_20px_50px_rgba(0,0,0,0.8)] md:absolute md:bottom-2 md:-right-2 md:z-20 md:w-[190px] lg:w-[252px]"
                   >
                     <img
                       src="/images/gmaps_06_daw_amber.webp"
                       alt="Stație Mix & Master Ableton Live 12 cu interfață Universal Audio Apollo Twin X Heritage"
                       width="1400"
                       height="1050"
-                      class="aspect-[4/5] w-full object-cover lg:aspect-[16/10]"
+                      class="aspect-[4/5] w-full object-cover md:aspect-[16/10]"
                     />
                     <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
                     <figcaption class="absolute bottom-2.5 right-2.5 rounded bg-obsidian/75 px-2 py-0.5 font-mono text-[9.5px] tracking-[0.1em] text-zinc-200 backdrop-blur-sm">
@@ -320,15 +335,15 @@ const featuredAudio = audioCatalog.slice(0, 4);
         </section>
 
         <!-- 02. SERVICII ȘI PRODUCȚIE AUDIO (Gradient-Glow Cards from Variants 2 & 3) -->
-        <section id="servicii" class="border-b border-white/[0.07] bg-obsidian/60 py-12 lg:py-14">
+        <section id="servicii" class="border-b border-white/[0.07] bg-obsidian/60 py-8 sm:py-12 lg:py-14">
           <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
-            <div class="mb-8 flex items-end justify-between gap-4">
+            <div class="mb-6 flex items-end justify-between gap-4 sm:mb-8">
               <div>
                 <h2 class="flex items-center gap-2.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-zinc-200 sm:text-sm">
                   <span>SERVICII ȘI PRODUCȚIE AUDIO</span>
                   <span aria-hidden="true" class="h-2 w-2 rounded-full bg-signal shadow-[0_0_10px_rgba(249,90,31,0.9)]"></span>
                 </h2>
-                <p class="mt-2 text-sm text-zinc-400">
+                <p class="sr-only">
                   Sesiuni profesionale cu inginer de sunet dedicat pe Ableton 12, în studio sau remote.
                 </p>
               </div>
@@ -337,8 +352,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
               </span>
             </div>
 
-            <!-- 6-Card Grid -->
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            <!-- 6-Card Grid (2 per row on mobile to cut scroll in half!) -->
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
               {services.map((service) => (
                 <article
                   data-sheen-card
@@ -347,12 +362,12 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   tabindex="0"
                   aria-label={`Vezi cum funcționează ${service.title}`}
                   class:list={[
-                    'lg-glass lg-glass-hover group flex cursor-pointer flex-col justify-between rounded-2xl p-5',
+                    'lg-glass lg-glass-hover group flex cursor-pointer flex-col justify-between rounded-2xl p-3.5 sm:p-5',
                     `service-card--${service.tone}`,
                   ]}
                 >
                   <div>
-                    <div class="mb-5 flex items-center justify-between">
+                    <div class="mb-3 flex items-center justify-between sm:mb-5">
                       <span
                         class:list={[
                           'flex h-10 w-10 items-center justify-center rounded-lg border',
@@ -410,17 +425,18 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       </span>
                     </div>
 
-                    <h3 class="text-base font-bold text-white">{service.title}</h3>
-                    <p class="mt-2 text-xs leading-relaxed text-zinc-300/90">{service.shortDesc}</p>
-                    <span class="sr-only">{service.details}</span>
+                    <h3 class="text-[14px] font-bold leading-snug text-white sm:text-base">{service.title}</h3>
+                    <span class="sr-only">{service.shortDesc} {service.details}</span>
                   </div>
 
                   <div class="mt-4 flex items-center justify-between gap-2">
-                    <span
-                      class="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-zinc-300 transition group-hover:text-white"
-                    >
-                      Vezi cum decurge
-                      <span aria-hidden="true" class="text-signal">→</span>
+                    <span class="svc-play-cta">
+                      <span aria-hidden="true" class="svc-play-disc">
+                        <svg class="svc-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M8 5.5v13a1 1 0 0 0 1.52.85l10.2-6.5a1 1 0 0 0 0-1.7L9.52 4.65A1 1 0 0 0 8 5.5Z" />
+                        </svg>
+                      </span>
+                      <span class="svc-play-label">Vezi demo</span>
                     </span>
                     <a
                       href={`/servicii/${service.slug}`}
@@ -492,141 +508,76 @@ const featuredAudio = audioCatalog.slice(0, 4);
             <div class="mb-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
               <div>
                 <p class="font-mono text-xs uppercase tracking-[0.2em] text-studio-violet">GRAFICĂ &amp; VIDEO // PARTENERIAT OFICIAL</p>
-                <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  Coperți &amp; Videoclipuri în colaborare cu WSOD.PROD
-                </h2>
-                <p class="mt-2 max-w-2xl text-sm text-zinc-400">
-                  De la sunetul tras la Studio HustleHub până la copertă, visualizer, lyric video și videoclip filmat 4K — totul realizat în echipă cu <a href={wsodCollab.url} target="_blank" rel="noopener noreferrer" class="font-semibold text-white underline decoration-studio-violet underline-offset-4 hover:text-signal">wsod.cloud</a> ({wsodCollab.handle}).
+                <div class="mt-2 flex items-center gap-3">
+                  <h2 class="text-2xl font-bold tracking-tight text-white sm:text-4xl">
+                    Coperți &amp; Videoclipuri cu WSOD.PROD
+                  </h2>
+                  <button
+                    type="button"
+                    data-info-tip-tag="PARTENERIAT WSOD.PROD"
+                    data-info-tip="De la sunetul tras la Studio HustleHub până la copertă, visualizer, lyric video și videoclip filmat 4K — realizat în echipă cu wsod.cloud (@wsod.prod)."
+                    aria-label="Detalii colaborare WSOD.PROD"
+                    class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/20 bg-white/[0.08] font-mono text-xs font-bold text-zinc-200 transition hover:border-studio-violet hover:text-white"
+                  >
+                    i
+                  </button>
+                </div>
+                <p class="sr-only">
+                  De la sunetul tras la Studio HustleHub până la copertă, visualizer, lyric video și videoclip filmat 4K — totul realizat în echipă cu wsod.cloud ({wsodCollab.handle}).
                 </p>
               </div>
 
-              <!-- HUSTLEHUB × WSOD.PROD Collab Logo Lockup -->
-              <div
-                data-sheen-card
-                data-wiggle
-                class="lg-glass flex shrink-0 items-center gap-4 rounded-2xl px-6 py-4"
-              >
-                <img
-                  src="/images/logo-hustlehub-sm.webp"
-                  alt="HustleHub Music"
-                  width="52"
-                  height="52"
-                  class="h-12 w-12 rounded-full object-contain"
-                />
-                <span class="font-mono text-2xl font-bold text-signal">×</span>
-                <img
-                  src="/images/logo-wsod.webp?v=2"
-                  alt="WSOD.PROD"
-                  width="60"
-                  height="52"
-                  class="h-12 w-auto object-contain"
-                />
-              </div>
+              <!-- Collab lockup is now integrated directly into the unified Bonus dropdown below (clean on both mobile & desktop!) -->
             </div>
 
-            <!-- 2 Exclusive Perks for HustleHub Clients -->
-            <div class="mb-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div
-                data-sheen-card
-                class="lg-glass lg-glass-hover flex flex-col justify-between rounded-2xl border-signal/45 p-6"
-              >
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex rounded-md bg-signal px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-white">
-                      BONUS ARTIȘTI HUSTLEHUB · 0 LEI
-                    </span>
-                    <button
-                      type="button"
-                      data-info-tip-tag="BONUS ARTIȘTI HUSTLEHUB"
-                      data-info-tip="Dacă înregistrezi piesa la Studio HustleHub, poți primi o copertă grafică gratuită de la @wsod.prod."
-                      aria-label="Detalii copertă gratuită WSOD.PROD"
-                      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-xs font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white"
-                    >
-                      i
-                    </button>
-                  </div>
-                  <h3 class="mt-3 text-xl font-bold text-white">
-                    Copertă grafică bonus GRATUITĂ de la WSOD.PROD
-                  </h3>
-                  <p class="mt-2 font-mono text-[13px] font-medium text-orange-200/95">
-                    * Eligibil doar dacă ai înregistrat piesa la Studio HustleHub.
-                  </p>
-                  <span class="sr-only">
-                    Dacă înregistrezi piesa la Studio HustleHub, poți fi eligibil pentru o copertă (cover image) gratuită realizată de WSOD.PROD. Trebuie doar să le scrii direct pe @wsod.prod și să întrebi — îți pregătesc ei una!
+            <!-- Unified Collab Logo + Bonus Dropdown on ONE clean row (Mobile & Desktop!) -->
+            <details class="group mb-7 overflow-hidden rounded-2xl border border-signal/40 bg-surface/85 shadow-[0_10px_30px_rgba(0,0,0,0.4)] md:mb-8">
+              <summary class="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 px-3.5 py-2.5 text-xs font-bold text-white sm:px-5 sm:py-3 sm:text-sm">
+                <span class="flex min-w-0 items-center gap-3">
+                  <span class="flex shrink-0 items-center gap-2 rounded-xl border border-white/12 bg-obsidian/75 px-2.5 py-1.5">
+                    <img
+                      src="/images/logo-hustlehub-sm.webp"
+                      alt="HustleHub Music"
+                      width="28"
+                      height="28"
+                      class="h-6 w-6 rounded-full object-contain sm:h-7 sm:w-7"
+                    />
+                    <span class="font-mono text-xs font-bold text-signal sm:text-sm">×</span>
+                    <img
+                      src="/images/logo-wsod.webp?v=2"
+                      alt="WSOD.PROD"
+                      width="34"
+                      height="28"
+                      class="h-6 w-auto object-contain sm:h-7"
+                    />
                   </span>
+                  <span class="flex min-w-0 items-center gap-2">
+                    <span class="inline-flex shrink-0 rounded bg-signal px-2 py-0.5 font-mono text-[10px] font-bold text-white">BONUS</span>
+                    <span class="truncate text-[12.5px] sm:text-sm">Copertă grafică 0 lei &amp; −25% Video cu @wsod.prod</span>
+                  </span>
+                </span>
+                <span class="faq-chevron shrink-0 pr-1 font-mono text-lg text-signal transition-transform duration-200">+</span>
+              </summary>
+              <div class="grid grid-cols-1 gap-3 border-t border-white/10 bg-obsidian/55 px-4 py-4 text-xs text-zinc-300 md:grid-cols-2 md:gap-4 sm:px-5 sm:text-sm">
+                <div class="flex items-center justify-between gap-3 rounded-xl border border-signal/25 bg-surface/60 p-3.5">
+                  <div>
+                    <div class="font-bold text-white">Copertă grafică GRATUITĂ (0 lei)</div>
+                    <div class="mt-0.5 text-[11px] text-zinc-400">Eligibil dacă ai înregistrat piesa la Studio HustleHub.</div>
+                  </div>
+                  <a href={wsodCollab.whatsappCoverHref} target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-white px-3.5 py-2 text-xs font-bold text-obsidian transition hover:bg-zinc-200">Cere →</a>
                 </div>
-                <div class="mt-5 flex flex-wrap gap-3">
-                  <a
-                    href={wsodCollab.whatsappCoverHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-xs font-bold text-obsidian transition hover:bg-zinc-200"
-                  >
-                    Cere coperta pe WhatsApp →
-                  </a>
-                  <a
-                    href={wsodCollab.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center rounded-lg border border-white/15 px-4 py-2.5 font-mono text-xs text-zinc-200 hover:border-white/35 hover:text-white"
-                  >
-                    Instagram @wsod.prod
-                  </a>
+                <div class="flex items-center justify-between gap-3 rounded-xl border border-studio-violet/30 bg-surface/60 p-3.5">
+                  <div>
+                    <div class="font-bold text-white">−25% Video animat / filmat</div>
+                    <div class="mt-0.5 text-[11px] text-zinc-400">Reducere la primul video în colaborare cu @wsod.prod.</div>
+                  </div>
+                  <a href={wsodCollab.whatsappVideoHref} target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-lg bg-studio-violet px-3.5 py-2 text-xs font-bold text-white transition hover:bg-violet-500">Cere →</a>
                 </div>
               </div>
+            </details>
 
-              <div
-                data-sheen-card
-                class="lg-glass lg-glass-hover flex flex-col justify-between rounded-2xl border-studio-violet/45 p-6"
-              >
-                <div>
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="inline-flex rounded-md bg-studio-violet px-3 py-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-white">
-                      −25% REDUCERE · PRIMUL VIDEO
-                    </span>
-                    <button
-                      type="button"
-                      data-info-tip-tag="PARTENERIAT WSOD.PROD"
-                      data-info-tip="Clienții care vin din partea Studio HustleHub primesc −25% reducere la primul video animat sau filmat."
-                      aria-label="Detalii reducere 25% video WSOD.PROD"
-                      class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-xs font-bold text-zinc-300 transition hover:border-studio-violet hover:bg-studio-violet/25 hover:text-white"
-                    >
-                      i
-                    </button>
-                  </div>
-                  <h3 class="mt-3 text-xl font-bold text-white">
-                    25% reducere la primul video animat sau videoclip filmat
-                  </h3>
-                  <p class="mt-2 font-mono text-[13px] font-medium text-violet-200/95">
-                    * Doar dacă ai înregistrat piesa la Studio HustleHub.
-                  </p>
-                  <span class="sr-only">
-                    Vrei un visualizer, lyric video animat sau videoclip complet filmat? Doar dacă ai înregistrat piesa la Studio HustleHub și vii din partea noastră la WSOD.PROD, primești automat 25% reducere la primul proiect video animat sau filmat.
-                  </span>
-                </div>
-                <div class="mt-5 flex flex-wrap gap-3">
-                  <a
-                    href={wsodCollab.whatsappVideoHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-studio-violet px-5 py-2.5 text-xs font-bold text-white transition hover:bg-violet-500"
-                  >
-                    Revendică −25% la WSOD.PROD →
-                  </a>
-                  <a
-                    href={wsodCollab.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center rounded-lg border border-white/15 px-4 py-2.5 font-mono text-xs text-zinc-200 hover:border-white/35 hover:text-white"
-                  >
-                    Vezi portofoliul wsod.cloud
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- 4-Card Video & Cover Showcase (WHITE, BARCA, PRESTO, ARME LETALE) -->
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- 4-Card Video & Cover Showcase (2 per row on mobile!) -->
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-4">
               {videoReleases.map((rel) => (
                 <article
                   data-sheen-card
@@ -644,26 +595,26 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       width="1200"
                       height="675"
                       loading="lazy"
-                      class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      class="hh-media-pop h-full w-full object-cover"
                     />
                     <div class="absolute inset-0 bg-gradient-to-t from-obsidian/35 via-transparent to-transparent"></div>
-                    <span class="absolute inset-0 m-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/35 bg-obsidian/70 text-white shadow-xl backdrop-blur-md transition group-hover:scale-110 group-hover:border-signal group-hover:bg-signal">
-                      <svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <span class="hh-ring-pop absolute inset-0 m-auto flex h-9 w-9 items-center justify-center rounded-full border border-white/35 bg-obsidian/70 text-white shadow-xl backdrop-blur-md group-hover:border-signal group-hover:bg-signal sm:h-12 sm:w-12">
+                      <svg class="ml-0.5 h-4 w-4 sm:h-5 sm:w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <polygon points="6,4 20,12 6,20" />
                       </svg>
                     </span>
                   </button>
                   <div class="flex flex-1 flex-col justify-between">
-                    <div class="flex items-start justify-between gap-2 px-4 py-3">
+                    <div class="flex items-start justify-between gap-1.5 px-2.5 py-2 sm:gap-2 sm:px-4 sm:py-3">
                       <div class="min-w-0">
-                        <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">{rel.artist}</div>
-                        <h3 class="mt-0.5 text-base font-bold text-white">{rel.title}</h3>
+                        <div class="truncate font-mono text-[9px] uppercase tracking-[0.1em] text-zinc-400 sm:text-[10px] sm:tracking-[0.14em]">{rel.artist}</div>
+                        <h3 class="mt-0.5 truncate text-[13px] font-bold text-white sm:text-base">{rel.title}</h3>
                       </div>
                       <button
                         type="button"
                         data-info-tip={rel.format}
                         aria-label={`Format proiect: ${rel.format}`}
-                        class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-[11px] font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white"
+                        class="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-[10px] font-bold text-zinc-300 transition hover:border-signal hover:bg-signal/20 hover:text-white sm:h-6 sm:w-6 sm:text-[11px]"
                       >
                         i
                       </button>
@@ -673,7 +624,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                         href={rel.youtubeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="flex items-center justify-center bg-white/[0.05] px-3 py-2.5 font-mono text-[11px] font-semibold text-white transition hover:bg-signal"
+                        class="flex items-center justify-center bg-white/[0.05] px-1.5 py-2 font-mono text-[10px] font-semibold text-white transition hover:bg-signal sm:px-3 sm:py-2.5 sm:text-[11px]"
                       >
                         YouTube ↗
                       </a>
@@ -681,7 +632,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                         href={rel.fanLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="flex items-center justify-center bg-white/[0.02] px-3 py-2.5 font-mono text-[11px] font-medium text-zinc-200 transition hover:bg-white/[0.1] hover:text-white"
+                        class="flex items-center justify-center bg-white/[0.02] px-1.5 py-2 font-mono text-[10px] font-medium text-zinc-200 transition hover:bg-white/[0.1] hover:text-white sm:px-3 sm:py-2.5 sm:text-[11px]"
                       >
                         Fan Link ↗
                       </a>
@@ -728,7 +679,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
             </div>
 
             <!-- 6-Photo Balanced 3x2 Gallery Grid -->
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
               {studioGallery.map((photo, idx) => (
                 <figure data-sheen-card class="lg-glass lg-glass-hover group relative overflow-hidden rounded-2xl">
                   <img
@@ -737,7 +688,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     width={photo.width}
                     height={photo.height}
                     loading="lazy"
-                    class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                    class="hh-media-pop aspect-[4/3] w-full object-cover" style="--hh-pop: 1.03;"
                   />
                   <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-obsidian/15"></div>
                   <figcaption class="absolute inset-x-4 bottom-3.5 flex items-end justify-between gap-2">
@@ -830,19 +781,19 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 </div>
               </div>
 
-              <!-- Right: Hardware Spec Matrix -->
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+              <!-- Right: Hardware Spec Matrix (compact 2-col on mobile) -->
+              <div class="grid grid-cols-2 gap-2.5 sm:gap-4 lg:col-span-7">
                 {gearList.map((item, idx) => (
                   <a
                     href={`/echipamente/${item.slug}`}
-                    class="lg-glass lg-glass-hover group flex flex-col justify-between rounded-2xl p-5 transition"
+                    class="lg-glass lg-glass-hover group flex flex-col justify-between rounded-2xl p-3.5 transition sm:p-5"
                   >
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="font-mono text-[11px] font-semibold tracking-[0.16em] text-signal">
+                    <div class="flex items-center justify-between gap-1.5 sm:gap-2">
+                      <span class="truncate font-mono text-[9.5px] font-semibold tracking-[0.1em] text-signal sm:text-[11px] sm:tracking-[0.16em]">
                         {item.category}
                       </span>
-                      <div class="flex items-center gap-2">
-                        <span class="font-mono text-[11px] text-zinc-600">0{idx + 1}</span>
+                      <div class="flex items-center gap-1.5 sm:gap-2">
+                        <span class="hidden font-mono text-[11px] text-zinc-600 sm:inline">0{idx + 1}</span>
                         <span
                           data-info-tip={`Specificații complete: ${item.name} →`}
                           class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/15 bg-white/[0.06] font-mono text-[11px] font-bold text-zinc-300 transition group-hover:border-signal group-hover:bg-signal/20 group-hover:text-white"
@@ -851,7 +802,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                         </span>
                       </div>
                     </div>
-                    <h3 class="mt-4 text-xl font-bold leading-snug tracking-tight text-white transition group-hover:text-signal sm:text-2xl">{item.name}</h3>
+                    <h3 class="mt-2.5 text-[14px] font-bold leading-snug tracking-tight text-white transition group-hover:text-signal sm:mt-4 sm:text-2xl">{item.name}</h3>
                     <span class="sr-only">{item.spec}</span>
                   </a>
                 ))}
@@ -869,14 +820,14 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
                   Tot ce trebuie să știi înainte de sesiune
                 </h2>
-                <p class="mt-3 text-sm leading-relaxed text-zinc-400">
+                <p class="sr-only">
                   Ai o piesă în lucru, ai nevoie de un beat custom sau vrei mix &amp; master remote? Scrie-ne direct și stabilim detaliile în câteva minute.
                 </p>
                 <a
                   href={studio.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="mt-6 inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
+                  class="mt-4 hidden items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover sm:mt-6 sm:inline-flex"
                 >
                   Scrie pe WhatsApp
                 </a>
@@ -911,11 +862,9 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   Rezervă-ți sesiunea la Studio HustleHub
                 </h2>
               </div>
-              <div class="flex flex-wrap gap-2">
+              <div class="sr-only">
                 {studio.amenities.map((a) => (
-                  <span class="rounded-md border border-white/10 bg-surface px-3 py-1 font-mono text-[10.5px] text-zinc-300">
-                    ✓ {a}
-                  </span>
+                  <span>{a}</span>
                 ))}
               </div>
             </div>
@@ -925,9 +874,12 @@ const featuredAudio = audioCatalog.slice(0, 4);
               <div class="lg-glass flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-5">
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="inline-flex items-center gap-2 rounded-md border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-300">
-                      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
-                      24/7
+                    <span class="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/[0.06] px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.1em] text-zinc-100">
+                      <span class="relative flex h-2 w-2">
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
+                        <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+                      </span>
+                      <span>24/7</span>
                     </span>
                     <a
                       href={studio.mapsUrl}
@@ -1049,22 +1001,23 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 ></iframe>
                 <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10"></div>
 
-                <!-- Custom HustleHub Brand Card over Google's generic map corner -->
-                <div class="lg-glass absolute left-3 top-3 z-10 w-[290px] max-w-[calc(100%-24px)] rounded-lg p-3.5 shadow-2xl">
-                  <div class="flex items-center gap-2.5">
+                <!-- 100% Opaque Solid HustleHub Brand Card completely covering Google's generic map corner box -->
+                <div class="absolute left-2 top-2 z-10 flex min-h-[148px] w-[320px] max-w-[calc(100%-16px)] flex-col justify-between rounded-xl border border-white/15 bg-[#0c0c12] p-4 shadow-[0_18px_44px_rgba(0,0,0,0.85)]">
+                  <div class="flex items-center gap-3">
                     <img
                       src="/images/logo-hustlehub-sm.webp"
                       alt="Studio HustleHub"
-                      width="36"
-                      height="36"
-                      class="h-9 w-9 shrink-0 rounded-full border border-white/20 bg-obsidian object-contain p-0.5"
+                      width="40"
+                      height="40"
+                      class="h-10 w-10 shrink-0 rounded-full border border-white/20 bg-obsidian object-contain p-0.5"
                     />
                     <div class="min-w-0">
-                      <div class="truncate text-xs font-bold tracking-[0.04em] text-white">STUDIO HUSTLEHUB</div>
-                      <div class="truncate font-mono text-[10px] text-zinc-300">Intrarea Crișul Alb 17 · Sector 4</div>
+                      <div class="truncate text-sm font-bold tracking-[0.04em] text-white">STUDIO HUSTLEHUB</div>
+                      <div class="truncate font-mono text-[10.5px] text-zinc-300">Intrarea Crișul Alb 17 · Sector 4</div>
+                      <div class="mt-0.5 font-mono text-[10px] text-violet-300">Lângă Metrou Brâncoveanu · 24/7</div>
                     </div>
                   </div>
-                  <div class="mt-2.5 flex items-center gap-2">
+                  <div class="mt-3 flex items-center gap-2">
                     <a
                       href={studio.mapsUrl}
                       target="_blank"
@@ -1087,8 +1040,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
         </section>
       </main>
 
-      <!-- Organized Footer -->
-      <footer class="border-t border-white/[0.08] bg-obsidian">
+      <!-- Organized Footer (extra bottom clearance on mobile for sticky action bar) -->
+      <footer class="border-t border-white/[0.08] bg-obsidian pb-20 md:pb-0">
         <div class="border-b border-white/[0.05] bg-surface/40">
           <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 font-mono text-[10px] tracking-[0.14em] text-zinc-500 sm:px-6 lg:px-10">
             <span>{studio.coords.dms}</span>
@@ -1166,6 +1119,79 @@ const featuredAudio = audioCatalog.slice(0, 4);
           </div>
         </div>
       </footer>
+
+      <!-- Progressive Bottom Fade Mask (smoothly fades bottom content upward into transparency) -->
+      <div id="hhBottomFadeMask" class="hh-bottom-fade-mask" aria-hidden="true"></div>
+
+      <!-- Floating Bottom Scroll Cue (wsod.cloud style, hides smoothly once user scrolls) -->
+      <a
+        id="hhScrollCue"
+        href="#servicii"
+        class="hh-scroll-cue"
+        aria-label="Derulează jos către servicii și piese audio"
+      >
+        <span class="hh-scroll-mouse" aria-hidden="true">
+          <span class="hh-scroll-wheel"></span>
+        </span>
+        <span>Explorează studioul</span>
+        <svg
+          viewBox="0 0 24 24"
+          class="hh-scroll-chevron"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.4"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </a>
+
+      <script is:inline>
+        (() => {
+          const cue = document.getElementById('hhScrollCue');
+          const mask = document.getElementById('hhBottomFadeMask');
+          if (!cue && !mask) return;
+          const onScroll = () => {
+            const y = window.scrollY || 0;
+            if (cue) cue.classList.toggle('is-hidden', y > 70);
+            if (mask) {
+              const nearEnd = y + window.innerHeight >= document.documentElement.scrollHeight - 90;
+              mask.classList.toggle('is-hidden', nearEnd);
+            }
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          onScroll();
+        })();
+      </script>
+
+      <!-- Sticky Mobile Bottom Action Bar (borderless floating buttons over seamless bottom fade gradient!) -->
+      <div
+        aria-label="Acțiuni rapide mobil"
+        class="mobile-sticky-bar fixed inset-x-0 bottom-0 z-40 px-3 pt-2 md:hidden"
+      >
+        <div class="mx-auto flex max-w-md items-center gap-2">
+          <a
+            href={studio.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-sheen inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-signal px-3.5 text-xs font-bold tracking-[0.04em] text-white shadow-[0_0_20px_rgba(249,90,31,0.35)] active:scale-[0.98]"
+          >
+            <span>REZERVĂ WHATSAPP</span>
+          </a>
+          <a
+            href={studio.phoneHref}
+            aria-label="Sună la Studio HustleHub"
+            class="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-surface/90 px-4 font-mono text-xs font-semibold text-zinc-100 backdrop-blur-md active:scale-[0.98]"
+          >
+            <svg class="h-4 w-4 text-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>SUNĂ</span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1492,7 +1518,22 @@ const featuredAudio = audioCatalog.slice(0, 4);
       const gPopTitle = document.getElementById('gearPopTitle');
       const gPopImg = document.getElementById('gearPopImg');
       let gearPopTimer = null;
+      let gearIntentTimer = null;
       let activeGearBtn = null;
+      let lastUserScrollAt = -1e9;
+      let fastScrollLockedUntil = -1e9;
+      let lastPointerFastAt = -1e9;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+      let lastPointerT = 0;
+      let lastScrollY = window.scrollY;
+      let lastScrollT = performance.now();
+      let gearHoverLocked = false;
+      const GEAR_INTENT_MS = 480;
+      const FAST_SCROLL_PX_MS = 1.35;
+      const FAST_POINTER_PX_MS = 0.85;
+      const POINTER_SETTLE_MS = 180;
+      const SCROLL_LOCK_MS = 260;
 
       function spawnBalloonBurst(cx, cy) {
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1520,6 +1561,22 @@ const featuredAudio = audioCatalog.slice(0, 4);
       }
 
       const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      // Global pointer-speed tracker (capture phase runs before button/card handlers).
+      // Fast mouse motion never triggers a pop; slow arrival / staying still does.
+      if (isFinePointer) {
+        window.addEventListener('mousemove', (e) => {
+          const now = performance.now();
+          if (lastPointerT) {
+            const dt = Math.max(4, now - lastPointerT);
+            const dist = Math.hypot(e.clientX - lastPointerX, e.clientY - lastPointerY);
+            if (dist / dt > FAST_POINTER_PX_MS) lastPointerFastAt = now;
+          }
+          lastPointerX = e.clientX;
+          lastPointerY = e.clientY;
+          lastPointerT = now;
+        }, { passive: true, capture: true });
+      }
 
       function showGearPop(btn) {
         const item = GEAR_MAP[btn.dataset.openGear];
@@ -1560,6 +1617,44 @@ const featuredAudio = audioCatalog.slice(0, 4);
         gPop.classList.add('is-open');
       }
 
+      function cancelGearIntent() {
+        if (gearIntentTimer) { clearTimeout(gearIntentTimer); gearIntentTimer = null; }
+      }
+
+      function scheduleGearPop(btn) {
+        cancelGearIntent();
+        if (gearHoverLocked || performance.now() < fastScrollLockedUntil) return;
+        gearIntentTimer = setTimeout(() => {
+          gearIntentTimer = null;
+          const now = performance.now();
+          if (!btn.matches(':hover')) return;
+          if (now < fastScrollLockedUntil || gearHoverLocked) return;
+          const sinceFast = now - lastPointerFastAt;
+          if (sinceFast < POINTER_SETTLE_MS) {
+            // Mouse just stopped after moving fast: wait until it settles, then pop.
+            gearIntentTimer = setTimeout(() => {
+              gearIntentTimer = null;
+              const n2 = performance.now();
+              if (btn.matches(':hover') && n2 >= fastScrollLockedUntil && !gearHoverLocked && n2 - lastPointerFastAt >= POINTER_SETTLE_MS) {
+                showGearPop(btn);
+              }
+            }, POINTER_SETTLE_MS - sinceFast);
+            return;
+          }
+          showGearPop(btn);
+        }, GEAR_INTENT_MS);
+      }
+
+      function hideGearPopSilently() {
+        cancelGearIntent();
+        if (gBackdrop) gBackdrop.classList.remove('is-active');
+        if (gPop.classList.contains('hidden')) { activeGearBtn = null; return; }
+        if (gearPopTimer) { clearTimeout(gearPopTimer); gearPopTimer = null; }
+        gPop.classList.add('hidden');
+        gPop.classList.remove('is-open', 'is-popping');
+        activeGearBtn = null;
+      }
+
       function popGearBalloon() {
         if (gBackdrop) gBackdrop.classList.remove('is-active');
         if (gPop.classList.contains('hidden') || gPop.classList.contains('is-popping')) return;
@@ -1577,8 +1672,31 @@ const featuredAudio = audioCatalog.slice(0, 4);
 
       document.querySelectorAll('[data-open-gear]').forEach((btn) => {
         if (isFinePointer) {
-          btn.addEventListener('mouseenter', () => showGearPop(btn));
-          btn.addEventListener('mouseleave', () => popGearBalloon());
+          btn.addEventListener('mouseenter', () => {
+            if (performance.now() < fastScrollLockedUntil) return;
+            scheduleGearPop(btn);
+          });
+          btn.addEventListener('mousemove', () => {
+            const now = performance.now();
+            if (now - lastPointerFastAt < 40) {
+              // Still moving fast over the button: the pending timer re-checks speed
+              // and only fires once the pointer has settled (or cancels on mouseleave).
+              return;
+            }
+            if (now < fastScrollLockedUntil) return;
+            if (gearHoverLocked) {
+              if (now - lastUserScrollAt < SCROLL_LOCK_MS) return;
+              gearHoverLocked = false;
+              scheduleGearPop(btn);
+            } else if (!gearIntentTimer && activeGearBtn !== btn && !gPop.classList.contains('is-open') && !gPop.classList.contains('is-popping')) {
+              scheduleGearPop(btn);
+            }
+          });
+          btn.addEventListener('mouseleave', () => {
+            gearHoverLocked = false;
+            cancelGearIntent();
+            popGearBalloon();
+          });
           btn.addEventListener('focus', () => showGearPop(btn));
           btn.addEventListener('blur', () => popGearBalloon());
         } else {
@@ -1603,6 +1721,26 @@ const featuredAudio = audioCatalog.slice(0, 4);
         window.addEventListener('scroll', () => {
           if (activeGearBtn) popGearBalloon();
         }, { passive: true });
+      } else {
+        // Fast scroll cancels/locks every popup; slow scroll lets the dwell timer decide.
+        const onGearScroll = () => {
+          const now = performance.now();
+          const y = window.scrollY;
+          const dt = Math.max(8, now - lastScrollT);
+          const speed = Math.abs(y - lastScrollY) / dt;
+          lastScrollY = y;
+          lastScrollT = now;
+          lastUserScrollAt = now;
+          if (speed <= FAST_SCROLL_PX_MS) return;
+          fastScrollLockedUntil = now + SCROLL_LOCK_MS;
+          gearHoverLocked = true;
+          cancelGearIntent();
+          if (!gPop.classList.contains('hidden')) hideGearPopSilently();
+          if (activeTipEl) hideInfoTip();
+          tipHoverLocked = true;
+        };
+        window.addEventListener('scroll', onGearScroll, { passive: true });
+        window.addEventListener('touchmove', onGearScroll, { passive: true });
       }
 
       // 1b. Compact Liquid Glass Hover Tooltip for (i) icons
@@ -1610,8 +1748,16 @@ const featuredAudio = audioCatalog.slice(0, 4);
       const tipTag = document.getElementById('infoTipTag');
       const tipText = document.getElementById('infoTipText');
       let activeTipEl = null;
+      let tipIntentTimer = null;
+      let tipHoverLocked = false;
+      const TIP_INTENT_MS = 420;
+
+      function clearTipIntent() {
+        if (tipIntentTimer) { clearTimeout(tipIntentTimer); tipIntentTimer = null; }
+      }
 
       function hideInfoTip() {
+        clearTipIntent();
         if (!tipPop) return;
         tipPop.classList.add('opacity-0');
         tipPop.classList.add('hidden');
@@ -1644,10 +1790,54 @@ const featuredAudio = audioCatalog.slice(0, 4);
         tipPop.style.top = Math.round(top) + 'px';
       }
 
+      function scheduleInfoTip(el) {
+        clearTipIntent();
+        if (tipHoverLocked || performance.now() < fastScrollLockedUntil) return;
+        tipIntentTimer = setTimeout(() => {
+          tipIntentTimer = null;
+          const now = performance.now();
+          if (!el.matches(':hover')) return;
+          if (now < fastScrollLockedUntil || tipHoverLocked) return;
+          const sinceFast = now - lastPointerFastAt;
+          if (sinceFast < POINTER_SETTLE_MS) {
+            tipIntentTimer = setTimeout(() => {
+              tipIntentTimer = null;
+              const n2 = performance.now();
+              if (el.matches(':hover') && n2 >= fastScrollLockedUntil && !tipHoverLocked && n2 - lastPointerFastAt >= POINTER_SETTLE_MS) {
+                showInfoTip(el);
+              }
+            }, POINTER_SETTLE_MS - sinceFast);
+            return;
+          }
+          showInfoTip(el);
+        }, TIP_INTENT_MS);
+      }
+
       document.querySelectorAll('[data-info-tip]').forEach((el) => {
         if (isFinePointer) {
-          el.addEventListener('mouseenter', () => showInfoTip(el));
-          el.addEventListener('mouseleave', () => hideInfoTip());
+          el.addEventListener('mouseenter', () => {
+            if (performance.now() < fastScrollLockedUntil) return;
+            scheduleInfoTip(el);
+          });
+          el.addEventListener('mousemove', () => {
+            const now = performance.now();
+            if (now - lastPointerFastAt < 40) {
+              if (activeTipEl === el) hideInfoTip();
+              return;
+            }
+            if (now < fastScrollLockedUntil) return;
+            if (tipHoverLocked) {
+              if (now - lastUserScrollAt < SCROLL_LOCK_MS) return;
+              tipHoverLocked = false;
+              scheduleInfoTip(el);
+            } else if (!tipIntentTimer && activeTipEl !== el) {
+              scheduleInfoTip(el);
+            }
+          });
+          el.addEventListener('mouseleave', () => {
+            tipHoverLocked = false;
+            hideInfoTip();
+          });
           el.addEventListener('focus', () => showInfoTip(el));
           el.addEventListener('blur', () => hideInfoTip());
         } else {
@@ -1738,10 +1928,42 @@ const featuredAudio = audioCatalog.slice(0, 4);
           heroStage.addEventListener('mouseleave', () => { heroPaused = false; });
         }
 
+        const heroTiltTimers = new Map();
+        const resetHeroTilt = (card) => {
+          const t = heroTiltTimers.get(card);
+          if (t) { clearTimeout(t); heroTiltTimers.delete(card); }
+          card.dataset.tiltReady = '';
+          card.classList.remove('is-tilting');
+          card.style.transform = '';
+        };
+
         heroCards.forEach((card, idx) => {
           const baseScale = parseFloat(card.dataset.heroScale || '1.06');
           const baseRot = parseFloat(card.dataset.heroRot || '0');
+          const tryTiltArm = () => {
+            if (!card.matches(':hover')) { heroTiltTimers.delete(card); return; }
+            const now = performance.now();
+            if (now < fastScrollLockedUntil || now - lastPointerFastAt < POINTER_SETTLE_MS) {
+              heroTiltTimers.set(card, setTimeout(tryTiltArm, 120));
+              return;
+            }
+            heroTiltTimers.delete(card);
+            card.dataset.tiltReady = '1';
+          };
+          card.addEventListener('mouseenter', () => {
+            if (performance.now() < fastScrollLockedUntil) return;
+            const prev = heroTiltTimers.get(card);
+            if (prev) clearTimeout(prev);
+            heroTiltTimers.set(card, setTimeout(tryTiltArm, 460));
+          });
           card.addEventListener('mousemove', (e) => {
+            if (card.dataset.tiltReady !== '1') return;
+            // Never tilt/pop while the mouse is moving fast across the photo.
+            if (performance.now() - lastPointerFastAt < POINTER_SETTLE_MS) {
+              card.classList.remove('is-tilting');
+              card.style.transform = '';
+              return;
+            }
             const r = card.getBoundingClientRect();
             const px = (e.clientX - r.left) / r.width - 0.5;
             const py = (e.clientY - r.top) / r.height - 0.5;
@@ -1751,15 +1973,18 @@ const featuredAudio = audioCatalog.slice(0, 4);
             card.style.transform =
               'perspective(1000px) translateY(-8px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) rotateZ(' + baseRot + 'deg) scale(' + baseScale + ')';
           });
-          card.addEventListener('mouseleave', () => {
-            card.classList.remove('is-tilting');
-            card.style.transform = '';
-          });
+          card.addEventListener('mouseleave', () => resetHeroTilt(card));
           card.addEventListener('click', () => {
             heroCycleIdx = idx;
             applyHeroCycle(idx);
           });
         });
+
+        // Fast scroll cancels pending hero hover pop/tilt immediately; slow scroll lets it dwell.
+        const onHeroScroll = () => {
+          if (performance.now() < fastScrollLockedUntil) heroCards.forEach((card) => resetHeroTilt(card));
+        };
+        window.addEventListener('scroll', onHeroScroll, { passive: true });
         const sheenEls = Array.from(document.querySelectorAll('[data-sheen-card]'));
         function triggerSheen() {
           const visible = sheenEls.filter((el) => {
