@@ -432,8 +432,8 @@
     {
       "shape": "armchair",
       "name": "FOTOLIU",
-      "x": -1.12,
-      "z": 2.6,
+      "x": -1.46,
+      "z": 2.28,
       "w": 0.86,
       "d": 0.82,
       "h": 0.84,
@@ -444,8 +444,8 @@
     {
       "shape": "armchair",
       "name": "FOTOLIU",
-      "x": -0.1,
-      "z": 2.6,
+      "x": 0.44,
+      "z": 2.28,
       "w": 0.86,
       "d": 0.82,
       "h": 0.84,
@@ -456,22 +456,10 @@
     {
       "shape": "box",
       "name": "",
-      "x": -1.71,
-      "z": 2.72,
-      "w": 0.32,
-      "d": 0.46,
-      "h": 0.44,
-      "rot": 0,
-      "color": "#15161b",
-      "label": false
-    },
-    {
-      "shape": "box",
-      "name": "",
-      "x": 0.64,
-      "z": 2.72,
-      "w": 0.32,
-      "d": 0.46,
+      "x": 1.12,
+      "z": 2.66,
+      "w": 0.4,
+      "d": 0.4,
       "h": 0.44,
       "rot": 0,
       "color": "#15161b",
@@ -599,44 +587,50 @@
     {
       "shape": "wallpanel",
       "name": "",
-      "x": -1.35,
+      "x": -1.23,
       "z": 3.27,
-      "w": 0.76,
+      "w": 0.62,
       "d": 0.05,
-      "h": 0.78,
-      "y": 1.32,
+      "h": 1.06,
+      "y": 1.12,
       "rot": 180,
       "color": "#0c0d11",
       "frame": "#ff9a2e",
-      "label": false
+      "label": false,
+      "pad": 0.05,
+      "ledcolor": "#ff8a22"
     },
     {
       "shape": "wallpanel",
       "name": "",
-      "x": -0.42,
+      "x": 0.02,
       "z": 3.27,
-      "w": 0.76,
+      "w": 1.04,
       "d": 0.05,
-      "h": 0.78,
-      "y": 1.32,
+      "h": 1.06,
+      "y": 1.12,
       "rot": 180,
       "color": "#0c0d11",
       "frame": "#ff9a2e",
-      "label": false
+      "label": false,
+      "pad": 0.05,
+      "ledcolor": "#ff8a22"
     },
     {
       "shape": "wallpanel",
       "name": "",
-      "x": 0.51,
+      "x": 1.27,
       "z": 3.27,
-      "w": 0.76,
+      "w": 0.62,
       "d": 0.05,
-      "h": 0.78,
-      "y": 1.32,
+      "h": 1.06,
+      "y": 1.12,
       "rot": 180,
       "color": "#0c0d11",
       "frame": "#ff9a2e",
-      "label": false
+      "label": false,
+      "pad": 0.05,
+      "ledcolor": "#ff8a22"
     },
     {
       "shape": "wallpanel",
@@ -888,6 +882,17 @@
       "h": 0.56,
       "rot": 90,
       "color": "#0b0c10"
+    },
+    {
+      "shape": "lamp",
+      "name": "LAVĂ LAMP MIJLOC",
+      "x": -0.51,
+      "z": 2.32,
+      "w": 0.46,
+      "d": 0.46,
+      "h": 1.05,
+      "rot": 180,
+      "color": "#0f1014"
     }
   ]
 }
@@ -55397,6 +55402,7 @@ L.amberL = new THREE.PointLight(0xff8a22, 7.5, 6.0, 2); L.amberL.position.set(-1
 L.amberR = new THREE.PointLight(0xff8a22, 5.0, 5.0, 2); L.amberR.position.set(1.80, 1.55, -1.9); scene.add(L.amberR);
 L.lamp = new THREE.PointLight(0xffc46a, 4.2, 3.4, 2); L.lamp.position.set(-1.76, 1.06, 1.78); scene.add(L.lamp);
 L.pc = new THREE.PointLight(0xc044ff, 2.6, 2.2, 2); L.pc.position.set(0.38, 0.34, -2.17); scene.add(L.pc);
+L.lamp2 = new THREE.PointLight(0xffc46a, 2.8, 3.2, 2); L.lamp2.position.set(-0.51, 1.06, 2.18); scene.add(L.lamp2);
 
 // ground grid
 const grid = new THREE.GridHelper(30, 60, 0x2b3040, 0x1a1e28);
@@ -55658,7 +55664,7 @@ function makePhotoTEX(){
   return o;
 }
 function makeProceduralTEX(){
-  return { ceiling: texCeiling(), daw: texDAW(), pc: texPC(), lava: texLava(), ac: texAC(), speakers: texSpeakers() };
+  return { ceiling: texCeiling(), daw: texDAW(), pc: texPC(), lava: texLava(), ac: texAC(), speakers: texSpeakers(), fabricSofa: texFabric('#5c4437', .42), fabricArm: texFabric('#57402f', .42) };
 }
 
 function stdMat(col, o){
@@ -55933,8 +55939,8 @@ function buildItem(it, idx){
     return g;
   }
   if (sh === 'sofa'){
-    const fab = stdMat('#fff2e4', { map: TEX.sofa, bump: TEX.sofa, bs: .02, rough: .94 });
-    const fabL = stdMat('#fffaf2', { map: TEX.sofa, bump: TEX.sofa, bs: .02, rough: .9 });
+    const fab = stdMat('#fff2e4', { map: TEX.fabricSofa, bp:0, rough: .92 });
+    const fabL = stdMat('#fffaf2', { map: TEX.fabricSofa, rough: .9 });
     const base = rbox(w * .99, .16, d * .97, .05, fab); base.position.set(0, y0 + .11, 0); add(base);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(sx * (w / 2 - .12), y0 + .025, sz * (d / 2 - .12), .022, .02, .05, '#b9bcc4', 10, { metal: .8, rough: .3 });
     const armW = .20, inner = w - 2 * armW;
@@ -55955,8 +55961,8 @@ function buildItem(it, idx){
       const armTop = rbox(armW + .015, .045, d - .03, .02, fabL); armTop.position.set(sx * (w / 2 - armW / 2), y0 + .655, 0); add(armTop);
     }
   } else if (sh === 'armchair'){
-    const fab = stdMat('#fff0e2', { map: TEX.armchair, bump: TEX.armchair, bs: .02, rough: .94 });
-    const fabL = stdMat('#fff8f0', { map: TEX.armchair, bump: TEX.armchair, bs: .02, rough: .9 });
+    const fab = stdMat('#fff0e2', { map: TEX.fabricArm, rough: .92 });
+    const fabL = stdMat('#fff8f0', { map: TEX.fabricArm, rough: .9 });
     const base = rbox(w * .97, .16, d * .97, .05, fab); base.position.set(0, y0 + .11, 0); add(base);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(sx * (w / 2 - .12), y0 + .025, sz * (d / 2 - .12), .022, .02, .05, '#b9bcc4', 10, { metal: .8, rough: .3 });
     const armW = .21, inner = w - 2 * armW;
@@ -56134,18 +56140,19 @@ function buildItem(it, idx){
     box(w / 2 - .07, y0 + h * .63, d / 2 + .022, .035, .16, .035, '#9aa0a8', { metal: .6, rough: .3 });
   } else if (sh === 'wallpanel'){
     const fc = it.frame || '#ff7a1a';
-    const fm = stdMat('#8a8a90', { map: TEX.foam, tile: [w * 1.5, h * 1.5], bump: TEX.foam, bs: .03, rough: .96 });
+    const pad = (it.pad !== undefined) ? it.pad : 0.05;         // padding between the fabric panel and its LED frame
+    const fm = stdMat(c, { map: TEX.foam, tile: [w * 1.5, h * 1.5], bump: TEX.foam, bs: .03, rough: .96 });
+    if (pad > 0.001){ const bp = rbox(w + 2 * pad, h + 2 * pad, .022, .006, stdMat('#121319', { rough: .88 })); bp.position.set(0, y0 + h / 2, -.012); add(bp); }
     const pn = rbox(w, h, .045, .008, fm); pn.position.set(0, y0 + h / 2, 0); add(pn);
     box(0, y0 + h / 2, -.03, w - .04, h - .04, .012, '#101116', { rough: .9 });
     if (it.led !== false){
-      const t = .05, d2 = .085;
+      const t = .05, d2 = .085, hw = w / 2 + pad, hh = h / 2 + pad;
       const ledOpt = { emissive: fc, ei: 2.4, rough: .4 };
-      box(0, y0 + h + t / 2, .018, w + 2 * t, t, d2, fc, ledOpt);
-      box(0, y0 - t / 2, .018, w + 2 * t, t, d2, fc, ledOpt);
-      box(-w / 2 - t / 2, y0 + h / 2, .018, t, h, d2, fc, ledOpt);
-      box(w / 2 + t / 2, y0 + h / 2, .018, t, h, d2, fc, ledOpt);
-      // soft halo plate
-      const halo = new THREE.Mesh(new THREE.PlaneGeometry(w + .32, h + .32), new THREE.MeshBasicMaterial({ color: new THREE.Color(fc), transparent: true, opacity: .12, depthWrite: false, blending: THREE.AdditiveBlending }));
+      box(0, y0 + h / 2 + hh + t / 2, .018, w + 2 * pad + 2 * t, t, d2, fc, ledOpt);
+      box(0, y0 + h / 2 - hh - t / 2, .018, w + 2 * pad + 2 * t, t, d2, fc, ledOpt);
+      box(-hw - t / 2, y0 + h / 2, .018, t, h + 2 * pad, d2, fc, ledOpt);
+      box( hw + t / 2, y0 + h / 2, .018, t, h + 2 * pad, d2, fc, ledOpt);
+      const halo = new THREE.Mesh(new THREE.PlaneGeometry(w + 2 * pad + .32, h + 2 * pad + .32), new THREE.MeshBasicMaterial({ color: new THREE.Color(fc), transparent: true, opacity: .12, depthWrite: false, blending: THREE.AdditiveBlending }));
       halo.position.set(0, y0 + h / 2, .06); g.add(halo);
     }
   } else if (sh === 'slats'){
@@ -56217,6 +56224,9 @@ function buildDressing(){
   const foamSeg = (z0, z1, y0, y1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(z1 - z0, y1 - y0), foamMat); m.position.set(CX1 - .068, (y0 + y1) / 2, (z0 + z1) / 2); m.rotation.y = -Math.PI / 2; dressGroup.add(m); };
   foamSeg(-2.64, -2.21, 0, 2.30); foamSeg(-1.09, -0.96, 0, 2.30); foamSeg(-0.04, 1.29, 0, 2.30);
   // black acoustic clouds behind monitor are items; here add ceiling vent grille near front light
+  // dark patterned wallpaper area on the back wall behind the three lounge panels (like the real lounge photo)
+  const wallp = new THREE.Mesh(new THREE.PlaneGeometry(3.70, 1.42), stdMat('#3a3c44', { map: TEX.foam, tile: [4, 2], bump: TEX.foam, bs: .03, rough: .92 }));
+  wallp.position.set(0.02, 1.63, 3.252); wallp.rotation.y = Math.PI; dressGroup.add(wallp);   // backWallpaper
   // (ceiling vent grille removed — Dragoș didn't want the small slatted rectangle near the far ceiling light)
   // curved white inlay lines on the carpet (photo detail)
   const lineMat = stdMat('#d7dde0', { emissive: '#aab8be', ei: .35, rough: .85 });
