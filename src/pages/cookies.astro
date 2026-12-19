@@ -86,12 +86,12 @@ import { studio } from '../data/studio';
             </table>
           </div>
           <p class="mt-4 text-xs text-zinc-400">
-            Nu folosim cookie-uri de publicitate, de profilare comportamentală sau instrumente de analiză care vă urmăresc între site-uri.
+            Nu folosim cookie-uri de publicitate sau de profilare comportamentală. Măsurarea audienței se face prin WSOD Pulse, fără cookie-uri, doar dacă alegeți „Acceptă toate” — detalii în secțiunea 3.
           </p>
         </section>
 
         <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">3. Conținut extern (opțional — se încarcă doar cu consimțământ)</h2>
+          <h2 class="text-lg font-bold text-white">3. Conținut extern și măsurare (opțional — doar cu consimțământ)</h2>
           <p class="mt-2">
             Unele funcții implică servicii terțe care pot seta cookie-uri sau pot primi adresa dumneavoastră IP. Din acest motiv, ele sunt <strong>blocate implicit</strong> și se activează doar după ce apăsați „Acceptă toate” în banner (sau „Acceptă și încarcă” direct pe hartă / video):
           </p>
@@ -101,6 +101,9 @@ import { studio } from '../data/studio';
             </li>
             <li>
               <strong>YouTube (youtube-nocookie.com)</strong> — videoclipurile muzicale se încarcă doar la cerere, în fereastra de redare, prin domeniul <code class="font-mono text-[11px] text-zinc-200">youtube-nocookie.com</code>. Furnizor: Google LLC / Google Ireland Limited. Poate seta cookie-uri de funcționare și de măsurare a redării. Politica Google: <a class="text-signal underline" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
+            </li>
+            <li>
+              <strong>WSOD Pulse (măsurare audiență, fără cookie-uri)</strong> — se activează doar după „Acceptă toate” și trimite către <code class="font-mono text-[11px] text-zinc-200">wsod.cloud/api/public/pulse-hit</code> pagina vizitată, durata, procentul de scroll, sursa/referrerul, limba, rezoluția ecranului, țara/orașul aproximativ (derivat din IP, fără stocarea IP-ului), tipul de dispozitiv/browser și click-urile pe WhatsApp sau telefon. Nu setează cookie-uri și nu creează profiluri între site-uri; un ID de sesiune temporar (sessionStorage) există doar până închideți tab-ul. Operator: {studio.legal.company} / wsod.cloud.
             </li>
           </ul>
           <p class="mt-3">
