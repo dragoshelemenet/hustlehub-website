@@ -213,12 +213,12 @@ import { studio } from '../data/studio';
         inside: {
           panorama: '/3d/hustlehub-control-room-3d/pano360/control_room_realist_v2.webp',
           yaw: 0, pitch: 0, hfov: 97, minHfov: 52, maxHfov: 118, pitchMin: -46, pitchMax: 50,
-          wrap: 'inside'
+          hotspot: { yaw: -5, pitch: 7, kicker: 'AICI SE PRODUCE · CONTROL ROOM', title: 'STUDIO HUSTLEHUB', sub: 'Birou DAW · Ableton 12 · EVE Audio SC207' }
         },
         outside: {
           panorama: '/images/pano360-exterior.webp?v=2',
           yaw: 58.5, pitch: 12.5, hfov: 98, minHfov: 40, maxHfov: 120, pitchMin: -50, pitchMax: 60,
-          wrap: 'outside'
+          hotspot: { yaw: 54.52, pitch: 20.64, kicker: 'AICI E STUDIOUL · ULTIMUL ETAJ', title: 'STUDIO HUSTLEHUB', sub: 'Intrarea Crișul Alb 17 · Parcare gratuită' }
         }
       };
 
@@ -271,6 +271,25 @@ import { studio } from '../data/studio';
         else { loadingEl.classList.add('hidden-load'); setTimeout(function () { loadingEl.style.display = 'none'; }, 500); }
       }
 
+      function makeStudioHotspot(label) {
+        return function (hotSpotDiv) {
+          hotSpotDiv.classList.add('pn-street-hotspot');
+          hotSpotDiv.innerHTML =
+            '<div class="pn-street-inner">' +
+              '<div class="pn-street-card">' +
+                '<img class="pn-street-logo" src="/images/logo-hustlehub-sm.webp" alt="Studio HustleHub" width="62" height="62" />' +
+                '<div class="pn-street-copy">' +
+                  '<div class="pn-street-kicker">' + label.kicker + '</div>' +
+                  '<div class="pn-street-title">' + label.title + '</div>' +
+                  '<div class="pn-street-sub">' + label.sub + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="pn-street-stem"></div>' +
+              '<div class="pn-street-dotwrap"><span class="pn-street-dot"></span></div>' +
+            '</div>';
+        };
+      }
+
       function initViewer(which) {
         mode = which;
         var cfg = MODES[which];
@@ -298,7 +317,13 @@ import { studio } from '../data/studio';
             maxHfov: cfg.maxHfov,
             pitchMin: cfg.pitchMin,
             pitchMax: cfg.pitchMax,
-            backgroundColor: [10, 10, 14]
+            backgroundColor: [10, 10, 14],
+            hotSpots: cfg.hotspot ? [{
+              yaw: cfg.hotspot.yaw,
+              pitch: cfg.hotspot.pitch,
+              type: 'custom',
+              createTooltipFunc: makeStudioHotspot(cfg.hotspot)
+            }] : []
           });
           window.__r360 = viewer;
           window.__r360Mode = which;
