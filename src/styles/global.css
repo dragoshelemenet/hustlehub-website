@@ -147,6 +147,36 @@
     linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 100%),
     rgba(16, 15, 24, 0.46);
 }
+/* Decorative sound waveforms inside service cards (less empty, per-tone tint) */
+.svc-wave {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  z-index: 0;
+  width: 72%;
+  max-width: 300px;
+  height: 62%;
+  max-height: 92px;
+  pointer-events: none;
+  color: #f95a1f;
+  opacity: 0.2;
+  transform: translateY(-50%);
+  transition: opacity 300ms ease, color 300ms ease;
+  animation: svcWaveDrift 7.5s ease-in-out infinite;
+}
+.service-card--featured .svc-wave { color: #ff7a3d; }
+.service-card--rose .svc-wave { color: #fb7185; }
+.service-card--violet .svc-wave { color: #a78bfa; opacity: 0.24; }
+.service-card--amber .svc-wave { color: #e0aa5f; }
+.group:hover .svc-wave { opacity: 0.34; }
+@keyframes svcWaveDrift {
+  0%, 100% { transform: translateY(-50%) translateX(0) scaleY(1); }
+  50% { transform: translateY(-50%) translateX(-7px) scaleY(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .svc-wave { animation: none; }
+}
+
 
 /* Service cards — animated "Vezi demo" play CTA */
 .svc-play-cta {
@@ -234,9 +264,9 @@
 .svc-play-cta.is-playing {
   gap: 6px;
   padding: 3px 12px 3px 3px;
-  border-color: rgba(249, 90, 31, 0.85);
-  background: linear-gradient(100deg, rgba(249, 90, 31, 0.3), rgba(249, 90, 31, 0.1));
-  box-shadow: 0 6px 18px rgba(249, 90, 31, 0.25);
+  border-color: transparent;
+  background: linear-gradient(100deg, #f95a1f 0%, #f0451c 55%, #e23a16 100%);
+  box-shadow: 0 8px 22px rgba(249, 90, 31, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 .group:hover .svc-play-label,
 .group:focus-visible .svc-play-label,
