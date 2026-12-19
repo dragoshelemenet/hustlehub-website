@@ -280,6 +280,57 @@
   padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
 }
 
+/* Mobile segmented quick nav tabs */
+.hh-mnav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 4px;
+  border-radius: 9px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  color: rgb(161 161 170);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.hh-mnav-item .hh-mnav-num {
+  font-size: 8.5px;
+  font-weight: 600;
+  color: rgb(113 113 122);
+  transition: color 180ms ease;
+}
+.hh-mnav-item:active,
+.hh-mnav-item.is-active {
+  color: #ffffff;
+}
+.hh-mnav-item.is-active {
+  background: rgba(255, 255, 255, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+}
+.hh-mnav-item.is-active .hh-mnav-num {
+  color: var(--color-signal);
+}
+@media (max-width: 339px) {
+  .hh-mnav-item {
+    gap: 0;
+  }
+  .hh-mnav-item .hh-mnav-num {
+    display: none;
+  }
+}
+
 /* Extra clearance for mobile sticky CTA bar (footer + safe-area devices) */
 .hh-footer-pad {
   padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));

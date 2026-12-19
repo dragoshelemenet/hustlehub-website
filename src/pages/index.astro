@@ -96,7 +96,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
               target="_blank"
               rel="noopener noreferrer"
               data-wiggle
-              class="btn-sheen inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-signal px-3.5 text-[11px] font-bold tracking-[0.04em] text-white shadow-[0_0_24px_rgba(249,90,31,0.3)] transition hover:bg-signal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:h-auto sm:px-4 sm:py-2 sm:text-xs"
+              class="btn-sheen inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-lg bg-signal px-3.5 text-[11px] font-bold tracking-[0.04em] text-white shadow-[0_0_24px_rgba(249,90,31,0.3)] transition hover:bg-signal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:h-auto sm:px-4 sm:py-2 sm:text-xs"
             >
               <span class="sm:hidden">REZERVĂ</span>
               <span class="hidden sm:inline">REZERVĂ SESIUNE</span>
@@ -126,16 +126,23 @@ const featuredAudio = audioCatalog.slice(0, 4);
           </div>
         </div>
 
-        <!-- Mobile Quick Nav Strip (44px ergonomic tap targets) -->
-        <nav
-          aria-label="Navigație mobil"
-          class="grid grid-cols-4 border-t border-white/[0.06] bg-obsidian/95 px-1 font-mono text-[9.5px] font-medium tracking-[0.01em] text-zinc-300 min-[380px]:text-[10px] min-[900px]:hidden"
-        >
-          <a href="#studio" class="flex min-h-[44px] items-center justify-center whitespace-nowrap px-0.5 transition active:text-signal">01. STUDIO</a>
-          <a href="#servicii" class="flex min-h-[44px] items-center justify-center whitespace-nowrap px-0.5 transition active:text-signal">02. SERVICII</a>
-          <a href="/audio" class="flex min-h-[44px] items-center justify-center whitespace-nowrap px-0.5 transition active:text-signal">03. AUDIO</a>
-          <a href="#contact" class="flex min-h-[44px] items-center justify-center whitespace-nowrap px-0.5 transition active:text-signal">04. CONTACT</a>
-        </nav>
+        <!-- Mobile Quick Nav Strip (compact segmented tabs, scroll-spy active state) -->
+        <div class="border-t border-white/[0.06] bg-obsidian/95 px-2.5 py-1.5 min-[900px]:hidden">
+          <nav aria-label="Navigație mobil" class="grid grid-cols-4 gap-1">
+            <a href="#studio" data-hh-nav="studio" class="hh-mnav-item is-active" aria-label="01. Studio">
+              <span class="hh-mnav-num" aria-hidden="true">01</span><span>STUDIO</span>
+            </a>
+            <a href="#servicii" data-hh-nav="servicii" class="hh-mnav-item" aria-label="02. Servicii">
+              <span class="hh-mnav-num" aria-hidden="true">02</span><span>SERVICII</span>
+            </a>
+            <a href="/audio" class="hh-mnav-item" aria-label="03. Audio">
+              <span class="hh-mnav-num" aria-hidden="true">03</span><span>AUDIO</span>
+            </a>
+            <a href="#contact" data-hh-nav="contact" class="hh-mnav-item" aria-label="04. Contact">
+              <span class="hh-mnav-num" aria-hidden="true">04</span><span>CONTACT</span>
+            </a>
+          </nav>
+        </div>
       </header>
 
       <main>
@@ -155,11 +162,22 @@ const featuredAudio = audioCatalog.slice(0, 4);
             <div class="relative z-10 md:col-span-5">
 
               <!-- Location & Rating Tag Row -->
-              <div class="relative mb-4 flex flex-wrap items-center gap-2 sm:mb-5 sm:flex-nowrap">
-                <span class="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-surface/90 px-2.5 py-1 font-mono text-[10px] tracking-[0.04em] text-zinc-300 sm:whitespace-nowrap">
+              <div class="relative mb-4 flex flex-nowrap items-center gap-2 sm:mb-5">
+                <span class="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-white/10 bg-surface/90 px-2.5 py-1 font-mono text-[9.5px] tracking-[0.01em] text-zinc-300 min-[380px]:text-[10px] min-[380px]:tracking-[0.03em] sm:tracking-[0.04em]">
                   <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-signal"></span>
                   BRÂNCOVEANU · INTRAREA CRIȘUL ALB 17
                 </span>
+                <a
+                  href={studio.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${studio.rating.value} din ${studio.rating.count} recenzii Google — deschide recenziile`}
+                  title={`${studio.rating.value}★ din ${studio.rating.count} recenzii Google`}
+                  class="inline-flex h-8 w-8 shrink-0 flex-col items-center justify-center rounded-md border border-amber-400/25 bg-amber-400/10 font-mono leading-none text-amber-300 transition hover:bg-amber-400/20 sm:hidden"
+                >
+                  <span aria-hidden="true" class="text-[10px] leading-none">★</span>
+                  <span class="mt-0.5 text-[8px] font-bold leading-none">{studio.rating.value}</span>
+                </a>
                 <a
                   href={studio.mapsUrl}
                   target="_blank"
@@ -172,22 +190,11 @@ const featuredAudio = audioCatalog.slice(0, 4);
 
               <h1 class="relative text-[clamp(2.05rem,10.2vw,3.75rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em] text-white sm:text-[clamp(2.3rem,8vw,3.75rem)] md:text-[clamp(2.25rem,4.8vw,4.25rem)]">
                 <span class="block">STUDIO</span>
-                <span class="flex items-center gap-2 whitespace-nowrap">
-                  <span class="block">HUSTLEHUB</span>
-                  <a
-                    href={studio.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${studio.rating.value} din ${studio.rating.count} recenzii Google — deschide recenziile`}
-                    class="inline-flex shrink-0 items-center gap-1 rounded-md border border-amber-400/25 bg-amber-400/10 px-2 py-1 font-mono text-[10px] font-semibold normal-case leading-none tracking-[0.02em] text-amber-300 transition hover:bg-amber-400/20 sm:hidden"
-                  >
-                    ★ {studio.rating.value}
-                  </a>
-                </span>
+                <span class="block">HUSTLEHUB</span>
                 <span class="text-outline-hero block">BUCUREȘTI</span>
               </h1>
 
-              <div class="mt-4 flex items-start gap-2.5 sm:mt-5 sm:items-center">
+              <div class="mt-4 flex items-center gap-2.5 sm:mt-5">
                 <p class="max-w-md text-[15px] leading-relaxed text-zinc-200 sm:text-[17px]">
                   <strong class="font-semibold text-white">{studio.tagline}</strong>
                   <span class="sr-only"> Înregistrări vocale, beat-uri custom, mix &amp; master și voice-over. Spațiu acustic de top, lângă metrou Constantin Brâncoveanu. 24-BIT / 96KHZ • APOLLO X • ABLETON 12.</span>
@@ -197,7 +204,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   data-info-tip-tag="STUDIO HUSTLEHUB"
                   data-info-tip="Înregistrări vocale, beat-uri custom, mix & master și voice-over. 24-BIT / 96KHZ • APOLLO X • ABLETON 12 • 10+ ani experiență, lângă metrou Constantin Brâncoveanu."
                   aria-label="Detalii studio și specificații"
-                  class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/20 bg-white/[0.08] font-mono text-xs font-bold text-zinc-200 transition hover:border-signal hover:text-white sm:h-7 sm:w-7 sm:rounded-md"
+                  class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/20 bg-white/[0.08] font-mono text-[10px] font-bold leading-none text-zinc-200 transition hover:border-signal hover:text-white sm:h-7 sm:w-7 sm:text-xs"
                 >
                   i
                 </button>
@@ -1214,6 +1221,34 @@ const featuredAudio = audioCatalog.slice(0, 4);
       </div>
     </div>
   </div>
+
+  <!-- Mobile nav scroll-spy: highlights current section tab -->
+  <script is:inline>
+    (() => {
+      const navLinks = Array.from(document.querySelectorAll('.hh-mnav-item[data-hh-nav]'));
+      if (!navLinks.length) return;
+      const items = navLinks
+        .map((link) => ({ link, el: document.getElementById(link.dataset.hhNav) }))
+        .filter((x) => x.el);
+      if (!items.length) return;
+      let raf = 0;
+      const update = () => {
+        raf = 0;
+        let current = items[0].link.dataset.hhNav;
+        for (const item of items) {
+          const rect = item.el.getBoundingClientRect();
+          if (rect.top <= 150) current = item.link.dataset.hhNav;
+        }
+        navLinks.forEach((l) => l.classList.toggle('is-active', l.dataset.hhNav === current));
+      };
+      const onScroll = () => {
+        if (!raf) raf = requestAnimationFrame(update);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      update();
+    })();
+  </script>
 
   <!-- Compact Animated WhatsApp Service Explainer Modal -->
   <div
