@@ -222,7 +222,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   data-hero-idx="0"
                   data-hero-scale="1"
                   data-hero-rot="0"
-                  class="hero-3d-card hero-360-card group relative overflow-hidden rounded-2xl border border-studio-violet/35 bg-surface shadow-[0_24px_70px_rgba(0,0,0,0.7),0_0_50px_rgba(139,92,246,0.1)]"
+                  class="hero-3d-card hero-360-card is-locked group relative overflow-hidden rounded-2xl border border-studio-violet/35 bg-surface shadow-[0_24px_70px_rgba(0,0,0,0.7),0_0_50px_rgba(139,92,246,0.1)]"
                 >
                   <img
                     src="/images/hero360_poster_desk_v2.webp"
@@ -244,6 +244,18 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   <!-- Mobile feather edges: room content stays visible; overlays sit on soft fades and reveal smoothly -->
                   <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 z-[3] h-16 bg-gradient-to-b from-obsidian/90 via-obsidian/35 to-transparent sm:hidden"></div>
                   <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-20 bg-gradient-to-t from-obsidian/95 via-obsidian/40 to-transparent sm:hidden"></div>
+                  <!-- Lock guard: drag only works after tapping to unlock; auto-relocks after 3s idle with grab-hand hint -->
+                  <button
+                    type="button"
+                    id="hero360Lock"
+                    aria-label="Deblochează turul 360° — apasă și trage pentru a privi în jur"
+                    class="hero360-lock"
+                  >
+                    <span class="hero360-lock-pill">
+                      <span class="hero360-lock-emoji" aria-hidden="true">✋</span>
+                      <span>Apasă și trage</span>
+                    </span>
+                  </button>
                   <!-- Subtle interactive 360° entry tag on hero photo -->
                   <a
                     href="/tur-360-realist"
@@ -2256,6 +2268,55 @@ const featuredAudio = audioCatalog.slice(0, 4);
       ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach(function (evt) {
         el.addEventListener(evt, onInteract, { passive: true });
       });
+
+      // Lock guard: panorama drag only works after tapping the card to unlock it;
+      // after 3s without dragging it locks again and shows the grab-hand hint (wsod.cloud quick links style).
+      var lockEl = document.getElementById('hero360Lock');
+      var locked = true;
+      var dragging = false;
+      var idleTimer = null;
+
+      function scheduleLock() {
+        if (idleTimer) clearTimeout(idleTimer);
+        idleTimer = setTimeout(function () {
+          if (locked) return;
+          locked = true;
+          dragging = false;
+          if (card) card.classList.add('is-locked');
+          try { if (viewer) viewer.stopAutoRotate(); } catch (e) {}
+        }, 3000);
+      }
+      function unlock() {
+        if (!locked) { scheduleLock(); return; }
+        locked = false;
+        dragging = false;
+        if (card) card.classList.remove('is-locked');
+        onInteract();
+        scheduleLock();
+      }
+      if (lockEl) {
+        lockEl.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          unlock();
+        });
+      }
+      el.addEventListener('pointerdown', function () {
+        if (locked) return;
+        dragging = true;
+        scheduleLock();
+      });
+      window.addEventListener('pointermove', function () {
+        if (locked || !dragging) return;
+        scheduleLock();
+      }, { passive: true });
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        if (!locked) scheduleLock();
+      }
+      window.addEventListener('pointerup', endDrag, { passive: true });
+      window.addEventListener('pointercancel', endDrag, { passive: true });
 
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {

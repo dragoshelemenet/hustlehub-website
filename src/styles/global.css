@@ -2547,3 +2547,59 @@ select.hh-brief-input option {
 @media (prefers-reduced-motion: reduce) {
   #servicii .svc-title.is-marquee .svc-title-in { animation: none !important; }
 }
+
+
+/* ==========================================================================
+   HERO 360 LOCK GUARD — drag only after tapping to unlock; after 3s idle it
+   relocks and shows the grab-hand emoji hint pill
+   ========================================================================== */
+.hero360-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 240ms ease, visibility 240ms ease;
+}
+.hero-360-card:not(.is-locked) .hero360-lock {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.hero360-lock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(10, 10, 14, 0.74);
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f4f4f6;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.hero360-lock-emoji {
+  font-size: 17px;
+  line-height: 1;
+  display: inline-block;
+  animation: hhHandGrab 1.7s ease-in-out infinite;
+}
+@keyframes hhHandGrab {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(-5px) rotate(-10deg); }
+}
+.hero-360-card:not(.is-locked) .hero-360-viewer { cursor: grab; }
+@media (prefers-reduced-motion: reduce) {
+  .hero360-lock-emoji { animation: none; }
+}
