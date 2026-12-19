@@ -2253,3 +2253,56 @@ select.hh-brief-input option {
     animation: none !important;
   }
 }
+
+
+/* ==========================================================================
+   DESKTOP SONGS: same tap/open animation as phone + smooth flex resize
+   ========================================================================== */
+@keyframes hhSongTapOpen {
+  0% { transform: scale(0.92); opacity: 0.72; }
+  55% { transform: scale(1.022); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes hhSongMiniIn {
+  0% { opacity: 0; transform: translateY(8px) scale(0.95); }
+  100% { opacity: 1; transform: none; }
+}
+@media (min-width: 1024px) {
+  .hh-audio-grid .lg-audio-card {
+    transition: flex-grow 460ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big):active {
+    transform: scale(0.97) !important;
+  }
+  .hh-audio-grid .lg-audio-card.is-big.hh-tap-open {
+    animation: hhSongTapOpen 480ms cubic-bezier(0.22, 1.25, 0.36, 1) both !important;
+    border-color: rgba(249, 90, 31, 0.62) !important;
+  }
+  .hh-audio-grid.hh-tap-grid .lg-audio-card:not(.is-big) {
+    animation: hhSongMiniIn 420ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  .hh-audio-grid.hh-tap-grid .lg-audio-card:not(.is-big):nth-child(odd) { animation-delay: 60ms; }
+  .hh-audio-grid.hh-tap-grid .lg-audio-card:not(.is-big):nth-child(even) { animation-delay: 110ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hh-audio-grid .lg-audio-card.is-big.hh-tap-open,
+  .hh-audio-grid.hh-tap-grid .lg-audio-card:not(.is-big) {
+    animation: none !important;
+  }
+}
+
+/* Compact service cards: smaller play disc + smaller waveform footprint */
+.service-card--featured .svc-wave,
+.service-card--rose .svc-wave,
+.service-card--violet .svc-wave,
+.service-card--amber .svc-wave {
+  max-height: 82px;
+  height: 56%;
+}
+.svc-play-cta { padding: 2px; }
+.svc-play-disc { width: 30px; height: 30px; }
+.svc-play-icon { width: 12px; height: 12px; }
+.group:hover .svc-play-cta,
+.group:focus-visible .svc-play-cta,
+.svc-play-cta.is-playing { padding: 2px 10px 2px 2px; gap: 5px; }
+.svc-play-label { font-size: 9px; }
