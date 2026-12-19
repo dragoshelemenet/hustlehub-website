@@ -2404,3 +2404,23 @@ select.hh-brief-input option {
     z-index: 2;
   }
 }
+
+
+@media (max-width: 639px) {
+  body .hh-audio-grid article.lg-audio-card.is-big > div:first-of-type > div:first-child {
+    position: static !important;
+  }
+  body .hh-audio-grid article.lg-audio-card.is-big > div:first-of-type > div:first-child > div:first-child {
+    position: relative;
+    z-index: 2;
+  }
+  body .hh-audio-grid article.lg-audio-card.is-big img[data-lp-cover] {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 0 !important;
+    z-index: 0 !important;
+  }
+}
