@@ -429,6 +429,19 @@ const faqSchema = {
           if (t.closest('a, input, audio')) return;
           if (!p.classList.contains('is-big')) {
             setBig(p);
+            p.classList.remove('hh-tap-open');
+            void p.offsetWidth;
+            p.classList.add('hh-tap-open');
+            const grid = p.closest('.hh-audio-grid');
+            if (grid) {
+              grid.classList.remove('hh-tap-grid');
+              void grid.offsetWidth;
+              grid.classList.add('hh-tap-grid');
+            }
+            setTimeout(() => {
+              p.classList.remove('hh-tap-open');
+              if (grid) grid.classList.remove('hh-tap-grid');
+            }, 700);
             return;
           }
           if (t.closest('button, [data-lp-wave], [data-lp-cover], #audioCoverPop')) return;

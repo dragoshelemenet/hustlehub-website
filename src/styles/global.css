@@ -2215,3 +2215,41 @@ select.hh-brief-input option {
     padding: 18px 20px !important;
   }
 }
+
+
+/* ==========================================================================
+   PHONE TAP ANIMATION on songs: press scale feedback + spring expansion + stagger
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .hh-audio-grid .lg-audio-card {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big):active {
+    transform: scale(0.955) !important;
+  }
+  .hh-audio-grid .lg-audio-card.is-big.hh-tap-open {
+    animation: hhSongTapOpen 520ms cubic-bezier(0.22, 1.25, 0.36, 1) both !important;
+    border-color: rgba(249, 90, 31, 0.62) !important;
+  }
+  @keyframes hhSongTapOpen {
+    0% { transform: scale(0.92); opacity: 0.72; }
+    55% { transform: scale(1.022); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .hh-audio-grid.hh-tap-grid .lg-audio-card:not(.is-big) {
+    animation: hhSongMiniIn 460ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+  .hh-audio-grid.hh-tap-grid .lg-audio-card:not(.is-big):nth-child(odd) { animation-delay: 70ms; }
+  .hh-audio-grid.hh-tap-grid .lg-audio-card:not(.is-big):nth-child(even) { animation-delay: 130ms; }
+  @keyframes hhSongMiniIn {
+    0% { opacity: 0; transform: translateY(10px) scale(0.94); }
+    100% { opacity: 1; transform: none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hh-audio-grid .lg-audio-card.is-big.hh-tap-open,
+  .hh-audio-grid.hh-tap-grid .lg-audio-card:not(.is-big) {
+    animation: none !important;
+  }
+}
