@@ -1047,45 +1047,6 @@ const featuredAudio = audioCatalog.slice(0, 4);
         </section>
       </main>
 
-      <!-- Direct brief form (consent-based, stored securely in wsod.cloud Leads) -->
-      <section id="brief" class="border-t border-white/[0.08] bg-obsidian/60 px-4 py-14 sm:px-6 lg:px-10">
-        <div class="mx-auto max-w-[860px]">
-          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">CONTACT // BRIEF RAPID</p>
-          <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Scrie-ne în câteva rânduri</h2>
-          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">Completează formularul și primești răspuns pe WhatsApp sau email. Datele sunt folosite doar pentru cererea ta, conform <a href="/confidentialitate" class="text-zinc-200 underline hover:text-signal">Politicii de Confidențialitate</a>.</p>
-          <form id="hhBriefForm" class="mt-6 grid gap-4 sm:grid-cols-2" novalidate>
-            <label class="flex flex-col gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-400">Nume / brand *
-              <input name="name" required minlength="2" autocomplete="name" placeholder="Numele tău sau al proiectului" class="hh-brief-input" />
-            </label>
-            <label class="flex flex-col gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-400">Telefon, WhatsApp sau email *
-              <input name="contact" required minlength="5" placeholder="+40 7xx xxx xxx" class="hh-brief-input" />
-            </label>
-            <label class="flex flex-col gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-400">Ce te interesează?
-              <select name="service" class="hh-brief-input">
-                <option value="Înregistrări vocale">Înregistrări vocale</option>
-                <option value="Mix & master">Mix &amp; master</option>
-                <option value="Producție / beat custom">Producție / beat custom</option>
-                <option value="Voice-over / Podcast">Voice-over / Podcast</option>
-                <option value="Foto / Video artiști">Foto / Video artiști</option>
-                <option value="Altele">Altele</option>
-              </select>
-            </label>
-            <label class="flex flex-col gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-400 sm:col-span-2">Despre proiect *
-              <textarea name="details" rows="4" required minlength="10" placeholder="Piesa, termenul dorit, ce ai nevoie..." class="hh-brief-input"></textarea>
-            </label>
-            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-            <label class="flex items-start gap-2.5 text-xs leading-relaxed text-zinc-400 sm:col-span-2">
-              <input type="checkbox" name="gdpr" required class="mt-0.5 h-4 w-4 accent-[#f95a1f]" />
-              <span>Sunt de acord să fiu contactat cu privire la această cerere. Am citit <a href="/confidentialitate" class="text-zinc-200 underline hover:text-signal">Politica de Confidențialitate</a>.</span>
-            </label>
-            <div class="flex flex-wrap items-center gap-3 sm:col-span-2">
-              <button type="submit" class="hh-brief-submit">Trimite cererea</button>
-              <p id="hhBriefStatus" class="text-xs text-zinc-300" role="status" aria-live="polite"></p>
-            </div>
-          </form>
-        </div>
-      </section>
-
       <!-- Organized Footer (extra bottom clearance on mobile for sticky action bar) -->
       <footer class="border-t border-white/[0.08] bg-obsidian pb-20 md:pb-0">
         <div class="border-b border-white/[0.05] bg-surface/40">
