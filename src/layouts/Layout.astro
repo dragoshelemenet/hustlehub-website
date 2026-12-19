@@ -237,6 +237,13 @@ const faqSchema = {
 
         const timers = new Map();
         const blocked = new Set();
+        const stays = new Set();
+        const addStay = (el) => { stays.add(el); el.classList.add('hh-hover-stay'); };
+        const dropStay = (el, blockIt) => {
+          stays.delete(el);
+          if (blockIt) blocked.add(el);
+          el.classList.remove('hh-hover-stay');
+        };
         let lastScrollAt = -1e9;
         let fastLockedUntil = -1e9;
         let lastPointerFastAt = -1e9;
@@ -266,13 +273,13 @@ const faqSchema = {
                 timers.delete(el);
                 const n2 = performance.now();
                 if (el.matches(':hover') && n2 >= fastLockedUntil && n2 - lastPointerFastAt >= POINTER_SETTLE_MS) {
-                  el.classList.add('hh-hover-stay');
+                  addStay(el);
                 }
               }, POINTER_SETTLE_MS - sinceFast);
               timers.set(el, t2);
               return;
             }
-            el.classList.add('hh-hover-stay');
+            addStay(el);
           }, DELAY);
           timers.set(el, t);
         };
@@ -290,7 +297,7 @@ const faqSchema = {
         const unhover = (el) => {
           cancel(el);
           blocked.delete(el);
-          el.classList.remove('hh-hover-stay');
+          dropStay(el, false);
         };
 
         targets.forEach((el) => {
@@ -318,12 +325,7 @@ const faqSchema = {
             lastPointerFastAt = now;
             timers.forEach((t) => clearTimeout(t));
             timers.clear();
-            targets.forEach((el) => {
-              if (el.classList.contains('hh-hover-stay')) {
-                blocked.add(el);
-                el.classList.remove('hh-hover-stay');
-              }
-            });
+            Array.from(stays).forEach((el) => dropStay(el, true));
             const hovered = e.target && e.target.closest ? e.target.closest('.lg-glass-hover, .group') : null;
             if (hovered && targets.includes(hovered)) {
               blocked.delete(hovered);
@@ -354,19 +356,23 @@ const faqSchema = {
             blocked.add(el);
           });
           timers.clear();
-          targets.forEach((el) => {
-            if (el.classList.contains('hh-hover-stay')) blocked.add(el);
-            el.classList.remove('hh-hover-stay');
-          });
+          Array.from(stays).forEach((el) => dropStay(el, true));
         };
 
         window.addEventListener('scroll', onScroll, { passive: true });
-        window.addEventListener('touchmove', onScroll, { passive: true });
       })();
     </script>
   <!-- Global UX: auto-hide header (wobble), floating call FAB on inner pages, songs grid big-select -->
   <script is:inline>
     (() => {
+      // Pause CSS animations inside sections that are offscreen (saves CPU/GPU while scrolling)
+      if ('IntersectionObserver' in window) {
+        const pauseObs = new IntersectionObserver((entries) => {
+          entries.forEach((en) => en.target.classList.toggle('hh-anim-paused', !en.isIntersecting));
+        }, { rootMargin: '200px 0px' });
+        document.querySelectorAll('section, footer').forEach((sec) => pauseObs.observe(sec));
+      }
+
       document.querySelectorAll('header.hh-top-header').forEach((header) => {
         if (header.dataset.hhAutoHide === '1') return;
         header.dataset.hhAutoHide = '1';
