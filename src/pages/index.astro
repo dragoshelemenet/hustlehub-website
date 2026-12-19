@@ -387,11 +387,11 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   ) : service.icon === 'sliders' || service.icon === 'users' ? (
                     <svg class="svc-wave" viewBox="0 0 360 120" preserveAspectRatio="none" aria-hidden="true">
                       {Array.from({ length: 9 }).map((_, r) => {
-                        const pts = [];
-                        for (let x = 0; x <= 360; x += 20) {
+                        const pts = Array.from({ length: 19 }, (_, k) => {
+                          const x = k * 20;
                           const y = 60 + (r - 4) * 5.5 + Math.sin(x * 0.045 + r * 0.7) * 9 + Math.cos(x * 0.02 + r) * 4;
-                          pts.push(`${x},${y.toFixed(1)}`);
-                        }
+                          return `${x},${y.toFixed(1)}`;
+                        });
                         return <polyline points={pts.join(' ')} fill="none" stroke="currentColor" stroke-width="1.1" opacity={0.55 + r * 0.05} />;
                       })}
                     </svg>
