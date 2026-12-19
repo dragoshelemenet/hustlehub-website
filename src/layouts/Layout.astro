@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { studio, services, faqs } from '../data/studio';
+import CookieConsent from '../components/CookieConsent.astro';
 
 interface Props {
   title?: string;
@@ -148,13 +149,8 @@ const faqSchema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Fonts (self-hosted, no third-party request) -->
+    <link rel="stylesheet" href="/fonts/fonts.css" />
 
     <slot name="head" />
 
@@ -166,9 +162,12 @@ const faqSchema = {
   </head>
   <body class="bg-obsidian text-zinc-100 antialiased selection:bg-signal/35 selection:text-white">
     <slot />
+    <CookieConsent />
     <script>
       import { initI18n } from '../scripts/i18n';
+      import { initConsent } from '../scripts/consent';
       initI18n();
+      initConsent();
     </script>
 
     <!-- Hover-intent guard: cards/images only lift & zoom after intentional dwell, never while scrolling past -->

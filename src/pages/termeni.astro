@@ -43,22 +43,77 @@ import { studio } from '../data/studio';
           <p class="mt-2">
             Serviciile prezentate pe <strong>hustlehub.ro</strong> sunt furnizate de <strong>{studio.legal.company}</strong>, CUI <strong>{studio.legal.cui}</strong>, Nr. Reg. Com. <strong>{studio.legal.regCom}</strong>, EUID <strong>{studio.legal.euid}</strong>, București, Sectorul 4.
           </p>
+          <p class="mt-2">
+            Punct de lucru: {studio.address.full}. Contact: <a href={studio.phoneHref} class="text-signal underline">{studio.phoneDisplay}</a>.
+          </p>
         </section>
 
         <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">2. Programări și desfășurarea sesiunilor</h2>
+          <h2 class="text-lg font-bold text-white">2. Obiect și acceptare</h2>
+          <p class="mt-2">
+            Acești termeni se aplică utilizării site-ului hustlehub.ro. Informațiile publicate (servicii, echipamente, portofoliu audio, tururi virtuale) au caracter informativ și comercial; ele nu constituie ofertă fermă. Prin navigarea pe site și solicitarea unei programări acceptați termenii de mai jos.
+          </p>
+        </section>
+
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
+          <h2 class="text-lg font-bold text-white">3. Programări și desfășurarea sesiunilor</h2>
           <p class="mt-2">
             Sesiunile de studio (înregistrări vocale, producție muzicală, mix &amp; master, voice-over, workshop-uri 1:1) se desfășoară exclusiv pe bază de programare confirmată în prealabil și în prezența unui inginer de sunet al studioului. Studioul nu se închiriază pentru repetiții de trupă.
           </p>
+          <p class="mt-2">
+            Confirmarea programării, durata, tariful și condițiile de anulare/reprogramare se stabilesc în oferta/comunicarea scrisă (WhatsApp, telefon) transmisă înainte de sesiune. Întârzierile pot reduce durata efectivă a sesiunii din timpul rezervat.
+          </p>
         </section>
 
         <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">3. Proprietate intelectuală</h2>
+          <h2 class="text-lg font-bold text-white">4. Prețuri și plată</h2>
           <p class="mt-2">
-            Conținutul vizual, textele, fotografiile studioului și logo-ul HustleHub de pe acest site aparțin {studio.legal.company} și partenerilor săi. Drepturile asupra materialelor audio produse pentru clienți se stabilesc conform înțelegerii/contractului aferent fiecărui proiect.
+            Tarifele sunt comunicate în oferta transmisă înainte de programare și pot varia în funcție de durata sesiunii, complexitatea proiectului și serviciile suplimentare alese. Plata se efectuează conform ofertei acceptate (card, transfer bancar sau numerar, după caz). Documentele fiscale sunt emise de {studio.legal.company}.
+          </p>
+        </section>
+
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
+          <h2 class="text-lg font-bold text-white">5. Proprietate intelectuală</h2>
+          <p class="mt-2">
+            Conținutul vizual, textele, fotografiile studioului, înregistrările demonstrative, tururile virtuale și logo-ul HustleHub de pe acest site aparțin {studio.legal.company} și partenerilor săi. Drepturile asupra materialelor audio produse pentru clienți se stabilesc conform înțelegerii/contractului aferent fiecărui proiect.
+          </p>
+        </section>
+
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
+          <h2 class="text-lg font-bold text-white">6. Cookie-uri și conținut extern</h2>
+          <p class="mt-2">
+            Site-ul folosește cookie-uri strict necesare și încarcă hartă Google Maps sau videoclipuri YouTube doar cu consimțământul dumneavoastră. Detaliile complete sunt în <a href="/cookies" class="text-signal underline">Politica de Cookie-uri</a>, iar prelucrarea datelor personale este descrisă în <a href="/confidentialitate" class="text-signal underline">Politica de Confidențialitate</a>.
+          </p>
+        </section>
+
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
+          <h2 class="text-lg font-bold text-white">7. Limitarea răspunderii și disponibilitate</h2>
+          <p class="mt-2">
+            Depunem eforturi rezonabile pentru ca site-ul să fie disponibil și actualizat, însă nu garantăm funcționarea neîntreruptă sau lipsa erorilor. Site-ul poate conține linkuri către website-uri terțe (WhatsApp, Instagram, TikTok, Facebook, Spotify, Google Maps), pentru al căror conținut și politici nu răspundem.
+          </p>
+        </section>
+
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
+          <h2 class="text-lg font-bold text-white">8. Protecția consumatorilor și soluționarea litigiilor</h2>
+          <p class="mt-2">
+            Acești termeni sunt guvernați de legislația română. În cazul unui eventual conflict, vă rugăm să ne contactați mai întâi la {studio.phoneDisplay} pentru o soluționare amiabilă. Consumatorii se pot adresa Autorității Naționale pentru Protecția Consumatorilor (ANPC) prin formularul SAL — <a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener noreferrer" class="text-signal underline">anpc.ro/ce-este-sal/</a> — sau platformei europene de soluționare online a litigiilor — <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" class="text-signal underline">ec.europa.eu/consumers/odr</a>.
+          </p>
+        </section>
+
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
+          <h2 class="text-lg font-bold text-white">9. Modificarea termenilor</h2>
+          <p class="mt-2">
+            Putem actualiza acești termeni pentru a reflecta modificări ale serviciilor sau cerințelor legale. Versiunea aplicabilă este cea publicată pe pagină, cu data ultimei actualizări afișată mai sus. Pentru întrebări ne puteți contacta la <a href={studio.phoneHref} class="text-signal underline">{studio.phoneDisplay}</a>.
           </p>
         </section>
       </div>
+
+      <nav class="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/[0.08] pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400">
+        <a href="/confidentialitate" class="transition hover:text-signal">Confidențialitate</a>
+        <a href="/cookies" class="transition hover:text-signal">Cookie-uri</a>
+        <a href="/termeni" class="text-white transition hover:text-signal">Termeni și condiții</a>
+        <a href="/" class="transition hover:text-signal">← Înapoi la site</a>
+      </nav>
     </main>
   </div>
 </Layout>

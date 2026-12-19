@@ -993,12 +993,19 @@ const featuredAudio = audioCatalog.slice(0, 4);
               <div class="relative overflow-hidden rounded-2xl border border-white/12 bg-obsidian shadow-2xl lg:col-span-7">
                 <iframe
                   title="Hartă Google Maps — Studio Inregistrari HustleHub Music Romania, Intrarea Crișul Alb 17, București"
-                  src={studio.mapsEmbedUrl}
+                  data-hh-consent-src={studio.mapsEmbedUrl}
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
                   style="filter: invert(90%) hue-rotate(180deg) contrast(1.06) brightness(0.92) saturate(0.85);"
                   class="h-[360px] w-full border-0 lg:h-full lg:min-h-[480px]"
                 ></iframe>
+                <div class="hh-consent-gate absolute inset-0 z-[8] flex items-center justify-center bg-obsidian/95 px-5 pb-6 pt-44 sm:px-8 lg:pl-[356px] lg:pt-8" data-hh-consent-gate="map">
+                  <div class="flex max-w-md flex-col items-center gap-3 text-center">
+                    <p class="text-sm leading-relaxed text-zinc-300">Harta Google Maps se încarcă doar cu acordul tău pentru conținut extern.</p>
+                    <button type="button" data-hh-consent-accept class="cursor-pointer rounded-lg border border-signal/60 bg-signal px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover">Acceptă și încarcă harta Google Maps</button>
+                    <a href={studio.mapsUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-[10.5px] text-zinc-400 underline underline-offset-2 transition hover:text-white">Deschide în Google Maps ↗</a>
+                  </div>
+                </div>
                 <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10"></div>
 
                 <!-- 100% Opaque Solid HustleHub Brand Card completely covering Google's generic map corner box -->
@@ -1100,6 +1107,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
               <div class="mt-3 grid grid-cols-1 gap-y-2 text-xs">
                 <a href="/confidentialitate" class="text-zinc-300 transition hover:text-signal">Confidențialitate</a>
                 <a href="/termeni" class="text-zinc-300 transition hover:text-signal">Termeni și condiții</a>
+                <a href="/cookies" class="text-zinc-300 transition hover:text-signal">Politica de cookie-uri</a>
+                <button type="button" data-hh-cookie-open class="cursor-pointer text-left text-zinc-300 transition hover:text-signal">Setări cookie-uri</button>
                 <a href={studio.mapsUrl} target="_blank" rel="noopener noreferrer" class="text-zinc-300 transition hover:text-signal">Google Maps ↗</a>
                 <a href={studio.whatsappHref} target="_blank" rel="noopener noreferrer" class="text-zinc-300 transition hover:text-signal">WhatsApp 24/7 ↗</a>
               </div>
@@ -1885,7 +1894,19 @@ const featuredAudio = audioCatalog.slice(0, 4);
           window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: '__video__' }));
           vTitle.textContent = rel.artist + ' — ' + rel.title + ' (' + rel.format + ')';
           if (rel.embedType === 'youtube' && rel.youtubeId) {
-            vBody.innerHTML = '<iframe class="h-full w-full border-0" src="https://www.youtube.com/embed/' + rel.youtubeId + '?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+            const mountYouTube = () => {
+              vBody.innerHTML = '<iframe class="h-full w-full border-0" src="https://www.youtube-nocookie.com/embed/' + rel.youtubeId + '?autoplay=1" title="HustleHub — ' + rel.title.replace(/"/g, '&quot;') + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+            };
+            if (typeof window.hhGetConsent === 'function' && window.hhGetConsent() === 'all') {
+              mountYouTube();
+            } else {
+              vBody.innerHTML = '<div class="hh-consent-video-gate"><p>Videoclipurile YouTube se încarcă doar cu acordul tău pentru conținut extern.</p><button type="button" data-hh-consent-video>Acceptă și redă videoclipul</button></div>';
+              const consentBtn = vBody.querySelector('[data-hh-consent-video]');
+              if (consentBtn) consentBtn.addEventListener('click', () => {
+                if (typeof window.hhSetConsent === 'function') window.hhSetConsent('all');
+                mountYouTube();
+              });
+            }
           } else if (rel.embedType === 'mp4' && rel.mp4Src) {
             vBody.innerHTML = '<video class="h-full w-full bg-black" src="' + rel.mp4Src + '" poster="' + rel.cover + '" controls autoplay playsinline></video>';
           }

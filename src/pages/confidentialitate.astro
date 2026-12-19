@@ -53,22 +53,65 @@ import { studio } from '../data/studio';
           <p class="mt-2">
             Site-ul hustlehub.ro nu folosește cookie-uri de urmărire publicitară și nu colectează date prin formulare automate de profilare. Datele furnizate direct de dumneavoastră atunci când ne contactați telefonic, pe WhatsApp sau pe rețelele sociale (nume, număr de telefon, detalii despre proiectul audio) sunt utilizate exclusiv pentru programarea sesiunilor de studio, ofertare și emiterea documentelor fiscale.
           </p>
-        </section>
-
-        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">3. Servicii terțe</h2>
           <p class="mt-2">
-            Pagina de contact încorporează o hartă Google Maps pentru localizarea studioului, iar linkurile externe către WhatsApp, Instagram, TikTok și Facebook se supun politicilor de confidențialitate ale platformelor respective.
+            Ca orice site web, serverul și CDN-ul care găzduiesc hustlehub.ro (Cloudflare Pages) pot înregistra automat date tehnice strict necesare pentru livrarea și securitatea paginilor: adresa IP, tipul de browser și de dispozitiv, data și ora accesului, paginile solicitate. Aceste date sunt folosite exclusiv pentru funcționarea, securitatea și prevenirea abuzurilor, în temeiul interesului legitim (art. 6 alin. 1 lit. f GDPR).
           </p>
         </section>
 
         <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">4. Drepturile dumneavoastră</h2>
+          <h2 class="text-lg font-bold text-white">3. Cookie-uri și consimțământ</h2>
           <p class="mt-2">
-            Conform Regulamentului (UE) 2016/679 (GDPR), aveți dreptul de acces, rectificare, ștergere, restricționare a prelucrării și opoziție. Pentru orice solicitare ne puteți contacta la numărul {studio.phoneDisplay}.
+            Folosim doar cookie-uri strict necesare pentru funcționarea site-ului: <code class="font-mono text-[11px] text-zinc-200">hh_lang</code> (limba selectată) și <code class="font-mono text-[11px] text-zinc-200">hh_cookie_consent</code> (alegerea privind cookie-urile). Acestea nu necesită consimțământ.
+          </p>
+          <p class="mt-2">
+            Conținutul extern — harta Google Maps din pagina de contact și videoclipurile YouTube redate la cerere — este <strong>blocat implicit</strong> și se încarcă exclusiv după acceptarea dumneavoastră din bannerul de cookie-uri, în temeiul consimțământului (art. 6 alin. 1 lit. a GDPR). Puteți retrage sau modifica oricând alegerea prin butonul „Setări cookie-uri” din subsolul site-ului.
+          </p>
+          <p class="mt-2">
+            Lista completă a cookie-urilor, scopurile și duratele de stocare sunt disponibile în <a href="/cookies" class="text-signal underline">Politica de Cookie-uri</a>.
+          </p>
+        </section>
+
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
+          <h2 class="text-lg font-bold text-white">4. Servicii terțe</h2>
+          <p class="mt-2">
+            Pagina principală încorporează o hartă Google Maps, iar secțiunea de portofoliu audio poate reda videoclipuri YouTube la cerere (prin <code class="font-mono text-[11px] text-zinc-200">youtube-nocookie.com</code>); ambele se activează doar cu consimțământul dumneavoastră. Linkurile externe către WhatsApp, Instagram, TikTok, Facebook, Spotify sau Google Maps se supun politicilor de confidențialitate ale platformelor respective.
+          </p>
+          <p class="mt-2">
+            Fonturile și biblioteca de tur 360° folosite pe site sunt găzduite pe propriul domeniu, fără transfer de date către terți. Găzduirea și CDN-ul sunt asigurate de Cloudflare, Inc.
+          </p>
+        </section>
+
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
+          <h2 class="text-lg font-bold text-white">5. Perioada de stocare</h2>
+          <p class="mt-2">
+            Cookie-urile funcționale se păstrează maximum 12 luni (limba) sau 6 luni (alegerea privind cookie-urile), de la ultima vizită. Datele de contact transmise pentru programări și facturare se păstrează pe durata necesară prestării serviciilor și conform termenelor legale de arhivare fiscală (10 ani pentru documentele contabile).
+          </p>
+        </section>
+
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
+          <h2 class="text-lg font-bold text-white">6. Drepturile dumneavoastră</h2>
+          <p class="mt-2">
+            Conform Regulamentului (UE) 2016/679 (GDPR), aveți dreptul de acces, rectificare, ștergere, restricționare a prelucrării, portabilitate a datelor și opoziție, precum și dreptul de a vă retrage consimțământul oricând, fără a afecta legalitatea prelucrării anterioare. Pentru orice solicitare ne puteți contacta la numărul <a href={studio.phoneHref} class="text-signal underline">{studio.phoneDisplay}</a>.
+          </p>
+          <p class="mt-2">
+            Aveți totodată dreptul de a depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP), Bd. G-ral. Gheorghe Magheru nr. 28-30, Sector 1, București, <a href="https://www.dataprotection.ro" target="_blank" rel="noopener noreferrer" class="text-signal underline">www.dataprotection.ro</a>.
+          </p>
+        </section>
+
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
+          <h2 class="text-lg font-bold text-white">7. Actualizări ale politicii</h2>
+          <p class="mt-2">
+            Această politică poate fi actualizată pentru a reflecta modificări ale serviciilor, cookie-urilor sau cerințelor legale. Versiunea aplicabilă este cea publicată pe această pagină, cu data ultimei actualizări afișată mai sus.
           </p>
         </section>
       </div>
+
+      <nav class="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/[0.08] pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400">
+        <a href="/confidentialitate" class="text-white transition hover:text-signal">Confidențialitate</a>
+        <a href="/cookies" class="transition hover:text-signal">Cookie-uri</a>
+        <a href="/termeni" class="transition hover:text-signal">Termeni și condiții</a>
+        <a href="/" class="transition hover:text-signal">← Înapoi la site</a>
+      </nav>
     </main>
   </div>
 </Layout>

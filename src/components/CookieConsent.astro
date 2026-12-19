@@ -1,0 +1,26 @@
+---
+// GDPR / ePrivacy cookie consent banner. Choices are stored in localStorage + cookie
+// `hh_cookie_consent` and gate third-party content (Google Maps, YouTube) in src/scripts/consent.ts.
+---
+<div
+  id="hhCookieBanner"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="hhCookieTitle"
+  class="hh-cookie-banner"
+  hidden
+>
+  <div class="hh-cookie-inner">
+    <div class="hh-cookie-copy">
+      <p id="hhCookieTitle" class="hh-cookie-title">Cookie-uri &amp; confidențialitate</p>
+      <p class="hh-cookie-text">
+        Folosim cookie-uri strict necesare pentru funcționarea site-ului (limba selectată și alegerea privind cookie-urile). Harta Google Maps și videoclipurile YouTube se încarcă doar dacă accepți conținutul extern.
+        <a href="/cookies">Politica de cookie-uri</a> · <a href="/confidentialitate">Confidențialitate</a>
+      </p>
+    </div>
+    <div class="hh-cookie-actions">
+      <button type="button" data-hh-cookie="essential" class="hh-cookie-btn hh-cookie-btn-ghost">Doar esențiale</button>
+      <button type="button" data-hh-cookie="all" class="hh-cookie-btn hh-cookie-btn-primary">Acceptă toate</button>
+    </div>
+  </div>
+</div>
