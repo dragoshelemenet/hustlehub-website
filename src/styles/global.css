@@ -2477,3 +2477,15 @@ select.hh-brief-input option {
     background: linear-gradient(180deg, rgba(10, 10, 14, 0.56) 0%, rgba(10, 10, 14, 0.22) 32%, rgba(10, 10, 14, 0.44) 60%, rgba(10, 10, 14, 0.86) 100%);
   }
 }
+
+
+/* Phone open song square: cover ~40% visible (no extra darkening filter) */
+@media (max-width: 639px) {
+  body .hh-audio-grid article.lg-audio-card.is-big img[data-lp-cover] {
+    opacity: 0.4 !important;
+    filter: brightness(1) saturate(1) !important;
+  }
+  body .hh-audio-grid article.lg-audio-card.is-big::before {
+    background: linear-gradient(180deg, rgba(10, 10, 14, 0.42) 0%, rgba(10, 10, 14, 0.08) 32%, rgba(10, 10, 14, 0.3) 60%, rgba(10, 10, 14, 0.8) 100%);
+  }
+}
