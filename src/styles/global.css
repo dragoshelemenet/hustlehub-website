@@ -2444,3 +2444,24 @@ select.hh-brief-input option {
     text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
   }
 }
+
+
+/* Phone square songs — exact first-of-type selectors (img precedes title div) */
+@media (max-width: 639px) {
+  body .hh-audio-grid article.lg-audio-card:not(.is-big) > div:first-of-type > div:first-of-type > div:first-of-type {
+    display: none !important; /* truly hide title + sub on small squares */
+  }
+  body .hh-audio-grid article.lg-audio-card.is-big > div:first-of-type > div:first-of-type {
+    position: static !important;
+  }
+  body .hh-audio-grid article.lg-audio-card.is-big > div:first-of-type > div:first-of-type > div:first-of-type {
+    position: relative;
+    z-index: 2;
+    color: #ffffff !important;
+  }
+  body .hh-audio-grid article.lg-audio-card.is-big > [data-lp-deck] {
+    padding: 7px 9px !important;
+    border-radius: 14px;
+    background: rgba(10, 10, 14, 0.46);
+  }
+}
