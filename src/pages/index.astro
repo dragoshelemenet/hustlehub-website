@@ -2176,7 +2176,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
           compass: false,
           mouseZoom: false,
           yaw: 0,
-          pitch: 0,
+          pitch: 4.5,
           hfov: 97,
           minHfov: 52,
           maxHfov: 118,
@@ -2190,7 +2190,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
       function syncAuto() {
         try {
           if (!viewer) return;
-          if (panoReady && !touched && inView && !reduced) viewer.startAutoRotate(-0.8, 0);
+          if (panoReady && !touched && inView && !reduced) viewer.startAutoRotate(-0.8, 4.5);
           else viewer.stopAutoRotate();
         } catch (e) {}
       }
