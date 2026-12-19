@@ -336,6 +336,38 @@ const featuredAudio = audioCatalog.slice(0, 4);
           </div>
         </section>
 
+        <!-- AUDIO BEFORE / AFTER SHOWCASE (wsod.cloud Liquid Glass Player) -->
+        <section id="audio" class="relative z-10 border-b border-white/[0.07] py-10 sm:py-12 lg:py-14">
+          <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
+            <div class="mb-8">
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">AUDIO // ÎNAINTE &amp; DUPĂ MASTER</p>
+              <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Ultimele piese HustleHub Music
+              </h2>
+              <p class="mt-2 max-w-2xl text-sm text-zinc-400">
+                Apasă Play și comută instant între <strong class="text-white">Înainte</strong> și <strong class="text-white">După Master</strong> pe cele mai noi lansări trase la studio.
+              </p>
+            </div>
+
+            <!-- Songs grid: 2 per row, click a song to make it big (previous one shrinks) -->
+            <div class="hh-audio-grid grid grid-cols-2 gap-2.5 items-start sm:gap-4">
+              {featuredAudio.map((track) => (
+                <LiquidAudioCard track={track} barCount={36} />
+              ))}
+            </div>
+
+            <div class="mt-8 flex justify-center">
+              <a
+                href="/audio"
+                data-wiggle
+                class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.06em] text-obsidian shadow-[0_0_28px_rgba(255,255,255,0.16)] transition hover:bg-zinc-200"
+              >
+                Ascultă și alte piese ({audioCatalog.length}) →
+              </a>
+            </div>
+          </div>
+        </section>
+
         <!-- 02. SERVICII ȘI PRODUCȚIE AUDIO (Gradient-Glow Cards from Variants 2 & 3) -->
         <section id="servicii" class="border-b border-white/[0.07] bg-obsidian/60 py-7 sm:py-12 lg:py-14">
           <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
@@ -492,38 +524,6 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 class="shrink-0 font-mono text-xs font-semibold text-white underline decoration-signal underline-offset-4 hover:text-signal"
               >
                 Rezervă pe WhatsApp →
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <!-- AUDIO BEFORE / AFTER SHOWCASE (wsod.cloud Liquid Glass Player) -->
-        <section id="audio" class="relative z-10 border-b border-white/[0.07] py-10 sm:py-12 lg:py-14">
-          <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
-            <div class="mb-8">
-              <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">AUDIO // ÎNAINTE &amp; DUPĂ MASTER</p>
-              <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Ultimele piese HustleHub Music
-              </h2>
-              <p class="mt-2 max-w-2xl text-sm text-zinc-400">
-                Apasă Play și comută instant între <strong class="text-white">Înainte</strong> și <strong class="text-white">După Master</strong> pe cele mai noi lansări trase la studio.
-              </p>
-            </div>
-
-            <!-- Songs grid: 2 per row, click a song to make it big (previous one shrinks) -->
-            <div class="hh-audio-grid grid grid-cols-2 gap-2.5 items-start sm:gap-4">
-              {featuredAudio.map((track) => (
-                <LiquidAudioCard track={track} barCount={36} />
-              ))}
-            </div>
-
-            <div class="mt-8 flex justify-center">
-              <a
-                href="/audio"
-                data-wiggle
-                class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.06em] text-obsidian shadow-[0_0_28px_rgba(255,255,255,0.16)] transition hover:bg-zinc-200"
-              >
-                Ascultă și alte piese ({audioCatalog.length}) →
               </a>
             </div>
           </div>
