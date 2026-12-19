@@ -737,17 +737,23 @@ const featuredAudio = audioCatalog.slice(0, 4);
               </a>
             </div>
 
-            <!-- Studio HustleHub photo (moved from next to the footer) -->
+            <!-- Studio HustleHub lounge — MAGI-2 atmospheric vapor loop (fixed camera), seamless & compressed for web -->
             <figure class="relative mt-6 overflow-hidden rounded-2xl border border-white/10 bg-surface sm:mt-8">
-              <img
-                src="/images/gmaps_04_lounge.webp"
-                alt="Zona de lounge și tratament acustic la Studio HustleHub București"
-                width="1400"
-                height="1050"
-                loading="lazy"
-                decoding="async"
+              <video
                 class="aspect-[16/9] max-h-[420px] w-full object-cover sm:aspect-[21/9]"
-              />
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="/images/gmaps_04_lounge.webp"
+                width="1920"
+                height="1080"
+                role="img"
+                aria-label="Zona de lounge și tratament acustic la Studio HustleHub București — atmosferă cu vapori"
+              >
+                <source src="/videos/lounge-atmosphere-loop.mp4" type="video/mp4" />
+              </video>
               <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
               <figcaption class="absolute bottom-3.5 left-4 rounded bg-obsidian/75 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-zinc-200">
                 STUDIO HUSTLEHUB//
