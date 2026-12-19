@@ -2387,3 +2387,20 @@ select.hh-brief-input option {
     height: 15px;
   }
 }
+
+
+/* Phone square cards — correct selectors (audio element is first child, header div is first-of-type) */
+@media (max-width: 639px) {
+  body .hh-audio-grid article.lg-audio-card:not(.is-big) > div:first-of-type > div:first-child > div:first-child {
+    display: none !important; /* hide title + sub completely on closed small squares */
+  }
+  body .hh-audio-grid article.lg-audio-card.is-big > div:first-of-type > * {
+    position: relative;
+    z-index: 2;
+  }
+  body .hh-audio-grid article.lg-audio-card.is-big > [data-lp-deck],
+  body .hh-audio-grid article.lg-audio-card.is-big > div:last-child {
+    position: relative;
+    z-index: 2;
+  }
+}
