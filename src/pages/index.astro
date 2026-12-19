@@ -1509,7 +1509,6 @@ const featuredAudio = audioCatalog.slice(0, 4);
           '<span class="wa-typing-dot" style="animation-delay:0.18s"></span>' +
           '<span class="wa-typing-dot" style="animation-delay:0.36s"></span>';
         waThread.appendChild(el);
-        waThread.scrollTo({ top: waThread.scrollHeight, behavior: 'smooth' });
       }
 
       function appendBubble(msg) {
@@ -1535,7 +1534,6 @@ const featuredAudio = audioCatalog.slice(0, 4);
         inner += '<div class="mt-1.5 text-right font-mono text-[10px] text-zinc-400">' + msg.time + ticks + '</div>';
         el.innerHTML = inner;
         waThread.appendChild(el);
-        waThread.scrollTo({ top: waThread.scrollHeight, behavior: 'smooth' });
       }
 
       function renderServiceChat(serviceId, instant) {
@@ -1544,6 +1542,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
         activeFlow = flow;
         clearWaTimers();
         waThread.innerHTML = '';
+        waThread.scrollTop = 0;
 
         waAvatar.src = flow.avatar;
         waTitle.textContent = flow.contactName + ' • ' + flow.title;
