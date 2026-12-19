@@ -164,7 +164,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   href={studio.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-amber-300 transition hover:bg-amber-400/20"
+                  class="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-amber-300 transition hover:bg-amber-400/20 sm:inline-flex"
                 >
                   ★ {studio.rating.value} ({studio.rating.count} Google)
                 </a>
@@ -172,7 +172,18 @@ const featuredAudio = audioCatalog.slice(0, 4);
 
               <h1 class="relative text-[clamp(2.05rem,10.2vw,3.75rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em] text-white sm:text-[clamp(2.3rem,8vw,3.75rem)] md:text-[clamp(2.25rem,4.8vw,4.25rem)]">
                 <span class="block">STUDIO</span>
-                <span class="block">HUSTLEHUB</span>
+                <span class="flex items-center gap-2 whitespace-nowrap">
+                  <span class="block">HUSTLEHUB</span>
+                  <a
+                    href={studio.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${studio.rating.value} din ${studio.rating.count} recenzii Google — deschide recenziile`}
+                    class="inline-flex shrink-0 items-center gap-1 rounded-md border border-amber-400/25 bg-amber-400/10 px-2 py-1 font-mono text-[10px] font-semibold normal-case leading-none tracking-[0.02em] text-amber-300 transition hover:bg-amber-400/20 sm:hidden"
+                  >
+                    ★ {studio.rating.value}
+                  </a>
+                </span>
                 <span class="text-outline-hero block">BUCUREȘTI</span>
               </h1>
 
