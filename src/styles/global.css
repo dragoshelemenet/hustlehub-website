@@ -449,17 +449,16 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 230px;
+  height: 150px;
   pointer-events: none;
   z-index: 35;
   background: linear-gradient(
     to top,
     #0a0a0e 0%,
-    #0a0a0e 18%,
-    rgba(10, 10, 14, 0.94) 34%,
-    rgba(10, 10, 14, 0.74) 52%,
-    rgba(10, 10, 14, 0.42) 72%,
-    rgba(10, 10, 14, 0.14) 87%,
+    rgba(10, 10, 14, 0.96) 24%,
+    rgba(10, 10, 14, 0.72) 48%,
+    rgba(10, 10, 14, 0.36) 72%,
+    rgba(10, 10, 14, 0.12) 88%,
     rgba(10, 10, 14, 0) 100%
   );
   transition: opacity 320ms ease;
@@ -518,7 +517,7 @@
 }
 @media (min-width: 768px) {
   .hh-bottom-fade-mask {
-    height: 200px;
+    height: 150px;
   }
   .hh-scroll-cue {
     bottom: 26px;
