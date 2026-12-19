@@ -176,6 +176,9 @@
 @media (prefers-reduced-motion: reduce) {
   .svc-wave { animation: none; }
 }
+@media (max-width: 639px) {
+  .svc-wave { right: 2%; width: 66%; height: 42%; opacity: 0.15; }
+}
 
 
 /* Service cards — animated "Vezi demo" play CTA */
