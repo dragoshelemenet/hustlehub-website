@@ -398,11 +398,17 @@ export function initLiquidAudioPlayers() {
   }
 
   covers.forEach((coverEl) => {
+    const isCardOpen = () => !!coverEl.closest('[data-lg-player].is-big');
     if (isFinePointer) {
-      coverEl.addEventListener('mouseenter', () => showCoverPop(coverEl));
+      coverEl.addEventListener('mouseenter', () => {
+        if (!isCardOpen()) return;
+        showCoverPop(coverEl);
+      });
       coverEl.addEventListener('mouseleave', () => scheduleHideCoverPop());
     } else {
       coverEl.addEventListener('click', (e) => {
+        // Closed (small) player: clicking the cover simply opens the big player (let click bubble)
+        if (!isCardOpen()) return;
         e.preventDefault();
         e.stopPropagation();
         if (activeCoverEl === coverEl && popEl && !popEl.classList.contains('hidden')) {

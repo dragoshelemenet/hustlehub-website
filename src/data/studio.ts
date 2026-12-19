@@ -746,17 +746,6 @@ export const videoReleases: VideoRelease[] = [
     mp4Src: 'https://wsod.cloud/media/barca/barca_full_720p.mp4',
   },
   {
-    id: 'presto',
-    title: 'PRESTO',
-    artist: 'QAZ',
-    format: 'Video Animație & Copertă',
-    cover: '/images/releases/presto-cover.webp?v=3',
-    youtubeUrl: 'https://www.youtube.com/watch?v=ALZzTWzbtjM',
-    fanLink: 'https://qaz.bfan.link/presto',
-    embedType: 'youtube',
-    youtubeId: 'ALZzTWzbtjM',
-  },
-  {
     id: 'arme-letale',
     title: 'ARME LETALE',
     artist: 'TRIG',
@@ -766,6 +755,17 @@ export const videoReleases: VideoRelease[] = [
     fanLink: 'https://trig.bfan.link/arme-letale',
     embedType: 'youtube',
     youtubeId: 'HXWOcAjC_aI',
+  },
+  {
+    id: 'presto',
+    title: 'PRESTO',
+    artist: 'QAZ',
+    format: 'Video Animație & Copertă',
+    cover: '/images/releases/presto-cover.webp?v=3',
+    youtubeUrl: 'https://www.youtube.com/watch?v=ALZzTWzbtjM',
+    fanLink: 'https://qaz.bfan.link/presto',
+    embedType: 'youtube',
+    youtubeId: 'ALZzTWzbtjM',
   },
 ];
 
