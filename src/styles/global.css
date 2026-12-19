@@ -436,34 +436,11 @@
     display: none;
   }
 }
-@media (max-width: 767px) {
-  .hh-bottom-fade-mask {
-    display: none;
-  }
-  .mobile-sticky-bar {
-    padding-top: 1.35rem;
-    background: linear-gradient(180deg, rgba(10, 10, 14, 0) 0%, rgba(10, 10, 14, 0.86) 46%, #0a0a0e 100%);
-  }
-  .mobile-sticky-bar::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 100%;
-    height: 34px;
-    pointer-events: none;
-    background: linear-gradient(to top, rgba(10, 10, 14, 0.92), rgba(10, 10, 14, 0));
-  }
-}
+/* Bottom vignette + fixed hero CTA dock are visible on all screen sizes */
 
 /* Extra clearance for mobile sticky CTA bar (footer + safe-area devices) */
 .hh-footer-pad {
   padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
-}
-@media (min-width: 768px) {
-  .hh-footer-pad {
-    padding-bottom: 0;
-  }
 }
 
 /* Bottom progressive fade mask v2 (seamless tall obsidian fade -> transparent upward) */
@@ -472,22 +449,34 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 222px;
+  height: 230px;
   pointer-events: none;
   z-index: 35;
   background: linear-gradient(
     to top,
     #0a0a0e 0%,
-    rgba(10, 10, 14, 0.94) 24%,
-    rgba(10, 10, 14, 0.72) 48%,
-    rgba(10, 10, 14, 0.36) 72%,
-    rgba(10, 10, 14, 0.10) 88%,
+    #0a0a0e 18%,
+    rgba(10, 10, 14, 0.94) 34%,
+    rgba(10, 10, 14, 0.74) 52%,
+    rgba(10, 10, 14, 0.42) 72%,
+    rgba(10, 10, 14, 0.14) 87%,
     rgba(10, 10, 14, 0) 100%
   );
   transition: opacity 320ms ease;
 }
 .hh-bottom-fade-mask.is-hidden {
   opacity: 0;
+}
+
+/* Fixed bottom CTA dock (hero "Rezervă sesiune" + phone that stay with you after scrolling past the hero) */
+.hh-bottom-dock {
+  transition: opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.hh-bottom-dock.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(110%);
 }
 
 /* Neutral minimalist floating Liquid Glass Scroll Cue matching hustlehub.ro obsidian style */
@@ -529,7 +518,7 @@
 }
 @media (min-width: 768px) {
   .hh-bottom-fade-mask {
-    height: 170px;
+    height: 200px;
   }
   .hh-scroll-cue {
     bottom: 26px;
