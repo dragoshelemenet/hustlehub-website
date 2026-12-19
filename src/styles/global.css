@@ -2654,3 +2654,18 @@ select.hh-brief-input option {
   .svc-chat-dots span,
   .svc-play-cta.is-playing .svc-chat-bubble { animation: none; }
 }
+
+
+/* White grab-hand icon in the 360 lock pill (wsod.cloud quick links style) */
+.hero360-lock-hand {
+  width: 17px;
+  height: 17px;
+  display: inline-block;
+  color: #ffffff;
+  flex-shrink: 0;
+  animation: hhHandGrab 1.7s ease-in-out infinite;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero360-lock-hand { animation: none; }
+}

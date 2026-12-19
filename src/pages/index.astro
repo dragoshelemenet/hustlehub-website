@@ -252,7 +252,12 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     class="hero360-lock"
                   >
                     <span class="hero360-lock-pill">
-                      <span class="hero360-lock-emoji" aria-hidden="true">✋</span>
+                      <svg class="hero360-lock-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 11V6.5a1.5 1.5 0 0 0-3 0V10" />
+                        <path d="M15 10V4.5a1.5 1.5 0 0 0-3 0V10" />
+                        <path d="M12 10V5.5a1.5 1.5 0 0 0-3 0V12" />
+                        <path d="M9 11.5V8a1.5 1.5 0 0 0-3 0v7.2c0 3.2 2.4 5.8 5.6 5.8h2.2c3 0 5.2-2.4 5.2-5.4V11a1.5 1.5 0 0 0-3 0" />
+                      </svg>
                       <span>Apasă și trage</span>
                     </span>
                   </button>
@@ -871,13 +876,13 @@ const featuredAudio = audioCatalog.slice(0, 4);
           </div>
         </section>
 
-        <!-- 04. CONTACT & LOCAȚIE -->
-        <section id="contact" class="py-10 sm:py-12 lg:py-14">
+        <!-- 04. CONTACT & LOCAȚIE (compact) -->
+        <section id="contact" class="py-8 sm:py-10 lg:py-12">
           <div class="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
-            <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div class="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-6">
               <div>
-                <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">04. CONTACT &amp; REZERVĂRI</p>
-                <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-signal">04. CONTACT &amp; REZERVĂRI</p>
+                <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-white sm:text-3xl">
                   Rezervă-ți sesiunea la Studio HustleHub
                 </h2>
               </div>
@@ -888,15 +893,15 @@ const featuredAudio = audioCatalog.slice(0, 4);
               </div>
             </div>
 
-            <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-              <!-- Contact Card -->
-              <div class="lg-glass flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-5">
+            <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
+              <!-- Compact Contact Card -->
+              <div class="lg-glass flex flex-col justify-between gap-4 rounded-2xl p-4 sm:p-5 lg:col-span-5">
                 <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/[0.06] px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.1em] text-zinc-100">
-                      <span class="relative flex h-2 w-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.1em] text-zinc-100">
+                      <span class="relative flex h-1.5 w-1.5">
                         <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span>
-                        <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+                        <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
                       </span>
                       <span>24/7</span>
                     </span>
@@ -904,43 +909,50 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       href={studio.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1 rounded-md border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-amber-300 transition hover:bg-amber-400/20"
+                      class="inline-flex items-center gap-1 rounded-md border border-amber-400/25 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-300 transition hover:bg-amber-400/20"
                     >
                       ★ {studio.rating.value} / 5 ({studio.rating.count} Google)
                     </a>
                   </div>
 
-                  <dl class="mt-6 space-y-5 text-sm">
-                    <div>
-                      <dt class="font-mono text-[11px] uppercase tracking-[0.15em] text-zinc-500">Adresă Studio</dt>
-                      <dd class="mt-1 font-medium text-white">
-                        {studio.address.street}, {studio.address.sector}, {studio.address.postalCode} {studio.address.city}
-                      </dd>
-                      <dd class="mt-0.5 text-xs text-zinc-400">
-                        Lângă {studio.address.metro} • Parcare gratuită
-                      </dd>
+                  <dl class="mt-3.5 space-y-3 text-sm">
+                    <div class="flex items-start gap-2.5">
+                      <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-signal">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <dt class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-zinc-500">Adresă Studio</dt>
+                        <dd class="mt-0.5 text-[13px] font-semibold leading-snug text-white">
+                          {studio.address.street}, {studio.address.sector}, {studio.address.postalCode} {studio.address.city}
+                        </dd>
+                        <dd class="text-[11px] text-zinc-400">
+                          Lângă {studio.address.metro} • Parcare gratuită
+                        </dd>
+                      </div>
+                    </div>
+
+                    <div class="flex items-start gap-2.5">
+                      <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-signal">
+                        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                      </span>
+                      <div class="min-w-0">
+                        <dt class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-zinc-500">Telefon &amp; WhatsApp Studio</dt>
+                        <dd class="mt-0.5">
+                          <a href={studio.phoneHref} class="inline-flex items-center gap-1.5 font-mono text-[15px] font-bold leading-tight text-white transition hover:text-signal">
+                            {studio.phoneDisplay}
+                          </a>
+                        </dd>
+                      </div>
                     </div>
 
                     <div>
-                      <dt class="font-mono text-[11px] uppercase tracking-[0.15em] text-zinc-500">Telefon &amp; WhatsApp Studio</dt>
-                      <dd class="mt-1">
-                        <a href={studio.phoneHref} class="inline-flex items-center gap-2 font-mono text-lg font-bold text-white transition hover:text-signal">
-                          <svg class="h-4 w-4 text-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                          </svg>
-                          <span>{studio.phoneDisplay}</span>
-                        </a>
-                      </dd>
-                    </div>
-
-                    <div>
-                      <dt class="font-mono text-[11px] uppercase tracking-[0.15em] text-zinc-500">Social Media</dt>
-                      <dd class="mt-2 flex flex-wrap gap-2">
+                      <dt class="font-mono text-[9.5px] uppercase tracking-[0.16em] text-zinc-500">Social Media</dt>
+                      <dd class="mt-1.5 flex flex-wrap gap-1.5">
                         <a
                           href={studio.socials.instagramUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="lg-pill rounded-lg px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
+                          class="lg-pill rounded-md px-2.5 py-1 font-mono text-[10.5px] text-zinc-200 transition hover:border-signal/60 hover:text-white"
                         >
                           Instagram {studio.socials.instagramHandle}
                         </a>
@@ -948,7 +960,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                           href={studio.socials.tiktokUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="lg-pill rounded-lg px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
+                          class="lg-pill rounded-md px-2.5 py-1 font-mono text-[10.5px] text-zinc-200 transition hover:border-signal/60 hover:text-white"
                         >
                           TikTok {studio.socials.tiktokHandle}
                         </a>
@@ -956,7 +968,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                           href={studio.socials.youtubeUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="lg-pill rounded-lg px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
+                          class="lg-pill rounded-md px-2.5 py-1 font-mono text-[10.5px] text-zinc-200 transition hover:border-signal/60 hover:text-white"
                         >
                           YouTube {studio.socials.youtubeHandle}
                         </a>
@@ -964,7 +976,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                           href={studio.socials.facebookUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="lg-pill rounded-lg px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
+                          class="lg-pill rounded-md px-2.5 py-1 font-mono text-[10.5px] text-zinc-200 transition hover:border-signal/60 hover:text-white"
                         >
                           Facebook
                         </a>
@@ -973,29 +985,29 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   </dl>
                 </div>
 
-                <!-- Primary Action Buttons -->
-                <div class="mt-8 space-y-3">
+                <!-- Primary Action Buttons (compact) -->
+                <div class="space-y-2">
                   <a
                     href={studio.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-wiggle
-                    class="btn-sheen flex w-full items-center justify-center gap-2 rounded-lg bg-signal px-5 py-3.5 text-xs font-bold uppercase tracking-[0.06em] text-white shadow-[0_0_24px_rgba(249,90,31,0.3)] transition hover:bg-signal-hover"
+                    class="btn-sheen flex w-full items-center justify-center gap-2 rounded-lg bg-signal px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.06em] text-white shadow-[0_0_20px_rgba(249,90,31,0.28)] transition hover:bg-signal-hover"
                   >
                     Rezervă sesiune pe WhatsApp →
                   </a>
-                  <div class="grid grid-cols-2 gap-3">
+                  <div class="grid grid-cols-2 gap-2">
                     <a
                       href={studio.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="lg-pill flex items-center justify-center gap-1.5 rounded-lg px-3 py-3 font-mono text-[11px] font-medium text-zinc-200 transition hover:border-white/30 hover:text-white"
+                      class="lg-pill flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 font-mono text-[10.5px] font-medium text-zinc-200 transition hover:border-white/30 hover:text-white"
                     >
                       Google Maps →
                     </a>
                     <a
                       href="/tur-360"
-                      class="flex items-center justify-center gap-1.5 rounded-lg border border-signal/40 bg-signal/12 px-3 py-3 font-mono text-[11px] font-semibold text-white transition hover:bg-signal"
+                      class="flex items-center justify-center gap-1.5 rounded-lg border border-signal/40 bg-signal/12 px-3 py-2 font-mono text-[10.5px] font-semibold text-white transition hover:bg-signal"
                     >
                       Tur 360° →
                     </a>
@@ -1003,58 +1015,58 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 </div>
 
                 <!-- Official Company Details -->
-                <div class="mt-6 border-t border-white/[0.07] pt-4 font-mono text-[10.5px] leading-relaxed text-zinc-500">
+                <div class="border-t border-white/[0.07] pt-3 font-mono text-[9.5px] leading-relaxed text-zinc-500">
                   Operat de <span class="text-zinc-300">{studio.legal.company}</span> • CUI {studio.legal.cui} • Reg. Com. {studio.legal.regCom}
                 </div>
               </div>
 
-              <!-- Styled Dark Obsidian Google Maps Embed + Custom Liquid Glass Studio Overlay -->
-              <div class="relative overflow-hidden rounded-2xl border border-white/12 bg-obsidian shadow-2xl lg:col-span-7">
+              <!-- Styled Dark Obsidian Google Maps Embed + Compact Studio Overlay -->
+              <div class="relative min-h-[320px] overflow-hidden rounded-2xl border border-white/12 bg-obsidian shadow-2xl lg:col-span-7 lg:min-h-[400px]">
                 <iframe
                   title="Hartă Google Maps — Studio Inregistrari HustleHub Music Romania, Intrarea Crișul Alb 17, București"
                   data-hh-consent-src={studio.mapsEmbedUrl}
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
                   style="filter: invert(90%) hue-rotate(180deg) contrast(1.06) brightness(0.92) saturate(0.85);"
-                  class="h-[360px] w-full border-0 lg:h-full lg:min-h-[480px]"
+                  class="absolute inset-0 h-full w-full border-0"
                 ></iframe>
-                <div class="hh-consent-gate absolute inset-0 z-[8] flex items-center justify-center bg-obsidian/95 px-5 pb-6 pt-44 sm:px-8 lg:pl-[356px] lg:pt-8" data-hh-consent-gate="map">
-                  <div class="flex max-w-md flex-col items-center gap-3 text-center">
-                    <p class="text-sm leading-relaxed text-zinc-300">Harta Google Maps se încarcă doar cu acordul tău pentru conținut extern.</p>
-                    <button type="button" data-hh-consent-accept class="cursor-pointer rounded-lg border border-signal/60 bg-signal px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover">Acceptă și încarcă harta Google Maps</button>
-                    <a href={studio.mapsUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-[10.5px] text-zinc-400 underline underline-offset-2 transition hover:text-white">Deschide în Google Maps ↗</a>
+                <div class="hh-consent-gate absolute inset-0 z-[8] flex items-center justify-center bg-obsidian/95 px-5 pb-5 pt-40 sm:px-8 lg:pl-[326px] lg:pt-6" data-hh-consent-gate="map">
+                  <div class="flex max-w-md flex-col items-center gap-2.5 text-center">
+                    <p class="text-[13px] leading-relaxed text-zinc-300">Harta Google Maps se încarcă doar cu acordul tău pentru conținut extern.</p>
+                    <button type="button" data-hh-consent-accept class="cursor-pointer rounded-lg border border-signal/60 bg-signal px-3.5 py-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover">Acceptă și încarcă harta Google Maps</button>
+                    <a href={studio.mapsUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] text-zinc-400 underline underline-offset-2 transition hover:text-white">Deschide în Google Maps ↗</a>
                   </div>
                 </div>
                 <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10"></div>
 
                 <!-- 100% Opaque Solid HustleHub Brand Card completely covering Google's generic map corner box -->
-                <div class="absolute left-2 top-2 z-10 flex min-h-[148px] w-[320px] max-w-[calc(100%-16px)] flex-col justify-between rounded-xl border border-white/15 bg-[#0c0c12] p-4 shadow-[0_18px_44px_rgba(0,0,0,0.85)]">
-                  <div class="flex items-center gap-3">
+                <div class="absolute left-2 top-2 z-10 flex min-h-0 w-[286px] max-w-[calc(100%-16px)] flex-col justify-between rounded-xl border border-white/15 bg-[#0c0c12] p-3 shadow-[0_14px_34px_rgba(0,0,0,0.85)]">
+                  <div class="flex items-center gap-2.5">
                     <img
                       src="/images/logo-hustlehub-sm.webp"
                       alt="Studio HustleHub"
-                      width="40"
-                      height="40"
-                      class="h-10 w-10 shrink-0 rounded-full border border-white/20 bg-obsidian object-contain p-0.5"
+                      width="34"
+                      height="34"
+                      class="h-8.5 w-8.5 shrink-0 rounded-full border border-white/20 bg-obsidian object-contain p-0.5"
                     />
                     <div class="min-w-0">
-                      <div class="truncate text-sm font-bold tracking-[0.04em] text-white">STUDIO HUSTLEHUB</div>
-                      <div class="truncate font-mono text-[10.5px] text-zinc-300">Intrarea Crișul Alb 17 · Sector 4</div>
-                      <div class="mt-0.5 font-mono text-[10px] text-violet-300">Lângă Metrou Brâncoveanu · 24/7</div>
+                      <div class="truncate text-[13px] font-bold tracking-[0.04em] text-white">STUDIO HUSTLEHUB</div>
+                      <div class="truncate font-mono text-[10px] text-zinc-300">Intrarea Crișul Alb 17 · Sector 4</div>
+                      <div class="mt-0.5 truncate font-mono text-[9.5px] text-violet-300">Lângă Metrou Brâncoveanu · 24/7</div>
                     </div>
                   </div>
-                  <div class="mt-3 flex items-center gap-2">
+                  <div class="mt-2.5 flex items-center gap-1.5">
                     <a
                       href={studio.mapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex flex-1 items-center justify-center rounded-md bg-signal px-3 py-1.5 font-mono text-[10.5px] font-bold text-white transition hover:bg-signal-hover"
+                      class="inline-flex flex-1 items-center justify-center rounded-md bg-signal px-2.5 py-1.5 font-mono text-[10px] font-bold text-white transition hover:bg-signal-hover"
                     >
                       Deschide în Maps ↗
                     </a>
                     <a
                       href="/tur-360"
-                      class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/[0.06] px-2.5 py-1.5 font-mono text-[10.5px] font-medium text-zinc-100 transition hover:border-signal hover:text-white"
+                      class="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/[0.06] px-2 py-1.5 font-mono text-[10px] font-medium text-zinc-100 transition hover:border-signal hover:text-white"
                     >
                       360°
                     </a>
@@ -1063,23 +1075,21 @@ const featuredAudio = audioCatalog.slice(0, 4);
               </div>
             </div>
 
-            <!-- Key stats (5★ · 24/7 · 10+ ani) — right above the footer -->
-            <div class="mt-6">
-              <div class="grid grid-cols-3 gap-3">
-                <div class="flex flex-col justify-center rounded-2xl border border-white/[0.08] bg-surface p-4 sm:p-6">
-                  <div class="text-2xl font-bold text-amber-300 sm:text-4xl">{studio.rating.value}★</div>
-                  <div class="mt-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400 sm:text-xs">{studio.rating.count} recenzii</div>
-                </div>
-                <div class="flex flex-col justify-center rounded-2xl border border-white/[0.08] bg-surface p-4 sm:p-6">
-                  <div class="text-2xl font-bold text-signal sm:text-4xl">24/7</div>
-                  <div class="mt-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400 sm:text-xs">Cu programare</div>
-                </div>
-                <div class="flex flex-col justify-center rounded-2xl border border-white/[0.08] bg-surface p-4 sm:p-6">
-                  <div class="text-2xl font-bold text-white sm:text-4xl">10+</div>
-                  <div class="mt-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400 sm:text-xs">Ani experiență</div>
-                </div>
+            <!-- Compact key stats strip (5★ · 24/7 · 10+ ani) — right above the footer -->
+            <div class="mt-4 grid grid-cols-3 divide-x divide-white/[0.07] overflow-hidden rounded-2xl border border-white/[0.08] bg-surface/70">
+              <div class="flex items-center justify-center gap-2 px-2 py-3 sm:gap-3 sm:px-5 sm:py-3.5">
+                <span class="text-lg font-bold leading-none text-amber-300 sm:text-2xl">{studio.rating.value}★</span>
+                <span class="font-mono text-[9px] uppercase leading-tight tracking-wider text-zinc-400 sm:text-[10.5px]">{studio.rating.count} recenzii</span>
               </div>
-            </div>            </div>
+              <div class="flex items-center justify-center gap-2 px-2 py-3 sm:gap-3 sm:px-5 sm:py-3.5">
+                <span class="text-lg font-bold leading-none text-signal sm:text-2xl">24/7</span>
+                <span class="font-mono text-[9px] uppercase leading-tight tracking-wider text-zinc-400 sm:text-[10.5px]">Cu programare</span>
+              </div>
+              <div class="flex items-center justify-center gap-2 px-2 py-3 sm:gap-3 sm:px-5 sm:py-3.5">
+                <span class="text-lg font-bold leading-none text-white sm:text-2xl">10+</span>
+                <span class="font-mono text-[9px] uppercase leading-tight tracking-wider text-zinc-400 sm:text-[10.5px]">Ani experiență</span>
+              </div>
+            </div>
           </div>
         </section>
       </main>
@@ -2270,7 +2280,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
       });
 
       // Lock guard: panorama drag only works after tapping the card to unlock it;
-      // after 3s without dragging it locks again and shows the grab-hand hint (wsod.cloud quick links style).
+      // after 2s without dragging it locks again and shows the white grab-hand hint (wsod.cloud quick links style).
       var lockEl = document.getElementById('hero360Lock');
       var locked = true;
       var dragging = false;
@@ -2284,7 +2294,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
           dragging = false;
           if (card) card.classList.add('is-locked');
           try { if (viewer) viewer.stopAutoRotate(); } catch (e) {}
-        }, 3000);
+        }, 2000);
       }
       function unlock() {
         if (!locked) { scheduleLock(); return; }
