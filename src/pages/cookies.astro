@@ -86,14 +86,14 @@ import { studio } from '../data/studio';
             </table>
           </div>
           <p class="mt-4 text-xs text-zinc-400">
-            Nu folosim cookie-uri de publicitate sau de profilare comportamentală. Măsurarea audienței se face prin WSOD Pulse, fără cookie-uri, doar dacă alegeți „Acceptă toate” — detalii în secțiunea 3.
+            Nu folosim cookie-uri de publicitate sau de profilare comportamentală. Statisticile de trafic se fac anonim, fără cookie-uri, doar dacă alegeți „Acceptă toate” — detalii în secțiunea 3.
           </p>
         </section>
 
         <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">3. Conținut extern și măsurare (opțional — doar cu consimțământ)</h2>
+          <h2 class="text-lg font-bold text-white">3. Conținut extern și statistici de trafic (opțional — doar cu consimțământ)</h2>
           <p class="mt-2">
-            Unele funcții implică servicii terțe care pot seta cookie-uri sau pot primi adresa dumneavoastră IP. Din acest motiv, ele sunt <strong>blocate implicit</strong> și se activează doar după ce apăsați „Acceptă toate” în banner (sau „Acceptă și încarcă” direct pe hartă / video):
+            Unele funcții implică servicii terțe (harta Google Maps, videoclipurile YouTube) sau colectarea de statistici de trafic. Din acest motiv, ele sunt <strong>blocate implicit</strong> și se activează doar după ce apăsați „Acceptă toate” în banner (sau „Acceptă și încarcă” direct pe hartă / video):
           </p>
           <ul class="mt-3 list-disc space-y-2 pl-5">
             <li>
@@ -103,10 +103,10 @@ import { studio } from '../data/studio';
               <strong>YouTube (youtube-nocookie.com)</strong> — videoclipurile muzicale se încarcă doar la cerere, în fereastra de redare, prin domeniul <code class="font-mono text-[11px] text-zinc-200">youtube-nocookie.com</code>. Furnizor: Google LLC / Google Ireland Limited. Poate seta cookie-uri de funcționare și de măsurare a redării. Politica Google: <a class="text-signal underline" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
             </li>
             <li>
-              <strong>WSOD Pulse (măsurare audiență, fără cookie-uri)</strong> — se activează doar după „Acceptă toate” și trimite către <code class="font-mono text-[11px] text-zinc-200">wsod.cloud/api/public/pulse-hit</code> pagina vizitată, durata, procentul de scroll, sursa/referrerul extern (domeniu + pagina, fără parametri sensibili), etichetele UTM din linkul de intrare (source, medium, campaign, term, content), tipul de click-ID de publicitate prezent în link (gclid/fbclid etc., fără valoarea sa), limba, rezoluția ecranului, țara/orașul aproximativ (derivat din IP, fără stocarea IP-ului), tipul de dispozitiv/browser și click-urile pe WhatsApp sau telefon. Nu setează cookie-uri și nu creează profiluri între site-uri; un ID de sesiune temporar (sessionStorage) există doar până închideți tab-ul. Operator: {studio.legal.company} / wsod.cloud.
+              <strong>Statistici de trafic anonime (fără cookie-uri)</strong> — se activează doar după „Acceptă toate” și trimit către serverul nostru de statistici: pagina vizitată, durata vizitei, procentul de scroll, sursa vizitei (domeniul și pagina externă de unde ați venit, fără parametri sensibili), eventualele etichete UTM din linkul de accesare (sursă, mediu, campanie, termen, conținut), tipul de click-ID publicitar prezent în link (de exemplu gclid sau fbclid, fără valoarea acestuia), limba, rezoluția ecranului, țara/orașul aproximativ (derivat din adresa IP, fără stocarea IP-ului), tipul de dispozitiv/browser și click-urile pe butoanele de WhatsApp sau telefon. Nu setează cookie-uri, nu vă urmăresc pe alte site-uri și nu creează profiluri; un ID de sesiune temporar (sessionStorage) există doar până închideți tab-ul. Datele sunt folosite exclusiv pentru statistici interne ale studioului.
             </li>
             <li>
-              <strong>Formularul de contact („Brief rapid”)</strong> — dacă alegi să ne scrii, câmpurile completate ajung pe infrastructura wsod.cloud și sunt folosite exclusiv pentru a-ți răspunde. Formularul are căsuță de consimțământ obligatorie și nu este completat automat.
+              <strong>Formularul de contact („Scrie-ne în câteva rânduri”)</strong> — dacă alegeți să ne scrieți, câmpurile completate sunt trimise și stocate securizat pe infrastructura partenerului nostru tehnic wsod.cloud și sunt folosite exclusiv pentru a vă răspunde. Formularul are căsuță de consimțământ obligatorie și nu este completat automat.
             </li>
           </ul>
           <p class="mt-3">
