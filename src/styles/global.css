@@ -527,6 +527,11 @@
   transform: translateY(0) scale(1);
   pointer-events: auto;
 }
+@media (min-width: 640px) {
+  .hh-call-fab-wrap {
+    display: none !important;
+  }
+}
 
 /* Neutral minimalist floating Liquid Glass Scroll Cue matching hustlehub.ro obsidian style */
 .hh-scroll-cue {
