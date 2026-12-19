@@ -11,3 +11,8 @@
 - `PROMPT_SHELF_AIRBNB.md` — prompturile pentru poze Airbnb în Google Flow.
 
 Geometrie ronde (rbox bevel 4 segmente, sfere 32×22, cilindri 24+ segmente, shadow map 4096) — nu low-poly.
+
+## Tur 360° Realist (Pannellum)
+- Pagina live: `/tur-360-realist` (`src/pages/tur-360-realist.astro`) — panoramă echirectangulară 360°×180° reală, generată în Flow (Nano Banana 3) din randarea 360° a modelului 3D (`refs/pano360_control_3d.jpg`, echirect 2:1 din CubeCamera 6 fețe) + pozele reale; fișier `pano360/control_room_realist_v2.webp` (2400×1200, 2:1).
+- Pipeline: `AI BODYCAM/_render_360.html` (6 fețe cube 1024² → echirect 2048×1024) → `refs/pano360_control_3d.jpg` → Flow 21:9 / 4:3 cu ingredient 1 = 2×2 poze reale (`refs/room_ref_2x2.jpg`) + ingredient 2 = ghidul echirect 3D → crop 1px border + resize 2:1 → Pannellum (`/vendor/pannellum/2.5.6`).
+- Link din `/tur-360` (buton portocaliu „Tur 360° Realist · Control Room”).
