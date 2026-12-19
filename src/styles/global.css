@@ -2669,3 +2669,36 @@ select.hh-brief-input option {
 @media (prefers-reduced-motion: reduce) {
   .hero360-lock-hand { animation: none; }
 }
+
+
+/* ==========================================================================
+   CHAT MODAL — smoother, less jumpy desktop opening (longer ease-out, smaller travel)
+   ========================================================================== */
+.wa-chat-modal {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.wa-chat-modal.is-open { opacity: 1; }
+.wa-chat-modal .wa-modal-card {
+  transform: translate3d(0, -18px, 0) scale(0.988);
+  opacity: 0;
+  transform-origin: top center;
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1), opacity 340ms ease;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.wa-chat-modal.is-open .wa-modal-card {
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+}
+.wa-bubble {
+  animation: waBubbleInSmooth 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes waBubbleInSmooth {
+  0% { opacity: 0; transform: translate3d(0, 6px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-chat-modal .wa-modal-card { transition: none !important; }
+  .wa-bubble { animation: none !important; }
+}

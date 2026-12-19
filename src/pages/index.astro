@@ -1564,7 +1564,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
           return;
         }
 
-        let delay = 240;
+        let delay = 280;
         flow.messages.forEach((msg) => {
           if (msg.from === 'studio') {
             waTimers.push(setTimeout(() => {
@@ -1597,7 +1597,10 @@ const featuredAudio = audioCatalog.slice(0, 4);
         waModal.classList.remove('hidden');
         waModal.classList.add('flex');
         void waModal.offsetWidth; // replay drop-from-top animation every open
-        waModal.classList.add('is-open');
+        // wait two frames so the browser paints the start state first (no first-frame jump)
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { waModal.classList.add('is-open'); });
+        });
         renderServiceChat(serviceId, false);
         setDemoPlaying(serviceId);
       }
@@ -1613,7 +1616,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
           waModal.classList.add('hidden');
           waModal.classList.remove('flex');
           waCloseTimer = null;
-        }, 240);
+        }, 480);
       }
 
       document.querySelectorAll('[data-open-service-chat]').forEach((card) => {
