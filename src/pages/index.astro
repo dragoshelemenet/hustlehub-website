@@ -152,6 +152,25 @@ const featuredAudio = audioCatalog.slice(0, 4);
             <!-- Left Hero Copy -->
             <div class="relative z-10 md:col-span-5">
 
+              <!-- Official circular HH emblem filling the empty space right of the headline (desktop) -->
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute right-0 top-0 z-0 hidden select-none lg:block"
+              >
+                <div class="relative">
+                  <div class="absolute inset-0 -z-10 rounded-full bg-[radial-gradient(circle_at_50%_50%,rgba(249,90,31,0.22),rgba(139,92,246,0.16)_45%,transparent_72%)] blur-2xl"></div>
+                  <img
+                    src="/images/logo-hustlehub.png"
+                    alt=""
+                    width="512"
+                    height="512"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-[clamp(92px,9.5vw,150px)] w-[clamp(92px,9.5vw,150px)] opacity-[0.94] drop-shadow-[0_12px_34px_rgba(0,0,0,0.55)]"
+                  />
+                </div>
+              </div>
+
               <!-- Google rating line -->
               <a
                 href={studio.mapsUrl}
