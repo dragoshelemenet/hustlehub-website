@@ -2603,3 +2603,54 @@ select.hh-brief-input option {
 @media (prefers-reduced-motion: reduce) {
   .hero360-lock-emoji { animation: none; }
 }
+
+
+/* ==========================================================================
+   SERVICE CTA: animated chat bubble + typing dots (signals a simulated chat demo)
+   ========================================================================== */
+.svc-chat-bubble {
+  width: 17px;
+  height: 17px;
+  display: block;
+  margin-top: 1px;
+  filter: none;
+}
+.svc-chat-dots {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding-bottom: 2px;
+  pointer-events: none;
+}
+.svc-chat-dots span {
+  width: 2.6px;
+  height: 2.6px;
+  border-radius: 9999px;
+  background: #ffffff;
+  animation: svcChatTyping 1.15s ease-in-out infinite;
+}
+.svc-chat-dots span:nth-child(2) { animation-delay: 0.15s; }
+.svc-chat-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes svcChatTyping {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.55; }
+  30% { transform: translateY(-2.6px); opacity: 1; }
+}
+.svc-play-cta.is-playing .svc-chat-bubble {
+  animation: svcChatBubbleBounce 0.72s ease-in-out infinite;
+}
+.svc-play-cta.is-playing .svc-chat-dots span {
+  animation-duration: 0.75s;
+}
+@keyframes svcChatBubbleBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.08); }
+}
+.group:hover .svc-play-cta,
+.group:focus-visible .svc-play-cta { gap: 6px; }
+@media (prefers-reduced-motion: reduce) {
+  .svc-chat-dots span,
+  .svc-play-cta.is-playing .svc-chat-bubble { animation: none; }
+}
