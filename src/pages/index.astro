@@ -682,57 +682,47 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   Explorează studioul înainte de sesiune
                 </h2>
                 <p class="mt-2 max-w-2xl text-sm text-zinc-400">
-                  Fotografii reale din profilul nostru Google Maps (Control Room, Vocal Booth, Artist Lounge) și tur interactiv 360°×180°.
+                  Tur interactiv 360°×180° prin Control Room, Vocal Booth și Artist Lounge — alege turul 360° sau turul cu poze reale.
                 </p>
-              </div>
-              <div class="flex flex-wrap gap-3">
-                <a
-                  href="/tur-360"
-                  class="inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white shadow-[0_0_24px_rgba(249,90,31,0.3)] transition hover:bg-signal-hover"
-                >
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9" opacity="0.45" />
-                    <path d="M21 12c0 2.3-4 4.2-9 4.2S3 14.3 3 12c0-1.7 2.2-3.2 5.4-3.8" />
-                    <polyline points="10.2 13.8 12.6 16.2 10 18.6" />
-                  </svg>
-                  Deschide Tur 360°
-                </a>
-                <a
-                  href="/tur-virtual"
-                  class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-surface px-5 py-2.5 font-mono text-xs font-medium text-zinc-200 transition hover:border-white/30 hover:text-white"
-                >
-                  Tur poze reale (6 stații) →
-                </a>
               </div>
             </div>
 
-            <!-- 6-Photo Balanced 3x2 Gallery Grid -->
-            <div class="grid grid-cols-2 gap-2.5 sm:gap-4 lg:grid-cols-3">
-              {studioGallery.map((photo, idx) => (
-                <figure data-sheen-card class="lg-glass lg-glass-hover group relative overflow-hidden rounded-2xl">
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    width={photo.width}
-                    height={photo.height}
-                    loading="lazy"
-                    class="hh-media-pop aspect-[4/3] w-full object-cover" style="--hh-pop: 1.03;"
-                  />
-                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-obsidian/15"></div>
-                  <figcaption class="absolute inset-x-3 bottom-2.5 flex items-end justify-between gap-2 sm:inset-x-4 sm:bottom-3.5">
-                    <div class="font-mono text-[9.5px] font-semibold leading-tight tracking-[0.08em] text-signal drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)] sm:text-[10px] sm:tracking-[0.14em]">{photo.tag}</div>
-                    {idx === 0 && (
-                      <a
-                        href="/tur-360"
-                        class="rounded-md border border-white/25 bg-obsidian/75 px-3 py-1 font-mono text-[10px] font-semibold text-white backdrop-blur-md transition hover:border-signal hover:bg-signal"
-                      >
-                        ROTEȘTE 360° →
-                      </a>
-                    )}
-                  </figcaption>
-                </figure>
-              ))}
+            <div class="flex w-full flex-nowrap items-center gap-2 sm:w-auto sm:gap-3">
+              <a
+                href="/tur-360"
+                class="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-signal px-3 py-2.5 text-[10.5px] font-bold uppercase tracking-[0.04em] text-white shadow-[0_0_24px_rgba(249,90,31,0.3)] transition hover:bg-signal-hover sm:flex-initial sm:gap-2 sm:px-5 sm:text-xs sm:tracking-[0.06em]"
+              >
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" opacity="0.45" />
+                  <path d="M21 12c0 2.3-4 4.2-9 4.2S3 14.3 3 12c0-1.7 2.2-3.2 5.4-3.8" />
+                  <polyline points="10.2 13.8 12.6 16.2 10 18.6" />
+                </svg>
+                Deschide Tur 360°
+              </a>
+              <a
+                href="/tur-virtual"
+                class="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-surface px-3 py-2.5 font-mono text-[10.5px] font-medium tracking-[0.02em] text-zinc-200 transition hover:border-white/30 hover:text-white sm:flex-initial sm:px-5 sm:text-xs"
+              >
+                Tur poze reale<span class="hidden sm:inline">&nbsp;(6 stații)</span> →
+              </a>
             </div>
+
+            <!-- Studio HustleHub photo (moved from next to the footer) -->
+            <figure class="relative mt-6 overflow-hidden rounded-2xl border border-white/10 bg-surface sm:mt-8">
+              <img
+                src="/images/gmaps_04_lounge.webp"
+                alt="Zona de lounge și tratament acustic la Studio HustleHub București"
+                width="1400"
+                height="1050"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[16/9] max-h-[420px] w-full object-cover sm:aspect-[21/9]"
+              />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+              <figcaption class="absolute bottom-3.5 left-4 rounded bg-obsidian/75 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-zinc-200">
+                STUDIO HUSTLEHUB//
+              </figcaption>
+            </figure>
           </div>
         </section>
 
@@ -1048,8 +1038,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
               </div>
             </div>
 
-            <!-- Key stats (5★ · 24/7 · 10+ ani), then the studio photo below — right above the footer -->
-            <div class="mt-6 space-y-4">
+            <!-- Key stats (5★ · 24/7 · 10+ ani) — right above the footer -->
+            <div class="mt-6">
               <div class="grid grid-cols-3 gap-3">
                 <div class="flex flex-col justify-center rounded-2xl border border-white/[0.08] bg-surface p-4 sm:p-6">
                   <div class="text-2xl font-bold text-amber-300 sm:text-4xl">{studio.rating.value}★</div>
@@ -1064,22 +1054,6 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   <div class="mt-1 font-mono text-[10px] uppercase tracking-wider text-zinc-400 sm:text-xs">Ani experiență</div>
                 </div>
               </div>
-
-              <figure class="relative overflow-hidden rounded-2xl border border-white/10 bg-surface">
-                <img
-                  src="/images/gmaps_04_lounge.webp"
-                  alt="Zona de lounge și tratament acustic la Studio HustleHub București"
-                  width="1400"
-                  height="1050"
-                  loading="lazy"
-                  decoding="async"
-                  class="aspect-[16/9] max-h-[300px] w-full object-cover sm:aspect-[21/9]"
-                />
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
-                <figcaption class="absolute bottom-3.5 left-4 rounded bg-obsidian/75 px-2.5 py-1 font-mono text-[10px] tracking-[0.12em] text-zinc-200">
-                  STUDIO HUSTLEHUB//
-                </figcaption>
-              </figure>
             </div>            </div>
           </div>
         </section>
