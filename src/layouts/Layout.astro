@@ -418,11 +418,22 @@ const faqSchema = {
 
       const players = Array.from(document.querySelectorAll('.hh-audio-grid [data-lg-player]'));
       if (players.length) {
+        // All songs closed (compact, one line) by default; click a song to open it big, click its title again to close
         const setBig = (card) => players.forEach((p) => p.classList.toggle('is-big', p === card));
-        setBig(players[0]);
-        players.forEach((p) => p.addEventListener('click', () => {
-          if (!p.classList.contains('is-big')) setBig(p);
+        players.forEach((p) => p.addEventListener('click', (e) => {
+          const t = e.target;
+          if (!t || !t.closest) return;
+          if (t.closest('a, input, [data-lp-wave], [data-lp-cover], audio')) return;
+          if (p.classList.contains('is-big')) {
+            if (t.closest('[data-lp-play], [data-lp-before], [data-lp-after]')) return;
+            setBig(null);
+          } else {
+            setBig(p);
+          }
         }));
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') setBig(null);
+        });
       }
     })();
   </script>
