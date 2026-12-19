@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
-import { studio, studioGallery } from '../data/studio';
+import { studioGallery } from '../data/studio';
 ---
 
 <Layout
@@ -28,9 +28,6 @@ import { studio, studioGallery } from '../data/studio';
         </div>
         <div class="flex items-center gap-3">
           <LanguageSwitcher compact />
-          <a href="/tur-360" class="rounded-lg bg-signal px-3.5 py-2 text-xs font-bold text-white hover:bg-signal-hover">
-            TUR 360° →
-          </a>
         </div>
       </div>
     </header>
@@ -41,7 +38,7 @@ import { studio, studioGallery } from '../data/studio';
           <nav aria-label="Breadcrumb" class="mb-2 font-mono text-[11px] text-zinc-500">
             <a href="/" class="hover:text-white">Acasă</a>
             <span class="mx-2">/</span>
-            <span class="text-signal">Tur Poze Reale (6 stații)</span>
+            <span class="text-signal">Tur Poze (6 stații)</span>
           </nav>
           <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Tur Foto Pas cu Pas · Studio HustleHub
@@ -50,12 +47,6 @@ import { studio, studioGallery } from '../data/studio';
             6 fotografii reale high-resolution din Google Maps, fără filtre sau modificări AI.
           </p>
         </div>
-        <a
-          href="/tur-360"
-          class="inline-flex self-start rounded-lg border border-signal/50 bg-signal/15 px-4 py-2 font-mono text-xs font-semibold text-white hover:bg-signal lg:self-auto"
-        >
-          Treci la Tur 360° Sferic →
-        </a>
       </div>
 
       <div class="overflow-hidden rounded-2xl border border-white/12 bg-surface shadow-2xl">
@@ -105,16 +96,6 @@ import { studio, studioGallery } from '../data/studio';
         </div>
       </div>
 
-      <div class="mt-6 flex justify-end">
-        <a
-          href={studio.whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-lg bg-signal px-6 py-3 text-xs font-bold uppercase tracking-[0.06em] text-white hover:bg-signal-hover"
-        >
-          Rezervă o sesiune pe WhatsApp →
-        </a>
-      </div>
     </main>
   </div>
 

@@ -474,7 +474,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                         )}
                       </span>
                       <div class="min-w-0 flex-1">
-                        <h3 class="truncate text-[13px] font-bold leading-tight text-white sm:text-[14px]">{service.title}</h3>
+                        <h3 class="svc-title truncate text-[13px] font-bold leading-tight text-white sm:text-[14px]"><span class="svc-title-in">{service.title}</span></h3>
                         <span class="sr-only">{service.shortDesc} {service.details}</span>
                       </div>
                       <span
@@ -682,7 +682,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   Explorează studioul înainte de sesiune
                 </h2>
                 <p class="mt-2 max-w-2xl text-sm text-zinc-400">
-                  Tur interactiv 360°×180° prin Control Room, Vocal Booth și Artist Lounge — alege turul 360° sau turul cu poze reale.
+                  Tur interactiv 360°×180° prin Control Room, Vocal Booth și Artist Lounge — alege turul 360° sau turul cu poze.
                 </p>
               </div>
             </div>
@@ -703,7 +703,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 href="/tur-virtual"
                 class="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-white/15 bg-surface px-3 py-2.5 font-mono text-[10.5px] font-medium tracking-[0.02em] text-zinc-200 transition hover:border-white/30 hover:text-white sm:flex-initial sm:px-5 sm:text-xs"
               >
-                Tur poze reale<span class="hidden sm:inline">&nbsp;(6 stații)</span> →
+                Tur poze →
               </a>
             </div>
 
@@ -2282,6 +2282,29 @@ const featuredAudio = audioCatalog.slice(0, 4);
       }, { passive: true });
       // keep visible when keyboard focus moves into it
       header.addEventListener('focusin', () => header.classList.remove('hh-header-hidden'));
+    })();
+  </script>
+
+  <script is:inline>
+    (() => {
+      const titles = Array.from(document.querySelectorAll('#servicii .svc-title'));
+      if (!titles.length) return;
+      function measure() {
+        titles.forEach((h) => {
+          h.classList.remove('is-marquee');
+          h.style.removeProperty('--svc-shift');
+          const overflow = Math.ceil(h.scrollWidth - h.clientWidth);
+          if (overflow > 2) {
+            h.style.setProperty('--svc-shift', (-(overflow + 2)) + 'px');
+            h.style.setProperty('--svc-dur', Math.max(2.8, Math.min(6.5, (overflow + h.clientWidth) / 34)).toFixed(2) + 's');
+            h.classList.add('is-marquee');
+          }
+        });
+      }
+      requestAnimationFrame(measure);
+      window.addEventListener('load', measure);
+      let tmr;
+      window.addEventListener('resize', () => { clearTimeout(tmr); tmr = setTimeout(measure, 160); });
     })();
   </script>
 </Layout>

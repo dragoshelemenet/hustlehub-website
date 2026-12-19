@@ -2521,3 +2521,29 @@ select.hh-brief-input option {
   .wa-chat-modal .wa-modal-card { transition: none !important; }
   .wa-bubble { animation: none !important; }
 }
+
+
+/* ==========================================================================
+   SERVICE TITLES: if the title doesn't fit, slide right-to-left in a loop
+   (transform only, paused at ends, applied by JS only when overflowing)
+   ========================================================================== */
+#servicii .svc-title-in {
+  display: inline-block;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+#servicii .svc-title.is-marquee {
+  text-overflow: clip;
+}
+#servicii .svc-title.is-marquee .svc-title-in {
+  animation: svcTitleMarquee var(--svc-dur, 4s) ease-in-out infinite;
+  will-change: transform;
+}
+@keyframes svcTitleMarquee {
+  0%, 10% { transform: translateX(0); }
+  45%, 55% { transform: translateX(var(--svc-shift, -20px)); }
+  90%, 100% { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #servicii .svc-title.is-marquee .svc-title-in { animation: none !important; }
+}
