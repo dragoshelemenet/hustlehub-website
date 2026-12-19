@@ -1295,7 +1295,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
     role="dialog"
     aria-modal="true"
     aria-labelledby="waModalTitle"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/86 p-3 backdrop-blur-md sm:p-5"
+    class="wa-chat-modal fixed inset-0 z-50 hidden items-start justify-center bg-obsidian/90 p-3 pt-4 sm:items-center sm:p-5"
   >
     <div class="wa-modal-card relative flex h-[min(740px,86vh)] w-full max-w-[510px] flex-col overflow-hidden rounded-2xl">
       <!-- Subtle Studio Logo + Audio Waveform Watermark -->
@@ -1328,7 +1328,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
       </svg>
 
       <!-- WhatsApp-style Header -->
-      <div class="relative z-10 flex items-center justify-between gap-3 border-b border-white/[0.12] bg-white/[0.03] px-5 py-3.5 backdrop-blur-md">
+      <div class="relative z-10 flex items-center justify-between gap-3 border-b border-white/[0.12] bg-white/[0.03] px-5 py-3.5">
         <div class="flex min-w-0 items-center gap-3">
           <img id="waAvatar" src="/images/logo-hustlehub-sm.webp" alt="HustleHub" width="42" height="42" class="h-10 w-10 shrink-0 rounded-full border border-white/30 bg-black object-contain p-0.5 shadow-inner" />
           <div class="min-w-0">
@@ -1483,8 +1483,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
         el.className = 'wa-bubble ' + (msg.from === 'client' ? 'wa-bubble--client' : 'wa-bubble--studio');
         let inner = '';
         if (msg.img) {
-          const badge = msg.imgBadge ? '<span class="absolute bottom-2.5 left-2.5 rounded-lg border border-white/25 bg-black/65 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-white uppercase backdrop-blur-md">' + msg.imgBadge + '</span>' : '';
-          const playRing = msg.videoId ? '<span class="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-obsidian/70 text-white shadow-lg backdrop-blur-md transition group-hover:scale-110 group-hover:bg-signal"><svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg></span>' : '';
+          const badge = msg.imgBadge ? '<span class="absolute bottom-2.5 left-2.5 rounded-lg border border-white/25 bg-black/65 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-white uppercase">' + msg.imgBadge + '</span>' : '';
+          const playRing = msg.videoId ? '<span class="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-obsidian/70 text-white shadow-lg transition group-hover:scale-110 group-hover:bg-signal"><svg class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20" /></svg></span>' : '';
           if (msg.videoId) {
             inner += '<button type="button" data-wa-play-video="' + msg.videoId + '" class="group relative mb-2.5 block h-44 w-full cursor-pointer overflow-hidden rounded-xl border border-white/22 bg-obsidian focus:outline-none"><img src="' + msg.img + '" alt="' + (msg.imgAlt || '') + '" class="h-44 w-full object-cover transition duration-300 group-hover:scale-105" />' + playRing + badge + '</button>';
           } else if (msg.imgHref) {
@@ -1530,7 +1530,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
           return;
         }
 
-        let delay = 140;
+        let delay = 240;
         flow.messages.forEach((msg) => {
           if (msg.from === 'studio') {
             waTimers.push(setTimeout(() => {
@@ -1556,20 +1556,30 @@ const featuredAudio = audioCatalog.slice(0, 4);
         });
       }
 
+      let waCloseTimer = null;
       function openServiceChat(serviceId) {
+        if (waCloseTimer) { clearTimeout(waCloseTimer); waCloseTimer = null; }
         document.body.style.overflow = 'hidden';
         waModal.classList.remove('hidden');
         waModal.classList.add('flex');
+        void waModal.offsetWidth; // replay drop-from-top animation every open
+        waModal.classList.add('is-open');
         renderServiceChat(serviceId, false);
         setDemoPlaying(serviceId);
       }
 
       function closeServiceChat() {
+        if (waModal.classList.contains('hidden')) return;
         clearWaTimers();
         document.body.style.overflow = '';
-        waModal.classList.add('hidden');
-        waModal.classList.remove('flex');
+        waModal.classList.remove('is-open');
         setDemoPlaying(null);
+        if (waCloseTimer) clearTimeout(waCloseTimer);
+        waCloseTimer = setTimeout(() => {
+          waModal.classList.add('hidden');
+          waModal.classList.remove('flex');
+          waCloseTimer = null;
+        }, 240);
       }
 
       document.querySelectorAll('[data-open-service-chat]').forEach((card) => {
