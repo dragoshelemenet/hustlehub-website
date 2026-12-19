@@ -2424,3 +2424,23 @@ select.hh-brief-input option {
     z-index: 0 !important;
   }
 }
+
+
+/* Phone open song square: make the cover artwork clearly visible in the background */
+@media (max-width: 639px) {
+  body .hh-audio-grid article.lg-audio-card.is-big img[data-lp-cover] {
+    opacity: 0.94 !important;
+    filter: brightness(0.95) saturate(1.05) !important;
+  }
+  body .hh-audio-grid article.lg-audio-card.is-big::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(10, 10, 14, 0.52) 0%, rgba(10, 10, 14, 0.14) 30%, rgba(10, 10, 14, 0.4) 58%, rgba(10, 10, 14, 0.82) 100%);
+  }
+  body .hh-audio-grid article.lg-audio-card.is-big h3 {
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9);
+  }
+}
