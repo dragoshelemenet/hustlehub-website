@@ -39,6 +39,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
     <div class="xl:pl-12">
       <!-- Top Header / Navigation (Clean — no separate 360° link in top navbar per WSOD rule) -->
       <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/90 backdrop-blur-md">
+        <!-- Mobile top feather: scrolled content fades smoothly under sticky header/tabs -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-full h-8 bg-gradient-to-b from-obsidian via-obsidian/60 to-transparent min-[900px]:hidden"></div>
         <div class="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-2 px-3.5 sm:h-18 sm:gap-4 sm:px-6 lg:px-10">
           <!-- Brand Logo -->
           <a href="#studio" class="group flex min-w-0 items-center gap-2.5 focus:outline-none sm:gap-3">
@@ -157,10 +159,13 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 rel="noopener noreferrer"
                 aria-label={`${studio.rating.value} din ${studio.rating.count} recenzii Google — deschide recenziile`}
                 title={`${studio.rating.value}★ din ${studio.rating.count} recenzii Google`}
-                class="mb-3 inline-flex items-center gap-1.5 font-mono text-[11.5px] font-semibold tracking-[0.02em] text-amber-300/90 transition hover:text-amber-200 sm:mb-4 sm:text-xs"
+                class="mb-3 inline-flex items-center gap-1.5 rounded-full border border-amber-300/25 bg-white/[0.05] px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.02em] text-amber-300/95 backdrop-blur-md transition hover:border-amber-300/45 hover:text-amber-200 sm:mb-4 sm:border-transparent sm:bg-transparent sm:px-0 sm:py-0 sm:text-xs sm:backdrop-blur-none"
               >
-                <span aria-hidden="true" class="text-[13px] leading-none">★</span>
-                <span>{studio.rating.value} de opinii pe Google</span>
+                <span aria-hidden="true" class="text-[12px] leading-none">★</span>
+                <span>{studio.rating.value} <span class="sm:hidden">(de opinii pe Google)</span><span class="hidden sm:inline">de opinii pe Google</span></span>
+                <svg class="h-3.5 w-3.5 text-amber-200/90 sm:hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2.5l1.7 4.6 4.6 1.7-4.6 1.7L12 15.1l-1.7-4.6L5.7 8.8l4.6-1.7L12 2.5zm7.2 11.2l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4zM5.2 13.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9z"/>
+                </svg>
               </a>
 
               <h1 class="relative text-[clamp(2.05rem,10.2vw,3.75rem)] font-bold uppercase leading-[0.95] tracking-[-0.03em] text-white sm:text-[clamp(2.3rem,8vw,3.75rem)] md:text-[clamp(2.25rem,4.8vw,4.25rem)]">
@@ -191,7 +196,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   href={studio.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex min-h-[48px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-white px-2.5 py-3 text-[12.5px] font-bold text-obsidian transition hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[380px]:text-[13px] sm:rounded-lg sm:gap-2 sm:px-6 sm:text-sm"
+                  class="inline-flex min-h-[48px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-signal px-2.5 py-3 text-[12.5px] font-bold text-white shadow-[0_10px_30px_rgba(249,90,31,0.35)] transition hover:bg-signal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal active:scale-[0.99] min-[380px]:text-[13px] sm:rounded-lg sm:gap-2 sm:px-6 sm:text-sm"
                 >
                   Rezervă sesiune
                   <svg class="h-3.5 w-3.5 shrink-0 min-[380px]:h-4 min-[380px]:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
@@ -240,11 +245,14 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   />
                   <div
                     id="hero360"
-                    class="hero-360-viewer relative z-[1] aspect-[16/10] w-full"
+                    class="hero-360-viewer relative z-[1] aspect-[4/3] w-full sm:aspect-[16/10]"
                     role="img"
                     aria-label="Tur 360° realist Control Room Studio HustleHub — trage cu mouse-ul sau cu degetul pentru a privi în jur"
                   ></div>
                   <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/20"></div>
+                  <!-- Mobile feather edges: room content stays visible; overlays sit on soft fades and reveal smoothly -->
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 z-[3] h-16 bg-gradient-to-b from-obsidian/90 via-obsidian/35 to-transparent sm:hidden"></div>
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-24 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent sm:hidden"></div>
                   <!-- Subtle interactive 360° entry tag on hero photo -->
                   <a
                     href="/tur-360-realist"
