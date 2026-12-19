@@ -278,6 +278,12 @@
 
 .mobile-sticky-bar {
   padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+  transition: opacity 320ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mobile-sticky-bar.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(110%);
 }
 
 /* Mobile segmented quick nav tabs */

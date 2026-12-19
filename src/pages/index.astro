@@ -252,7 +252,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/20"></div>
                   <!-- Mobile feather edges: room content stays visible; overlays sit on soft fades and reveal smoothly -->
                   <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 z-[3] h-16 bg-gradient-to-b from-obsidian/90 via-obsidian/35 to-transparent sm:hidden"></div>
-                  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-24 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent sm:hidden"></div>
+                  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-20 bg-gradient-to-t from-obsidian/95 via-obsidian/40 to-transparent sm:hidden"></div>
                   <!-- Subtle interactive 360° entry tag on hero photo -->
                   <a
                     href="/tur-360-realist"
@@ -275,23 +275,10 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       />
                     ))}
                   </div>
-                  <a
-                    href="#servicii"
-                    class="hh-inline-cue sm:hidden"
-                    aria-label="Derulează jos către servicii și piese audio"
-                  >
-                    <span class="hh-scroll-mouse" aria-hidden="true">
-                      <span class="hh-scroll-wheel"></span>
-                    </span>
-                    <span>EXPLOREAZĂ STUDIOUL</span>
-                    <svg viewBox="0 0 24 24" class="hh-scroll-chevron" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polyline points="6 9 12 15 18 9" />
-                    </svg>
-                  </a>
                 </figure>
 
                 <!-- Mobile Hero CTAs: right under the main studio photo (matches phone mockup) -->
-                <div class="relative z-20 mt-4 grid grid-cols-2 gap-2 sm:hidden">
+                <div id="heroMobileCtas" class="relative z-20 mt-4 grid grid-cols-2 gap-2 sm:hidden">
                 <a
                   href={studio.whatsappHref}
                   target="_blank"
@@ -1224,8 +1211,9 @@ const featuredAudio = audioCatalog.slice(0, 4);
         })();
       </script>
 
-      <!-- Sticky Mobile Bottom Action Bar (borderless floating buttons over seamless bottom fade gradient!) -->
+      <!-- Sticky Mobile Bottom Action Bar (hidden while the hero CTA row is on screen, slides in after scrolling past it) -->
       <div
+        id="hhMobileStickyBar"
         aria-label="Acțiuni rapide mobil"
         class="mobile-sticky-bar fixed inset-x-0 bottom-0 z-40 px-3 pt-2 md:hidden"
       >
@@ -1252,6 +1240,31 @@ const featuredAudio = audioCatalog.slice(0, 4);
       </div>
     </div>
   </div>
+
+  <!-- Deduplicate mobile CTAs: hide the fixed WhatsApp/Sună bar while the hero CTA row is on screen -->
+  <script is:inline>
+    (() => {
+      const bar = document.getElementById('hhMobileStickyBar');
+      const heroCtas = document.getElementById('heroMobileCtas');
+      if (!bar || !heroCtas) return;
+      const setVisible = (visible) => {
+        bar.classList.toggle('is-hidden', !visible);
+        bar.setAttribute('aria-hidden', visible ? 'false' : 'true');
+      };
+      const inView = () => {
+        const r = heroCtas.getBoundingClientRect();
+        return r.top < window.innerHeight - 8 && r.bottom > 0;
+      };
+      setVisible(!inView());
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((en) => setVisible(!en.isIntersecting));
+        }, { threshold: 0.01, rootMargin: '0px 0px -8px 0px' }).observe(heroCtas);
+      } else {
+        window.addEventListener('scroll', () => setVisible(!inView()), { passive: true });
+      }
+    })();
+  </script>
 
   <!-- Mobile nav scroll-spy: highlights current section tab -->
   <script is:inline>
