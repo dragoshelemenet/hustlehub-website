@@ -38,7 +38,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
     <!-- Main Page Wrapper -->
     <div class="xl:pl-12">
       <!-- Top Header / Navigation (Clean — no separate 360° link in top navbar per WSOD rule) -->
-      <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/90 backdrop-blur-md">
+      <header id="hhTopHeader" class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/90 backdrop-blur-md">
         <!-- Mobile top feather: scrolled content fades smoothly under sticky header/tabs -->
         <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-full h-8 bg-gradient-to-b from-obsidian via-obsidian/60 to-transparent min-[900px]:hidden"></div>
         <div class="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-2 px-3.5 sm:h-18 sm:gap-4 sm:px-6 lg:px-10">
@@ -2179,6 +2179,37 @@ const featuredAudio = audioCatalog.slice(0, 4);
         }, { threshold: 0.05 }).observe(el);
       }
       syncAuto();
+    })();
+  </script>
+
+  <!-- Auto-hide top navbar: hides smoothly when scrolling down, reappears on scroll up -->
+  <script is:inline>
+    (() => {
+      const header = document.getElementById('hhTopHeader');
+      if (!header) return;
+      let lastY = Math.max(0, window.scrollY || 0);
+      let ticking = false;
+      const THRESH = 6;
+      const TOP_ZONE = 110;
+      const update = () => {
+        ticking = false;
+        const y = Math.max(0, window.scrollY || 0);
+        const dy = y - lastY;
+        if (Math.abs(dy) < THRESH) return;
+        if (y <= TOP_ZONE) {
+          header.classList.remove('hh-header-hidden');
+        } else if (dy > 0) {
+          header.classList.add('hh-header-hidden');
+        } else {
+          header.classList.remove('hh-header-hidden');
+        }
+        lastY = y;
+      };
+      window.addEventListener('scroll', () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      // keep visible when keyboard focus moves into it
+      header.addEventListener('focusin', () => header.classList.remove('hh-header-hidden'));
     })();
   </script>
 </Layout>

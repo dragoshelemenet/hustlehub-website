@@ -1362,6 +1362,17 @@ details[open] .faq-chevron {
   box-shadow: 0 34px 90px rgba(0, 0, 0, 0.85), 0 0 42px rgba(249, 90, 31, 0.22);
 }
 
+/* Auto-hide top navbar (hides on scroll down, slides back on scroll up) */
+.hh-top-header {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+  will-change: transform;
+}
+.hh-top-header.hh-header-hidden {
+  transform: translateY(-110%);
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Hero 360° Realist (Pannellum) card — drag with mouse / finger directly in the card */
 .hero-360-card {
   isolation: isolate;
