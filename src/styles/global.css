@@ -268,7 +268,7 @@
     width: 46px;
   }
   section[id] {
-    scroll-margin-top: 116px;
+    scroll-margin-top: 108px;
   }
   html, body {
     overflow-x: clip;
@@ -278,6 +278,16 @@
 
 .mobile-sticky-bar {
   padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+}
+
+/* Extra clearance for mobile sticky CTA bar (footer + safe-area devices) */
+.hh-footer-pad {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 768px) {
+  .hh-footer-pad {
+    padding-bottom: 0;
+  }
 }
 
 /* Bottom progressive fade mask v2 (seamless tall obsidian fade -> transparent upward) */
