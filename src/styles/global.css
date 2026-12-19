@@ -2465,3 +2465,15 @@ select.hh-brief-input option {
     background: rgba(10, 10, 14, 0.46);
   }
 }
+
+
+/* Phone open song square: cover artwork subtler in the background (less visible) */
+@media (max-width: 639px) {
+  body .hh-audio-grid article.lg-audio-card.is-big img[data-lp-cover] {
+    opacity: 0.4 !important;
+    filter: brightness(0.64) saturate(1.02) !important;
+  }
+  body .hh-audio-grid article.lg-audio-card.is-big::before {
+    background: linear-gradient(180deg, rgba(10, 10, 14, 0.56) 0%, rgba(10, 10, 14, 0.22) 32%, rgba(10, 10, 14, 0.44) 60%, rgba(10, 10, 14, 0.86) 100%);
+  }
+}
