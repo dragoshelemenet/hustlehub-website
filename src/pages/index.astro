@@ -501,8 +501,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     <a
                       href={`/servicii/${service.slug}`}
                       onclick="event.stopPropagation()"
-                      aria-label={`Pagina completă SEO: ${service.title}`}
-                      data-info-tip={`Detalii complete: ${service.title} →`}
+                      aria-label={`Detalii complete: ${service.title} →`}
+                      title={`Detalii complete: ${service.title}`}
                       class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/[0.05] font-mono text-[10.5px] font-bold text-zinc-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_4px_12px_rgba(0,0,0,0.35)] transition hover:border-signal hover:bg-signal/25 hover:text-white"
                     >
                       i
@@ -524,6 +524,19 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 class="shrink-0 font-mono text-xs font-semibold text-white underline decoration-signal underline-offset-4 hover:text-signal"
               >
                 Rezervă pe WhatsApp →
+              </a>
+            </div>
+
+            <!-- All services CTA (below the note) -->
+            <div class="mt-4 flex justify-center">
+              <a
+                href="/servicii"
+                class="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.06em] text-obsidian shadow-[0_0_28px_rgba(255,255,255,0.16)] transition hover:bg-zinc-200"
+              >
+                Vezi toate serviciile
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
               </a>
             </div>
           </div>
