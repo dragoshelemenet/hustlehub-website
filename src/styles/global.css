@@ -1986,3 +1986,53 @@ select.hh-brief-input option {
     height: 34px;
   }
 }
+
+
+/* Desktop (PC): all songs on ONE row — the selected one just grows wider in place (previous shrinks); grid stacks only on phone/tablet */
+@media (min-width: 1024px) {
+  .hh-audio-grid {
+    display: flex !important;
+    flex-wrap: wrap;
+    grid-template-columns: none !important;
+    grid-auto-flow: row;
+    gap: 16px;
+  }
+  .hh-audio-grid .lg-audio-card {
+    flex: 1 1 calc(25% - 12px);
+    min-width: 0;
+    grid-column: auto !important;
+    order: 0 !important;
+  }
+  .hh-audio-grid .lg-audio-card.is-big {
+    flex: 2.3 1 calc(25% - 12px);
+    order: 0 !important;
+    grid-column: auto !important;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) {
+    padding: 14px 14px 15px;
+    border-radius: 18px;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) .lg-audio-ab-switch,
+  .hh-audio-grid .lg-audio-card:not(.is-big) [data-lp-wave],
+  .hh-audio-grid .lg-audio-card:not(.is-big) [data-lp-deck] > div:last-child,
+  .hh-audio-grid .lg-audio-card:not(.is-big) > div:last-child {
+    display: none;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) img[data-lp-cover] {
+    width: 40px;
+    height: 40px;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) h3 {
+    font-size: 13px;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) [data-lp-sub] {
+    font-size: 10px;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) [data-lp-deck] {
+    margin-top: 12px;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) .lg-audio-play-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
