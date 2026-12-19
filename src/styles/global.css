@@ -591,6 +591,10 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
+  pointer-events: none;
+}
+.hh-call-fab-wrap > button {
+  pointer-events: auto;
 }
 .hh-call-backdrop {
   position: fixed;
