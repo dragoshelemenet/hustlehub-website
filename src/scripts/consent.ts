@@ -3,6 +3,42 @@ export type HhConsentLevel = "all" | "essential";
 const STORAGE_KEY = "hh_cookie_consent";
 const COOKIE_KEY = "hh_cookie_consent";
 const MAX_AGE_SECONDS = 180 * 24 * 60 * 60; // 180 days (6 months)
+const HH_CLARITY_ID = "zvlynz8k2p";
+
+// Zero-lag Microsoft Clarity loader: strictly Opt-In ("all"), idle-deferred, forms masked.
+function bootClarity() {
+  if (typeof window === "undefined" || !HH_CLARITY_ID) return;
+  const w = window as unknown as Record<string, unknown>;
+  if (w.__hhClarityLoaded) return;
+  w.__hhClarityLoaded = true;
+  const launch = () => {
+    try {
+      document
+        .querySelectorAll("form, input, textarea, select, [data-sensitive]")
+        .forEach((el) => el.setAttribute("data-clarity-mask", "true"));
+    } catch {
+      // ignore
+    }
+    (function (c: any, l: Document, a: string, r: string, i: string) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      const t = l.createElement(r) as HTMLScriptElement;
+      t.id = "hh-clarity-tag";
+      t.async = true;
+      t.src = "https://www.clarity.ms/tag/" + encodeURIComponent(i);
+      const y = l.getElementsByTagName(r)[0];
+      if (y && y.parentNode) y.parentNode.insertBefore(t, y); else l.head.appendChild(t);
+    })(window, document, "clarity", "script", HH_CLARITY_ID);
+    try {
+      (window as any).clarity?.("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+    } catch {
+      // ignore
+    }
+  };
+  window.setTimeout(() => {
+    const ric = (window as unknown as { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void }).requestIdleCallback;
+    if (ric) ric(launch, { timeout: 2500 }); else launch();
+  }, 2400);
+}
 
 function isLevel(value: string | null | undefined): value is HhConsentLevel {
   return value === "all" || value === "essential";
@@ -46,6 +82,7 @@ function persistConsent(level: HhConsentLevel) {
 function applyConsentState(level: HhConsentLevel | null) {
   const banner = document.getElementById("hhCookieBanner");
   if (banner) (banner as HTMLElement).hidden = level !== null;
+  if (level === "all") bootClarity();
 
   // Third-party iframes (Google Maps, YouTube) only receive a `src` after explicit consent.
   document.querySelectorAll<HTMLIFrameElement>("iframe[data-hh-consent-src]").forEach((frame) => {

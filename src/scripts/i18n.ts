@@ -101,11 +101,11 @@ const CURATED_OVERRIDES: DictMap = {
     es: 'Cookies y privacidad',
     ru: 'Cookies и конфиденциальность',
   },
-  'Folosim cookie-uri strict necesare pentru funcționarea site-ului (limba selectată și alegerea privind cookie-urile). Harta Google Maps și videoclipurile YouTube se încarcă doar dacă accepți conținutul extern.': {
-    en: 'We use strictly necessary cookies to run the site (selected language and cookie choice). Google Maps and YouTube videos load only if you accept external content.',
-    fr: 'Nous utilisons des cookies strictement nécessaires au fonctionnement du site (langue choisie et choix des cookies). Google Maps et les vidéos YouTube ne se chargent que si vous acceptez le contenu externe.',
-    es: 'Usamos cookies estrictamente necesarias para el funcionamiento del sitio (idioma seleccionado y elección de cookies). Google Maps y los vídeos de YouTube solo se cargan si aceptas el contenido externo.',
-    ru: 'Мы используем строго необходимые cookie для работы сайта (выбранный язык и выбор cookie). Google Maps и видео YouTube загружаются только при согласии на внешний контент.',
+  'Folosim cookie-uri strict necesare pentru funcționarea site-ului (limba selectată și alegerea privind cookie-urile). Harta Google Maps, videoclipurile YouTube și statisticile anonime (inclusiv Microsoft Clarity) se încarcă doar dacă accepți.': {
+    en: 'We use strictly necessary cookies to run the site (selected language and cookie choice). Google Maps, YouTube videos and anonymous statistics (including Microsoft Clarity) load only if you accept.',
+    fr: 'Nous utilisons des cookies strictement nécessaires au fonctionnement du site (langue choisie et choix des cookies). Google Maps, les vidéos YouTube et les statistiques anonymes (y compris Microsoft Clarity) ne se chargent que si vous acceptez.',
+    es: 'Usamos cookies estrictamente necesarias para el funcionamiento del sitio (idioma seleccionado y elección de cookies). Google Maps, los vídeos de YouTube y las estadísticas anónimas (incluido Microsoft Clarity) solo se cargan si aceptas.',
+    ru: 'Мы используем строго необходимые cookie для работы сайта (выбранный язык и выбор cookie). Google Maps, видео YouTube и анонимная статистика (включая Microsoft Clarity) загружаются только при вашем согласии.',
   },
   'Politica de cookie-uri': {
     en: 'Cookie Policy',
