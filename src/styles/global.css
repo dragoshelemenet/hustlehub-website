@@ -1936,3 +1936,53 @@ select.hh-brief-input option {
     height: 40px;
   }
 }
+
+
+/* Songs grid: selected card big on its own full row (order -1); the other 3 always sit together on ONE row (no lone card on phone) */
+.hh-audio-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  grid-auto-flow: dense;
+}
+.hh-audio-grid .lg-audio-card {
+  grid-column: span 2;
+}
+.hh-audio-grid .lg-audio-card.is-big {
+  grid-column: span 6 !important;
+  order: -1;
+}
+@media (max-width: 639px) {
+  .hh-audio-grid {
+    gap: 8px;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) {
+    padding: 9px 9px 10px;
+    border-radius: 14px;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) > div:first-child > div:first-child {
+    gap: 6px;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) img[data-lp-cover] {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) h3 {
+    font-size: 10.5px;
+    line-height: 1.2;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) [data-lp-sub] {
+    font-size: 8.5px;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) [data-lp-deck] {
+    margin-top: 8px;
+  }
+  .hh-audio-grid .lg-audio-card:not(.is-big) .lg-audio-play-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
