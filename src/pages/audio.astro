@@ -15,7 +15,7 @@ import { studio, audioCatalog, wsodCollab } from '../data/studio';
   <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
     <BassBackdrop />
 
-    <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/80 backdrop-blur-md">
+    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/80 backdrop-blur-md">
       <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
         <div class="flex items-center gap-3">
           <a
@@ -32,14 +32,6 @@ import { studio, audioCatalog, wsodCollab } from '../data/studio';
         </div>
         <div class="flex items-center gap-3">
           <LanguageSwitcher compact />
-          <a
-            href={studio.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen rounded-lg bg-signal px-3.5 py-2 text-xs font-bold text-white hover:bg-signal-hover"
-          >
-            REZERVĂ SESIUNE
-          </a>
         </div>
       </div>
     </header>
@@ -67,8 +59,8 @@ import { studio, audioCatalog, wsodCollab } from '../data/studio';
         </a>
       </div>
 
-      <!-- 2-Column Liquid Glass Audio Cards Grid -->
-      <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <!-- Songs grid: 2 per row, click a song to make it big -->
+      <div class="hh-audio-grid grid grid-cols-2 gap-2.5 items-start sm:gap-4">
         {audioCatalog.map((track) => (
           <LiquidAudioCard track={track} barCount={34} />
         ))}

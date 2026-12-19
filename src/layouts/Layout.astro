@@ -19,6 +19,8 @@ const {
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, studio.domain).toString();
+const __pathname = Astro.url && Astro.url.pathname ? Astro.url.pathname : '/';
+const isHome = __pathname === '/' || __pathname === '';
 const ogImage = new URL('/images/og-hustlehub.jpg', studio.domain).toString();
 
 const localBusinessSchema = {
@@ -162,6 +164,54 @@ const faqSchema = {
   </head>
   <body class="bg-obsidian text-zinc-100 antialiased selection:bg-signal/35 selection:text-white">
     <slot />
+    {!isHome && (
+      <div id="hhCallFabWrap" class="hh-call-fab-wrap hh-call-fab-always fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-40">
+        <div class="hh-call-backdrop" aria-hidden="true"></div>
+        <div id="hhCallMenu" class="hh-call-menu" role="menu" aria-label="Contactează Studio HustleHub">
+          <a
+            role="menuitem"
+            href={studio.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2.5 rounded-xl border border-emerald-400/35 bg-obsidian/95 px-3 py-2.5 font-mono text-[11px] font-semibold tracking-[0.05em] text-emerald-300 shadow-[0_10px_28px_rgba(0,0,0,0.55)] backdrop-blur-md active:scale-[0.98]"
+          >
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-500/15">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.7-4.9A8.4 8.4 0 1 1 21 11.5Z" />
+              </svg>
+            </span>
+            WhatsApp
+          </a>
+          <a
+            role="menuitem"
+            href={studio.phoneHref}
+            class="flex items-center gap-2.5 rounded-xl border border-signal/40 bg-obsidian/95 px-3 py-2.5 font-mono text-[11px] font-semibold tracking-[0.05em] text-white shadow-[0_10px_28px_rgba(0,0,0,0.55)] backdrop-blur-md active:scale-[0.98]"
+          >
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-signal/20 text-signal">
+              <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <span class="flex flex-col leading-tight">
+              <span>Sună acum</span>
+              <span class="text-[9.5px] font-medium tracking-[0.08em] text-zinc-400">{studio.phoneDisplay}</span>
+            </span>
+          </a>
+        </div>
+        <button
+          type="button"
+          id="hhCallFab"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-label="Sună sau scrie pe WhatsApp — {studio.phoneDisplay}"
+          class="relative z-[2] flex h-14 w-14 items-center justify-center rounded-full bg-signal text-white shadow-[0_10px_30px_rgba(249,90,31,0.45)] ring-4 ring-obsidian/70 transition active:scale-95"
+        >
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </button>
+      </div>
+    )}
     <CookieConsent />
     <script>
       import { initI18n } from '../scripts/i18n';
@@ -314,5 +364,61 @@ const faqSchema = {
         window.addEventListener('touchmove', onScroll, { passive: true });
       })();
     </script>
+  <!-- Global UX: auto-hide header (wobble), floating call FAB on inner pages, songs grid big-select -->
+  <script is:inline>
+    (() => {
+      document.querySelectorAll('header.hh-top-header').forEach((header) => {
+        if (header.dataset.hhAutoHide === '1') return;
+        header.dataset.hhAutoHide = '1';
+        let lastY = Math.max(0, window.scrollY || 0);
+        let ticking = false;
+        const THRESH = 6;
+        const TOP_ZONE = 110;
+        const update = () => {
+          ticking = false;
+          const y = Math.max(0, window.scrollY || 0);
+          const dy = y - lastY;
+          if (Math.abs(dy) < THRESH) return;
+          if (y <= TOP_ZONE) header.classList.remove('hh-header-hidden');
+          else if (dy > 0) header.classList.add('hh-header-hidden');
+          else header.classList.remove('hh-header-hidden');
+          lastY = y;
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        }, { passive: true });
+        header.addEventListener('focusin', () => header.classList.remove('hh-header-hidden'));
+      });
+
+      const wrap = document.getElementById('hhCallFabWrap');
+      const btn = document.getElementById('hhCallFab');
+      if (wrap && btn && !wrap.dataset.hhFabInit) {
+        wrap.dataset.hhFabInit = '1';
+        const setOpen = (open) => {
+          wrap.classList.toggle('is-open', open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setOpen(!wrap.classList.contains('is-open'));
+        });
+        const bd = wrap.querySelector('.hh-call-backdrop');
+        if (bd) bd.addEventListener('click', () => setOpen(false));
+        document.addEventListener('click', (e) => {
+          if (wrap.classList.contains('is-open') && !wrap.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+      }
+
+      const players = Array.from(document.querySelectorAll('.hh-audio-grid [data-lg-player]'));
+      if (players.length) {
+        const setBig = (card) => players.forEach((p) => p.classList.toggle('is-big', p === card));
+        setBig(players[0]);
+        players.forEach((p) => p.addEventListener('click', () => {
+          if (!p.classList.contains('is-big')) setBig(p);
+        }));
+      }
+    })();
+  </script>
   </body>
 </html>

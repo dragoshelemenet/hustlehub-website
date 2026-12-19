@@ -5,8 +5,8 @@ import { studio } from '../data/studio';
 ---
 
 <Layout
-  title="Tur 360° Realist — Control Room · Studio HustleHub București"
-  description="Privește 360° în jurul Control Room-ului Studio HustleHub București: birou DAW, cabină vocală, lounge cu fotolii și canapea — panoramă realistă generată din modelul 3D și pozele reale ale studioului."
+  title="Tur 360° — Control Room · Studio HustleHub București"
+  description="Privește 360° în jurul Control Room-ului Studio HustleHub București (birou DAW, cabină vocală, lounge) sau afară, la clădirea studioului — alege Înăuntru sau Afară și trage cu mouse-ul ori cu degetul."
   canonicalPath="/tur-360-realist"
   includeFaqSchema={false}
 >
@@ -15,14 +15,14 @@ import { studio } from '../data/studio';
   <style>
     #r360Viewer { background: #0a0a0e; }
     #r360Viewer .pnlm-container { background: #0a0a0e; }
-    .r360-vignette { box-shadow: inset 0 0 120px 30px rgba(0,0,0,.55); }
+    .r360-vignette { box-shadow: inset 0 0 120px 30px rgba(0,0,0,.5); }
     #r360Loading { transition: opacity .45s ease; }
     #r360Loading.hidden-load { opacity: 0; pointer-events: none; }
   </style>
 
   <div class="min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
     <!-- Top Header -->
-    <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-md">
+    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-md">
       <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
         <div class="flex items-center gap-3">
           <a
@@ -42,19 +42,11 @@ import { studio } from '../data/studio';
         </div>
         <div class="flex items-center gap-3">
           <LanguageSwitcher compact />
-          <a
-            href={studio.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-lg bg-signal px-3.5 py-2 text-xs font-bold text-white transition hover:bg-signal-hover"
-          >
-            REZERVĂ SESIUNE
-          </a>
         </div>
       </div>
     </header>
 
-    <main class="mx-auto max-w-[1360px] px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
+    <main class="mx-auto max-w-[1360px] px-4 py-8 pb-24 sm:px-6 lg:px-10 lg:py-12">
       <!-- Breadcrumb & Title -->
       <div class="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
@@ -63,13 +55,13 @@ import { studio } from '../data/studio';
             <span class="mx-2">/</span>
             <a href="/tur-360" class="hover:text-white">Tur 360°</a>
             <span class="mx-2">/</span>
-            <span class="text-signal">Control Room · Realist</span>
+            <span class="text-signal">Control Room</span>
           </nav>
           <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Tur 360° Realist — Control Room
+            Tur 360° — Control Room
           </h1>
           <p class="mt-2 max-w-2xl text-sm text-zinc-400">
-            O panoramă sferică 360°×180° fidelă modelului nostru 3D al Control Room-ului (birou DAW la nord, cabina vocală la est, lounge &amp; intrarea la sud, canapeaua la vest). Trage cu mouse-ul sau degetul pentru a privi în jur ca într-o vizită reală.
+            Alege <strong class="text-white">Înăuntru</strong> ca să privești 360° în jurul camerei de control sau <strong class="text-white">Afară</strong> pentru clădirea studioului. Trage cu mouse-ul sau cu degetul.
           </p>
         </div>
 
@@ -93,49 +85,30 @@ import { studio } from '../data/studio';
 
       <!-- Interactive 360 Shell -->
       <div id="r360App" class="overflow-hidden rounded-2xl border border-white/12 bg-surface shadow-[0_24px_80px_rgba(0,0,0,0.65)]">
-        <!-- Topbar -->
+        <!-- Topbar: only the Înăuntru / Afară switch -->
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#101016] px-4 py-3">
-          <div class="flex flex-wrap items-center gap-1.5">
+          <div class="flex items-center gap-2" role="tablist" aria-label="Alege vedere 360°">
             <button
               type="button"
-              id="r360Auto"
-              class="rounded-md border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-200 transition hover:border-signal hover:text-white"
+              id="r360ModeInside"
+              role="tab"
+              aria-selected="true"
+              class="rounded-md bg-signal px-4 py-1.5 font-mono text-xs font-semibold text-white transition"
             >
-              Auto-rotire: OPRIT
+              Înăuntru
             </button>
             <button
               type="button"
-              id="r360ZoomIn"
-              class="rounded-md border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-200 transition hover:border-signal hover:text-white"
-              aria-label="Zoom in"
+              id="r360ModeOutside"
+              role="tab"
+              aria-selected="false"
+              class="rounded-md border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white"
             >
-              +
-            </button>
-            <button
-              type="button"
-              id="r360ZoomOut"
-              class="rounded-md border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-200 transition hover:border-signal hover:text-white"
-              aria-label="Zoom out"
-            >
-              −
-            </button>
-            <button
-              type="button"
-              id="r360Reset"
-              class="rounded-md border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-200 transition hover:border-signal hover:text-white"
-            >
-              Reset
-            </button>
-            <button
-              type="button"
-              id="r360Full"
-              class="rounded-md border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-200 transition hover:border-signal hover:text-white"
-            >
-              Fullscreen
+              Afară
             </button>
           </div>
           <span class="hidden font-mono text-[11px] text-zinc-400 sm:inline">
-            360°×180° · 4 direcții · trage pentru a roti
+            360°×180° · trage pentru a roti
           </span>
         </div>
 
@@ -147,7 +120,7 @@ import { studio } from '../data/studio';
           <!-- HUD top-left -->
           <div class="pointer-events-none absolute left-4 top-4 z-20 max-w-sm">
             <div class="rounded-xl border border-white/15 bg-obsidian/80 px-4 py-2.5 backdrop-blur-md">
-              <div class="font-mono text-[10px] font-semibold tracking-[0.16em] text-signal">360° REALIST · CONTROL ROOM</div>
+              <div id="r360Kicker" class="font-mono text-[10px] font-semibold tracking-[0.16em] text-signal">360° · CONTROL ROOM</div>
               <div id="r360Title" class="text-sm font-bold text-white">Birou producție · DAW &amp; monitorizare</div>
               <div id="r360Desc" class="mt-0.5 text-[11.5px] leading-snug text-zinc-300">
                 Monitor DAW, boxe de studio pe stativ, scaun gaming, PC RGB, ferestre cu rulouri negre și AC.
@@ -155,8 +128,8 @@ import { studio } from '../data/studio';
             </div>
           </div>
 
-          <!-- compass badge -->
-          <div class="pointer-events-none absolute right-4 top-4 z-20 hidden sm:block">
+          <!-- compass badge (inside only) -->
+          <div id="r360CompassWrap" class="pointer-events-none absolute right-4 top-4 z-20 hidden sm:block">
             <div class="flex items-center gap-2 rounded-full border border-white/15 bg-obsidian/80 px-3 py-1.5 backdrop-blur-md">
               <span class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">DIRECȚIE</span>
               <span id="r360Compass" class="font-mono text-[11px] font-bold text-signal">N</span>
@@ -170,8 +143,8 @@ import { studio } from '../data/studio';
           </div>
         </div>
 
-        <!-- Direction strip -->
-        <div class="grid grid-cols-2 gap-2 border-t border-white/[0.08] bg-[#101016] p-3 sm:grid-cols-4">
+        <!-- Direction strip (inside only) -->
+        <div id="r360Dirs" class="grid grid-cols-2 gap-2 border-t border-white/[0.08] bg-[#101016] p-3 sm:grid-cols-4">
           <button type="button" data-dir="N" class="r360-dir flex items-center gap-3 rounded-xl border border-white/10 bg-surface p-2 text-left transition hover:border-signal/60">
             <img src="/3d/hustlehub-control-room-3d/poze_tur_360/01_N_desk.jpg" alt="Birou & DAW" loading="lazy" class="h-14 w-20 shrink-0 rounded-lg object-cover" />
             <div class="min-w-0">
@@ -214,13 +187,13 @@ import { studio } from '../data/studio';
         <div class="rounded-2xl border border-white/10 bg-surface p-4">
           <div class="font-mono text-[10px] tracking-[0.16em] text-signal">CUM NAVIGHEZI</div>
           <p class="mt-1.5 text-[13px] leading-relaxed text-zinc-300">
-            Trage cu mouse-ul sau cu degetul pentru 360° complet, scroll pentru zoom. Folosește butoanele de direcție (N / E / S / V), auto-rotirea sau fullscreen.
+            Alege Înăuntru sau Afară, apoi trage cu mouse-ul ori cu degetul pentru 360° complet. În interior poți sări direct la o direcție cu butoanele N / E / S / V.
           </p>
         </div>
         <div class="rounded-2xl border border-white/10 bg-surface p-4">
-          <div class="font-mono text-[10px] tracking-[0.16em] text-signal">REALIST, DIN 3D</div>
+          <div class="font-mono text-[10px] tracking-[0.16em] text-signal">DIN 3D</div>
           <p class="mt-1.5 text-[13px] leading-relaxed text-zinc-300">
-            Panorama echirectangulară a fost generată pornind de la o randare 360° a modelului 3D al camerei + pozele reale ale studioului — de aceea mobilierul și poziția lor corespund exact camerei.
+            Panorama echirectangulară a fost generată pornind de la randarea 360° a modelului 3D al camerei + pozele reale ale studioului — de aceea mobilierul și poziția lor corespund exact camerei.
           </p>
         </div>
       </div>
@@ -231,47 +204,39 @@ import { studio } from '../data/studio';
   <script is:inline>
     (function () {
       var DIRS = {
-        N: {
-          yaw: 0,
-          compass: 'N',
-          title: 'Birou producție · DAW & monitorizare',
-          desc: 'Monitor DAW, boxe de studio pe stativ, scaun gaming, PC RGB, ferestre cu rulouri negre și AC.'
+        N: { yaw: 0, compass: 'N', title: 'Birou producție · DAW & monitorizare', desc: 'Monitor DAW, boxe de studio pe stativ, scaun gaming, PC RGB, ferestre cu rulouri negre și AC.' },
+        E: { yaw: 90, compass: 'E', title: 'Peretele cabinei vocale', desc: 'Fereastra cabinei cu lumină amber, ușa de sticlă cu mâner crom, spumă piramidală și scaun cantilever.' },
+        S: { yaw: 180, compass: 'S', title: 'Lounge & ușa de intrare', desc: 'Trei panouri cu LED amber, două fotolii catifelate, noptieră goală și ușa neagră de intrare pe stânga.' },
+        W: { yaw: -90, compass: 'V', title: 'Peretele canapelei', desc: 'Patru panouri cu LED amber + șipci lemn, lavă lamp mov, difuzor, mini-frigider negru și linia albă de pe covor.' }
+      };
+      var MODES = {
+        inside: {
+          panorama: '/3d/hustlehub-control-room-3d/pano360/control_room_realist_v2.webp',
+          yaw: 0, pitch: 0, hfov: 97, minHfov: 52, maxHfov: 118, pitchMin: -46, pitchMax: 50,
+          wrap: 'inside'
         },
-        E: {
-          yaw: 90,
-          compass: 'E',
-          title: 'Peretele cabinei vocale',
-          desc: 'Fereastra cabinei cu lumină amber, ușa de sticlă cu mâner crom, spumă piramidală și scaun cantilever.'
-        },
-        S: {
-          yaw: 180,
-          compass: 'S',
-          title: 'Lounge & ușa de intrare',
-          desc: 'Trei panouri cu LED amber, două fotolii catifelate, noptieră goală și ușa neagră de intrare pe stânga.'
-        },
-        W: {
-          yaw: -90,
-          compass: 'V',
-          title: 'Peretele canapelei',
-          desc: 'Patru panouri cu LED amber + șipci lemn, lavă lamp mov, difuzor, mini-frigider negru și linia albă de pe covor.'
+        outside: {
+          panorama: '/images/pano360-exterior.webp?v=2',
+          yaw: 58.5, pitch: 12.5, hfov: 98, minHfov: 40, maxHfov: 120, pitchMin: -50, pitchMax: 60,
+          wrap: 'outside'
         }
       };
 
+      var mode = 'inside';
       var viewer = null;
-      var autoRotating = false;
       var activeDir = 'N';
+      var kickerEl = document.getElementById('r360Kicker');
       var titleEl = document.getElementById('r360Title');
       var descEl = document.getElementById('r360Desc');
       var compassEl = document.getElementById('r360Compass');
+      var compassWrap = document.getElementById('r360CompassWrap');
       var loadingEl = document.getElementById('r360Loading');
-      var autoBtn = document.getElementById('r360Auto');
+      var dirsEl = document.getElementById('r360Dirs');
+      var insideBtn = document.getElementById('r360ModeInside');
+      var outsideBtn = document.getElementById('r360ModeOutside');
       var dirBtns = Array.prototype.slice.call(document.querySelectorAll('.r360-dir'));
 
-      function normYaw(y) {
-        y = ((y + 180) % 360 + 360) % 360 - 180;
-        return y;
-      }
-
+      function normYaw(y) { return ((y + 180) % 360 + 360) % 360 - 180; }
       function nearestDir(yaw) {
         var best = 'N', bestD = 999;
         Object.keys(DIRS).forEach(function (k) {
@@ -280,9 +245,8 @@ import { studio } from '../data/studio';
         });
         return best;
       }
-
       function setActiveDir(id) {
-        if (id === activeDir) return;
+        if (id === activeDir && mode === 'inside') return;
         activeDir = id;
         var m = DIRS[id];
         if (titleEl) titleEl.textContent = m.title;
@@ -295,107 +259,86 @@ import { studio } from '../data/studio';
           b.classList.toggle('border-white/10', !on);
         });
       }
+      function setModeButtons(which) {
+        var onCls = 'rounded-md bg-signal px-4 py-1.5 font-mono text-xs font-semibold text-white transition';
+        var offCls = 'rounded-md border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white';
+        if (insideBtn) { insideBtn.className = which === 'inside' ? onCls : offCls; insideBtn.setAttribute('aria-selected', which === 'inside' ? 'true' : 'false'); }
+        if (outsideBtn) { outsideBtn.className = which === 'outside' ? onCls : offCls; outsideBtn.setAttribute('aria-selected', which === 'outside' ? 'true' : 'false'); }
+      }
+      function showLoading(on) {
+        if (!loadingEl) return;
+        if (on) { loadingEl.style.display = ''; loadingEl.classList.remove('hidden-load'); }
+        else { loadingEl.classList.add('hidden-load'); setTimeout(function () { loadingEl.style.display = 'none'; }, 500); }
+      }
 
-      function stopAuto() {
-        if (!autoRotating) return;
-        autoRotating = false;
-        if (viewer) viewer.stopAutoRotate();
-        if (autoBtn) autoBtn.textContent = 'Auto-rotire: OPRIT';
+      function initViewer(which) {
+        mode = which;
+        var cfg = MODES[which];
+        showLoading(true);
+        if (viewer) { try { viewer.destroy(); } catch (e) {} viewer = null; }
+        setModeButtons(which);
+        if (dirsEl) dirsEl.style.display = which === 'inside' ? '' : 'none';
+        if (compassWrap) compassWrap.style.display = which === 'inside' ? '' : 'none';
+        if (which === 'outside') {
+          if (kickerEl) kickerEl.textContent = '360° · EXTERIOR';
+          if (titleEl) titleEl.textContent = 'Clădirea Studio HustleHub';
+          if (descEl) descEl.textContent = 'Intrarea Crișul Alb 17, Sector 4 — lângă metrou Constantin Brâncoveanu. Trage pentru a privi în jur.';
+        }
+        try {
+          viewer = window.pannellum.viewer('r360Viewer', {
+            type: 'equirectangular',
+            panorama: cfg.panorama,
+            autoLoad: true,
+            showControls: false,
+            compass: false,
+            yaw: cfg.yaw,
+            pitch: cfg.pitch,
+            hfov: cfg.hfov,
+            minHfov: cfg.minHfov,
+            maxHfov: cfg.maxHfov,
+            pitchMin: cfg.pitchMin,
+            pitchMax: cfg.pitchMax,
+            backgroundColor: [10, 10, 14]
+          });
+          window.__r360 = viewer;
+          window.__r360Mode = which;
+        } catch (e) { showLoading(false); return; }
+        viewer.on('load', function () {
+          showLoading(false);
+          if (mode === 'inside') {
+            if (kickerEl) kickerEl.textContent = '360° · CONTROL ROOM';
+            setActiveDir(nearestDir(viewer.getYaw()));
+          }
+        });
+        viewer.on('error', function () {
+          if (loadingEl) loadingEl.innerHTML = '<div class="font-mono text-[11px] tracking-[0.16em] text-zinc-300">NU S-A PUTUT ÎNCĂRCA PANORAMA.</div>';
+        });
       }
 
       dirBtns.forEach(function (b) {
         b.addEventListener('click', function () {
+          if (mode !== 'inside' || !viewer) return;
           var id = b.getAttribute('data-dir');
-          var m = DIRS[id];
-          if (viewer) viewer.lookAt(0, m.yaw, 96, 600);
+          viewer.lookAt(0, DIRS[id].yaw, 96, 600);
           setActiveDir(id);
         });
       });
 
-      try {
-        viewer = window.pannellum.viewer('r360Viewer', {
-          type: 'equirectangular',
-          panorama: '/3d/hustlehub-control-room-3d/pano360/control_room_realist_v2.webp',
-          autoLoad: true,
-          showControls: false,
-          compass: false,
-          yaw: 0,
-          pitch: 0,
-          hfov: 96,
-          minHfov: 48,
-          maxHfov: 118,
-          pitchMin: -52,
-          pitchMax: 58,
-          backgroundColor: [10, 10, 14]
-        });
-        window.__r360 = viewer;
-      } catch (e) {
-        if (loadingEl) loadingEl.classList.add('hidden-load');
-      }
+      if (insideBtn) insideBtn.addEventListener('click', function () { if (mode !== 'inside') initViewer('inside'); });
+      if (outsideBtn) outsideBtn.addEventListener('click', function () { if (mode !== 'outside') initViewer('outside'); });
 
-      function bindViewer() {
-        if (!viewer) return;
-        viewer.on('load', function () {
-          if (loadingEl) loadingEl.classList.add('hidden-load');
-          setTimeout(function () { if (loadingEl) loadingEl.style.display = 'none'; }, 600);
-          setActiveDir('N');
-        });
-        viewer.on('animate', function (ev) {
-          if (ev && typeof ev.yaw === 'number') setActiveDir(nearestDir(ev.yaw));
-        });
-        viewer.on('mousedown', stopAuto);
-        viewer.on('touchstart', stopAuto);
-        viewer.on('error', function () {
-          if (loadingEl) {
-            loadingEl.innerHTML = '<div class="font-mono text-[11px] tracking-[0.16em] text-zinc-300">NU S-A PUTUT ÎNCĂRCA PANORAMA.</div>';
-          }
-        });
-      }
-      bindViewer();
+      window.addEventListener('resize', function () { if (viewer) { try { viewer.resize(); } catch (e) {} } });
 
-      if (autoBtn) {
-        autoBtn.addEventListener('click', function () {
-          autoRotating = !autoRotating;
-          if (autoRotating) {
-            viewer.startAutoRotate(-2.2, 0);
-            autoBtn.textContent = 'Auto-rotire: PORNIT';
-          } else {
-            viewer.stopAutoRotate();
-            autoBtn.textContent = 'Auto-rotire: OPRIT';
-          }
-        });
-      }
-      var zi = document.getElementById('r360ZoomIn');
-      if (zi) zi.addEventListener('click', function () {
-        viewer.setHfov(Math.max(48, viewer.getHfov() - 12));
-      });
-      var zo = document.getElementById('r360ZoomOut');
-      if (zo) zo.addEventListener('click', function () {
-        viewer.setHfov(Math.min(118, viewer.getHfov() + 12));
-      });
-      var rs = document.getElementById('r360Reset');
-      if (rs) rs.addEventListener('click', function () {
-        stopAuto();
-        viewer.lookAt(0, 0, 96, 600);
-        setActiveDir('N');
-      });
-      var fs = document.getElementById('r360Full');
-      if (fs) fs.addEventListener('click', function () {
-        viewer.toggleFullscreen();
-      });
-
-      window.addEventListener('resize', function () {
-        if (viewer) { try { viewer.resize(); } catch (e) {} }
-      });
-
-      // keep the direction HUD/chips in sync even after instant lookAt / drag
       setInterval(function () {
-        if (!viewer) return;
+        if (mode !== 'inside' || !viewer) return;
         try {
           var y = viewer.getYaw();
           if (typeof y === 'number') setActiveDir(nearestDir(y));
         } catch (e) {}
       }, 250);
+
+      // default: Înăuntru selected
+      initViewer('inside');
     })();
   </script>
 </Layout>

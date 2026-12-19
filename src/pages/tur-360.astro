@@ -14,7 +14,7 @@ import { studio } from '../data/studio';
 
   <div class="min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
     <!-- Top Header -->
-    <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-md">
+    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-md">
       <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
         <div class="flex items-center gap-3">
           <a
@@ -34,14 +34,6 @@ import { studio } from '../data/studio';
         </div>
         <div class="flex items-center gap-3">
           <LanguageSwitcher compact />
-          <a
-            href={studio.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-lg bg-signal px-3.5 py-2 text-xs font-bold text-white transition hover:bg-signal-hover"
-          >
-            REZERVĂ SESIUNE
-          </a>
         </div>
       </div>
     </header>
@@ -89,14 +81,14 @@ import { studio } from '../data/studio';
               id="pnModeInside"
               class="inline-flex items-center gap-2 rounded-md bg-signal px-4 py-1.5 font-mono text-xs font-semibold text-white transition"
             >
-              360° Interior (2 zone)
+              Înăuntru
             </button>
             <button
               type="button"
               id="pnModeStreet"
               class="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/[0.04] px-4 py-1.5 font-mono text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white"
             >
-              360° Afară (Clădirea HustleHub)
+              Afară
             </button>
           </div>
           <span class="font-mono text-[11px] text-zinc-400">
@@ -119,20 +111,7 @@ import { studio } from '../data/studio';
                 </div>
               </div>
 
-              <div class="pointer-events-auto flex items-center gap-1.5">
-                <button
-                  type="button"
-                  id="pnAutoRotate"
-                  class="rounded-md border border-white/15 bg-obsidian/80 px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-200 backdrop-blur-md transition hover:border-signal hover:text-white"
-                >
-                  Auto-rotire: OPRIT
-                </button>
-                <button type="button" id="pnZoomIn" aria-label="Mărește" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/80 font-mono text-sm text-white backdrop-blur-md hover:border-signal">+</button>
-                <button type="button" id="pnZoomOut" aria-label="Micșorează" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/80 font-mono text-sm text-white backdrop-blur-md hover:border-signal">−</button>
-                <button type="button" id="pnReset" aria-label="Resetează" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/80 font-mono text-sm text-white backdrop-blur-md hover:border-signal">⟲</button>
-                <button type="button" id="pnFullscreen" aria-label="Ecran complet" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/80 font-mono text-sm text-white backdrop-blur-md hover:border-signal">⛶</button>
-              </div>
-            </div>
+                          </div>
 
             <!-- Info Hotspot Popup -->
             <div
@@ -168,13 +147,7 @@ import { studio } from '../data/studio';
                 <div class="text-sm font-bold text-white">Clădirea Studio HustleHub</div>
               </div>
 
-              <div class="pointer-events-auto flex items-center gap-1.5">
-                <button type="button" id="pnExtZoomIn" aria-label="Mărește" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/80 font-mono text-sm text-white backdrop-blur-md hover:border-signal">+</button>
-                <button type="button" id="pnExtZoomOut" aria-label="Micșorează" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/80 font-mono text-sm text-white backdrop-blur-md hover:border-signal">−</button>
-                <button type="button" id="pnExtReset" aria-label="Resetează" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/80 font-mono text-sm text-white backdrop-blur-md hover:border-signal">⟲</button>
-                <button type="button" id="pnExtFullscreen" aria-label="Ecran complet" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/80 font-mono text-sm text-white backdrop-blur-md hover:border-signal">⛶</button>
-              </div>
-            </div>
+                          </div>
 
             <!-- Bottom bar: hint + back inside Studio button -->
             <div class="pointer-events-none inset-x-4 bottom-4 z-20 flex flex-wrap items-center justify-between gap-3 absolute">
@@ -250,7 +223,6 @@ import { studio } from '../data/studio';
       const infoCard = document.getElementById('pnInfoPopup');
       const infoTitle = document.getElementById('pnInfoTitle');
       const infoBody = document.getElementById('pnInfoBody');
-      const autoBtn = document.getElementById('pnAutoRotate');
       const insideBtn = document.getElementById('pnModeInside');
       const streetBtn = document.getElementById('pnModeStreet');
       const insidePane = document.getElementById('pnInsidePane');
@@ -395,30 +367,6 @@ import { studio } from '../data/studio';
       updateUI('control');
 
       document.getElementById('pnInfoClose').addEventListener('click', hideInfo);
-      document.getElementById('pnZoomIn').addEventListener('click', function () {
-        viewer.setHfov(Math.max(60, viewer.getHfov() - 14));
-      });
-      document.getElementById('pnZoomOut').addEventListener('click', function () {
-        viewer.setHfov(Math.min(120, viewer.getHfov() + 14));
-      });
-      document.getElementById('pnReset').addEventListener('click', function () {
-        const m = SCENES[viewer.getScene()] || SCENES.control;
-        viewer.lookAt(m.pitch, m.yaw, 116, 450);
-      });
-      document.getElementById('pnFullscreen').addEventListener('click', function () {
-        viewer.toggleFullscreen();
-      });
-      autoBtn.addEventListener('click', function () {
-        autoRotating = !autoRotating;
-        if (autoRotating) {
-          viewer.startAutoRotate(-2.5);
-          autoBtn.textContent = 'Auto-rotire: PORNIT';
-        } else {
-          viewer.stopAutoRotate();
-          autoBtn.textContent = 'Auto-rotire: OPRIT';
-        }
-      });
-
       // Mode switch (360 Interior vs Exterior 360 panorama)
       const EXT_VIEW = { yaw: 58.5, pitch: 12.5, hfov: 98 };
       const EXT_SIGN_ANCHOR = { yaw: 54.52, pitch: 20.64 };
@@ -487,18 +435,6 @@ import { studio } from '../data/studio';
       const backInsideBtn = document.getElementById('pnBackInsideBtn');
       if (backInsideBtn) backInsideBtn.addEventListener('click', openInsideMode);
 
-      document.getElementById('pnExtZoomIn').addEventListener('click', function () {
-        if (streetViewer) streetViewer.setHfov(Math.max(40, streetViewer.getHfov() - 12));
-      });
-      document.getElementById('pnExtZoomOut').addEventListener('click', function () {
-        if (streetViewer) streetViewer.setHfov(Math.min(120, streetViewer.getHfov() + 12));
-      });
-      document.getElementById('pnExtReset').addEventListener('click', function () {
-        if (streetViewer) streetViewer.lookAt(EXT_VIEW.pitch, EXT_VIEW.yaw, EXT_VIEW.hfov, 450);
-      });
-      document.getElementById('pnExtFullscreen').addEventListener('click', function () {
-        if (streetViewer) streetViewer.toggleFullscreen();
-      });
     })();
   </script>
 </Layout>

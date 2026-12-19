@@ -519,8 +519,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
               </p>
             </div>
 
-            <!-- 2x2 Grid of Liquid Glass Audio Players (wsod.cloud/audio style) -->
-            <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <!-- Songs grid: 2 per row, click a song to make it big (previous one shrinks) -->
+            <div class="hh-audio-grid grid grid-cols-2 gap-2.5 items-start sm:gap-4">
               {featuredAudio.map((track) => (
                 <LiquidAudioCard track={track} barCount={36} />
               ))}
@@ -784,6 +784,15 @@ const featuredAudio = audioCatalog.slice(0, 4);
               </div>
             </div>
 
+            <details class="hh-drop">
+              <summary>
+                <span>
+                  <span class="block text-white">Echipamente, dotări &amp; acustică — vezi lista completă</span>
+                  <span class="hh-drop-sub">Apollo Twin X, Lewitt LCT 540 S, EVE Audio SC207, Ableton 12 + tratament acustic</span>
+                </span>
+                <span class="hh-drop-ico" aria-hidden="true">+</span>
+              </summary>
+              <div class="mt-4">
             <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <!-- Left: Real Lounge Photo + Key Stats -->
               <div class="flex flex-col gap-4 lg:col-span-5">
@@ -845,6 +854,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 ))}
               </div>
             </div>
+              </div>
+            </details>
           </div>
         </section>
 
@@ -1027,7 +1038,16 @@ const featuredAudio = audioCatalog.slice(0, 4);
               </div>
 
               <!-- Styled Dark Obsidian Google Maps Embed + Custom Liquid Glass Studio Overlay -->
-              <div class="relative overflow-hidden rounded-2xl border border-white/12 bg-obsidian shadow-2xl lg:col-span-7">
+              <details class="hh-drop hh-drop--map self-start lg:col-span-7">
+                <summary>
+                  <span>
+                    <span class="block text-white">Hartă &amp; locație Google Maps</span>
+                    <span class="hh-drop-sub">Intrarea Crișul Alb 17 · Sector 4 · lângă metrou Constantin Brâncoveanu</span>
+                  </span>
+                  <span class="hh-drop-ico" aria-hidden="true">+</span>
+                </summary>
+                <div class="p-2 sm:p-3">
+                <div class="relative overflow-hidden rounded-2xl border border-white/12 bg-obsidian shadow-2xl">
                 <iframe
                   title="Hartă Google Maps — Studio Inregistrari HustleHub Music Romania, Intrarea Crișul Alb 17, București"
                   data-hh-consent-src={studio.mapsEmbedUrl}
@@ -1077,8 +1097,9 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       360°
                     </a>
                   </div>
+                </div></div>
                 </div>
-              </div>
+              </details>
             </div>
           </div>
         </section>
@@ -1296,6 +1317,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
           const btn = document.getElementById('hhCallFab');
           const menu = document.getElementById('hhCallMenu');
           if (!wrap || !btn || !menu) return;
+          wrap.dataset.hhFabInit = '1';
           const setOpen = (open) => {
             wrap.classList.toggle('is-open', open);
             btn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -2283,6 +2305,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
     (() => {
       const header = document.getElementById('hhTopHeader');
       if (!header) return;
+      header.dataset.hhAutoHide = '1';
       let lastY = Math.max(0, window.scrollY || 0);
       let ticking = false;
       const THRESH = 6;
