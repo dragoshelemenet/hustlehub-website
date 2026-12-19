@@ -20,6 +20,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
 ---
 
 <Layout>
+  <link slot="head" rel="stylesheet" href="/vendor/pannellum/2.5.6/pannellum.css" />
   <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
     <!-- Soft, blurred real acoustic bass waves (no colored outlines, no bubbles) -->
     <BassBackdrop />
@@ -243,23 +244,39 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 <figure
                   data-sheen-card
                   data-hero-3d
+                  data-no-tilt
+                  data-no-cycle
                   data-hero-idx="0"
-                  data-hero-scale="1.035"
-                  data-hero-rot="0.4"
-                  class="hero-3d-card group relative overflow-hidden rounded-2xl border border-studio-violet/35 bg-surface shadow-[0_24px_70px_rgba(0,0,0,0.7),0_0_50px_rgba(139,92,246,0.1)]"
+                  data-hero-scale="1"
+                  data-hero-rot="0"
+                  class="hero-3d-card hero-360-card group relative overflow-hidden rounded-2xl border border-studio-violet/35 bg-surface shadow-[0_24px_70px_rgba(0,0,0,0.7),0_0_50px_rgba(139,92,246,0.1)]"
                 >
                   <img
-                    src="/images/gmaps_07_control_neon.webp"
-                    alt="Control Room Studio HustleHub București cu iluminare LED violet, monitoare EVE Audio SC207 și stație Ableton 12"
+                    src="/3d/hustlehub-control-room-3d/poze_tur_360/01_N_desk.jpg"
+                    alt=""
+                    aria-hidden="true"
                     width="1400"
                     height="1050"
                     fetchpriority="high"
-                    class="hh-media-pop aspect-[16/10] w-full object-cover" style="--hh-pop: 1.02;"
+                    class="hero-360-poster pointer-events-none absolute inset-0 h-full w-full object-cover"
                   />
-                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/20"></div>
+                  <div
+                    id="hero360"
+                    class="hero-360-viewer relative z-[1] aspect-[16/10] w-full"
+                    role="img"
+                    aria-label="Tur 360° realist Control Room Studio HustleHub — trage cu mouse-ul sau cu degetul pentru a privi în jur"
+                  ></div>
+                  <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/20"></div>
+                  <div class="hero-360-hint pointer-events-none absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-obsidian/75 px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-100 backdrop-blur-md sm:left-3.5 sm:top-3.5">
+                    <svg class="h-3.5 w-3.5 shrink-0 text-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-3.2-6.9M21 3v6h-6" />
+                    </svg>
+                    Trage 360°<span class="hidden sm:inline">&nbsp;· mouse / deget</span>
+                  </div>
                   <!-- Subtle interactive 360° entry tag on hero photo -->
                   <a
-                    href="/tur-360"
+                    href="/tur-360-realist"
+                    aria-label="Deschide turul 360° realist fullscreen"
                     class="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-lg border border-signal/55 bg-obsidian/80 px-2.5 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-white backdrop-blur-md transition hover:border-signal hover:bg-signal sm:right-3.5 sm:top-3.5 sm:text-[11.5px]"
                   >
                     <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -2014,7 +2031,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
           });
         }
 
-        if (heroCards.length === 3) {
+        if (heroCards.length === 3 && !document.querySelector('[data-no-cycle]')) {
           setTimeout(() => {
             setInterval(() => {
               if (heroPaused || document.hidden) return;
@@ -2039,6 +2056,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
         };
 
         heroCards.forEach((card, idx) => {
+          // 360° viewer card: drag-to-look must not fight with tilt/click handlers
+          if (card.hasAttribute('data-no-tilt')) return;
           const baseScale = parseFloat(card.dataset.heroScale || '1.06');
           const baseRot = parseFloat(card.dataset.heroRot || '0');
           const tryTiltArm = () => {
@@ -2133,6 +2152,73 @@ const featuredAudio = audioCatalog.slice(0, 4);
         }
         setTimeout(triggerWiggle, 3600);
       }
+    })();
+  </script>
+
+  <!-- Hero 360° Realist viewer (Pannellum): drag with mouse or finger directly in the pink card -->
+  <script is:inline src="/vendor/pannellum/2.5.6/pannellum.js"></script>
+  <script is:inline>
+    (function () {
+      var el = document.getElementById('hero360');
+      if (!el || !window.pannellum) return;
+      var card = el.closest('.hero-360-card');
+      var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      var touched = false;
+      var inView = true;
+      var panoReady = false;
+      var viewer;
+      try {
+        viewer = window.pannellum.viewer('hero360', {
+          type: 'equirectangular',
+          panorama: '/3d/hustlehub-control-room-3d/pano360/control_room_realist_v2.webp',
+          autoLoad: true,
+          showControls: false,
+          compass: false,
+          mouseZoom: false,
+          yaw: 0,
+          pitch: 0,
+          hfov: 97,
+          minHfov: 52,
+          maxHfov: 118,
+          pitchMin: -46,
+          pitchMax: 50,
+          backgroundColor: [10, 10, 14]
+        });
+        window.__hero360 = viewer;
+      } catch (e) { return; }
+
+      function syncAuto() {
+        try {
+          if (!viewer) return;
+          if (panoReady && !touched && inView && !reduced) viewer.startAutoRotate(-0.8, 0);
+          else viewer.stopAutoRotate();
+        } catch (e) {}
+      }
+
+      viewer.on('load', function () {
+        panoReady = true;
+        el.classList.add('is-ready');
+        if (card) card.classList.add('is-ready');
+        syncAuto();
+      });
+
+      function onInteract() {
+        if (touched) return;
+        touched = true;
+        el.classList.add('is-touched');
+        if (card) card.classList.add('is-touched');
+        syncAuto();
+      }
+      ['pointerdown', 'mousedown', 'touchstart', 'wheel'].forEach(function (evt) {
+        el.addEventListener(evt, onInteract, { passive: true });
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { inView = en.isIntersecting; syncAuto(); });
+        }, { threshold: 0.05 }).observe(el);
+      }
+      syncAuto();
     })();
   </script>
 </Layout>

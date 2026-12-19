@@ -1358,6 +1358,48 @@ details[open] .faq-chevron {
   box-shadow: 0 34px 90px rgba(0, 0, 0, 0.85), 0 0 42px rgba(249, 90, 31, 0.22);
 }
 
+/* Hero 360° Realist (Pannellum) card — drag with mouse / finger directly in the card */
+.hero-360-card {
+  isolation: isolate;
+}
+.hero-360-poster {
+  z-index: 0;
+  transform: scale(1.015);
+  transition: opacity 700ms ease;
+  opacity: 1;
+}
+.hero-360-card.is-ready .hero-360-poster {
+  opacity: 0;
+}
+.hero-360-viewer {
+  opacity: 0;
+  transition: opacity 700ms ease;
+  background: #0a0a0e;
+  touch-action: none;
+}
+.hero-360-viewer.is-ready {
+  opacity: 1;
+}
+.hero-360-viewer .pnlm-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 0;
+}
+.hero-360-viewer .pnlm-render-container,
+.hero-360-viewer .pnlm-grab {
+  cursor: grab !important;
+}
+.hero-360-viewer .pnlm-grabbing {
+  cursor: grabbing !important;
+}
+.hero-360-hint {
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+.hero-360-card.is-touched .hero-360-hint {
+  opacity: 0;
+  transform: translateY(-3px);
+}
+
 /* Gray diagonal-striped unavailable state for "Înainte" audio mode */
 .lg-striped-unavailable {
   background-color: rgba(39, 39, 46, 0.72);
