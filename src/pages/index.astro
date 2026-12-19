@@ -59,29 +59,17 @@ const featuredAudio = audioCatalog.slice(0, 4);
             aria-label="Navigație principală"
             class="lg-pill hidden items-center gap-1 rounded-lg p-1 min-[900px]:flex"
           >
-            <a
-              href="#studio"
-              class="rounded-md bg-white/[0.08] px-2.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-white transition hover:bg-white/[0.12] min-[1024px]:px-3.5 min-[1024px]:text-[11px]"
-            >
-              01. STUDIO
+            <a href="#studio" data-hh-nav="studio" class="hh-dnav-item is-active" aria-label="01. Studio">
+              <span class="hh-mnav-num" aria-hidden="true">01</span><span>STUDIO</span>
             </a>
-            <a
-              href="#servicii"
-              class="rounded-md px-2.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white min-[1024px]:px-3.5 min-[1024px]:text-[11px]"
-            >
-              02. SERVICII
+            <a href="#servicii" data-hh-nav="servicii" class="hh-dnav-item" aria-label="02. Servicii">
+              <span class="hh-mnav-num" aria-hidden="true">02</span><span>SERVICII</span>
             </a>
-            <a
-              href="/audio"
-              class="rounded-md px-2.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white min-[1024px]:px-3.5 min-[1024px]:text-[11px]"
-            >
-              03. AUDIO
+            <a href="/audio" class="hh-dnav-item" aria-label="03. Audio">
+              <span class="hh-mnav-num" aria-hidden="true">03</span><span>AUDIO</span>
             </a>
-            <a
-              href="#contact"
-              class="rounded-md px-2.5 py-1.5 font-mono text-[10.5px] font-medium tracking-[0.08em] text-zinc-400 transition hover:bg-white/[0.06] hover:text-white min-[1024px]:px-3.5 min-[1024px]:text-[11px]"
-            >
-              04. CONTACT
+            <a href="#contact" data-hh-nav="contact" class="hh-dnav-item" aria-label="04. Contact">
+              <span class="hh-mnav-num" aria-hidden="true">04</span><span>CONTACT</span>
             </a>
           </nav>
 
@@ -163,28 +151,36 @@ const featuredAudio = audioCatalog.slice(0, 4);
 
               <!-- Location & Rating Tag Row -->
               <div class="relative mb-4 flex flex-nowrap items-center gap-2 sm:mb-5">
-                <span class="inline-flex min-w-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-white/10 bg-surface/90 px-2.5 py-1 font-mono text-[9.5px] tracking-[0.01em] text-zinc-300 min-[380px]:text-[10px] min-[380px]:tracking-[0.03em] sm:tracking-[0.04em]">
-                  <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-signal"></span>
-                  BRÂNCOVEANU · INTRAREA CRIȘUL ALB 17
-                </span>
+                <a
+                  href={studio.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex h-9 min-w-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/10 bg-surface/90 px-2 text-[10.5px] font-medium tracking-[0.005em] text-zinc-200 transition hover:border-white/20 hover:text-white min-[360px]:px-2.5 min-[360px]:text-[12.5px] sm:h-9 sm:text-[13px]"
+                >
+                  <svg class="h-3 w-3 shrink-0 text-signal min-[360px]:h-3.5 min-[360px]:w-3.5 sm:h-4 sm:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+                    <circle cx="12" cy="10" r="2.6" />
+                  </svg>
+                  <span class="truncate">Brâncoveanu <span class="px-0.5 text-signal/90" aria-hidden="true">•</span> Intrarea Crișul Alb 17</span>
+                </a>
                 <a
                   href={studio.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${studio.rating.value} din ${studio.rating.count} recenzii Google — deschide recenziile`}
                   title={`${studio.rating.value}★ din ${studio.rating.count} recenzii Google`}
-                  class="inline-flex h-8 w-8 shrink-0 flex-col items-center justify-center rounded-md border border-amber-400/25 bg-amber-400/10 font-mono leading-none text-amber-300 transition hover:bg-amber-400/20 sm:hidden"
+                  class="inline-flex h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-amber-400/30 bg-amber-400/10 px-2.5 font-mono text-[11.5px] font-bold text-amber-300 transition hover:bg-amber-400/20 sm:hidden"
                 >
-                  <span aria-hidden="true" class="text-[10px] leading-none">★</span>
-                  <span class="mt-0.5 text-[8px] font-bold leading-none">{studio.rating.value}</span>
+                  <span aria-hidden="true" class="text-[12px] leading-none">★</span> {studio.rating.value}
                 </a>
                 <a
                   href={studio.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 font-mono text-[10px] font-semibold text-amber-300 transition hover:bg-amber-400/20 sm:inline-flex"
+                  class="hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 font-mono text-[11.5px] font-bold text-amber-300 transition hover:bg-amber-400/20 sm:inline-flex"
                 >
-                  ★ {studio.rating.value} ({studio.rating.count} Google)
+                  <span aria-hidden="true" class="text-[12px] leading-none">★</span> {studio.rating.value}
+                  <span class="text-[10.5px] font-medium text-amber-200/75">({studio.rating.count} Google)</span>
                 </a>
               </div>
 
@@ -210,8 +206,8 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 </button>
               </div>
 
-              <!-- Hero CTAs (ergonomic 2-col thumb grid on mobile) -->
-              <div class="mt-5 grid grid-cols-2 gap-2 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <!-- Hero CTAs (desktop/tablet: under the tagline) -->
+              <div class="mt-5 hidden sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <a
                   href={studio.whatsappHref}
                   target="_blank"
@@ -241,7 +237,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
             </div>
 
             <!-- Right Hero Overlapping Real High-Res Google Maps Photos Collage -->
-            <div class="relative md:col-span-7">
+            <div class="relative z-10 md:col-span-7">
               <div class="hero-3d-stage relative mx-auto max-w-[740px] md:pb-12 md:pl-8 lg:pb-16 lg:pl-14">
                 <!-- Main Frame: Control Room Neon (High-Res Google Maps) -->
                 <figure
@@ -264,9 +260,9 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   <!-- Subtle interactive 360° entry tag on hero photo -->
                   <a
                     href="/tur-360"
-                    class="absolute right-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-md border border-signal/50 bg-obsidian/80 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-[0.1em] text-white backdrop-blur-md transition hover:border-signal hover:bg-signal"
+                    class="absolute right-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-lg border border-signal/55 bg-obsidian/80 px-2.5 py-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.08em] text-white backdrop-blur-md transition hover:border-signal hover:bg-signal sm:right-3.5 sm:top-3.5 sm:text-[11.5px]"
                   >
-                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                       <circle cx="12" cy="12" r="9" opacity="0.45" />
                       <path d="M21 12c0 2.3-4 4.2-9 4.2S3 14.3 3 12c0-1.7 2.2-3.2 5.4-3.8" />
                       <polyline points="10.2 13.8 12.6 16.2 10 18.6" />
@@ -282,7 +278,45 @@ const featuredAudio = audioCatalog.slice(0, 4);
                       />
                     ))}
                   </div>
+                  <a
+                    href="#servicii"
+                    class="hh-inline-cue sm:hidden"
+                    aria-label="Derulează jos către servicii și piese audio"
+                  >
+                    <span class="hh-scroll-mouse" aria-hidden="true">
+                      <span class="hh-scroll-wheel"></span>
+                    </span>
+                    <span>EXPLOREAZĂ STUDIOUL</span>
+                    <svg viewBox="0 0 24 24" class="hh-scroll-chevron" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </a>
                 </figure>
+
+                <!-- Mobile Hero CTAs: right under the main studio photo (matches phone mockup) -->
+                <div class="relative z-20 mt-4 grid grid-cols-2 gap-2 sm:hidden">
+                <a
+                  href={studio.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-[48px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-white px-2.5 py-3 text-[12.5px] font-bold text-obsidian transition hover:bg-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[380px]:text-[13px] sm:rounded-lg sm:gap-2 sm:px-6 sm:text-sm"
+                >
+                  Rezervă sesiune
+                  <svg class="h-3.5 w-3.5 shrink-0 min-[380px]:h-4 min-[380px]:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </a>
+
+                <a
+                  href={studio.phoneHref}
+                  class="inline-flex min-h-[48px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-white/15 bg-surface/90 px-2.5 py-3 font-mono text-[12px] font-semibold text-zinc-100 transition hover:border-white/30 hover:bg-surface-elevated min-[380px]:text-[12.5px] sm:rounded-lg sm:gap-2 sm:px-5 sm:text-sm sm:font-medium"
+                >
+                  <svg class="h-3.5 w-3.5 shrink-0 text-signal min-[380px]:h-4 min-[380px]:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  {studio.phoneShort}
+                </a>
+                </div>
 
                 <!-- Secondary Overlapping Cards -->
                 <div class="mt-4 grid grid-cols-2 gap-4 md:mt-0 md:block">
@@ -1225,7 +1259,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
   <!-- Mobile nav scroll-spy: highlights current section tab -->
   <script is:inline>
     (() => {
-      const navLinks = Array.from(document.querySelectorAll('.hh-mnav-item[data-hh-nav]'));
+      const navLinks = Array.from(document.querySelectorAll('a[data-hh-nav]'));
       if (!navLinks.length) return;
       const items = navLinks
         .map((link) => ({ link, el: document.getElementById(link.dataset.hhNav) }))
