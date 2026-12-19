@@ -46,6 +46,21 @@ function sendPulse(
   label = ""
 ) {
   try {
+    const attribution: Record<string, string> = {};
+    if (ev === "view") {
+      try {
+        const qs = new URLSearchParams(window.location.search);
+        attribution.us = (qs.get("utm_source") || "").slice(0, 60);
+        attribution.um = (qs.get("utm_medium") || "").slice(0, 60);
+        attribution.uc = (qs.get("utm_campaign") || "").slice(0, 80);
+        attribution.ut = (qs.get("utm_term") || "").slice(0, 80);
+        attribution.un = (qs.get("utm_content") || "").slice(0, 80);
+        attribution.ci =
+          ["gclid", "gbraid", "wbraid", "fbclid", "ttclid", "msclkid", "yclid"].find((k) => qs.get(k)) || "";
+      } catch {
+        // ignore
+      }
+    }
     const payload = JSON.stringify({
       s: SITE_KEY,
       e: ev,
@@ -58,6 +73,7 @@ function sendPulse(
       utm: ev === "view" ? utmString() : "",
       lb: label,
       sid,
+      ...attribution,
     });
     const blob = new Blob([payload], { type: "text/plain" });
     if (typeof navigator.sendBeacon === "function" && navigator.sendBeacon(PULSE_ENDPOINT, blob)) {
@@ -116,22 +132,29 @@ function startPulse() {
     if (href.startsWith("tel:")) {
       sendPulse("call", curPath, sid, langStr, 0, 0, "Telefon: " + href.replace("tel:", ""));
     } else if (href.includes("wa.me/") || href.includes("whatsapp.com")) {
-      sendPulse("lead", curPath, sid, langStr, 0, 0, "WhatsApp");
+      sendPulse("lead", curPath, sid, langStr, 0, 0, "WhatsApp · " + (text || curPath));
     } else if (text && a.tagName === "BUTTON") {
       sendPulse("click", curPath, sid, langStr, 0, 0, text);
     }
+  };
+
+  const onPulseLead = (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    sendPulse("lead", curPath, sid, langStr, 0, 0, typeof detail === "string" && detail ? detail : "Formular");
   };
 
   window.addEventListener("scroll", onScroll, { passive: true });
   document.addEventListener("visibilitychange", onVis);
   window.addEventListener("pagehide", onLeave);
   document.addEventListener("click", onPulseClick, { passive: true });
+  window.addEventListener("hh:pulse-lead", onPulseLead);
 
   teardown = () => {
     window.removeEventListener("scroll", onScroll);
     document.removeEventListener("visibilitychange", onVis);
     window.removeEventListener("pagehide", onLeave);
     document.removeEventListener("click", onPulseClick);
+    window.removeEventListener("hh:pulse-lead", onPulseLead);
   };
 }
 

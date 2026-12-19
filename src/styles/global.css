@@ -1369,3 +1369,67 @@ details[open] .faq-chevron {
 .hh-consent-video-gate button:hover {
   background: var(--color-signal-hover);
 }
+
+/* ==========================================================================
+   DIRECT BRIEF FORM (homepage, stores leads on wsod.cloud)
+   ========================================================================== */
+.hh-brief-input {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  color: #ffffff;
+  text-transform: none;
+  letter-spacing: normal;
+  outline: none;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+.hh-brief-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+.hh-brief-input:focus {
+  border-color: rgba(249, 90, 31, 0.75);
+  background: rgba(255, 255, 255, 0.06);
+}
+select.hh-brief-input option {
+  background: #14131e;
+  color: #ffffff;
+}
+.hh-brief-submit {
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid rgba(249, 90, 31, 0.65);
+  background: var(--color-signal);
+  padding: 11px 18px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(249, 90, 31, 0.28);
+  transition: background 160ms ease, transform 160ms ease;
+}
+.hh-brief-submit:hover {
+  background: var(--color-signal-hover);
+  transform: translateY(-1px);
+}
+.hh-brief-submit:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+#hhBriefStatus[data-state="error"] {
+  color: #fca5a5;
+}
+#hhBriefStatus[data-state="success"] {
+  color: #86efac;
+}
+#hhBriefStatus a {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
