@@ -3,9 +3,9 @@ export const studio = {
   shortName: 'HUSTLEHUB',
   mapsName: 'Studio Inregistrari HustleHub Music Romania',
   domain: 'https://hustlehub.ro',
-  tagline: 'Sunetul care definește hitul tău.',
+  tagline: 'Înregistrează, produ și finalizează piesa ta.',
   description:
-    'Studio de înregistrări și producție muzicală profesională în București (lângă metrou Constantin Brâncoveanu). Înregistrări vocale, beat-uri custom, mix & master, voice-over, foto/video artiști și workshop-uri 1:1. Rating 5.0★ din 58 recenzii Google.',
+    'Studio de înregistrări în București, lângă metrou Constantin Brâncoveanu. Poți veni pentru voce, producție muzicală, mix și master, voice-over sau proiecte foto-video. Lucrăm și remote pentru proiectele care nu cer prezența în studio.',
   phoneDisplay: '+40 790 758 134',
   phoneShort: '0790 758 134',
   phoneHref: 'tel:+40790758134',
@@ -87,7 +87,7 @@ export const services: ServiceItem[] = [
     id: 'inregistrari-vocale',
     slug: 'inregistrari-vocale-bucuresti',
     title: 'Înregistrări Vocale',
-    shortDesc: 'Cabine tratate acustic, microfoane studio high-end.',
+    shortDesc: 'Înregistrezi vocea într-o cabină tratată acustic, cu inginer de sunet.',
     details:
       'Sesiuni profesionale cu inginer de sunet dedicat pe Ableton 12, microfon Lewitt LCT 540 S și preamplificare Universal Audio Apollo Twin X Heritage.',
     icon: 'mic',
@@ -97,12 +97,12 @@ export const services: ServiceItem[] = [
       'Studio profesional de înregistrări vocale în București Sector 4 (lângă metrou Brâncoveanu): cabină vocală tratată acustic, Lewitt LCT 540 S, Apollo Twin X Heritage și inginer de sunet inclus 24/7.',
     image: '/images/gmaps_08_vocal_booth.webp',
     summary:
-      'Trage vocea curat, cu impact și energie, într-o cabină vocală tratată acustic în București Sector 4 (Intrarea Crișul Alb 17, lângă metrou Constantin Brâncoveanu). Fiecare sesiune include inginer de sunet dedicat pe Ableton Live 12, monitorizare în timp real cu Auto-Tune și compresie UAD fără latență.',
+      'Vii cu negativul și înregistrăm vocea într-o cabină tratată acustic, la studioul din Intrarea Crișul Alb 17. Inginerul de sunet te ajută cu setările, dublele și monitorizarea. Dacă ai nevoie, putem continua cu editarea, mixajul și masterizarea.',
     steps: [
       'Ne scrii pe WhatsApp ce stil tragi (Trap, Drill, Hip-Hop, Pop, Reggaeton) și alegem ora potrivită — program 24/7.',
       'Încărcăm negativul tău în Ableton Live 12, setăm tonalitatea și lanțul de monitorizare UAD în timp real pe Apollo Twin X.',
       'Tragem dublele principale, back-urile și ad-lib-urile în cabina vocală pe Lewitt LCT 540 S, cu îndrumare de la inginer.',
-      'Primești demo-ul editat pe loc sau continuăm direct cu Mix & Master profesional gata de Spotify și YouTube.',
+      'Ascultăm ce am înregistrat și stabilim împreună dacă ai nevoie doar de un demo sau și de editare, mixaj și masterizare.',
     ],
     included: [
       'Inginer de sunet dedicat (10+ ani experiență)',
@@ -142,12 +142,12 @@ export const services: ServiceItem[] = [
       'Beat-uri originale custom (Trap, Drill, Hip-Hop, Pop, Reggaeton, Afrotrap, Phunk) și producție muzicală completă în București Sector 4 sau remote la Studio HustleHub.',
     image: '/images/gmaps_07_control_neon.webp',
     summary:
-      'Vrei un instrumental unic, construit exact pe timbrul vocii și flow-ul tău, fără riscuri de copyright pe YouTube sau Spotify? La Studio HustleHub producem beat-uri originale custom și aranjamente complete direct în studio (alături de tine) sau remote.',
+      'Pornim de la ideea ta, de la câteva referințe sau de la o voce deja înregistrată și construim un beat potrivit piesei. Putem lucra împreună în studio sau de la distanță. Drepturile de utilizare și condițiile de livrare se stabilesc înainte să începem.',
     steps: [
       'Ne trimiți 1–2 piese de referință sau ne spui vibe-ul și genul (Trap, Drill, Hip-Hop, Pop, Afrotrap, Reggaeton, Phunk).',
       'Construim ideea principală (melodie, tobe, 808, structură) în Ableton Live 12 pe monitoare EVE Audio SC207.',
       'Ajustăm BPM-ul, tonalitatea și break-urile exact pe versurile și vocea ta.',
-      'Primești instrumentalul final WAV + stems (trackout) gata de înregistrare, distribuție și monetizare 100%.',
+      'Primești instrumentalul în format WAV. Dacă ai nevoie de piste separate, stabilim de la început și livrarea stem-urilor.',
     ],
     included: [
       'Instrumental 100% original, adaptat vocii și structurii piesei tale',
@@ -187,7 +187,7 @@ export const services: ServiceItem[] = [
       'Servicii profesionale de Mix & Master în București (Sector 4) și Remote. Sound curat, voce clară și loudness competitiv pentru Spotify, Apple Music și YouTube. Ascultă Înainte / După.',
     image: '/images/gmaps_06_daw_amber.webp',
     summary:
-      'Transformăm piesa ta într-un master gata de lansare pe Spotify, Apple Music, TikTok și YouTube. Lucrăm în Control Room tratat acustic pe monitoare EVE Audio SC207 cu lanț hibrid analog-digital UAD, atât pentru piesele trase la noi, cât și în regim 100% remote.',
+      'Ai deja o piesă înregistrată? Ne poți trimite pistele pentru mix și master sau putem lucra direct cu sesiunea făcută în studio. Ajustăm vocea, echilibrul instrumentelor și nivelul final, apoi îți trimitem o variantă de ascultat înainte de livrare.',
     steps: [
       'Ne trimiți fișierele (stems / trackout sau voce + negativ) prin WeTransfer/Drive sau lucrăm direct pe sesiunea trasă în studio.',
       'Curățăm vocea (editare, timing, de-essing, corecție tonală naturală sau Auto-Tune) și echilibrăm frecvențele cu instrumentalul.',
