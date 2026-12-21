@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { service } = Astro.props;
-const relatedServices = services.filter((s) => s.slug !== service.slug);
+const relatedServices = services.filter((s) => s.slug !== service.slug).slice(0, 4);
 const usedGear = gearList.filter((g) => service.gearSlugs.includes(g.slug));
 const canonicalUrl = `https://hustlehub.ro/servicii/${service.slug}`;
 const waBookHref = `https://wa.me/40790758134?text=${encodeURIComponent(service.whatsappText)}`;
@@ -116,8 +116,8 @@ const faqLd = {
             <span class="rounded-md border border-signal/40 bg-signal/15 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-signal">
               SERVICIU {service.number} · STUDIO HUSTLEHUB
             </span>
-            <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 font-mono text-[10.5px] font-semibold text-emerald-300">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-signal/35 bg-signal/10 px-3 py-1 font-mono text-[10.5px] font-semibold text-signal">
+              <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>
               24/7 · SECTOR 4 BUCUREȘTI
             </span>
           </div>
@@ -189,7 +189,7 @@ const faqLd = {
             <ul class="mt-6 space-y-3">
               {service.included.map((inc) => (
                 <li class="flex items-start gap-2.5 text-sm leading-relaxed text-zinc-200">
-                  <span class="mt-0.5 font-mono text-emerald-400">✓</span>
+                  <span class="mt-0.5 font-mono text-signal">✓</span>
                   <span>{inc}</span>
                 </li>
               ))}
@@ -243,13 +243,13 @@ const faqLd = {
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ALTE SERVICII STUDIO</p>
-            <h2 class="mt-1.5 text-2xl font-bold text-white">Explorează toate serviciile HustleHub</h2>
+            <h2 class="mt-1.5 text-2xl font-bold text-white">Alte servicii care te-ar putea interesa</h2>
           </div>
           <a href="/servicii" class="font-mono text-xs text-zinc-300 underline decoration-signal underline-offset-4 hover:text-white">
             Toate serviciile →
           </a>
         </div>
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {relatedServices.map((rel) => (
             <a href={`/servicii/${rel.slug}`} class="lg-glass lg-glass-hover flex flex-col justify-between rounded-2xl p-4 transition">
               <div>
