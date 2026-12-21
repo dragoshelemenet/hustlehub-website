@@ -70,7 +70,8 @@ const faqLd = {
 <Layout
   title={service.seoTitle}
   description={service.seoDescription}
-  canonical={canonicalUrl}
+  canonicalPath={`/servicii/${service.slug}`}
+  includeFaqSchema={false}
 >
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
   <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />

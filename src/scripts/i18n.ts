@@ -62,7 +62,7 @@ const CURATED_OVERRIDES: DictMap = {
     en: 'Includes dedicated shockmount and magnetic pop filter for zero plosives (P/B) and zero vibrations.',
     fr: 'Inclut une suspension antichoc dédiée et un filtre anti-pop magnétique pour zéro plosives (P/B) et zéro vibration.',
     es: 'Incluye soporte antivibración dedicado y filtro antipop magnético para cero oclusivas (P/B) y cero vibraciones.',
-    ru: 'Включает фирменный виброподвес и магнитный поп-фильтр — без взрывных согласных (П/Б) и вибраций.',
+    ru: 'Включает фирменный виброподвес и магнитный поп-фильтр, без взрывных согласных (П/Б) и вибраций.',
   },
   'Da, putem livra atât vocea brută, cât și varianta finală curățată, editată și masterizată la −14 LUFS (online/YouTube/Spotify) sau −23 LUFS (TV/radio).': {
     en: 'Yes, we can deliver both the raw vocal and the final cleaned, edited and mastered version at −14 LUFS (online/YouTube/Spotify) or −23 LUFS (TV/radio).',
