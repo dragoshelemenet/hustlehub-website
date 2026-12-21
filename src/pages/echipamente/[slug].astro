@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { item } = Astro.props;
-const related = gearList.filter((g) => g.slug !== item.slug);
+const related = gearList.filter((g) => g.slug !== item.slug).slice(0, 4);
 const canonicalUrl = `https://hustlehub.ro/echipamente/${item.slug}`;
 
 const breadcrumbLd = {
@@ -116,8 +116,8 @@ const waBookHref = `https://wa.me/40790758134?text=${encodeURIComponent(
             <span class="rounded-md border border-signal/40 bg-signal/15 px-3 py-1 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-signal">
               {item.category}
             </span>
-            <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 font-mono text-[10.5px] font-semibold text-emerald-300">
-              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-signal/35 bg-signal/10 px-3 py-1 font-mono text-[10.5px] font-semibold text-signal">
+              <span class="h-1.5 w-1.5 rounded-full bg-signal"></span>
               24/7 · BUCUREȘTI SECTOR 4
             </span>
           </div>
@@ -222,13 +222,13 @@ const waBookHref = `https://wa.me/40790758134?text=${encodeURIComponent(
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">RESTUL LANȚULUI DE STUDIO</p>
-            <h2 class="mt-1.5 text-2xl font-bold text-white">Vezi și celelalte echipamente HustleHub</h2>
+            <h2 class="mt-1.5 text-2xl font-bold text-white">Alte echipamente din studio</h2>
           </div>
           <a href="/echipamente" class="font-mono text-xs text-zinc-300 underline decoration-signal underline-offset-4 hover:text-white">
             Toate echipamentele →
           </a>
         </div>
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {related.map((rel) => (
             <a
               href={`/echipamente/${rel.slug}`}
