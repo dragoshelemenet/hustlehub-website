@@ -241,6 +241,105 @@ export function initLiquidAudioPlayers() {
       startPlayback();
     });
 
+    // Save seamless playback handoff when opening /versuri/<id>/ or leaving the page while playing
+    const saveHandoff = (forcePlaying?: boolean) => {
+      try {
+        const isPlaying = typeof forcePlaying === 'boolean' ? forcePlaying : !audio.paused;
+        if (!isPlaying && audio.currentTime <= 0.1) return;
+        sessionStorage.setItem(
+          'hh_audio_handoff',
+          JSON.stringify({
+            id,
+            time: audio.currentTime || 0,
+            playing: isPlaying,
+            mode,
+            ts: Date.now(),
+          })
+        );
+      } catch {
+        // ignore storage errors
+      }
+    };
+
+    const lyricsLink = card.querySelector<HTMLAnchorElement>('[data-lp-lyrics]');
+    lyricsLink?.addEventListener('click', () => {
+      saveHandoff(!audio.paused);
+    });
+
+    window.addEventListener('pagehide', () => {
+      if (!audio.paused) saveHandoff(true);
+    });
+
+    // Restore seamless playback handoff if we just navigated from another page with this track
+    try {
+      const raw = sessionStorage.getItem('hh_audio_handoff');
+      if (raw) {
+        const saved = JSON.parse(raw) as { id?: string; time?: number; playing?: boolean; mode?: 'after' | 'before'; ts?: number };
+        if (saved && saved.id === id && saved.ts && Date.now() - saved.ts < 20000) {
+          sessionStorage.removeItem('hh_audio_handoff');
+          if (saved.mode === 'before' && mode !== 'before') {
+            mode = 'before';
+            btnBefore?.classList.add('is-active', 'is-before');
+            btnAfter?.classList.remove('is-active', 'is-after');
+            if (subEl) subEl.textContent = beforeSub;
+          }
+          const resumeAt = Math.max(0, Number(saved.time) || 0);
+          const applySeekAndPlay = () => {
+            if (resumeAt > 0 && Number.isFinite(audio.duration) && resumeAt < audio.duration) {
+              audio.currentTime = resumeAt;
+            } else if (resumeAt > 0) {
+              try { audio.currentTime = resumeAt; } catch {}
+            }
+            updateBars();
+            if (saved.playing) {
+              ensureAudioGraph();
+              applyModeGains();
+              window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: id }));
+              audio.play().then(() => setPlayingUI(true)).catch(() => {
+                // If browser blocks autoplay before gesture, resume on first pointer tap
+                setPlayingUI(false);
+                const resumeOnce = () => {
+                  window.removeEventListener('pointerdown', resumeOnce);
+                  startPlayback();
+                };
+                window.addEventListener('pointerdown', resumeOnce, { once: true });
+              });
+            }
+          };
+          if (audio.readyState >= 1) {
+            applySeekAndPlay();
+          } else {
+            audio.addEventListener('loadedmetadata', applySeekAndPlay, { once: true });
+            audio.load();
+          }
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    // Dispatch currentTime for synced lyrics highlighting on /versuri/[slug]
+    audio.addEventListener('timeupdate', () => {
+      window.dispatchEvent(new CustomEvent('hh-audio-time', { detail: { id, time: audio.currentTime } }));
+    });
+
+    // Allow clicking any lyric line on /versuri/[slug] to jump straight to that timestamp & play
+    window.addEventListener('hh-audio-seek', (e) => {
+      const d = (e as CustomEvent<{ id: string; time: number }>).detail;
+      if (!d || d.id !== id) return;
+      const doSeek = () => {
+        audio.currentTime = Math.max(0, d.time);
+        updateBars();
+        startPlayback();
+      };
+      if (audio.readyState >= 1) {
+        doSeek();
+      } else {
+        audio.addEventListener('loadedmetadata', doSeek, { once: true });
+        audio.load();
+      }
+    });
+
     audio.addEventListener('timeupdate', updateBars);
     audio.addEventListener('loadedmetadata', updateBars);
     audio.addEventListener('ended', () => {

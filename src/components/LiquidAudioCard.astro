@@ -4,9 +4,10 @@ import type { AudioCatalogTrack } from '../data/studio';
 interface Props {
   track: AudioCatalogTrack;
   barCount?: number;
+  showLyricsLink?: boolean;
 }
 
-const { track, barCount = 34 } = Astro.props;
+const { track, barCount = 34, showLyricsLink = true } = Astro.props;
 const hasBefore = true;
 
 // Deterministic waveform bars (exact FNV-1a + sine envelope from wsod.cloud LiquidAudioPlayer)
@@ -174,6 +175,16 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
         >
           <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" /></svg>
           Insta
+        </a>
+      )}
+      {showLyricsLink && (
+        <a
+          href={`/versuri/${track.id}/`}
+          data-lp-lyrics={track.id}
+          title={`Vezi versuri ${track.artist} - ${track.title}`}
+          class="inline-flex items-center gap-1 rounded-full border border-signal/45 bg-signal/15 px-2.5 py-1 font-mono text-[9.5px] font-semibold uppercase tracking-[0.06em] text-white transition hover:border-signal hover:bg-signal/30"
+        >
+          Versuri
         </a>
       )}
     </div>
