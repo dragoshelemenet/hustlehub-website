@@ -1,0 +1,225 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BassBackdrop from '../../components/BassBackdrop.astro';
+import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
+import { studio } from '../../data/studio';
+
+export const prerender = true;
+
+const canonicalPath = '/ghid/demo-audio-preselectii-concursuri-tv-admitere-bucuresti/';
+const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
+const title = 'Demo Audio Preselecții TV, Concursuri & Admitere București | HustleHub';
+const description =
+  'Înregistrează un demo vocal curat pentru preselecții TV (Vocea României, X Factor), festivaluri de muzică sau admitere în studio în București Sector 4.';
+
+const waDemoHref = `https://wa.me/40790758134?text=${encodeURIComponent(
+  'Salut Studio HustleHub! Vreau să programez o sesiune pentru un demo audio (preselecție TV / concurs / admitere).'
+)}`;
+
+const faqs = [
+  {
+    q: 'Pentru preselecții TV sau concursuri modificați vocea cu Auto-Tune?',
+    a: 'Nu, decât dacă cere explicit regulamentul concursului. Pentru preselecții TV, festivaluri și admiteri juriul vrea să îți audă vocea reală. Tragem în cabină tratată acustic pe Lewitt LCT 540 S ca să se audă clar timbrul, dinamica și controlul tău, fără ecou de cameră și fără procesare artificială.',
+  },
+  {
+    q: 'Pot veni cu părintele sau cu profesorul de canto la sesiune?',
+    a: 'Da. Avem Artist Lounge și Control Room spațios unde părintele sau profesorul de canto pot asculta live pe monitoarele EVE Audio SC207 și îți pot da feedback între duble.',
+  },
+  {
+    q: 'În cât timp primesc fișierele audio gata de trimis la înscriere?',
+    a: 'Dacă ai deadline strâns pentru înscriere, putem livra demo-ul editat și curățat în aceeași zi sau în 24 de ore, în WAV și MP3, exact cum cere formularul de preselecție.',
+  },
+  {
+    q: 'Pot trage 2-3 piese scurte (strofă + refren) într-o singură sesiune?',
+    a: 'Da. De obicei într-o sesiune de 1-2 ore tragem 2-3 piese pregătite dinainte (un refren lent și unul ritmat), ca să ai variante pregătite pentru orice etapă.',
+  },
+];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
+    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
+    { '@type': 'ListItem', position: 3, name: 'Demo audio preselecții și concursuri', item: canonicalUrl },
+  ],
+};
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Demo audio pentru preselecții TV, concursuri de muzică și admitere în București',
+  description,
+  url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
+  inLanguage: 'ro-RO',
+  datePublished: '2026-12-23',
+  dateModified: '2026-12-23',
+  image: `${studio.domain}/images/gmaps_08_vocal_booth.webp`,
+  author: {
+    '@type': 'Organization',
+    name: studio.brandName,
+    url: `${studio.domain}/`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: studio.brandName,
+    url: `${studio.domain}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${studio.domain}/images/logo-hustlehub.png`,
+    },
+  },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  includeFaqSchema={false}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
+    <BassBackdrop />
+
+    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <a href="/" class="flex items-center gap-3">
+          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
+          <div class="leading-tight">
+            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
+            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">DEMO PRESELECȚII &amp; CONCURSURI</div>
+          </div>
+        </a>
+        <div class="flex items-center gap-2.5">
+          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
+            Toate ghidurile
+          </a>
+          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
+            ← Acasă
+          </a>
+          <LanguageSwitcher compact />
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
+        <a href="/" class="hover:text-white">Acasă</a>
+        <span>/</span>
+        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
+        <span>/</span>
+        <span class="text-signal">Demo preselecții &amp; concursuri</span>
+      </nav>
+
+      <header class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">VOCEA ROMÂNIEI · FESTIVALURI · ȘCOLI DE MUZICĂ</p>
+        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Demo audio pentru preselecții TV, concursuri de muzică și admitere
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-zinc-300">
+          La o preselecție online (Vocea României, X Factor, festivaluri pentru copii și tineri sau admitere), juriul ascultă zeci de înregistrări pe zi și decide în primele 20 de secunde. Un demo tras curat în studio, fără ecou de cameră și fără distorsiune de telefon, îți pune vocea reală în lumină din prima clipă.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={waDemoHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
+          >
+            Programează sesiune Demo →
+          </a>
+          <a
+            href="/tur-360/"
+            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
+          >
+            Vezi cabina în 360°
+          </a>
+        </div>
+      </header>
+
+      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-white sm:text-2xl">De ce contează un demo curat pentru juriu</h2>
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">1. Voce naturală, zero artificii</div>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
+              Păstrăm dinamica reală a vocii tale (de la șoptit la pasaje puternice) pe <a href="/echipamente/lewitt-lct-540-s/" class="text-signal underline underline-offset-2 hover:text-white">Lewitt LCT 540 S</a>, fără să ascundem timbrul sub efecte false.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">2. Balans corect între voce și negativ</div>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
+              Pe filmările de acasă negativul din boxă fie acoperă vocea, fie se aude prea încet. În studio echilibrăm curat vocea peste negativul tău.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">3. Atmosferă calmă pentru copii și tineri</div>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
+              Inginerul te ajută să treci peste emoții, tragem câte duble ai nevoie și alegem împreună cea mai expresivă interpretare.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">4. Acces ușor + livrare rapidă</div>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
+              Suntem pe {studio.address.street} (6 min de Unirii cu M2, parcare gratuită la intrare) și putem livra demo-ul în 24h când ai termen limită.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-12">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
+        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre demo-urile de preselecție</h2>
+        <div class="mt-6 space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
+                <span>{faq.q}</span>
+                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
+              </summary>
+              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
+                {faq.a}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-12 border-t border-white/[0.08] pt-10">
+        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <a href="/ghid/studio-inregistrari-pop-rnb-cover-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">POP &amp; COVER</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Studio Pop, R&amp;B &amp; Cover-uri</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
+          </a>
+          <a href="/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">CHECKLIST</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Cum te pregătești de prima sesiune</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi lista →</span>
+          </a>
+          <a href="/ghid/studio-inregistrari-langa-metrou-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">ACCES M2</div>
+            <div class="mt-1.5 text-sm font-bold text-white">6 min de Unirii + parcare gratis</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi traseul →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</Layout>
