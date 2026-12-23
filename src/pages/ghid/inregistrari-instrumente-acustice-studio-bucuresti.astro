@@ -1,0 +1,217 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BassBackdrop from '../../components/BassBackdrop.astro';
+import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
+import { studio } from '../../data/studio';
+
+export const prerender = true;
+
+const canonicalPath = '/ghid/inregistrari-instrumente-acustice-studio-bucuresti/';
+const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
+const title = 'Înregistrări Instrumente Acustice & Solo București | Studio HustleHub';
+const description =
+  'Înregistrări profesionale pentru chitară acustică, electrică, vioară, violoncel, saxofon, trompetă, acordeon, nai, flaut și clarinet în studio în București Sector 4.';
+
+const waInstrHref = `https://wa.me/40790758134?text=${encodeURIComponent(
+  'Salut Studio HustleHub! Vreau să programez o sesiune de înregistrare pentru instrument (solo / overdub).'
+)}`;
+
+const instruments = [
+  { group: 'Corzi & Ciupite', items: 'Chitară acustică, chitară clasică, chitară electrică (DI + amp sim UAD), chitară bass, ukulele, mandolină, cobză, țambal mic.' },
+  { group: 'Corzi cu Arcuș', items: 'Vioară, violă, violoncel (captare curată fără reflexii dure de cameră, ideală pentru solo-uri, balade, folclor sau trap orchestral).' },
+  { group: 'Suflători', items: 'Saxofon, trompetă, clarinet, flaut, nai, caval, fluier (cabină izolată care ține dinamica mare fără să satureze).' },
+  { group: 'Clape, Acordeon & Percuții ușoare', items: 'Acordeon, clape / sintetizatoare (linie stereo sau MIDI pe Ableton Live 12), cajon, darbuka, shaker, tamburină.' },
+];
+
+const faqs = [
+  {
+    q: 'Înregistrați și trupe întregi cu tobe acustice live?',
+    a: 'Nu. Studio HustleHub este optimizat pentru sesiuni solo, instrumente acustice/electrice trase pe rând (overdubs), voce și producție cu inginer inclus. Nu funcționăm ca sală de repetiții pentru trupe cu set complet de tobe acustice.',
+  },
+  {
+    q: 'Cum trageți chitara electrică sau basul la studio?',
+    a: 'Intrăm direct prin intrarea Hi-Z a interfeței Universal Audio Apollo Twin X Heritage cu simulări de amplificatoare UAD fără latență (sau poți aduce procesorul tău de efecte), păstrând și pista DI curată pentru flexibilitate la mixaj.',
+  },
+  {
+    q: 'Pot veni cu instrumentistul meu să tragem un solo de vioară, saxofon sau acordeon peste un beat?',
+    a: 'Da, facem des asta pentru piese de Pop, Trap melodic, Balcanic sau Muzică de petrecere. Încărcăm negativul în Ableton Live 12 și tragem instrumentul solo exact pe BPM și tonalitate.',
+  },
+  {
+    q: 'Există parcare aproape dacă vin cu instrumente grele sau voluminoase?',
+    a: 'Da. Avem parcare gratuită chiar la intrarea studioului de pe Intrarea Crișul Alb 17 (Sector 4, lângă Metrou Brâncoveanu), ca să nu cari instrumentele pe distanțe mari.',
+  },
+];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
+    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
+    { '@type': 'ListItem', position: 3, name: 'Înregistrări instrumente în studio', item: canonicalUrl },
+  ],
+};
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Înregistrări instrumente acustice și solo în studio în București',
+  description,
+  url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
+  inLanguage: 'ro-RO',
+  datePublished: '2026-12-23',
+  dateModified: '2026-12-23',
+  image: `${studio.domain}/images/gmaps_08_vocal_booth.webp`,
+  author: {
+    '@type': 'Organization',
+    name: studio.brandName,
+    url: `${studio.domain}/`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: studio.brandName,
+    url: `${studio.domain}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${studio.domain}/images/logo-hustlehub.png`,
+    },
+  },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  includeFaqSchema={false}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
+    <BassBackdrop />
+
+    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <a href="/" class="flex items-center gap-3">
+          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
+          <div class="leading-tight">
+            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
+            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">SESIUNI INSTRUMENTE SOLO</div>
+          </div>
+        </a>
+        <div class="flex items-center gap-2.5">
+          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
+            Toate ghidurile
+          </a>
+          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
+            ← Acasă
+          </a>
+          <LanguageSwitcher compact />
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
+        <a href="/" class="hover:text-white">Acasă</a>
+        <span>/</span>
+        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
+        <span>/</span>
+        <span class="text-signal">Înregistrări instrumente</span>
+      </nav>
+
+      <header class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">CHITARĂ · VIOARĂ · SAXOFON · ACORDEON · SUFLĂTORI</p>
+        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Înregistrări instrumente acustice și solo în studio în București
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-zinc-300">
+          Un instrument real tras curat schimbă complet o piesă, fie că adaugi o chitară acustică, un solo de saxofon, vioară, acordeon sau nai peste un instrumental modern, fie că tragi un recital solo. La {studio.brandName} ({studio.address.street}, Sector 4, parcare gratuită la intrare) captăm instrumentele pe <a href="/echipamente/lewitt-lct-540-s/" class="text-signal underline underline-offset-2 hover:text-white">Lewitt LCT 540 S</a> și <a href="/echipamente/apollo-twin-x-heritage/" class="text-signal underline underline-offset-2 hover:text-white">Apollo Twin X Heritage</a>.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={waInstrHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
+          >
+            Programează sesiune instrument →
+          </a>
+          <a
+            href="/echipamente/"
+            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
+          >
+            Vezi echipamentele
+          </a>
+        </div>
+      </header>
+
+      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-white sm:text-2xl">Ce instrumente poți înregistra la Studio HustleHub</h2>
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {instruments.map((row) => (
+            <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+              <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">{row.group}</div>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-200">{row.items}</p>
+            </div>
+          ))}
+        </div>
+        <p class="mt-4 text-xs text-zinc-400">
+          Notă: lucrăm sesiuni profesionale de înregistrare solo și overdubs cu inginer inclus (nu închiriem studioul ca sală de repetiții pentru trupe cu tobe acustice live).
+        </p>
+      </section>
+
+      <section class="mt-12">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
+        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre sesiunile de instrumente</h2>
+        <div class="mt-6 space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
+                <span>{faq.q}</span>
+                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
+              </summary>
+              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
+                {faq.a}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-12 border-t border-white/[0.08] pt-10">
+        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <a href="/ghid/studio-inregistrari-langa-metrou-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">ACCES &amp; PARCARE</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Parcare gratuită la ușă + M2</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi detalii →</span>
+          </a>
+          <a href="/servicii/mix-master-bucuresti-remote/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SERVICIU 03</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Mix &amp; Master București &amp; Remote</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi procesul →</span>
+          </a>
+          <a href="/ghid/studio-inregistrari-manele-muzica-petrecere-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">BALCANIC &amp; PETRECERE</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Studio Manele &amp; Muzică de Petrecere</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</Layout>
