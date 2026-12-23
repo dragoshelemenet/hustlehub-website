@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import BassBackdrop from '../components/BassBackdrop.astro';
 import LiquidAudioCard from '../components/LiquidAudioCard.astro';
+import ArtistsYouTubeCarousel from '../components/ArtistsYouTubeCarousel.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { studio, audioCatalog, wsodCollab } from '../data/studio';
 
@@ -84,6 +85,9 @@ const collectionLd = {
           <LiquidAudioCard track={track} barCount={34} />
         ))}
       </div>
+
+      <!-- Artiști & Clipuri YouTube (fără coperți AI fake) -->
+      <ArtistsYouTubeCarousel embedded />
 
       <!-- Bottom Collab Promo -->
       <div class="lg-glass mt-10 flex flex-col items-start justify-between gap-4 rounded-2xl p-6 sm:flex-row sm:items-center">

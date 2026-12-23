@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import BassBackdrop from '../components/BassBackdrop.astro';
 import LiquidAudioCard from '../components/LiquidAudioCard.astro';
+import ArtistsYouTubeCarousel from '../components/ArtistsYouTubeCarousel.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import {
   studio,
@@ -385,6 +386,9 @@ const featuredAudio = audioCatalog.slice(0, 4);
             </div>
           </div>
         </section>
+
+        <!-- ARTIȘTI & CLIPURI YOUTUBE (HustleHub style, fără coperți AI fake) -->
+        <ArtistsYouTubeCarousel />
 
         <!-- 02. SERVICII ȘI PRODUCȚIE AUDIO (Gradient-Glow Cards from Variants 2 & 3) -->
         <section id="servicii" class="border-b border-white/[0.07] bg-obsidian/60 py-7 sm:py-12 lg:py-14">
