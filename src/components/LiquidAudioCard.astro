@@ -49,7 +49,7 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
       {track.cover ? (
         <img
           src={track.cover}
-          alt={`${track.artist} — ${track.title}`}
+          alt={`${track.artist} - ${track.title}`}
           width="46"
           height="46"
           loading="lazy"
@@ -76,7 +76,7 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
 
       <div class="min-w-0">
         <h3 class="truncate text-sm font-bold text-white sm:text-[15px]">
-          {track.artist} — {track.title}
+          {track.artist} - {track.title}
         </h3>
         <span data-lp-sub class="block truncate font-mono text-[10.5px] text-zinc-400">
           {track.afterLabel ? `După · ${track.afterLabel}` : `După · ${track.version}`}
@@ -109,7 +109,7 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
     <button
       type="button"
       data-lp-play
-      aria-label={`Redă ${track.artist} — ${track.title}`}
+      aria-label={`Redă ${track.artist} - ${track.title}`}
       class="lg-audio-play-btn"
     >
       <svg data-lp-ico-play class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -155,7 +155,7 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
           href={track.spotifyUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${track.artist} — Spotify`}
+          aria-label={`${track.artist} Spotify`}
           title="Spotify"
           class="inline-flex items-center gap-1.5 rounded-full border border-[#1DB954]/40 bg-[#1DB954]/12 px-2.5 py-1 font-mono text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#4ade80] transition hover:border-[#1DB954] hover:bg-[#1DB954]/20"
         >
@@ -168,7 +168,7 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
           href={track.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${track.artist} — Instagram`}
+          aria-label={`${track.artist} Instagram`}
           title="Instagram"
           class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-1 font-mono text-[9.5px] font-semibold uppercase tracking-[0.06em] text-zinc-100 transition hover:border-signal/60 hover:bg-white/10 hover:text-white"
         >

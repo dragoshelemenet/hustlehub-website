@@ -136,7 +136,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 href={studio.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${studio.rating.value} din ${studio.rating.count} recenzii Google — deschide recenziile`}
+                aria-label={`${studio.rating.value} din ${studio.rating.count} recenzii Google, deschide recenziile`}
                 title={`${studio.rating.value}★ din ${studio.rating.count} recenzii Google`}
                 class="mb-3 inline-flex items-center gap-1.5 rounded-full border border-amber-300/25 bg-white/[0.05] px-3 py-1.5 font-mono text-[11px] font-semibold tracking-[0.02em] text-amber-300/95 backdrop-blur-md transition hover:border-amber-300/45 hover:text-amber-200 sm:mb-4 sm:border-transparent sm:bg-transparent sm:px-0 sm:py-0 sm:text-xs sm:backdrop-blur-none"
               >
@@ -239,7 +239,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                     id="hero360"
                     class="hero-360-viewer relative z-[1] aspect-[16/10] w-full"
                     role="img"
-                    aria-label="Tur 360° realist Control Room Studio HustleHub — trage cu mouse-ul sau cu degetul pentru a privi în jur"
+                    aria-label="Tur 360° realist Control Room Studio HustleHub, trage cu mouse-ul sau cu degetul pentru a privi în jur"
                   ></div>
                   <div class="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/20"></div>
                   <!-- Mobile feather edges: room content stays visible; overlays sit on soft fades and reveal smoothly -->
@@ -249,7 +249,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   <button
                     type="button"
                     id="hero360Lock"
-                    aria-label="Deblochează turul 360° — apasă și trage pentru a privi în jur"
+                    aria-label="Deblochează turul 360°, apasă și trage pentru a privi în jur"
                     class="hero360-lock"
                   >
                     <span class="hero360-lock-pill">
@@ -363,7 +363,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 Ultimele piese HustleHub Music
               </h2>
               <p class="mt-2 max-w-2xl text-sm text-zinc-400">
-                Apasă Play și comută instant între <strong class="text-white">Înainte</strong> și <strong class="text-white">După Master</strong> pe cele mai noi lansări trase la studio.
+                Apasă Play și schimbă direct între <strong class="text-white">Înainte</strong> și <strong class="text-white">După Master</strong> pe ultimele piese trase la noi.
               </p>
             </div>
 
@@ -533,7 +533,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
             <!-- Note from OLX -->
             <div class="mt-6 flex flex-col items-start justify-between gap-3 rounded-xl border border-white/[0.07] bg-surface/60 px-5 py-3.5 text-xs text-zinc-400 sm:flex-row sm:items-center">
               <p>
-                <span class="font-mono text-signal">NOTĂ //</span> Sesiunile se desfășoară exclusiv în scop profesional cu inginer de sunet inclus (nu este sală de repetiții pentru trupe).
+                <span class="font-mono text-signal">NOTĂ //</span> Sesiunile se fac doar cu inginer de sunet inclus, pentru înregistrări și producție (nu închiriem pentru repetiții de trupă).
               </p>
               <a
                 href={studio.whatsappHref}
@@ -574,7 +574,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   <button
                     type="button"
                     data-info-tip-tag="PARTENERIAT WSOD.PROD"
-                    data-info-tip="De la sunetul tras la Studio HustleHub până la copertă, visualizer, lyric video și videoclip filmat 4K — realizat în echipă cu wsod.cloud (@wsod.prod)."
+                    data-info-tip="De la vocea trasă la Studio HustleHub până la copertă, visualizer, lyric video și videoclip 4K, totul făcut direct cu wsod.cloud (@wsod.prod)."
                     aria-label="Detalii colaborare WSOD.PROD"
                     class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-white/20 bg-white/[0.08] font-mono text-xs font-bold text-zinc-200 transition hover:border-studio-violet hover:text-white"
                   >
@@ -582,7 +582,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   </button>
                 </div>
                 <p class="sr-only">
-                  De la sunetul tras la Studio HustleHub până la copertă, visualizer, lyric video și videoclip filmat 4K — totul realizat în echipă cu wsod.cloud ({wsodCollab.handle}).
+                  De la vocea trasă la Studio HustleHub până la copertă, visualizer, lyric video și videoclip 4K, totul făcut direct cu wsod.cloud ({wsodCollab.handle}).
                 </p>
               </div>
 
@@ -650,7 +650,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   >
                     <img
                       src={rel.cover}
-                      alt={`${rel.artist} — ${rel.title} (${rel.format})`}
+                      alt={`${rel.artist} - ${rel.title} (${rel.format})`}
                       width="1200"
                       height="675"
                       loading="lazy"
@@ -710,10 +710,10 @@ const featuredAudio = audioCatalog.slice(0, 4);
               <div>
                 <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">GALERIE STUDIO &amp; TUR 360°</p>
                 <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                  Explorează studioul înainte de sesiune
+                  Vezi studioul înainte să vii la sesiune
                 </h2>
                 <p class="mt-2 max-w-2xl text-sm text-zinc-400">
-                  Tur interactiv 360°×180° prin Control Room, Vocal Booth și Artist Lounge — alege turul 360° sau turul cu poze.
+                  Poți vedea Control Room-ul, Cabina Vocală și zona de Lounge din browser, ori în turul 360°, ori în galeria cu poze reale.
                 </p>
               </div>
             </div>
@@ -751,7 +751,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
                 width="1920"
                 height="1080"
                 role="img"
-                aria-label="Zona de lounge și tratament acustic la Studio HustleHub București — atmosferă cu vapori"
+                aria-label="Zona de lounge și tratament acustic la Studio HustleHub București, atmosferă cu vapori"
               >
                 <source src="/videos/lounge-atmosphere-loop-v3.mp4" type="video/mp4" />
               </video>
@@ -805,7 +805,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
             <details class="hh-drop">
               <summary>
                 <span>
-                  <span class="block text-white">Echipamente, dotări &amp; acustică — vezi lista completă</span>
+                  <span class="block text-white">Echipamente, dotări și acustică (lista completă)</span>
                   <span class="hh-drop-sub">Apollo Twin X, Lewitt LCT 540 S, EVE Audio SC207, Ableton 12 + tratament acustic</span>
                 </span>
                 <span class="hh-drop-ico" aria-hidden="true">+</span>
@@ -849,10 +849,10 @@ const featuredAudio = audioCatalog.slice(0, 4);
               <div class="lg:sticky lg:top-24 lg:col-span-5 lg:self-start">
                 <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">ÎNTREBĂRI FRECVENTE</p>
                 <h2 class="mt-3 text-3xl font-bold leading-[1.08] tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
-                  Tot ce trebuie să știi înainte de sesiune
+                  Ce e bine să știi înainte de sesiune
                 </h2>
                 <p class="mt-4 max-w-md text-base leading-relaxed text-zinc-300 sm:text-[17px]">
-                  Ai o piesă în lucru, ai nevoie de un beat custom sau vrei mix &amp; master remote? Scrie-ne direct și stabilim detaliile în câteva minute.
+                  Ai o piesă de tras, vrei un beat custom sau mix &amp; master remote? Scrie-ne pe WhatsApp și stabilim ora și detaliile în câteva minute.
                 </p>
                 <a
                   href={studio.whatsappHref}
@@ -1030,7 +1030,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
               <!-- Styled Dark Obsidian Google Maps Embed + Compact Studio Overlay -->
               <div class="relative min-h-[320px] overflow-hidden rounded-2xl border border-white/12 bg-obsidian shadow-2xl lg:col-span-7 lg:min-h-[400px]">
                 <iframe
-                  title="Hartă Google Maps — Studio Inregistrari HustleHub Music Romania, Intrarea Crișul Alb 17, București"
+                  title="Hartă Google Maps, Studio Inregistrari HustleHub Music Romania, Intrarea Crișul Alb 17, București"
                   data-hh-consent-src={studio.mapsEmbedUrl}
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"
@@ -1278,7 +1278,7 @@ const featuredAudio = audioCatalog.slice(0, 4);
           id="hhCallFab"
           aria-haspopup="true"
           aria-expanded="false"
-          aria-label="Sună sau scrie pe WhatsApp — {studio.phoneDisplay}"
+          aria-label={`Sună sau scrie pe WhatsApp, ${studio.phoneDisplay}`}
           class="relative z-[2] flex h-14 w-14 items-center justify-center rounded-full bg-signal text-white shadow-[0_1px_2px_rgba(0,0,0,0.2)] transition active:scale-95 sm:shadow-[0_3px_10px_rgba(0,0,0,0.42)] sm:ring-1 sm:ring-white/10"
         >
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
@@ -2052,10 +2052,10 @@ const featuredAudio = audioCatalog.slice(0, 4);
           }
           // Pause any playing audio player
           window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: '__video__' }));
-          vTitle.textContent = rel.artist + ' — ' + rel.title + ' (' + rel.format + ')';
+          vTitle.textContent = rel.artist + ' - ' + rel.title + ' (' + rel.format + ')';
           if (rel.embedType === 'youtube' && rel.youtubeId) {
             const mountYouTube = () => {
-              vBody.innerHTML = '<iframe class="h-full w-full border-0" src="https://www.youtube-nocookie.com/embed/' + rel.youtubeId + '?autoplay=1" title="HustleHub — ' + rel.title.replace(/"/g, '&quot;') + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+              vBody.innerHTML = '<iframe class="h-full w-full border-0" src="https://www.youtube-nocookie.com/embed/' + rel.youtubeId + '?autoplay=1" title="HustleHub - ' + rel.title.replace(/"/g, '&quot;') + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
             };
             if (typeof window.hhGetConsent === 'function' && window.hhGetConsent() === 'all') {
               mountYouTube();
