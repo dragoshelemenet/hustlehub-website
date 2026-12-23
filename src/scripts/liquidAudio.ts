@@ -180,40 +180,65 @@ export function initLiquidAudioPlayers() {
       if (durEl && dur > 0) durEl.textContent = fmt(dur);
     }
 
-    function switchMode(next: 'after' | 'before') {
-      if (next === mode) return;
-      mode = next;
+    function startPlayback() {
       ensureAudioGraph();
       applyModeGains();
-      btnBefore?.classList.toggle('is-active', mode === 'before');
-      btnBefore?.classList.toggle('is-before', mode === 'before');
-      btnAfter?.classList.toggle('is-active', mode === 'after');
-      btnAfter?.classList.toggle('is-after', mode === 'after');
-      if (subEl) subEl.textContent = mode === 'after' ? afterSub : beforeSub;
-      updateBars();
+      if (audio!.paused) {
+        window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: id }));
+        audio!.play().then(() => setPlayingUI(true)).catch(() => setPlayingUI(false));
+      }
     }
 
-    playBtn.addEventListener('click', () => {
-      ensureAudioGraph();
-      applyModeGains();
+    function switchMode(next: 'after' | 'before') {
+      if (next !== mode) {
+        mode = next;
+        ensureAudioGraph();
+        applyModeGains();
+        btnBefore?.classList.toggle('is-active', mode === 'before');
+        btnBefore?.classList.toggle('is-before', mode === 'before');
+        btnAfter?.classList.toggle('is-active', mode === 'after');
+        btnAfter?.classList.toggle('is-after', mode === 'after');
+        if (subEl) subEl.textContent = mode === 'after' ? afterSub : beforeSub;
+        updateBars();
+      }
+      startPlayback();
+    }
+
+    playBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       if (audio.paused) {
-        window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: id }));
-        audio.play().then(() => setPlayingUI(true)).catch(() => setPlayingUI(false));
+        startPlayback();
       } else {
         audio.pause();
         setPlayingUI(false);
       }
     });
 
-    btnBefore?.addEventListener('click', () => switchMode('before'));
-    btnAfter?.addEventListener('click', () => switchMode('after'));
+    btnBefore?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      switchMode('before');
+    });
+    btnAfter?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      switchMode('after');
+    });
 
     waveEl.addEventListener('click', (e) => {
+      e.stopPropagation();
       const rect = waveEl.getBoundingClientRect();
       const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       const dur = audio.duration || 45;
       audio.currentTime = ratio * dur;
       updateBars();
+      startPlayback();
+    });
+
+    // Clicking anywhere on another song card auto-plays it (ignoring links & cover lightbox)
+    card.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest('a, button, [data-lp-cover]')) return;
+      startPlayback();
     });
 
     audio.addEventListener('timeupdate', updateBars);

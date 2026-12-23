@@ -140,7 +140,7 @@ export const services: ServiceItem[] = [
     seoTitle: 'Producție Muzicală & Beat-uri Custom București | Studio HustleHub',
     seoDescription:
       'Beat-uri custom (Trap, Drill, Hip-Hop, Pop, Reggaeton, Afrotrap) și producție muzicală completă în București Sector 4 sau remote la HustleHub.',
-    image: '/images/gmaps_07_control_neon.webp',
+    image: '/images/gmaps_03_control_warm.webp',
     summary:
       'Dacă nu vrei să riști probleme de copyright pe YouTube sau Spotify cu beat-uri luate de pe net, facem instrumentalul de la zero pe timbrul și flow-ul tău. Putem lucra direct în studio cu tine lângă noi sau complet remote.',
     steps: [
@@ -355,14 +355,6 @@ export const services: ServiceItem[] = [
 ];
 
 export const studioGallery = [
-  {
-    src: '/images/gmaps_07_control_neon.webp',
-    tag: 'CAMERĂ CONTROL · NEON',
-    title: 'Control Room · Mod Sesiune Nocturnă',
-    alt: 'Control Room Studio HustleHub București cu iluminare LED violet, monitoare EVE Audio SC207 și stație Ableton 12',
-    width: 1400,
-    height: 1050,
-  },
   {
     src: '/images/gmaps_01_control_wide.webp',
     tag: 'ILUMINARE HIBRIDĂ',
