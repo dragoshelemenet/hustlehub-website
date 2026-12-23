@@ -202,12 +202,66 @@ const faqLd = {
             <div><strong class="text-white">{studio.address.street}, {studio.address.sector}, București</strong></div>
             <div class="mt-1 text-zinc-400">Lângă {studio.address.metro} (acces rapid din Tineretului, Berceni, Piața Sudului) · ★ {studio.rating.value} ({studio.rating.count} recenzii Google)</div>
           </div>
+          {service.slug === 'inregistrari-vocale-bucuresti' && (
+            <div class="mt-4 space-y-2.5">
+              <a
+                href="/ghid/studio-inregistrari-langa-metrou-bucuresti/"
+                class="flex items-center justify-between gap-3 rounded-xl border border-signal/35 bg-signal/10 px-4 py-3 text-xs text-zinc-100 transition hover:border-signal hover:bg-signal/20"
+              >
+                <span><strong class="text-white">Ghid acces M2:</strong> 6 min de Unirii, 10 min de Romană + parcare gratuită</span>
+                <span class="shrink-0 font-mono text-signal">→</span>
+              </a>
+              <a
+                href="/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/"
+                class="flex items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
+              >
+                <span><strong class="text-white">Checklist:</strong> Cum te pregătești pentru prima sesiune la studio</span>
+                <span class="shrink-0 font-mono text-signal">→</span>
+              </a>
+            </div>
+          )}
+          {service.slug === 'productie-beat-uri-custom' && (
+            <a
+              href="/ghid/beat-custom-vs-type-beat-drepturi-spotify/"
+              class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-signal/35 bg-signal/10 px-4 py-3 text-xs text-zinc-100 transition hover:border-signal hover:bg-signal/20"
+            >
+              <span><strong class="text-white">Ghid practic:</strong> Beat custom vs. Type Beat YouTube (drepturi și Spotify)</span>
+              <span class="shrink-0 font-mono text-signal">→</span>
+            </a>
+          )}
           {service.slug === 'mix-master-bucuresti-remote' && (
             <a
               href="/ghid/cum-pregatesti-stems-mix-master/"
               class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-signal/35 bg-signal/10 px-4 py-3 text-xs text-zinc-100 transition hover:border-signal hover:bg-signal/20"
             >
               <span><strong class="text-white">Ghid practic:</strong> Cum exporți stems pentru Mix &amp; Master remote (Ableton, FL Studio, Logic)</span>
+              <span class="shrink-0 font-mono text-signal">→</span>
+            </a>
+          )}
+          {service.slug === 'voice-over-podcast-bucuresti' && (
+            <a
+              href="/ghid/voice-over-si-podcast-bucuresti-cabina-vs-acasa/"
+              class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-signal/35 bg-signal/10 px-4 py-3 text-xs text-zinc-100 transition hover:border-signal hover:bg-signal/20"
+            >
+              <span><strong class="text-white">Ghid Voice-Over:</strong> Cabină tratată acustic vs. înregistrat acasă</span>
+              <span class="shrink-0 font-mono text-signal">→</span>
+            </a>
+          )}
+          {service.slug === 'video-foto-artisti-bucuresti' && (
+            <a
+              href="/ghid/cat-costa-sa-inregistrezi-o-piesa-bucuresti/"
+              class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-signal/35 bg-signal/10 px-4 py-3 text-xs text-zinc-100 transition hover:border-signal hover:bg-signal/20"
+            >
+              <span><strong class="text-white">Ghid buget piesă:</strong> Ce intră în costul unei lansări complete + bonus copertă</span>
+              <span class="shrink-0 font-mono text-signal">→</span>
+            </a>
+          )}
+          {service.slug === 'workshop-uri-ableton-live-12' && (
+            <a
+              href="/ghid/curs-productie-muzicala-ableton-1-la-1-bucuresti/"
+              class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-signal/35 bg-signal/10 px-4 py-3 text-xs text-zinc-100 transition hover:border-signal hover:bg-signal/20"
+            >
+              <span><strong class="text-white">Ghid curs 1:1:</strong> Producție muzicală, Ableton Live 12 și Mix &amp; Master în studio</span>
               <span class="shrink-0 font-mono text-signal">→</span>
             </a>
           )}
