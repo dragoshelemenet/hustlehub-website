@@ -17,17 +17,17 @@ const quickFacts = [
 
 const table = {
   eyebrow: 'MATRICE CAPTARE · MICROFON & DI',
-  heading: 'Cum captăm fiecare grupă de instrumente în Studio HustleHub',
+  heading: 'Cum tragem fiecare tip de instrument la Studio HustleHub',
   intro:
-    'Fiecare instrument are altă dinamică și altă zonă de rezonanță. Mai jos vezi exact cum îl tragem în studio, ca să știi la ce să te aștepți înainte de sesiune:',
-  headers: ['Instrument', 'Metodă de captare', 'Poziționare / Semnal', 'Rezultat la mixaj'],
+    'Fiecare instrument sună altfel și are altă dinamică, deci nu punem microfonul la fel la toate. Mai jos vezi concret cum le captăm în studio, ca să știi la ce să te aștepți dinainte:',
+  headers: ['Instrument', 'Metodă de captare', 'Poziționare / Semnal', 'Ce iese la mix'],
   rows: [
     {
       cols: [
         'Chitară acustică & clasică',
         'Microfon condenser Lewitt LCT 540 S',
         '20-30 cm orientat spre tasta 12 (nu direct în rozetă)',
-        'Corzi clare, atac natural, fără boom pe frecvențele joase',
+        'Corzi clare, atac natural, fără boom pe joase',
       ],
     },
     {
@@ -35,7 +35,7 @@ const table = {
         'Chitară electrică & Bass',
         'Intrare Hi-Z Apollo Twin X + UAD amp sim',
         'Monitorizare fără latență + pistă DI curată salvată separat',
-        'Ton gata de ascultat pe loc + flexibilitate totală de re-amp',
+        'Ton bun de ascultat pe loc și poți face re-amp ulterior',
       ],
     },
     {
@@ -50,16 +50,16 @@ const table = {
       cols: [
         'Saxofon, trompetă, clarinet',
         'Lewitt LCT 540 S cu pad de atenuare dacă e nevoie',
-        '30-50 cm ușor off-axis față de pâlnie, headroom generos',
-        'Ține pasajele forte fără distorsiune și fără stridență',
+        '30-50 cm ușor off-axis față de pâlnie, headroom sigur',
+        'Ține pasajele tari fără distorsiune și fără stridență',
       ],
     },
     {
       cols: [
         'Flaut, nai, caval, fluier',
         'Lewitt LCT 540 S + pop-filter',
-        '25-35 cm ușor deasupra embouchure-ului, fără șuierat de aer',
-        'Aer muzical curat, detalii fine fără zgomot de fond (4 dB-A)',
+        '25-35 cm ușor deasupra, fără șuierat de aer în capsulă',
+        'Aer muzical curat, detalii fine fără fâșâit (4 dB-A)',
       ],
     },
     {
@@ -71,104 +71,53 @@ const table = {
       ],
     },
   ],
-  note: 'Notă importantă: Studio HustleHub este optimizat pentru instrumente solo și overdubs trase pe rând, cu inginer de sunet inclus. Nu închiriem spațiul ca sală de repetiții și nu înregistrăm seturi complete de tobe acustice live cu trupă întreagă.',
+  note: 'Ca să fie clar din start: la noi tragi instrumente solo și overdubs pe rând, cu inginer de sunet inclus. Nu suntem sală de repetiții pentru trupe și nu înregistrăm seturi complete de tobe acustice live.',
 };
 
 const sections = [
   {
-    title: '1. Pentru ce proiecte este potrivit studioul (și ce nu facem)',
-    summary: 'Transparență de la început: overdubs curate, solo-uri și recitaluri, fără tobe acustice live.',
+    title: '1. Ce poți trage la noi și ce nu facem (spus direct de la început)',
     open: true,
     paragraphs: [
-      'Un instrument real tras curat schimbă imediat energia unei piese. Lucrăm des cu instrumentiști care vin să tragă o chitară acustică peste o baladă Pop, un solo de vioară sau saxofon peste un instrumental Trap melodic, un acordeon sau clarinet pentru muzică de petrecere și balcanic, ori o piesă solo pentru portofoliu și admitere.',
-      'Preferăm să fim direcți de la primul mesaj: nu suntem sală de repetiții pentru trupe rock și nu avem cameră de live pentru un kit complet de tobe acustice. Cabina noastră este construită pentru captare ultra-curată de voce și instrumente solo sau overdubs trase pe rând, cu zero zgomot exterior și control precis al dinamicii.',
-    ],
-    bullets: [
-      {
-        label: 'Overdubs peste beat sau negativ',
-        text: 'Încărcăm instrumentalul tău în Ableton Live 12, setăm exact BPM-ul și tonalitatea și tragem instrumentul direct în grilă.',
-      },
-      {
-        label: 'Sesiuni solo și piese acustice',
-        text: 'Ideal pentru chitariști, violoniști, saxofoniști, naisti sau acordeoniști care au nevoie de înregistrări curate pentru YouTube, Spotify sau clienți din străinătate.',
-      },
-      {
-        label: 'Remote session musicians',
-        text: 'Dacă ești instrumentist și ai de livrat piste pentru un producător din alt oraș sau din diaspora, tragem la 48 kHz / 24-bit WAV și trimitem fișierele aliniate exact de la secunda 0.',
-      },
+      'Să fim direcți de la primul mesaj, ca să nu pierdem timpul nimănui: la Studio HustleHub nu închiriem spațiul ca sală de repetiții pentru trupe rock și nu avem cameră de live pentru un set întreg de tobe acustice. Cabina noastră e făcută pentru voce și instrumente solo sau overdubs trase pe rând, unde ai nevoie de liniște totală și control clar pe sunet.',
+      'În schimb, dacă ai nevoie să tragi un instrument real peste un beat sau un negativ, ori o piesă solo cap-coadă, aici chiar suntem în elementul nostru. Vin des la noi instrumentiști care trag o chitară acustică pe o baladă Pop, un solo de vioară sau saxofon peste un Trap melodic, un acordeon ori clarinet pentru muzică de petrecere și balcanic, sau nai și flaut pentru piese acustice.',
+      'Lucrăm la fel de ușor și cu muzicieni de sesiune care au de livrat piste pentru producători din alt oraș sau din diaspora. Încărcăm instrumentalul în Ableton Live 12, punem BPM-ul și tonalitatea, tragem instrumentul direct în grilă și îți dăm fișierele WAV 48 kHz / 24-bit aliniate exact de la secunda 0:00, ca omul din capătul celălalt doar să le tragă în proiect.',
     ],
   },
   {
-    title: '2. Poziționarea microfonului și lanțul Apollo Twin X Heritage',
-    summary: 'Cum evităm sunetul înfundat, rezonanțele dure și distorsiunea la instrumente cu dinamică mare.',
+    title: '2. Cum punem microfonul și cum merge lanțul pe Apollo Twin X Heritage',
     open: false,
     paragraphs: [
-      'La instrumentele acustice, 80% din sunetul final se decide în primele 5 minute, când așezăm microfonul. Dacă pui microfonul direct în gaura de rezonanță a unei chitare acustice, obții un bas gros și murdar greu de reparat la mix. Dacă îl pui direct în pâlnia unei trompete sau a unui saxofon, vârfurile devin stridente și obositoare.',
-      'Lucrăm pe Lewitt LCT 540 S (4 dB-A self-noise), care prinde toate armonicele fine ale instrumentelor liniștite (chitară clasică, nai, flaut) fără fâșâit, dar suportă și presiune sonoră ridicată pentru suflători puternici sau acordeon. Pentru chitară electrică și bass intrăm prin intrarea Hi-Z de pe Universal Audio Apollo Twin X Heritage, cu monitorizare fără latență prin simulări de amplificator UAD.',
-    ],
-    ordered: [
-      {
-        label: 'Soundcheck rapid de 5-10 minute',
-        text: 'Cânți cel mai liniștit și cel mai tare pasaj din piesă, ca să reglăm preamp-ul cu headroom sigur și să verificăm sunetul pe monitoarele EVE Audio SC207.',
-      },
-      {
-        label: 'Păstrăm pista curată (DI / raw)',
-        text: 'La chitară electrică și bass salvăm mereu și semnalul DI neprocesat, ca la mixaj să putem schimba tonul de amplificator dacă cere piesa.',
-      },
-      {
-        label: 'Monitorizare comodă în căști',
-        text: 'Îți facem balansul exact în căști (cu un pic de reverb doar de confort în monitorizare, fără să îl imprimăm pe pistă), ca să cânți relaxat și cu groove.',
-      },
+      'La instrumentele acustice, mare parte din sunetul final se decide în primele 5 minute, când așezăm microfonul. Dacă pui microfonul fix în fața găurii de rezonanță la o chitară acustică, o să iasă un bas gros și murdar din care te chinui o oră să tai la mix. Dacă îl pui drept în pâlnia unei trompete sau a unui saxofon, pasajele tari o să zgârie urechea.',
+      'Folosim Lewitt LCT 540 S, care are un zgomot propriu de doar 4 dB-A. Asta contează enorm la instrumente mai liniștite ca chitara clasică, naiul sau flautul, unde vrei să prinzi toate detaliile fine fără fâșâit pe fundal. În același timp, microfonul duce fără probleme și presiune mare pentru suflători puternici sau acordeon, cu pad de atenuare când e cazul.',
+      'La chitară electrică și bass intrăm prin intrarea Hi-Z de pe Universal Audio Apollo Twin X Heritage, cu simulări de amplificatoare UAD fără latență ca să ai ton bun direct în căști când cânți. Doar că salvăm mereu și pista DI complet curată separat, ca dacă peste două zile vrei să schimbi tonul de amplificator la mix, să nu trebuiască să mai tragi o dată.',
+      'Începem mereu cu un soundcheck scurt de 5-10 minute în care cânți cel mai încet și cel mai tare pasaj din piesă. Reglăm preamp-ul să ai headroom sigur, ascultăm pe monitoarele EVE Audio SC207 și îți facem balansul în căști cu un pic de reverb doar de confort în monitorizare, fără să îl imprimăm pe pistă.',
     ],
   },
   {
-    title: '3. Cum pregătești instrumentul înainte de sesiune',
-    summary: 'Detalii mici care fac diferența între un solo curat și unul plin de zgomote mecanice.',
+    title: '3. Cum pregătești instrumentul acasă ca să nu pierzi timp în cabină',
     open: false,
     paragraphs: [
-      'Microfonul de studio aude tot: corzi vechi fără strălucire, clape care clămpăne, un stativ care vibrează sau un acordaj care fuge după 10 minute. Cu câteva pregătiri simple acasă, folosești timpul de studio pentru interpretare, nu pentru reparații.',
-    ],
-    bullets: [
-      {
-        label: 'Corzi noi cu 24-48 de ore înainte',
-        text: 'La chitară acustică, electrică sau bass, nu pune corzi noi chiar în dimineața sesiunii, pentru că se dezacordează constant. Montează-le cu 1-2 zile înainte și cântă puțin pe ele ca să se așeze.',
-      },
-      {
-        label: 'Verifică părțile mecanice',
-        text: 'La saxofon, clarinet sau acordeon, verifică tamponașele și curelele care ar putea scârțâi. La vioară sau violoncel, ai grijă cu excesul de sacâz pe corzi.',
-      },
-      {
-        label: 'Trimite negativul și BPM-ul dinainte',
-        text: 'Trimite-ne pe WhatsApp negativul (WAV sau MP3 320 kbps), BPM-ul și tonalitatea cu o zi înainte. Când intri pe ușă, proiectul în Ableton Live 12 este deja pregătit.',
-      },
+      'Un microfon bun de studio aude absolut tot, inclusiv lucrurile pe care acasă nu le bagi în seamă. Corzi vechi care sună mort, clape de saxofon sau acordeon care clămpăne, un acordaj care fuge după 10 minute sau un fermoar care atinge corpul chitarei intră direct pe pistă.',
+      'Dacă vii cu chitară acustică, electrică sau bass, cel mai mare pont e să schimbi corzile cu 1-2 zile înainte de sesiune, nu chiar în dimineața în care vii la studio. Corzile abia puse se lasă și se dezacordează din două în două duble, iar dacă apuci să cânți un pic pe ele cu o zi înainte, stau acordate și sună proaspăt.',
+      'La saxofon, clarinet sau acordeon verifică tamponașele și curelele dinainte, să nu scârțâie când te miști. La vioară sau violoncel ai grijă să nu ai prea mult sacâz pe corzi, că la microfon de aproape se aude imediat ca un fâșâit aspru. Și trimite-ne pe WhatsApp negativul (WAV sau MP3 320 kbps), BPM-ul și tonalitatea cu o zi înainte, ca atunci când intri pe ușă proiectul în Ableton Live 12 să fie deja pregătit.',
     ],
   },
   {
-    title: '4. Cum lucrăm pe duble, comping și integrare în mix',
-    summary: 'De la 3-4 duble complete până la solo-ul final curățat și aliniat pe ritm.',
+    title: '4. Duble, comping și cum ieși cu pistele la final',
     open: false,
     paragraphs: [
-      'Nu te presăm să iasă totul din prima dublă. De obicei tragem 3-4 duble complete cap-coadă ca să prindem cea mai bună expresivitate, apoi facem punch-in doar pe măsurile unde vrei un atac mai bun sau o frazare mai precisă.',
-      'La final poți pleca doar cu pistele WAV 24-bit curate (pentru a le trimite la alt studio de mixaj) sau putem face noi comping-ul, editarea de ritm și mixajul complet peste instrumentalul tău.',
-    ],
-    bullets: [
-      {
-        label: 'Comping pe loc',
-        text: 'Ascultăm dublele împreună în Control Room pe EVE Audio SC207 și alegem pasajele cu cel mai bun ton și cea mai bună dinamică.',
-      },
-      {
-        label: 'Export aliniat de la 0:00',
-        text: 'Toate pistele exportate pleacă exact de la începutul piesei, cu același sample rate (44.1 kHz sau 48 kHz, 24-bit WAV), ca să intre direct în orice DAW.',
-      },
+      'Nu stă nimeni cu cronometrul peste tine să iasă totul din prima dublă. În mare parte tragem 3-4 duble complete cap-coadă ca să prindem cel mai bun groove și cea mai bună expresivitate, și după aia facem punch-in doar pe câteva măsuri unde simți că poți scoate un atac mai curat sau o frazare mai bună.',
+      'După ce terminăm de tras, intrăm împreună în Control Room și ascultăm dublele pe EVE Audio SC207 ca să alegem exact pasajele cele mai bune. Aici vezi imediat cum se așază instrumentul peste negativ și dacă mai merită o dublă de armonie sau un dublaj stânga-dreapta la chitară.',
+      'La final alegi tu cum pleci: poți lua doar pistele brute WAV 24-bit (44.1 kHz sau 48 kHz, aliniate exact de la 0:00) dacă mixezi în altă parte, sau facem noi comping-ul, editarea de ritm și mixajul complet peste piesa ta.',
     ],
   },
   {
-    title: '5. Acces cu instrumente voluminoase, program 24/7 și facturare',
-    summary: 'Parcare gratuită chiar la intrare în Sector 4, fără cărat instrumente pe străzi aglomerate.',
+    title: '5. Acces cu instrumente grele, parcare gratis și facturare',
     open: false,
     paragraphs: [
-      'Știm cât de neplăcut este să cari un violoncel, un acordeon, un saxofon sau două huse de chitară prin centrul Bucureștiului și să cauți loc de parcare 20 de minute. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, 040726 București) ai parcare gratuită chiar la intrare.',
-      'Dacă vii fără mașină, suntem la câțiva pași de Metrou Constantin Brâncoveanu (M2, la 6 minute de Piața Unirii). Lucrăm 24/7 cu programare, iar pentru case de discuri, producători și instrumentiști cu firmă emitem factură prin ART & SOUND CREATION SRL.',
+      'Cine a cărat vreodată un violoncel, un acordeon, un saxofon sau două huse de chitară prin centrul Bucureștiului știe ce chin e să cauți loc de parcare 20 de minute și să mergi pe jos cu ele în spate. La noi pe Intrarea Crișul Alb 17, Sector 4 (040726 București) ai parcare gratuită chiar la intrare, deci oprești la ușă și descarci direct.',
+      'Dacă vii fără mașină, suntem la câțiva pași de Metrou Constantin Brâncoveanu (M2, la 6 minute de Piața Unirii). Lucrăm 24/7 cu programare, inclusiv seara sau în weekend când ai liber între cântări, iar pentru case de discuri, producători și instrumentiști cu firmă sau PFA emitem factură prin ART & SOUND CREATION SRL.',
     ],
   },
 ];
@@ -176,23 +125,23 @@ const sections = [
 const faqs = [
   {
     q: 'Înregistrați și trupe întregi cu tobe acustice live?',
-    a: 'Nu. Studio HustleHub este construit pentru sesiuni solo, instrumente acustice și electrice trase pe rând (overdubs), voce și producție cu inginer inclus. Nu funcționăm ca sală de repetiții pentru trupe cu set complet de tobe acustice.',
+    a: 'Nu. Cabina noastră e făcută pentru instrumente solo, overdubs trase pe rând, voce și producție cu inginer inclus. Nu suntem sală de repetiții și nu tragem seturi complete de tobe acustice live.',
   },
   {
     q: 'Cum trageți chitara electrică sau basul la studio?',
-    a: 'Intrăm prin intrarea Hi-Z a interfeței Universal Audio Apollo Twin X Heritage cu simulări de amplificatoare UAD fără latență (sau poți aduce procesorul tău de efecte) și păstrăm mereu și pista DI curată pentru flexibilitate la mixaj.',
+    a: 'Intrăm prin intrarea Hi-Z de pe Universal Audio Apollo Twin X Heritage cu simulări de amplificatoare UAD fără latență (sau poți veni cu procesorul tău de efecte) și salvăm mereu și pista DI curată separat ca să poți schimba tonul la mix dacă vrei.',
   },
   {
     q: 'Pot veni cu instrumentistul meu să tragem un solo de vioară, saxofon sau acordeon peste un beat?',
-    a: 'Da, facem des asta pentru piese Pop, Trap melodic, Balcanic sau Muzică de petrecere. Încărcăm negativul în Ableton Live 12 și tragem instrumentul solo exact pe BPM și tonalitate.',
+    a: 'Da, facem asta foarte des pentru Pop, Trap melodic, Balcanic sau Muzică de petrecere. Încărcăm negativul în Ableton Live 12 și tragem instrumentul exact pe BPM și tonalitate.',
   },
   {
-    q: 'Există parcare aproape dacă vin cu instrumente grele sau voluminoase?',
-    a: 'Da. Avem parcare gratuită chiar la intrarea studioului de pe Intrarea Crișul Alb 17 (Sector 4, lângă Metrou Constantin Brâncoveanu), ca să descarci direct la ușă.',
+    q: 'Am unde să parchez dacă vin cu instrumente grele sau voluminoase?',
+    a: 'Da, avem parcare gratuită chiar la intrarea studioului de pe Intrarea Crișul Alb 17 (Sector 4, lângă Metrou Constantin Brâncoveanu), deci descarci direct la ușă.',
   },
   {
-    q: 'Pot primi doar pistele brute WAV ca să le trimit la alt inginer de mixaj?',
-    a: 'Da. Exportăm pistele curate (dry) în WAV 24-bit, 44.1 kHz sau 48 kHz, aliniate exact de la secunda 0:00, gata de importat în orice DAW.',
+    q: 'Pot lua doar pistele brute WAV ca să le trimit la alt inginer de mixaj?',
+    a: 'Da. Exportăm pistele curate (dry) în WAV 24-bit, 44.1 kHz sau 48 kHz, aliniate exact de la secunda 0:00, gata de băgat în orice DAW.',
   },
 ];
 
@@ -226,7 +175,7 @@ const relatedLinks = [
   breadcrumbLabel="Înregistrări instrumente acustice"
   eyebrow="CHITARĂ · VIOARĂ · SAXOFON · ACORDEON · SUFLĂTORI"
   h1="Înregistrări instrumente acustice și solo în studio în București"
-  lead="Un instrument real tras curat ridică imediat nivelul unei piese, fie că adaugi o chitară acustică, un solo de saxofon, vioară, acordeon sau nai peste un instrumental modern, fie că tragi o sesiune solo. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, parcare gratuită la intrare) captăm instrumentele pe Lewitt LCT 540 S și Apollo Twin X Heritage, cu inginer de sunet inclus."
+  lead="Dacă vrei să tragi o chitară acustică, un solo de saxofon, vioară, acordeon, nai sau o chitară electrică peste piesa ta, un instrument real tras curat schimbă complet vibe-ul față de orice plugin. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, cu parcare gratuită la ușă) tragem instrumente solo și overdubs pe Lewitt LCT 540 S și Apollo Twin X Heritage, cu inginer de sunet inclus."
   waText="Salut Studio HustleHub! Vreau să programez o sesiune de înregistrare pentru instrument (solo / overdub)."
   waButtonLabel="Programează sesiune instrument →"
   secondaryHref="/echipamente/"
@@ -237,8 +186,8 @@ const relatedLinks = [
   quickFacts={quickFacts}
   table={table}
   sections={sections}
-  honestNoteTitle="Un instrument real nu poate fi imitat complet din plugin-uri"
-  honestNoteBody="Dacă ai o piesă bună, 1-2 ore în studio cu o chitară reală, o vioară, un saxofon sau un acordeon îi dau viață și caracter pe care niciun preset MIDI nu le egalează. Scrie-ne pe WhatsApp ce instrument vrei să tragi și dacă ai deja negativul pregătit, iar noi îți pregătim sesiunea dinainte."
+  honestNoteTitle="Un instrument real nu iese la fel din niciun plugin MIDI"
+  honestNoteBody="Aici depinde mult de piesă, dar eu zic că 1-2 ore în studio cu o chitară reală, o vioară, un saxofon sau un acordeon îi dau un caracter pe care nu îl scoți din tastatură. Scrie-ne pe WhatsApp ce instrument vrei să tragi și dacă ai deja negativul pregătit, și îți spunem rapid cum pregătim sesiunea ca să nu pierzi timp când ajungi."
   faqHeading="Întrebări despre sesiunile de instrumente"
   faqs={faqs}
   relatedLinks={relatedLinks}

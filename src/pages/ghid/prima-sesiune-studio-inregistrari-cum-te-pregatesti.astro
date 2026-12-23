@@ -12,7 +12,7 @@ export const prerender = true;
   breadcrumbLabel="Prima sesiune la studio"
   eyebrow="CHECKLIST PENTRU ARTIȘTI · BUCUREȘTI"
   h1="Prima sesiune la studio de înregistrări: cum te pregătești ca să scoți vocea din prima"
-  lead="Emoțiile la prima intrare în cabină sunt complet normale. Diferența dintre o sesiune în care tragi piesa curat într-o oră și una în care te blochezi trei ore ține aproape mereu de ce faci cu 24 de ore înainte. Mai jos ai ghidul practic pe care îl trimitem artiștilor înainte să vină la Studio HustleHub."
+  lead="E normal să ai emoții prima dată când intri în cabină, aproape toți avem la început. Doar că diferența între o sesiune în care tragi toată piesa curat într-o oră și una în care te blochezi trei ore stă în mare parte în ce faci cu o zi înainte. Mai jos sunt exact lucrurile pe care le spunem artiștilor înainte să vină la Studio HustleHub."
   waText="Salut Studio HustleHub! E prima mea sesiune la studio și vreau să programăm o înregistrare."
   waButtonLabel="Programează sesiunea pe WhatsApp →"
   secondaryHref="/tur-360/"
@@ -27,177 +27,110 @@ export const prerender = true;
     { label: 'Durată recomandată', value: '1-2 ore pentru piesă completă (lead + dublaje + ad-lib)' },
   ]}
   table={{
-    eyebrow: 'CRONOLOGIA PREGĂTIRII',
-    heading: 'Ce faci din seara dinainte până în ultimele 10 minute',
-    intro: 'Dacă respecți pașii de mai jos, intri în cabină relaxat și începi să tragi efectiv din primele 10 minute ale sesiunii.',
-    headers: ['Moment', 'Ce pregătești concret', 'De ce contează în cabină'],
+    eyebrow: 'PAȘII DE DINAINTE',
+    heading: 'Ce merită să faci din seara dinainte până când intri în cabină',
+    intro: 'Dacă faci lucrurile astea simple înainte să vii, intri relaxat în cabină și începi efectiv să tragi în primele 10 minute.',
+    headers: ['Când', 'Ce faci concret', 'De ce te ajută în cabină'],
     rows: [
       {
         cols: [
           'Cu 24h înainte',
-          'Repeți piesa cap-coadă de 4-5 ori cu voce tare și marchezi pauzele de respirație',
-          'Vocea tare se comportă diferit față de fredonatul în șoaptă, iar ritmul intră în reflex',
+          'Repeți piesa cap-coadă de 4-5 ori cu voce tare și vezi unde iei aer',
+          'Când cânți tare sună altfel decât când fredonezi în șoaptă, și ritmul îți intră în reflex',
         ],
       },
       {
         cols: [
           'Cu 12h înainte',
-          'Trimiți beat-ul WAV pe WhatsApp/Drive + BPM, tonalitate și 1-2 piese de referință',
-          'Încărcăm negativul în Ableton Live 12 dinainte și nu pierdem minute din sesiune pe transferuri',
+          'Trimiți beat-ul WAV pe WhatsApp sau Drive, plus BPM, tonalitate și 1-2 piese de referință',
+          'Îl încărcăm dinainte în Ableton Live 12 și nu pierdem minute din sesiunea ta pe transferuri',
         ],
       },
       {
         cols: [
           'Cu 2-3h înainte',
-          'Bei apă la temperatura camerei, mănânci ușor, eviți băuturile foarte reci și lactatele grele',
-          'Corzile vocale rămân elastice și eviți sunetele de salivă groasă prinse de condenser',
+          'Bei apă la temperatura camerei, mănânci ușor, eviți recele și lactatele grele',
+          'Vocea rămâne curată și nu apar click-uri de salivă groasă pe microfonul condenser',
         ],
       },
       {
         cols: [
-          'Înainte de plecare',
-          'Pui versurile într-o notiță curată pe telefon (font mare) și iei haine care nu foșnesc',
-          'Microfonul Lewitt LCT 540 S are 4 dB-A zgomot propriu și prinde orice fermoar sau geacă din fâș',
+          'Înainte să pleci',
+          'Pui versurile într-o notiță curată pe telefon cu font mare și iei haine care nu foșnesc',
+          'Lewitt LCT 540 S are 4 dB-A zgomot propriu și prinde orice geacă de fâș sau fermoar',
         ],
       },
       {
         cols: [
-          'La intrare în cabină',
-          'Pui telefonul pe modul Avion și îți lași ceasul sau brățările zgomotoase în lounge',
-          'O singură notificare cu vibrații poate strica exact cea mai bună dublă din refren',
+          'Când intri în cabină',
+          'Pui telefonul pe modul Avion și lași ceasul sau brățările zgomotoase în lounge',
+          'O singură notificare cu vibrații îți poate strica fix cea mai bună dublă de pe refren',
         ],
       },
     ],
-    note: 'Dacă nu știi BPM-ul sau tonalitatea beat-ului, nu e nicio problemă. Le detectăm rapid în studio înainte de prima dublă.',
+    note: 'Dacă nu știi BPM-ul sau tonalitatea beat-ului, nu îți bate capul. Le găsim noi în 2 minute în studio înainte de prima dublă.',
   }}
   sections={[
     {
-      title: '1. Ce aduci cu tine și în ce format pregătești beat-ul',
-      summary: 'WAV curat în loc de link de YouTube, plus cum organizezi textul pe telefon',
+      title: '1. Ce aduci cu tine și cum pregătești beat-ul și versurile',
       open: true,
       paragraphs: [
-        'Cea mai mare pierdere de timp la prima sesiune apare atunci când artistul vine cu un link de YouTube și trebuie să căutăm fișierul pe loc. Chiar dacă YouTube pare comod, audio-ul de acolo este comprimat agresiv și pierde claritate pe înalte și pe bas. Dacă vrei să lansezi piesa, adu beat-ul în format WAV (24-bit, 44.1 kHz sau 48 kHz) sau folderul de trackout.',
-        'La fel de important este cum citești versurile. Dacă dai scroll nervos pe un ecran mic în timp ce cânți, pierzi din atitudine și din timing. Copiază textul într-o notiță simplă, cu spațiu clar între strofe și refren, și scoate blocarea automată a ecranului pe durata sesiunii.',
-      ],
-      bullets: [
-        {
-          label: 'Beat-ul trimis în avans',
-          text: 'Îl poți urca pe Google Drive sau WeTransfer și ne dai linkul pe WhatsApp la 0790 758 134 înainte să pleci spre studio.',
-        },
-        {
-          label: '1-2 piese de referință',
-          text: 'Alege două piese de pe Spotify care au exact nivelul de Auto-Tune, spațiu și agresivitate pe care îl vrei. Așa setăm monitorizarea din prima pe gustul tău.',
-        },
-        {
-          label: 'Încărcător de telefon',
-          text: 'Sesiunile trec repede când intri în ritm, iar dacă citești de pe telefon e bine să nu rămâi la 5% baterie la jumătatea refrenului.',
-        },
+        'Cel mai mult timp la prima sesiune se pierde când artistul vine cu un link de YouTube și stăm să căutăm fișierul pe loc. Chiar dacă YouTube pare la îndemână, sunetul de acolo e comprimat tare și pierde din claritate pe înalte și pe bas. Dacă vrei să scoți piesa pe Spotify, adu beat-ul în format WAV (24-bit, 44.1 kHz sau 48 kHz) sau folderul de trackout, și urcă-l pe Google Drive sau WeTransfer înainte să pleci spre noi ca să ni-l dai pe WhatsApp la 0790 758 134.',
+        'Contează mult și cum ai puse versurile. Dacă dai scroll nervos pe un ecran mic în timp ce cânți, pierzi din atitudine și ratezi intrarea pe beat. Copiază textul într-o notiță curată pe telefon, cu font mare și spațiu între strofe și refren, și scoate blocarea automată a ecranului pe durata sesiunii.',
+        'Și încă două lucruri mici pe care lumea le uită: trimite-ne 1-2 piese de pe Spotify care au exact nivelul de Auto-Tune și spațiu pe care îl vrei, ca să îți setăm căștile din prima pe gustul tău, și ia un încărcător de telefon cu tine. Când intri în ritm trece ora imediat și nu vrei să rămâi cu 4% baterie fix la ultimul refren.',
       ],
     },
     {
-      title: '2. Cum îți protejezi vocea cu o zi înainte și în ziua sesiunii',
-      summary: 'Hidratare, odihnă și ce să eviți cu 3 ore înainte de microfon',
+      title: '2. Cum ai grijă de voce cu o zi înainte și în ziua sesiunii',
       open: false,
       paragraphs: [
-        'Nu trebuie să faci exerciții complicate de canto ca să scoți o voce bună pe Trap, Hip-Hop sau Pop, dar vocea ta este un instrument fizic. Dacă dormi 4 ore și bei un suc cu gheață pe drum, timbrul se subțiază, iar după 30 de minute începi să răgușești exact când ajungi la refren.',
-        'Încălzește-ți vocea 5-10 minute acasă sau pe drum: cântă refrenul la volum normal, fă câteva respirații adânci și bea apă la temperatura camerei. În cabină avem mereu pauze scurte între secțiuni, nu tragem pe bandă rulantă.',
-      ],
-      bullets: [
-        {
-          label: 'Ce ajută',
-          text: 'Apă plată la temperatura camerei, ceai cald (nu fierbinte), somn bun și o masă ușoară cu 1-2 ore înainte.',
-        },
-        {
-          label: 'Ce merită să eviți înainte de cabină',
-          text: 'Băuturi foarte reci, lactate grele (îngroașă mucusul și dau click-uri în voce), cafea în exces care usucă gâtul și alcoolul care îți strică controlul pe ritm și intonație.',
-        },
+        'Nu trebuie să faci exerciții complicate de canto ca să scoți o voce bună pe Trap, Hip-Hop sau Pop. Doar că vocea e un instrument fizic și se simte imediat dacă ai dormit 4 ore sau dacă ai băut un suc cu gheață pe drum. Timbrul se subțiază și după jumătate de oră începi să răgușești fix când ai nevoie de energie pe refren.',
+        'În ziua sesiunii bea apă plată la temperatura camerei, eventual un ceai cald, nu fierbinte, și mănâncă ceva ușor cu 1-2 ore înainte ca să nu vii nici mort de foame, nici prea plin. Evită băuturile foarte reci, lactatele grele care îngroașă saliva și dau click-uri pe microfon, prea multă cafea care usucă gâtul și alcoolul, că deși pare că te relaxează, îți strică controlul pe ritm și intonație.',
+        'Înainte să intri în cabină, încălzește-ți vocea 5-10 minute acasă sau pe drum. Cântă refrenul la volum normal de câteva ori și ia câteva respirații adânci. Oricum la noi nu tragem pe bandă rulantă, facem pauze scurte între secțiuni ca să rămâi proaspăt până la final.',
       ],
     },
     {
       title: '3. Cum decurge concret o sesiune la Studio HustleHub',
-      summary: 'De la setup-ul pe Ableton Live 12 și Apollo Twin X până la duble, dublaje și ad-lib-uri',
       open: false,
       paragraphs: [
-        'Când ajungi pe Intrarea Crișul Alb 17, nu te aruncăm direct în fața microfonului. Ne luăm 5-10 minute să ascultăm beat-ul împreună, să verificăm tonalitatea și să îți reglăm căștile exact cum te simți confortabil.',
-        'Folosim interfața Universal Audio Apollo Twin X Heritage cu procesare DSP în timp real. Asta înseamnă că te auzi direct în căști cu Auto-Tune (dacă stilul o cere), EQ, compresie și reverb, fără nicio întârziere (latență zero), în timp ce în Ableton Live 12 înregistrăm curat ca să avem control total la mix.',
-      ],
-      ordered: [
-        {
-          label: 'Test de nivel și poziție (5 min)',
-          text: 'Reglăm gain-ul pe Lewitt LCT 540 S astfel încât vârfurile să stea curate, cu headroom sănătos, fără clipping. Îți arătăm poziția corectă: 15-20 cm față de pop-filter.',
-        },
-        {
-          label: 'O dublă de încălzire',
-          text: 'Tragem prima dată cap-coadă fără presiune, doar ca să intri în vibe și să auzi cum stă vocea pe beat.',
-        },
-        {
-          label: 'Înregistrarea pe secțiuni (strofe și refren)',
-          text: 'Tragem 2-4 duble pe fiecare parte și facem punch-in acolo unde un vers merită mai multă energie sau dicție mai clară.',
-        },
-        {
-          label: 'Dublaje, armonii și ad-lib-uri',
-          text: 'Adăugăm dublaje pe refren (stânga/dreapta), accente pe final de vers și ad-lib-uri care dau greutate piesei.',
-        },
-        {
-          label: 'Ascultare în Control Room',
-          text: 'Ieși din cabină și ascultăm împreună pe monitoarele EVE Audio SC207. Dacă un vers poate fi tras mai bine, reintrăm 5 minute și îl rezolvăm pe loc.',
-        },
+        'Când ajungi pe Intrarea Crișul Alb 17, nu te băgăm direct la microfon din prima secundă. Stăm 5-10 minute, ascultăm beat-ul împreună, verificăm tonalitatea și îți reglăm volumul în căști până te simți comod. Lucrăm pe Universal Audio Apollo Twin X Heritage cu procesare DSP în timp real, așa că te auzi în căști cu Auto-Tune (dacă stilul o cere), EQ, compresie și reverb fără nicio întârziere, în timp ce în Ableton Live 12 tragem semnalul curat ca să avem control total la mix.',
+        'După aia facem un test scurt de nivel pe Lewitt LCT 540 S ca să stea vârfurile curate, fără clipping, și îți arătăm distanța corectă față de pop-filter, adică 15-20 cm constant. Prima dublă o tragem mereu de încălzire, cap-coadă fără presiune, doar ca să intri în stare și să auzi cum stă vocea ta pe beat.',
+        'Apoi luăm piesa pe bucăți: strofele și refrenul, 2-4 duble pe fiecare parte, cu punch-in acolo unde un vers poate ieși cu mai multă energie sau dicție mai clară. La final punem dublajele pe refren (stânga și dreapta), accentele pe final de vers și ad-lib-urile care leagă piesa. Când terminăm, ieși în Control Room și ascultăm totul pe monitoarele EVE Audio SC207. Dacă simți că un vers merge tras mai bine, reintrăm 5 minute și îl refacem pe loc.',
       ],
     },
     {
-      title: '4. 5 greșeli de începător pe care le poți evita din prima secundă',
-      summary: 'Lucruri mărunte care se aud imediat pe un microfon condenser de studio',
+      title: '4. Greșeli mici de începător care se aud imediat pe microfon',
       open: false,
       paragraphs: [
-        'Un microfon de studio precum Lewitt LCT 540 S are o sensibilitate enormă. Tocmai de aceea scoate o voce cristalină, dar în același timp prinde și obiceiurile mici care nu se auzeau când înregistrai pe telefon.',
-      ],
-      bullets: [
-        {
-          label: 'Mișcatul capului stânga-dreapta',
-          text: 'Dacă întorci capul ca să citești de pe telefonul ținut într-o parte, volumul și tonul vocii se schimbă brusc. Ține telefonul pe stativ, drept în fața ta, și păstrează 15-20 cm față de pop-filter.',
-        },
-        {
-          label: 'Haine zgomotoase și bijuterii',
-          text: 'Gecile din fâș, lanțurile care se lovesc între ele sau brățările metalice se imprimă direct pe pista de voce și nu mai pot fi scoase curat.',
-        },
-        {
-          label: 'Prea mulți prieteni în studio',
-          text: 'Avem Artist Lounge, dar la prima sesiune e mai bine să vii singur sau cu cel mult o persoană de încredere. O gașcă de 5 oameni pune presiune inutilă și transformă sesiunea în petrecere.',
-        },
-        {
-          label: 'Rușinea de a cere încă o dublă',
-          text: 'Nici artiștii cu zeci de piese lansate nu scot totul din prima. E normal să tragem 3-5 variante pentru un refren până iese exact emoția potrivită.',
-        },
-        {
-          label: 'Atingerea stativului sau a pop-filter-ului',
-          text: 'Orice lovitură ușoară în stativ trimite un bum de frecvență joasă direct în capsula microfonului. Ține mâinile libere sau pe lângă corp.',
-        },
+        'Un microfon de studio ca Lewitt LCT 540 S e foarte sensibil, că de asta scoate o voce așa curată. Doar că prinde și obiceiurile mici care nu se auzeau când trăgeai acasă pe telefon. De exemplu, dacă întorci capul stânga-dreapta ca să citești de pe telefonul ținut într-o parte, volumul și tonul vocii se schimbă brusc în mijlocul versului. Ține telefonul pe stativ, drept în fața ta, și păstrează distanța de 15-20 cm față de pop-filter.',
+        'Atenție și la ce porți pe tine și la stativ. Gecile de fâș, lanțurile care se lovesc între ele sau brățările metalice se imprimă direct pe pista de voce și nu mai pot fi scoase curat. La fel, dacă atingi stativul sau lovești ușor pop-filter-ul cu mâna, intră un bum de frecvență joasă direct în capsulă. Lasă mâinile libere pe lângă corp și obiectele zgomotoase afară.',
+        'Încă două lucruri din experiență: nu veni cu o gașcă de 5 prieteni la prima sesiune. Avem Artist Lounge, poți lua o persoană de încredere cu tine, doar că prea multă lume în studio pune presiune aiurea și transformă sesiunea în petrecere. Și nu îți fie rușine să ceri încă o dublă. Nici artiștii cu zeci de piese scoase nu le nimeresc pe toate din prima, e complet normal să tragem 3-5 variante pe un refren până iese exact emoția care trebuie.',
       ],
     },
   ]}
-  honestNoteTitle="Nu aștepta să fii perfect înainte de prima sesiune"
-  honestNoteBody="Mulți artiști amână luni de zile intrarea în studio pentru că au impresia că trebuie să știe deja totul despre mixaj, tonalități și tehnică vocală. Asta e treaba inginerului din Control Room. Treaba ta e simplă: să vii cu beat-ul curat, să îți știi versurile pe de rost sau aproape pe de rost și să ai chef să tragi. De restul ne ocupăm împreună pas cu pas."
+  honestNoteTitle="Nu aștepta să fii perfect înainte să intri prima dată în studio"
+  honestNoteBody="Mulți artiști amână cu lunile prima sesiune că au impresia că trebuie să știe deja tot despre tonalități, mixaj și tehnică vocală. Asta nu e treaba ta, e treaba inginerului din Control Room. Tu trebuie doar să vii cu beat-ul WAV curat, să îți știi versurile bine și să ai chef să tragi. Dacă le ai pe astea, scoatem o piesă curată fără niciun stres."
   faqHeading="Întrebări frecvente despre prima sesiune la studio"
   faqs={[
     {
-      q: 'Pot veni la Studio HustleHub dacă nu am mai intrat niciodată într-o cabină profesională?',
-      a: 'Da. Inginerul nostru te ghidează pe tot parcursul sesiunii: unde stai față de pop-filter, cum reglezi volumul în căști, când merită să mai tragem o dublă și cum construim dublajele pe refren.',
+      q: 'Pot veni la Studio HustleHub dacă nu am mai intrat niciodată într-o cabină?',
+      a: 'Da, fără nicio problemă. Inginerul stă cu tine cap-coadă, îți arată exact unde stai față de pop-filter, îți reglează căștile și îți spune când merită să mai tragem o dublă sau cum să facem dublajele.',
     },
     {
       q: 'Mă aud cu Auto-Tune și efecte în căști în timp ce cânt?',
-      a: 'Da. Interfața Universal Audio Apollo Twin X Heritage rulează procesarea în timp real, așa că te auzi în căști cu Auto-Tune, compresie și reverb fără nicio întârziere.',
+      a: 'Da. Interfața Universal Audio Apollo Twin X Heritage procesează totul în timp real, așa că te auzi în căști cu Auto-Tune, compresie și reverb fără nicio întârziere.',
     },
     {
-      q: 'Cât timp trebuie să rezerv pentru prima mea piesă?',
-      a: 'Dacă vii cu versurile repetate acasă, 1-2 ore sunt suficiente pentru lead vocal, dublaje pe refren și ad-lib-uri. Dacă vrei să și modificăm structura sau trageți doi artiști, recomandăm 2-3 ore.',
+      q: 'Câte ore să rezerv pentru prima mea piesă?',
+      a: 'Dacă vii cu versurile repetate acasă, 1-2 ore îți ajung pentru vocea principală, dublaje pe refren și ad-lib-uri. Dacă vrei să mai schimbăm din structură sau trageți doi artiști, mergi pe 2-3 ore.',
     },
     {
-      q: 'Primesc ceva la finalul sesiunii ca să ascult piesa acasă?',
-      a: 'Da. La final îți exportăm un rough mix rapid ca să asculți cum a ieșit piesa în mașină sau în căști, iar dacă alegi și Mix & Master, continuăm procesarea până la varianta finală de Spotify.',
+      q: 'Plec cu ceva de la studio ca să ascult piesa acasă?',
+      a: 'Da. La final îți scoatem un rough mix rapid ca să o asculți în căști sau în mașină. Dacă faci și Mix & Master cu noi, continuăm lucrul până la varianta finală de Spotify.',
     },
     {
       q: 'Pot veni cu un prieten să mă susțină sau să filmeze câteva cadre?',
-      a: 'Da, avem Artist Lounge separat de cabină. Pentru prima sesiune recomandăm totuși maximum o persoană, ca să poți rămâne concentrat pe interpretare.',
+      a: 'Da, avem Artist Lounge separat de cabină. Pentru prima sesiune eu zic să vii cu maxim o persoană, ca să poți rămâne liniștit și concentrat pe voce.',
     },
   ]}
   relatedLinks={[

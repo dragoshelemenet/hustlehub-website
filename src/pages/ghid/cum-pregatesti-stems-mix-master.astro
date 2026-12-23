@@ -12,7 +12,7 @@ export const prerender = true;
   breadcrumbLabel="Ghid export stems"
   eyebrow="GHID TEHNIC · STUDIO & REMOTE"
   h1="Cum pregătești stems și voce pentru Mix & Master remote fără să pierzi calitate"
-  lead="Jumătate din claritatea unui mix remote se decide înainte ca fișierele să ajungă în Control Room. Dacă exporți corect din Ableton Live 12, FL Studio sau Logic Pro, inginerul intră direct în mixaj și masterizare pe monitoarele EVE Audio SC207 în loc să repare clipping, decalaje de ritm sau reverb imprimat prea tare."
+  lead="Dacă exporți curat din Ableton Live 12, FL Studio sau Logic Pro, intrăm direct în mixaj și masterizare pe monitoarele EVE Audio SC207 în loc să pierdem timp reparând clipping, decalaje de ritm sau reverb imprimat prea tare. Mai jos ai setările exacte, pe românește, ca să nu facem exportul de două ori."
   waText="Salut Studio HustleHub! Am pregătit fișierele pentru Mix & Master remote și vreau o ofertă."
   waButtonLabel="Trimite linkul pe WhatsApp →"
   secondaryHref="/audio/"
@@ -27,10 +27,10 @@ export const prerender = true;
     { label: 'Livrare standard', value: '24-72h (WAV 24-bit + MP3 320 kbps pentru streaming)' },
   ]}
   table={{
-    eyebrow: 'MATRICE EXPORT PE DAW',
-    heading: 'Setări exacte de export pentru cele mai folosite programe',
-    intro: 'Folosește tabelul de mai jos ca verificare rapidă înainte să apeși Export. Păstrează întotdeauna rata de eșantionare (sample rate) nativă a proiectului tău.',
-    headers: ['DAW', 'Meniu export', 'Setări cheie', 'Atenție la'],
+    eyebrow: 'SETĂRI PE FIECARE DAW',
+    heading: 'Cum exporți exact din programele cele mai folosite',
+    intro: 'Aruncă un ochi pe tabelul de jos înainte să dai Export. Păstrează mereu rata de eșantionare (sample rate) pe care ai lucrat proiectul.',
+    headers: ['DAW', 'Meniu export', 'Setări cheie', 'La ce să fii atent'],
     rows: [
       {
         cols: [
@@ -45,7 +45,7 @@ export const prerender = true;
           'FL Studio',
           'File → Export → Wave file',
           'Split mixer tracks: On · Mode: Full song · 24Bit int · Trim PDC silence: On',
-          'Fiecare track trebuie rutat pe canal separat în Mixer. Șterge fișierele Master și Current din folder',
+          'Fiecare track trebuie pus pe canal separat în Mixer. Șterge fișierele Master și Current din folder',
         ],
       },
       {
@@ -61,131 +61,73 @@ export const prerender = true;
           'Pro Tools / Cubase / Reaper',
           'Commit / Export Selected Tracks (Render Stems)',
           'WAV 24-bit · 44.1/48 kHz · din măsura 1 până după coada ultimului sunet',
-          'Verifică dacă pistele mono (voce, kick, 808) rămân mono și nu devin stereo inutile',
+          'Verifică să rămână mono pistele mono (voce, kick, 808), nu le exporta stereo degeaba',
         ],
       },
     ],
-    note: 'Nu converti niciodată un fișier MP3 în WAV sperând să îi crești calitatea. Exportă mereu direct din proiectul original.',
+    note: 'Nu converti niciodată un MP3 în WAV crezând că îi crești calitatea. Exporți mereu direct din proiectul original.',
   }}
   sections={[
     {
-      title: '1. Specificațiile tehnice de bază: format, sample rate și headroom',
-      summary: 'De ce cerem WAV 24-bit, -6 dB headroom și zero procesare pe canalul Master',
+      title: '1. Format, sample rate și headroom: de ce cerem WAV 24-bit și -6 dB',
       open: true,
       paragraphs: [
-        'Când lucrezi pe 24-bit, păstrezi o plajă dinamică uriașă fără zgomot de cuantizare, chiar dacă semnalul e mai încet. De aceea nu ai nevoie să împingi volumul aproape de 0 dB înainte de mixaj. Un mix care ajunge la noi cu vârfuri în jur de -6 dB (și fără clipping pe niciun canal individual) ne lasă spațiu curat pentru compresie analog-style, saturație și mastering.',
-        'La fel de important este să lași rata de eșantionare a sesiunii tale. Dacă ai tras la 44.1 kHz, exporți la 44.1 kHz. Dacă ai lucrat la 48 kHz (standard bun și pentru video/YouTube), exporți la 48 kHz. Schimbarea inutilă între 44.1 și 48 kHz în timpul exportului nu adaugă calitate.',
-      ],
-      bullets: [
-        {
-          label: 'Format fișiere',
-          text: 'WAV 24-bit (fără compresie, fără MP3, fără M4A). Nu bifa Normalize la export, pentru că îți strică echilibrul și ridică zgomotul de fond.',
-        },
-        {
-          label: 'Canalul Master curat',
-          text: 'Dezactivează orice limiter, maximizer, Ozone sau compresor de pe Master Bus. Dacă ai un limiter pornit, dinamica e deja zdrobită și nu se mai poate desface la mastering.',
-        },
-        {
-          label: 'Master final pentru streaming',
-          text: 'Noi calibrăm masterul pentru platformele reale: loudness competitiv pentru Spotify și Apple Music (referința de normalizare e -14 LUFS, iar pentru broadcast TV/video -23 LUFS), cu True Peak controlat sub -1 dBTP ca să nu distorsioneze la conversia în AAC/OGG.',
-        },
+        'Aici nu e nimic complicat, doar câteva reguli care ne lasă să lucrăm curat. Exportă toate fișierele în WAV 24-bit, fără MP3 și fără M4A, și lasă Normalize oprit. Dacă bifezi Normalize, programul îți ridică automat toate pistele la maxim, îți strică echilibrul și trage în sus tot zgomotul de fond dintre versuri.',
+        'Pe 24-bit ai o plajă dinamică enormă chiar dacă semnalul e mai încet, deci nu trebuie să împingi volumul spre 0 dB înainte de mix. Cel mai bine e să lași vârfurile în jur de -6 dB, fără clipping pe niciun canal, și să oprești orice limiter, maximizer, Ozone sau compresor de pe Master Bus. Dacă ai un limiter pornit la export, dinamica e deja turtită și nu o mai putem desface la mastering.',
+        'La sample rate păstrează exact ce ai folosit în sesiune: dacă ai tras la 44.1 kHz, exporți la 44.1 kHz, dacă ai lucrat la 48 kHz (bun și pentru YouTube sau video), exporți la 48 kHz. Schimbatul inutil între 44.1 și 48 kHz nu adaugă calitate. De volumul final ne ocupăm noi la mastering, calibrat pentru streaming (-14 LUFS ca referință pe Spotify și YouTube, sau -23 LUFS pentru broadcast TV/video), cu True Peak ținut sub -1 dBTP ca să nu distorsioneze când platformele fac conversia în AAC sau OGG.',
       ],
     },
     {
       title: '2. Dry vs. Wet: ce efecte oprești și ce poți lăsa pornit',
-      summary: 'Cum procedezi cu Auto-Tune, reverb, delay și efectele creative',
       open: false,
       paragraphs: [
-        'Regula de aur în Mix & Master remote este simplă: efectele de spațiu (reverb, delay) și EQ-ul sau compresia puse în grabă se opresc înainte de export. Un reverb imprimat pe vocea principală nu mai poate fi scos, iar atunci când comprimăm vocea în mix, reverbul urcă în față și face vocea să sune îndepărtat și murdar.',
-        'Există însă efecte care fac parte din identitatea piesei, cum ar fi Auto-Tune setat agresiv pe Trap sau un filtru de tip telefon pe un ad-lib. Pentru acestea avem o metodă sigură.',
-      ],
-      bullets: [
-        {
-          label: 'Oprește obligatoriu',
-          text: 'Reverb, delay, chorus pus pe voce, limiter, clippers agresivi și orice plugin de pe Master.',
-        },
-        {
-          label: 'Auto-Tune și efecte creative',
-          text: 'Dacă ții neapărat la setarea ta de Auto-Tune, trimite atât pista cu Auto-Tune (etichetată Lead_Vocal_AT), cât și dubla complet uscată (Lead_Vocal_DRY). Dacă ne dai tonalitatea, îl putem seta noi curat în studio.',
-        },
-        {
-          label: 'Trimite mereu un Rough Mix',
-          text: 'Exportă separat un rough_mix.mp3 cu toate efectele tale pornite. Nu mixăm pe el, dar ne arată în 30 de secunde exact ce atmosferă, ce volum pe voce și ce efecte ai avut în cap.',
-        },
+        'Regula simplă aici e să oprești efectele de spațiu înainte de export: reverb, delay, chorus pus pe voce, limiter, clippers agresivi și orice ai pus pe canalul Master. Un reverb imprimat pe vocea principală nu mai poate fi scos, iar când comprimăm vocea în mix, reverbul urcă în față și face vocea să sune îndepărtat și murdar.',
+        'Doar că există și efecte care țin de stilul piesei, cum e un Auto-Tune setat agresiv pe Trap sau un filtru de telefon pe un ad-lib. Dacă ții neapărat la setarea ta de Auto-Tune, cel mai sigur e să ne trimiți ambele variante: pista cu Auto-Tune (de exemplu Lead_Vocal_AT.wav) și dubla complet uscată (Lead_Vocal_DRY.wav). Dacă ne dai tonalitatea piesei, îl putem seta noi curat în studio.',
+        'Și mai fă un lucru care ne scutește o grămadă de mesaje: exportă separat un rough_mix.mp3 cu toate efectele tale pornite așa cum le asculți tu acasă. Noi nu mixăm pe MP3-ul ăla, doar că în 30 de secunde auzim exact ce atmosferă, ce volum pe voce și ce efecte ai avut în cap când ai lucrat piesa.',
       ],
     },
     {
-      title: '3. Două variante de trimitere: 2-track vs. Trackout complet',
-      summary: 'Ce piste separăm minim și cum le denumești ca să nu pierdem timp',
+      title: '3. Cum trimiți pistele: 2-track vs. Trackout complet și cum le denumești',
       open: false,
       paragraphs: [
-        'Acceptăm ambele variante de lucru, în funcție de ce ai disponibil. Nu trebuie să te blochezi dacă producătorul beat-ului nu ți-a dat trackout-ul, dar e bine să știi ce se poate face în fiecare caz.',
-      ],
-      bullets: [
-        {
-          label: 'Varianta 1: Negativ stereo + voci separate',
-          text: 'Ne trimiți beat-ul în WAV stereo și pistele vocale separate: Lead_Vocal, Dublaj_Refren_L, Dublaj_Refren_R, Adlibs. Nu lipi niciodată vocea peste beat într-un singur fișier.',
-        },
-        {
-          label: 'Varianta 2: Trackout / Stems complet',
-          text: 'Kick, Snare, Clap, HiHat, 808, Melody_1, Melody_2, FX, plus toate pistele vocale separate. Este varianta optimă pentru single-uri, fiindcă putem controla separat impactul kick-ului cu 808-ul și putem face loc vocii fără să tăiem din energia beat-ului.',
-        },
-        {
-          label: 'Denumire clară a fișierelor',
-          text: 'Evită nume precum Audio_01_Take_14.wav. Folosește nume scurte și clare (01_Beat.wav, 02_Lead_Strof1.wav, 03_Refren_Lead.wav, 04_Adlibs.wav) și pune în numele folderului BPM-ul și tonalitatea, de exemplu: Artist_Piesa_140BPM_Fm.',
-        },
+        'Lucrăm pe ambele variante, în funcție de ce ai de la producătorul beat-ului. Dacă ai doar negativul stereo (2-track), ne trimiți beat-ul WAV și pistele vocale separate: Lead_Vocal, Dublaj_Refren_L, Dublaj_Refren_R, Adlibs. Să nu lipești niciodată vocea peste beat într-un singur fișier stereo, că atunci nu mai putem lucra pe voce separat.',
+        'Dacă ai trackout (stems separate pentru kick, snare, clap, hi-hat, 808, melodii, pad-uri, FX plus vocile separate), ne dai tot folderul. Pentru un single principal varianta asta merge cel mai bine, că putem controla separat cum lovește kick-ul cu 808-ul și putem face loc vocii fără să tăiem din forța instrumentalului.',
+        'La denumire fă-ne viața simplă: nu lăsa nume gen Audio_01_Take_14.wav. Pune nume scurte și clare precum 01_Beat.wav, 02_Lead_Strof1.wav, 03_Refren_Lead.wav, 04_Adlibs.wav, iar pe folder scrie direct artistul, numele piesei, BPM-ul și tonalitatea, de exemplu Artist_Piesa_140BPM_Fm. Așa intrăm direct în mix, nu stăm 20 de minute să ghicim ce e pe fiecare pistă.',
       ],
     },
     {
-      title: '4. Cum verifici arhiva în 2 minute înainte să o încarci',
-      summary: 'Testul simplu care prinde 99% din erorile de export înainte de trimitere',
+      title: '4. Testul de 2 minute înainte să urci arhiva pe Drive sau WeTransfer',
       open: false,
       paragraphs: [
-        'Înainte să arhivezi folderul și să îl urci pe Google Drive sau WeTransfer, fă un test rapid care durează mai puțin de două minute. Îți garantează că nu pierdem o zi dus-întors cu re-exporturi.',
-      ],
-      ordered: [
-        {
-          label: 'Deschide un proiect gol în DAW',
-          text: 'Trage toate fișierele WAV exportate din folder direct pe măsura 1 (0:00) în proiectul gol.',
-        },
-        {
-          label: 'Apasă Play și ascultă 30 de secunde pe strofă și refren',
-          text: 'Verifică dacă vocea este sincronizată perfect pe beat, dacă nu lipsește niciun ad-lib și dacă nu apare vreun click sau tăietură bruscă.',
-        },
-        {
-          label: 'Verifică lipsa clipping-ului',
-          text: 'Uită-te pe master meter în proiectul gol. Dacă totul stă sub 0 dB și sună curat, fișierele sunt pregătite.',
-        },
-        {
-          label: 'Arhivează și trimite linkul',
-          text: 'Pune totul într-o arhivă ZIP împreună cu rough_mix.mp3 și un fișier text cu BPM, tonalitate și 1-2 linkuri de referință, apoi trimite linkul pe WhatsApp la 0790 758 134.',
-        },
+        'Înainte să arhivezi folderul și să ni-l trimiți, fă o verificare scurtă care durează două minute și prinde aproape orice greșeală de export. Deschide un proiect complet gol în DAW-ul tău și trage toate fișierele WAV exportate din folder direct pe măsura 1 (0:00).',
+        'Apasă Play și ascultă 30 de secunde pe strofă și pe refren. Verifică dacă vocea cade fix pe beat, dacă nu lipsește vreun ad-lib sau vreo intrare de refren și dacă nu se aude vreun click sau tăietură bruscă. Aruncă un ochi și pe master meter în proiectul gol: dacă totul stă sub 0 dB și sună curat, fișierele sunt bune.',
+        'După testul ăsta, pune toate WAV-urile într-o arhivă ZIP împreună cu rough_mix.mp3 și un fișier text mic în care scrii BPM-ul, tonalitatea și 1-2 linkuri de Spotify ca referință de sound. Urcă arhiva pe Google Drive sau WeTransfer și dă-ne linkul pe WhatsApp la 0790 758 134. De obicei livrăm în 24-72h, cu preview pentru feedback înainte de masterul final.',
       ],
     },
   ]}
-  honestNoteTitle="Mixajul bun nu salvează o înregistrare trasă în ecou și clipping"
-  honestNoteBody="Îți spunem sincer de la început: dacă ai tras vocea acasă într-o cameră goală cu ecou puternic sau cu microfonul dat prea tare în roșu, niciun plugin din lume nu o poate face să sune ca într-o cabină tratată. Dacă ești în București și ai dubii despre calitatea dublelor tale, mai bine ne trimiți un fragment de 15 secunde pe WhatsApp înainte să plătești mixajul. Îți spunem pe loc dacă merită mixată așa sau dacă ieși mai bine și mai ieftin să retragi vocea într-o oră în cabina noastră cu Lewitt LCT 540 S."
+  honestNoteTitle="Un mix bun nu poate repara o voce trasă în ecou și clipping"
+  honestNoteBody="Îți spun sincer de la început, ca să nu arunci banii pe fereastră: dacă ai tras vocea acasă într-o cameră goală cu ecou mare sau cu microfonul dat prea tare în roșu, niciun plugin din lume nu o face să sune ca trasă într-o cabină tratată. Dacă ai dubii cum au ieșit dublele tale, trimite-ne mai întâi 15 secunde pe WhatsApp înainte să plătești mixajul. Le ascultăm gratuit pe EVE Audio SC207 și îți spunem pe loc dacă merită mixate așa sau dacă ieși mai bine și mai ieftin să retragi vocea într-o oră la noi pe Lewitt LCT 540 S."
   faqHeading="Întrebări frecvente despre exportul de stems și Mix & Master remote"
   faqs={[
     {
-      q: 'În ce format trebuie să trimit fișierele pentru Mix & Master remote?',
-      a: 'Trimite fișiere WAV 24-bit la 44.1 kHz sau 48 kHz (exact rata proiectului tău), toate aliniate din măsura 1 (0:00). Evită MP3, fiindcă pierde frecvențe care nu mai pot fi recuperate.',
+      q: 'În ce format trimit fișierele pentru Mix & Master remote?',
+      a: 'Trimite WAV 24-bit la 44.1 kHz sau 48 kHz (exact cum ai lucrat proiectul), toate aliniate din măsura 1 (0:00). Nu trimite MP3, că pierde frecvențe pe care nu le mai putem recupera.',
     },
     {
-      q: 'Ce fac dacă am tras doar pe telefon sau pe un microfon USB ieftin?',
-      a: 'Trimite-ne un sample scurt de 15-20 de secunde pe WhatsApp la 0790 758 134. Îl ascultăm gratuit pe monitoarele EVE Audio SC207 și îți spunem sincer dacă putem scoate un mix curat sau dacă merită o reînregistrare în cabină.',
+      q: 'Ce fac dacă am tras pe telefon sau pe un microfon USB ieftin?',
+      a: 'Trimite-ne un fragment de 15-20 de secunde pe WhatsApp la 0790 758 134. Îl ascultăm gratuit pe monitoarele EVE Audio SC207 și îți spunem sincer dacă putem scoate un mix decent sau dacă mai bine o retragi în cabină.',
     },
     {
-      q: 'Pot trimite și un proiect întreg de Ableton Live 12 în loc de stems?',
-      a: 'Da. Pentru că lucrăm nativ în Ableton Live 12, dacă folosești același DAW poți face Collect All and Save și să trimiți folderul proiectului. Totuși, dacă folosești plugin-uri terțe specifice, stems-urile WAV 24-bit rămân cea mai sigură metodă.',
+      q: 'Pot trimite direct proiectul de Ableton Live 12 în loc de stems?',
+      a: 'Da, că lucrăm nativ în Ableton Live 12. Dai Collect All and Save și ne trimiți folderul proiectului. Doar că dacă ai folosit plugin-uri terțe pe care nu le avem identice, stems-urile WAV 24-bit rămân varianta cea mai sigură.',
     },
     {
       q: 'Cât durează livrarea și ce primesc la final?',
-      a: 'Livrarea standard este de 24-72h, în funcție de complexitatea proiectului. Primești mai întâi varianta de preview pentru feedback și revizii, apoi masterul final în WAV 24-bit (gata de Spotify/Apple Music) și MP3 320 kbps.',
+      a: 'De obicei între 24 și 72 de ore, în funcție de câte piste are piesa. Îți trimitem mai întâi un preview pentru feedback și ajustări, și după aprobare primești masterul final în WAV 24-bit (gata de Spotify și Apple Music) plus MP3 320 kbps.',
     },
     {
-      q: 'Unde pot asculta cum sună piesele mixate și masterizate la HustleHub?',
-      a: 'Intră pe pagina /audio/ de pe site, unde poți comuta live între Înainte și După Mix & Master pe piese reale lucrate în studio, precum WHITE, BARCA, PRESTO și ARME LETALE.',
+      q: 'Unde pot auzi cum sună piesele mixate la HustleHub?',
+      a: 'Pe pagina /audio/ poți comuta direct între Înainte și După Mix & Master pe piese reale făcute în studio, cum sunt WHITE, BARCA, PRESTO și ARME LETALE.',
     },
   ]}
   relatedLinks={[

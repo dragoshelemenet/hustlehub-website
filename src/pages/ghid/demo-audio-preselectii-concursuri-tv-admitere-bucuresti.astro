@@ -19,17 +19,17 @@ const table = {
   eyebrow: 'CHECKLIST · PREGĂTIRE DEMO PRESELECȚIE',
   heading: 'Ce verificăm pentru un demo de preselecție TV, concurs sau admitere',
   intro:
-    'La preselecțiile online, juriul ascultă zeci de concurenți într-o zi și își face impresia în primele 20 de secunde. Acest checklist te ajută să trimiți un demo corect din punct de vedere muzical și tehnic:',
-  headers: ['Element', 'Ce funcționează la juriu', 'Ce trebuie evitat'],
+    'La preselecțiile online, juriul ascultă zeci de oameni într-o zi și de obicei știe în primele 20 de secunde dacă merge mai departe cu tine. Uite ce chiar contează la fișierul pe care îl trimiți:',
+  headers: ['Element', 'Ce merge bine la juriu', 'Ce strică înscrierea'],
   rows: [
     {
-      cols: ['Alegerea pieselor', '2 piese contrastante (una lentă/expresivă, una ritmată)', 'O singură piesă cu intro instrumental de 35 de secunde'],
+      cols: ['Alegerea pieselor', '2 piese diferite (una lentă și expresivă, una ritmată)', 'O singură piesă cu intro instrumental de 35 de secunde'],
     },
     {
-      cols: ['Negativul (instrumentalul)', 'WAV sau MP3 320 kbps curat, fără voce ghid, în tonalitatea ta', 'Rip slab de pe YouTube cu voce rămasă pe fundal'],
+      cols: ['Negativul (instrumentalul)', 'WAV sau MP3 320 kbps curat, fără voce ghid, pe tonalitatea ta', 'Rip slab de pe YouTube cu voce rămasă pe fundal'],
     },
     {
-      cols: ['Procesarea vocii', 'EQ curat, compresie fină și reverb discret de spațiu', 'Auto-Tune evident sau efecte grele care ascund timbrul'],
+      cols: ['Procesarea vocii', 'EQ curat, compresie fină și un strop de spațiu', 'Auto-Tune evident sau efecte grele care ascund timbrul'],
     },
     {
       cols: ['Balans voce / negativ', 'Vocea clar în față (+2/+3 dB față de un mix de radio)', 'Negativ prea tare care acoperă respirația și dicția'],
@@ -38,114 +38,76 @@ const table = {
       cols: ['Format și denumire fișier', 'WAV + MP3 320 kbps (ex: Nume_Prenume_Piesa1.mp3)', 'Fișiere brute gen Voice_004.m4a fără nume'],
     },
   ],
-  note: 'Dacă regulamentul concursului cere și variantă a cappella (fără negativ) sau video + audio tras separat, ne spui dinainte și pregătim exporturile exact pe cerințele formularului.',
+  note: 'Dacă regulamentul cere și o bucată a cappella (fără negativ) sau video cu audio tras separat, ne spui dinainte și exportăm exact ce cere formularul.',
 };
 
 const sections = [
   {
-    title: '1. De ce te dezavantajează filmarea cu telefonul la preselecțiile online',
-    summary: 'Ce aude de fapt un producător muzical când deschide fișierul tău în căști.',
+    title: '1. De ce îți taie din șanse o filmare cu telefonul la preselecțiile online',
     open: true,
     paragraphs: [
-      'Când tragi un demo acasă cu telefonul lângă o boxă Bluetooth, microfonul telefonului comprimă agresiv sunetul, prinde ecoul pereților și distorsionează exact când ajungi la nota puternică din refren. Din cauza asta, o voce foarte bună poate suna plat, obosit sau fals.',
-      'În cabina tratată acustic de la Studio HustleHub, pe microfonul Lewitt LCT 540 S (4 dB-A), dinamica ta reală se aude intactă: de la pasajele șoptite din strofă până la notele pline din refren. Juriul nu caută un hit supra-produs la preselecție, ci o voce clară pe care să o poată evalua fără efort.',
-    ],
-    bullets: [
-      {
-        label: 'Primele 20 de secunde decid',
-        text: 'Tăiem intro-urile lungi și intrăm rapid în voce, astfel încât cine ascultă formularul să audă imediat timbrul și controlul tău.',
-      },
-      {
-        label: 'Balans real cu negativul',
-        text: 'Încărcăm negativul direct în Ableton Live 12, nu din boxă în cameră. Vocea intră curată pe canal separat și o așezăm clar în față.',
-      },
+      'Când te filmezi acasă cu telefonul lângă o boxă Bluetooth, microfonul telefonului strivește sunetul ca să nu distorsioneze, prinde ecoul pereților și exact când ajungi la nota tare din refren se aude plat sau gâjâit. Așa ajunge o voce chiar foarte bună să sune obosită sau nesigură când o deschide cineva în căști.',
+      'În cabina noastră tratată, pe Lewitt LCT 540 S (4 dB-A), se aude exact dinamica ta reală, de la strofa cântată încet până la refrenul plin. Juriul nu caută un hit de radio la preselecție, vrea doar să îți audă clar timbrul, intonația și controlul, fără să stea să ghicească ce e vocea ta și ce e ecoul din cameră.',
+      'Alt lucru mare e intrarea în piesă. Dacă negativul are 35 de secunde de intro instrumental, mulți producători dau deja pe următorul fișier înainte să cânți primul cuvânt. Noi încărcăm negativul direct în Ableton Live 12, tăiem intro-ul lung ca să intri repede în voce și punem vocea curat în față, fără să se bată cu boxa din cameră.',
     ],
   },
   {
     title: '2. Cum alegi piesele și negativul înainte să vii la studio',
-    summary: 'Tonalitate confortabilă, contrast de stil și fișiere curate fără voce ghid.',
     open: false,
     paragraphs: [
-      'Cea mai frecventă greșeală a concurenților este să aleagă o piesă celebră în tonalitatea originală a artistului, chiar dacă nota de vârf este forțată. Un juriu apreciază mult mai mult o piesă cântată sigur și expresiv cu 1-2 semitonuri mai jos decât o notă înaltă trasă la limită.',
-    ],
-    bullets: [
-      {
-        label: 'Pregătește 2 piese diferite',
-        text: 'Una lentă, unde se aud timbrul, vibrato-ul și emoția, și una cu ritm sau groove, unde arăți precizie și energie. De obicei tragem 60-90 de secunde din fiecare (strofă + refren + punct culminant) sau piesele întregi dacă cere regulamentul.',
-      },
-      {
-        label: 'Verifică negativul acasă',
-        text: 'Caută un instrumental karaoke/backing track curat (ideal WAV sau MP3 320 kbps), fără voce de fundal care să se dubleze peste tine. Dacă ai nevoie de o ușoară transpunere (1-2 semitonuri), o putem face curat în studio.',
-      },
-      {
-        label: 'Adu versurile printate sau pe tabletă',
-        text: 'Chiar dacă știi piesa pe de rost, emoțiile din cabină pot face să uiți un cuvânt. Un stativ cu textul în față îți dă liniște.',
-      },
+      'Cea mai des întâlnită greșeală pe care o văd e să alegi o piesă celebră fix în tonalitatea originală a artistului, chiar dacă nota de sus e la limită și se aude forțată. Un juriu o să prefere mereu o piesă cântată relaxat, sigur și cu emoție cu 1-2 semitonuri mai jos decât o notă înaltă trasă cu nod în gât.',
+      'Eu zic să vii pregătit cu 2 piese care se bat cap în cap ca stil: una lentă, unde se aud timbrul, vibrato-ul și emoția, și una cu ritm sau groove, unde arăți precizie și energie. În mare parte tragem 60-90 de secunde din fiecare (strofă, refren și punctul culminant), sau piesele cap-coadă dacă așa scrie în regulament.',
+      'Caută dinainte acasă un negativ curat (WAV sau MP3 320 kbps), fără voce de ghid rămasă pe fundal care să se dubleze peste tine. Dacă ai nevoie să îl coborâm sau să îl urcăm cu 1-2 semitonuri, facem asta curat în studio. Și adu versurile printate sau pe o tabletă, că oricât de bine știi piesa, emoțiile din cabină te pot face să uiți un cuvânt exact când ești în cel mai bun take.',
     ],
   },
   {
-    title: '3. Cum decurge sesiunea în cabină (inclusiv pentru copii și adolescenți)',
-    summary: 'Atmosferă calmă, duble complete și prezența părintelui sau a profesorului de canto.',
+    title: '3. Cum merge sesiunea în cabină (inclusiv pentru copii și adolescenți)',
     open: false,
     paragraphs: [
-      'Știm că pentru mulți concurenți, mai ales copii sau tineri care merg prima dată la un concurs TV sau la admitere, intrarea într-un studio profesionist aduce emoții. Nu te grăbim și nu punem presiune. Începem cu 5-10 minute de acomodare în căști, ca să îți auzi vocea natural și să te simți în largul tău.',
-      'Părintele sau profesorul de canto pot sta confortabil în Control Room sau în Artist Lounge și ascultă live pe monitoarele EVE Audio SC207. Între duble putem vorbi direct prin talkback și alegem împreună cea mai expresivă variantă.',
-    ],
-    ordered: [
-      {
-        label: 'Încălzire și probă de nivel',
-        text: 'Cânți un refren ca să reglăm preamp-ul de pe Apollo Twin X Heritage și balansul în căști.',
-      },
-      {
-        label: '3-4 duble complete cap-coadă',
-        text: 'Pentru preselecții, dublele complete sună mult mai natural și mai legat decât bucățile lipite din 10 tăieturi.',
-      },
-      {
-        label: 'Ascultare și selecție pe loc',
-        text: 'Ascultăm împreună în Control Room și alegem dubla cu cea mai bună emoție și intonație.',
-      },
+      'Pentru mulți concurenți, mai ales copii sau adolescenți care se înscriu prima dată la Vocea României, X Factor, festivaluri sau la admitere, intrarea într-un studio real vine cu emoții mari. Nu punem presiune și nu te grăbim. Stăm primele 5-10 minute doar să te obișnuiești cu căștile, reglăm preamp-ul pe Apollo Twin X Heritage și îți așezăm balansul până te auzi natural și relaxat.',
+      'Părintele sau profesorul de canto pot sta liniștiți în Control Room ori în Artist Lounge și ascultă live pe monitoarele EVE Audio SC207. Între duble vorbim direct pe talkback, ne sfătuim ce mai merge ajustat la dicție sau la respirație și alegem împreună varianta care sună cel mai bine.',
+      'La preselecții tragem de obicei 3-4 duble complete cap-coadă. O dublă cântată legat sună mult mai natural și mai viu decât o piesă lipită din zece bucățele. După aia intrăm împreună în Control Room, ascultăm și alegem take-ul cu cea mai bună emoție și intonație.',
     ],
   },
   {
-    title: '4. Editare discretă vs. supra-procesare: unde trasăm linia',
-    summary: 'Cum păstrăm 100% din autenticitatea vocii tale ca să nu ai probleme la proba live.',
+    title: '4. Curățare discretă vs. Auto-Tune: de ce păstrăm vocea 100% reală',
     open: false,
     paragraphs: [
-      'Un demo de preselecție are o singură misiune: să sune exact ca tine în cea mai bună zi a ta, nu ca o piesă de radio plină de efecte. Dacă trimiți o înregistrare corectată agresiv cu Auto-Tune și apoi ajungi în fața juriului live, diferența se observă imediat și lucrează împotriva ta.',
-      'De aceea aplicăm doar igienă audio curată: tăiem zgomotele de început și final, scoatem eventualele plosive, echilibrăm subtil volumul între strofa încetă și refrenul puternic și adăugăm un strop de spațiu ca vocea să se lege natural de negativ.',
+      'Aici trebuie să fim foarte sinceri: dacă bagi Auto-Tune greu pe un demo de preselecție și te cheamă la audiția live în fața juriului, diferența se aude din prima secundă și îți face mai mult rău decât bine. Un demo bun de concurs trebuie să sune exact ca tine într-o zi foarte bună, nu ca o piesă supra-procesată de radio.',
+      'De aceea nu modificăm timbrul și nu punem efecte artificiale. Facem doar curățenie audio normală: tăiem zgomotele de la început și final, scoatem plosivele care pocnesc, egalizăm ușor volumul între strofa cântată încet și refrenul tare și punem un strop de spațiu ca vocea să se așeze frumos pe negativ.',
+      'Dacă regulamentul concursului cere și o probă a cappella de 30-60 de secunde, o tragem în aceeași sesiune. În cabina de 4 dB-A vocea singură sună curat și cald, fără ecou de cameră și fără fâșâit.',
     ],
   },
   {
-    title: '5. Termene strânse, acces ușor și livrare în 24h',
-    summary: 'Program 24/7 cu programare, 6 min de Piața Unirii pe M2 și parcare gratuită la intrare.',
+    title: '5. Termene strânse de înscriere, acces ușor și livrare în 24h',
     open: false,
     paragraphs: [
-      'Multe înscrieri la concursuri TV, festivaluri sau școli de muzică au deadline-uri scurte. Pentru că lucrăm 24/7 cu programare, putem găsi rapid un slot seara după școală/job sau în weekend, iar fișierele finale (WAV și MP3 320 kbps) pot fi livrate în aceeași zi sau în maxim 24 de ore.',
-      'Ne găsești pe Intrarea Crișul Alb 17, Sector 4, 040726 București, lângă Metrou Constantin Brâncoveanu (M2), cu parcare gratuită chiar la intrare și 5.0★ din 58 de recenzii Google.',
+      'De multe ori înscrierile la concursuri TV, festivaluri sau școli de muzică se închid în 2-3 zile și nu ai timp să aștepți o săptămână după montaj. Lucrăm 24/7 cu programare, deci găsim ușor o fereastră seara după școală ori job sau în weekend, iar fișierele finale (WAV și MP3 320 kbps, denumite curat cu numele tău și al piesei) le poți primi în aceeași zi sau în maxim 24 de ore.',
+      'Ne găsești pe Intrarea Crișul Alb 17, Sector 4 (040726 București), la câțiva pași de Metrou Constantin Brâncoveanu (M2, la 6 minute de Piața Unirii), cu parcare gratuită chiar la intrare și 5.0★ din 58 de recenzii pe Google.',
     ],
   },
 ];
 
 const faqs = [
   {
-    q: 'Pentru preselecții TV sau concursuri modificați vocea cu Auto-Tune?',
-    a: 'Nu, decât dacă cere explicit regulamentul concursului. Pentru preselecții TV, festivaluri și admiteri, juriul vrea să îți audă vocea reală. Tragem în cabină tratată acustic pe Lewitt LCT 540 S ca să se audă clar timbrul, dinamica și controlul tău, fără procesare artificială.',
+    q: 'Pentru preselecții TV sau concursuri puneți Auto-Tune pe voce?',
+    a: 'Nu, decât dacă cere explicit regulamentul concursului. La preselecții TV, festivaluri și admiteri juriul vrea să îți audă vocea reală. Tragem curat în cabină pe Lewitt LCT 540 S ca să se audă clar timbrul și dinamica ta, fără artificii.',
   },
   {
     q: 'Pot veni cu părintele sau cu profesorul de canto la sesiune?',
-    a: 'Da. Avem Artist Lounge și Control Room spațios unde părintele sau profesorul de canto pot asculta live pe monitoarele EVE Audio SC207 și îți pot da feedback între duble.',
+    a: 'Da, normal. Avem Artist Lounge și Control Room unde părintele sau profesorul de canto pot asculta live pe EVE Audio SC207 și îți pot da feedback între duble.',
   },
   {
-    q: 'În cât timp primesc fișierele audio gata de trimis la înscriere?',
-    a: 'Dacă ai termen strâns pentru formularul de înscriere, putem livra demo-ul editat și echilibrat în aceeași zi sau în 24 de ore, în WAV și MP3 320 kbps.',
+    q: 'În cât timp primesc fișierele audio gata de urcat în formular?',
+    a: 'Dacă ai deadline scurt la înscriere, livrăm demo-ul editat și echilibrat în aceeași zi sau în maxim 24 de ore, în WAV și MP3 320 kbps.',
   },
   {
     q: 'Pot trage 2-3 piese scurte (strofă + refren) într-o singură sesiune?',
-    a: 'Da. De obicei într-o sesiune de 1-2 ore tragem 2-3 piese pregătite dinainte (de exemplu un refren lent și unul ritmat), ca să ai variante gata pentru orice etapă a concursului.',
+    a: 'Da. De obicei într-o sesiune de 1-2 ore tragem fără grabă 2-3 piese pregătite dinainte (de exemplu una lentă și una ritmată), ca să ai variante gata pentru orice etapă.',
   },
   {
-    q: 'Puteți trage și o variantă a cappella, fără negativ?',
-    a: 'Da. Multe preselecții cer un fragment de 30-60 de secunde a cappella. În cabina noastră de 4 dB-A vocea singură sună curat, fără ecou și fără zgomot de fundal.',
+    q: 'Putem trage și o bucată a cappella, fără negativ?',
+    a: 'Da. Multe preselecții cer 30-60 de secunde a cappella, iar în cabina noastră de 4 dB-A vocea singură iese super curat, fără ecou și fără zgomot de fond.',
   },
 ];
 
@@ -179,7 +141,7 @@ const relatedLinks = [
   breadcrumbLabel="Demo preselecții & concursuri"
   eyebrow="VOCEA ROMÂNIEI · FESTIVALURI · ȘCOLI DE MUZICĂ"
   h1="Demo audio pentru preselecții TV, concursuri de muzică și admitere"
-  lead="La o preselecție online (Vocea României, X Factor, festivaluri pentru copii și tineri sau admitere), juriul ascultă zeci de înregistrări pe zi și își face prima impresie în 20 de secunde. Un demo tras curat în studio, fără ecou de cameră și fără artificii false, îți pune vocea reală în lumină din prima clipă."
+  lead="Dacă te înscrii la Vocea României, X Factor, un festival sau o admitere, juriul ascultă zeci de fișiere pe zi și de cele mai multe ori decide în primele 20 de secunde. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4) tragem un demo curat pe Lewitt LCT 540 S, fără ecou de telefon și fără Auto-Tune artificial, ca să se audă exact vocea ta reală."
   waText="Salut Studio HustleHub! Vreau să programez o sesiune pentru un demo audio (preselecție TV / concurs / admitere)."
   waButtonLabel="Programează sesiune Demo →"
   secondaryHref="/tur-360/"
@@ -190,8 +152,8 @@ const relatedLinks = [
   quickFacts={quickFacts}
   table={table}
   sections={sections}
-  honestNoteTitle="Juriul vrea să audă potențialul tău real, nu un plug-in"
-  honestNoteBody="Cel mai bun demo de preselecție este cel în care piesa îți vine mănușă pe tonalitate, negativul nu îți acoperă vocea și nu există distorsiuni de telefon. Trimite-ne pe WhatsApp piesele pe care te gândești să le cânți și termenul limită de înscriere, iar noi îți spunem rapid cum să pregătim sesiunea."
+  honestNoteTitle="Juriul vrea să îți audă vocea reală, nu un plugin pus peste ea"
+  honestNoteBody="Cel mai bun demo de preselecție e ăla unde piesa îți stă bine pe tonalitate, negativul nu îți acoperă vocea și nu există distorsiuni de telefon. Trimite-ne pe WhatsApp piesele la care te gândești și când se închide înscrierea, iar noi îți spunem rapid cum ne organizăm."
   faqHeading="Întrebări despre demo-urile de preselecție și concurs"
   faqs={faqs}
   relatedLinks={relatedLinks}

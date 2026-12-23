@@ -12,7 +12,7 @@ export const prerender = true;
   breadcrumbLabel="Cum lansezi o piesă pe Spotify"
   eyebrow="DISTRIBUȚIE · SPOTIFY · APPLE MUSIC · TIKTOK"
   h1="Cum lansezi o piesă pe Spotify, Apple Music și TikTok din România"
-  lead="Nu ai nevoie de casă de discuri ca să îți pui muzica pe Spotify, Apple Music, Instagram și TikTok. Ai nevoie însă de ordinea corectă a pașilor: master WAV curat, drepturi clare pe beat, copertă acceptată de magazine, upload cu 2-3 săptămâni înainte și pitch corect în Spotify for Artists. Mai jos ai traseul complet, testat pe lansări reale."
+  lead="Nu ai nevoie de casă de discuri ca să pui o piesă pe Spotify, Apple Music, Instagram și TikTok. Doar că trebuie să faci pașii în ordinea bună: master WAV curat, drepturi clare pe beat, copertă care nu e respinsă, upload cu 2-3 săptămâni înainte și pitch în Spotify for Artists. Mai jos ai exact traseul real, fără teorie inutilă."
   waText="Salut Studio HustleHub! Pregătesc o lansare pe Spotify și am nevoie de înregistrare / Mix & Master."
   waButtonLabel="Pregătește piesa la HustleHub →"
   secondaryHref="/servicii/mix-master-bucuresti-remote/"
@@ -27,162 +27,110 @@ export const prerender = true;
     { label: 'Bonus HustleHub', value: 'Copertă eligibilă gratuită + -25% la primul video (WSOD.PROD)' },
   ]}
   table={{
-    eyebrow: 'CALENDAR DE LANSARE (21 ZILE)',
-    heading: 'Cronologia realistă de la masterul final până în ziua lansării',
-    intro: 'Cea mai mare greșeală a artiștilor independenți este să încarce piesa cu 2 zile înainte de lansare. Dacă respecți fereastra de 3 săptămâni, ai acces la pitch-ul editorial și eviți întârzierile de aprobare.',
-    headers: ['Interval', 'Ce faci concret', 'Specificații / Detalii critice'],
+    eyebrow: 'CALENDAR REAL DE LANSARE (21 ZILE)',
+    heading: 'Ce faci de la masterul final până în ziua lansării',
+    intro: 'Mulți artiști încarcă piesa cu 2 zile înainte și apoi se miră că nu intră în Release Radar. Dacă îți lași 3 săptămâni, prinzi pitch-ul în Spotify for Artists și nu stai cu emoții la aprobare.',
+    headers: ['Când', 'Ce faci concret', 'Detalii de verificat'],
     rows: [
       {
         cols: [
-          'Ziua -21 (cu 3 săpt. înainte)',
-          'Finalizezi Mix & Master, drepturile pe beat și coperta oficială',
-          'WAV 24-bit curat (fără clipping, loudness echilibrat) + copertă 3000x3000 px fără linkuri sau watermark',
+          'Cu 21 de zile înainte',
+          'Termini Mix & Master, drepturile pe beat și coperta oficială',
+          'WAV 24-bit curat (fără clipping) + copertă 3000x3000 px fără linkuri sau watermark',
         ],
       },
       {
         cols: [
-          'Ziua -18',
+          'Cu 18 zile înainte',
           'Încarci piesa la distribuitor (DistroKid, TuneCore, CD Baby, RouteNote)',
-          'Completezi titlul exact, featuring-ul, autorii (text + compoziție) și alegi secunda de start pentru TikTok/Reels',
+          'Pui titlul exact, featuring-ul, autorii (text + muzică) și alegi secunda de start pentru TikTok și Reels',
         ],
       },
       {
         cols: [
-          'Ziua -14 până la -10',
-          'Piesa apare ca „Upcoming” în Spotify for Artists și trimiți pitch-ul',
-          'Alegi genul, mood-ul, instrumentele și scrii 2-3 fraze clare despre povestea piesei și planul de promovare',
+          'Cu 14-10 zile înainte',
+          'Piesa apare ca "Upcoming" în Spotify for Artists și trimiți pitch-ul',
+          'Alegi genul, mood-ul, instrumentele și scrii 2-3 propoziții clare despre piesă și cum o promovezi',
         ],
       },
       {
         cols: [
-          'Ziua -10 până la -1',
-          'Pregătești 3-5 clipuri scurte 9:16 (teaser-e) și Canvas 8s pentru Spotify',
-          'Alegi cele mai puternice 15 secunde din refren, pregătești linkul de pre-save și postezi constant pe TikTok/Reels',
+          'Cu 10-1 zile înainte',
+          'Pregătești 3-5 clipuri scurte 9:16 (teaser-e) și un Canvas de 8s pentru Spotify',
+          'Tai cele mai bune 15 secunde din refren, faci link de pre-save și postezi constant pe TikTok și Reels',
         ],
       },
       {
         cols: [
           'Ziua 0 (Lansarea)',
           'Piesa intră live pe Spotify, Apple Music, YouTube Music și TikTok',
-          'Lansezi clipul oficial, adaugi piesa în Artist Pick și trimiți linkul direct celor care au comentat la teaser-e',
+          'Scoți clipul oficial, pui piesa la Artist Pick și dai linkul direct celor care au comentat la teaser-e',
         ],
       },
     ],
-    note: 'Distribuitorul generează automat codurile ISRC (identificatorul unic al piesei) și UPC (identificatorul lansării/single-ului). Salvează-le într-un document separat, pentru că ai nevoie de ele dacă muți vreodată catalogul sau te înscrii la UCMR-ADA / CREDIDAM.',
+    note: 'Distribuitorul îți generează automat codurile ISRC (al piesei) și UPC (al lansării). Salvează-le într-un Google Sheet, că o să ai nevoie de ele dacă muți vreodată piesele sau te înscrii la UCMR-ADA și CREDIDAM.',
   }}
   sections={[
     {
-      title: '1. Ce fișiere pregătești înainte să intri la distribuitor',
-      summary: 'Master WAV, copertă 3000x3000 px și metadate curate care nu sunt respinse',
+      title: '1. Ce fișiere pregătești ca să nu îți respingă distribuitorul piesa',
       open: true,
       paragraphs: [
-        'Distribuitorii și magazinele (mai ales Apple Music) au filtre stricte de calitate. O singură greșeală la copertă sau la formatarea titlului îți blochează piesa în review și îți dă peste cap data lansării.',
-        'Pe partea audio, încarcă întotdeauna fișierul WAV final livrat de studio, nu MP3-ul pe care îl asculți pe WhatsApp. La Studio HustleHub livrăm masterul final în WAV 24-bit pregătit pentru streaming (dinamică și volum calibrate pentru normalizarea de -14 LUFS de pe Spotify și YouTube, cu True Peak controlat sub -1 dBTP).',
-      ],
-      bullets: [
-        {
-          label: 'Coperta 3000x3000 px',
-          text: 'Pătrat perfect, JPG sau PNG, profil de culoare RGB, clară (fără poze blurate sau mărite artificial). Nu pune logo-uri Spotify/YouTube, handle-uri de Instagram, site-uri sau etichete de tip „New Single”.',
-        },
-        {
-          label: 'Textul de pe copertă',
-          text: 'Trebuie să coincidă exact cu numele artistului și titlul piesei introduse în formular. Dacă pe copertă scrie „Numele Piesei”, iar în formular ai adăugat „(Official Audio)”, distribuitorul o va respinge.',
-        },
-        {
-          label: 'Explicit vs. Clean',
-          text: 'Bifează obligatoriu marcajul „Explicit” dacă piesa conține limbaj licențios. Magazinele pot respinge sau ascunde piesele marcate greșit.',
-        },
+        'Distribuitorii și magazinele, mai ales Apple Music, au filtre destul de stricte. O singură greșeală pe copertă sau la titlu îți blochează piesa în review și îți strică data de lansare. Pe audio, urcă mereu masterul WAV final de la studio, niciodată MP3-ul pe care îl asculți pe WhatsApp. La noi masterul pleacă în WAV 24-bit calibrat pentru streaming (-14 LUFS ca referință de normalizare pe Spotify și YouTube, cu True Peak sub -1 dBTP).',
+        'Pe copertă regulile sunt fixe: pătrat perfect 3000x3000 px, JPG sau PNG, profil de culoare RGB, poză clară și neblurată. Nu pune pe ea logo-uri de Spotify sau YouTube, handle-uri de Instagram, site-uri sau etichete gen "New Single", că sistemele lor le resping automat.',
+        'Mai verifică două lucruri înainte să apeși Submit: textul de pe copertă trebuie să coincidă exact cu numele artistului și titlul piesei din formular (dacă în formular pui "(Official Audio)" și pe copertă nu scrie, o resping), și bifează obligatoriu "Explicit" dacă ai înjurături în versuri, altfel magazinele o pot ascunde sau respinge.',
       ],
     },
     {
       title: '2. Ce distribuitor alegi din România: DistroKid, TuneCore, CD Baby sau RouteNote',
-      summary: 'Cum alegi modelul potrivit (abonament anual vs. plată pe lansare) fără să te complici',
       open: false,
       paragraphs: [
-        'Nu poți încărca muzică direct pe Spotify ca persoană fizică. Ai nevoie de un distribuitor digital care trimite piesa simultan pe Spotify, Apple Music, TikTok, Instagram, YouTube Music, Shazam și Deezer și colectează veniturile din stream-uri.',
-        'Toți distribuitorii mari funcționează fără probleme din România (încasare prin PayPal, transfer bancar sau card). Diferența ține de ritmul în care lansezi piese.',
-      ],
-      bullets: [
-        {
-          label: 'Abonament anual (ex. DistroKid, TuneCore)',
-          text: 'Merită dacă lansezi 3 sau mai multe piese pe an. Plătești o taxă anuală și urci nelimitat, dar trebuie să păstrezi abonamentul activ ca piesele să rămână online (cu excepția opțiunii Leave a Legacy).',
-        },
-        {
-          label: 'Plată o singură dată pe single (ex. CD Baby)',
-          text: 'Plătești o singură dată per lansare și piesa rămâne în magazine fără abonament anual, dar distribuitorul oprește un mic procent din încasări.',
-        },
-        {
-          label: 'Variante gratuite cu comision (ex. RouteNote Free)',
-          text: 'Bune dacă vrei să testezi prima lansare fără cost inițial, cu mențiunea că aprobarea durează mai mult și distribuitorul oprește un comision din venituri.',
-        },
+        'Ca persoană fizică nu poți urca piesa direct pe Spotify. Îți trebuie un distribuitor digital care trimite piesa odată pe Spotify, Apple Music, TikTok, Instagram, YouTube Music, Shazam și Deezer și îți strânge banii din stream-uri. Toți distribuitorii mari merg fără probleme din România și poți scoate banii prin transfer bancar, PayPal sau card.',
+        'Aici depinde mult de câte piese scoți pe an. Dacă lansezi 3 sau mai multe piese pe an, merită un abonament anual gen DistroKid sau TuneCore: plătești o taxă pe an și urci cât vrei, doar că trebuie să ții abonamentul activ ca piesele să rămână online (dacă nu iei opțiunea Leave a Legacy).',
+        'Dacă scoți o singură piesă la câteva luni și nu vrei abonament anual, mergi pe plată o singură dată per single, gen CD Baby, unde piesa rămâne sus dar distribuitorul oprește un mic procent din încasări. Iar dacă vrei doar să testezi prima lansare fără cost inițial, există variante gratuite cu comision cum e RouteNote Free, doar că aprobarea durează mai mult.',
       ],
     },
     {
-      title: '3. ISRC, UPC, Spotify for Artists și secunda de TikTok',
-      summary: 'Detaliile tehnice care îți aduc ascultări în plus în prima săptămână',
+      title: '3. ISRC, UPC, Spotify for Artists și secunda de start pentru TikTok',
       open: false,
       paragraphs: [
-        'După ce încarci piesa, distribuitorul îți generează automat două coduri esențiale: ISRC (codul unic al înregistrării audio) și UPC (codul de bare al lansării). Păstrează-le salvate într-un Google Sheet împreună cu data lansării și procentele autorilor.',
-        'Un detaliu pe care mulți îl ignoră la upload este selecția clipului pentru TikTok și Instagram Reels. Distribuitorul te lasă să alegi exact secunda de start a sunetului oficial. Nu lăsa 0:00 dacă ai 20 de secunde de intro instrumental. Alege exact intrarea pe refren sau versul cel mai bun.',
-      ],
-      ordered: [
-        {
-          label: 'Revendică profilul Spotify for Artists',
-          text: 'Imediat ce prima piesă e trimisă spre Spotify, îți activezi contul Spotify for Artists prin linkul din distribuitor. Acolo adaugi poză de profil, banner, bio și linkuri de social media.',
-        },
-        {
-          label: 'Trimite pitch-ul cu minim 7 zile înainte',
-          text: 'Chiar dacă nu intri din prima într-un playlist editorial mare, pitch-ul garantează că piesa intră automat în Release Radar pentru toți cei care îți dau Follow pe Spotify.',
-        },
-        {
-          label: 'Încarcă un Canvas 9:16 (3-8 secunde)',
-          text: 'Bucla video scurtă care rulează pe ecran când cineva ascultă piesa pe telefon crește rata de share în Instagram Stories.',
-        },
+        'Imediat ce încarci piesa, distribuitorul îți scoate două coduri pe care merită să le salvezi într-un document separat: ISRC (codul unic al înregistrării) și UPC (codul de bare al single-ului). Dacă peste un an schimbi distribuitorul sau te înscrii la UCMR-ADA și CREDIDAM, codurile astea îți păstrează stream-urile și drepturile intacte.',
+        'Un detaliu mic care chiar contează la upload e secunda de start pentru TikTok și Instagram Reels. Distribuitorul te lasă să alegi exact de unde pornește sunetul oficial. Nu lăsa 0:00 dacă ai 20 de secunde de intro instrumental, pune exact intrarea pe refren sau versul cel mai bun, ca oamenii să dea direct de partea care prinde.',
+        'După ce piesa e trimisă spre Spotify, revendică-ți profilul Spotify for Artists din linkul distribuitorului, pune poză de profil, banner și bio, și trimite pitch-ul cu minim 7 zile înainte de lansare. Chiar dacă nu intri din prima într-un playlist editorial mare, pitch-ul îți bagă automat piesa în Release Radar pentru toți cei care îți dau Follow. Și mai încarcă un Canvas vertical 9:16 de 3-8 secunde, că arată mult mai bine când dă cineva share în Instagram Stories.',
       ],
     },
     {
-      title: '4. Partea vizuală și promovarea realistă din primele 14 zile',
-      summary: 'De ce piesa are nevoie de clipuri scurte și cum te ajută parteneriatul HustleHub × WSOD.PROD',
+      title: '4. Cum promovezi piesa realist în primele 2-3 săptămâni',
       open: false,
       paragraphs: [
-        'Spotify nu promovează singur o piesă pe care nu o ascultă nimeni în primele zile. Algoritmul se uită la semnale concrete: câți oameni salvează piesa la Favorites, câți o ascultă până la final fără skip și câți o adaugă în playlist-urile lor personale.',
-        'Cea mai eficientă sursă de ascultători noi în România rămâne TikTok și Instagram Reels. Dacă înregistrezi piesa la Studio HustleHub, parteneriatul nostru oficial cu WSOD.PROD îți ușurează exact această etapă: poți fi eligibil pentru o copertă grafică gratuită (3000x3000 px gata de distribuitor) și primești automat -25% reducere la primul video (lyric video, visualizer animat sau clip filmat).',
-      ],
-      bullets: [
-        {
-          label: '3-5 clipuri scurte din aceeași piesă',
-          text: 'Un clip din cabina de studio, un lyric teaser pe refren, o poveste scurtă despre cum ai scris versurile și un clip cu reacția prietenilor în mașină.',
-        },
-        {
-          label: 'Nu te opri în ziua 2',
-          text: 'Majoritatea pieselor prind abia după 2-3 săptămâni de postări constante, nu în prima seară. Tratează piesa ca pe un proiect viu minim o lună.',
-        },
+        'Spotify nu împinge singur o piesă pe care nu o ascultă nimeni în primele zile. Algoritmul se uită la lucruri simple: câți oameni salvează piesa, câți o ascultă până la capăt fără skip și câți o pun în playlist-urile lor. În România, cei mai mulți ascultători noi vin tot de pe TikTok și Instagram Reels.',
+        'Eu zic să pregătești 3-5 clipuri scurte din aceeași piesă, nu unul singur: un clip din cabina de studio, un lyric teaser pe refren, o poveste de 15 secunde despre cum ai scris versurile și un clip cu reacția prietenilor în mașină. Și nu te opri după ziua 2 dacă nu a explodat imediat, că majoritatea pieselor prind abia după 2-3 săptămâni de postat constant.',
+        'Dacă tragi piesa la Studio HustleHub, prin parteneriatul nostru cu WSOD.PROD îți scapi de grija asta: poți fi eligibil pentru o copertă grafică gratuită (3000x3000 px gata de distribuitor) și ai -25% reducere la primul video, fie că vrei lyric video, visualizer animat sau clip filmat.',
       ],
     },
   ]}
-  honestNoteTitle="Nu urca o piesă pe Spotify doar ca să bifezi că ai lansat"
-  honestNoteBody="O piesă urcată cu un mix neechilibrat, o copertă făcută în 2 minute și un beat fără drepturi rămâne prima impresie a oamenilor despre tine ca artist. Mai bine amâni lansarea cu 7 zile, scoți un Mix & Master curat în WAV 24-bit, rezolvi coperta și pregătești 3 teaser-e solide, decât să arzi piesa din prima zi și să o ștergi peste două luni."
+  honestNoteTitle="Nu urca o piesă pe Spotify doar ca să zici că ai scos ceva"
+  honestNoteBody="O piesă urcată cu un mix neechilibrat, o copertă făcută în 2 minute și un beat fără drepturi e prima impresie pe care o lași oamenilor care te ascultă prima dată. Mai bine mai stai 7 zile, scoți un Mix & Master curat în WAV 24-bit, rezolvi coperta și filmezi 3 teaser-e decente, decât să arzi piesa din prima zi și să o ștergi peste două luni."
   faqHeading="Întrebări frecvente despre lansarea pe Spotify din România"
   faqs={[
     {
       q: 'Pot urca singur o piesă pe Spotify fără casă de discuri?',
-      a: 'Da. Ai nevoie doar de un cont la un distribuitor digital (DistroKid, TuneCore, CD Baby sau RouteNote) care trimite piesa pe Spotify, Apple Music, TikTok, Instagram și YouTube Music.',
+      a: 'Da. Îți faci cont la un distribuitor digital (DistroKid, TuneCore, CD Baby sau RouteNote) și el îți trimite piesa pe Spotify, Apple Music, TikTok, Instagram și YouTube Music.',
     },
     {
-      q: 'În ce format audio trebuie să fie masterul pentru distribuitor?',
-      a: 'Încarcă mereu masterul final în format WAV (16-bit sau 24-bit, 44.1 kHz sau 48 kHz), fără clipping și cu loudness echilibrat pentru streaming. Nu urca MP3.',
+      q: 'În ce format audio trebuie să urc masterul la distribuitor?',
+      a: 'Urcă mereu masterul final în WAV (16-bit sau 24-bit, 44.1 kHz sau 48 kHz), fără clipping și cu volum echilibrat pentru streaming. Nu urca MP3.',
     },
     {
       q: 'Cu cât timp înainte trebuie să fac upload ca să prind Release Radar și pitch editorial?',
-      a: 'Ideal cu 2-3 săptămâni înainte de data lansării. Spotify cere minimum 7 zile înainte pentru a lua în calcul pitch-ul editorial și pentru a include automat piesa în Release Radar.',
+      a: 'Cel mai bine cu 2-3 săptămâni înainte de data lansării. Spotify cere minim 7 zile înainte ca să poți trimite pitch-ul editorial și ca piesa să intre automat în Release Radar.',
     },
     {
       q: 'Ce dimensiune și reguli are coperta pentru Spotify și Apple Music?',
-      a: 'Pătrat perfect 3000x3000 px, JPG sau PNG, profil RGB, fără logo-uri de platforme, linkuri sau text blurat. Dacă înregistrezi la Studio HustleHub, prin parteneriatul cu WSOD.PROD poți fi eligibil pentru o copertă gratuită.',
+      a: 'Pătrat perfect 3000x3000 px, JPG sau PNG, profil RGB, fără logo-uri de platforme, linkuri sau poze blurate. Dacă înregistrezi la Studio HustleHub, prin parteneriatul cu WSOD.PROD poți fi eligibil pentru o copertă gratuită.',
     },
     {
-      q: 'Cum primesc banii din stream-uri și drepturi de autor în România?',
-      a: 'Veniturile din stream-uri (master royalties) se adună în contul distribuitorului și îi poți retrage prin transfer bancar sau PayPal. Pentru difuzări radio, TV sau concerte în România, te poți înscrie separat la UCMR-ADA (autori) și CREDIDAM (interpreți).',
+      q: 'Cum scot banii din stream-uri și drepturi de autor în România?',
+      a: 'Banii din stream-uri se strâng în contul distribuitorului și îi retragi prin transfer bancar sau PayPal. Pentru difuzări la radio, TV sau concerte în România, te înscrii separat la UCMR-ADA (autori) și CREDIDAM (interpreți).',
     },
   ]}
   relatedLinks={[

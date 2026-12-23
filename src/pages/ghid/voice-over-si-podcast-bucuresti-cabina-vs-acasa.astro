@@ -7,30 +7,30 @@ export const prerender = true;
 <GuideArticle
   canonicalPath="/ghid/voice-over-si-podcast-bucuresti-cabina-vs-acasa/"
   title="Voice-Over & Podcast București: Cabină vs. Acasă | HustleHub"
-  description="Comparație tehnică între înregistrat acasă și cabina vocală tratată din București: noise floor 4 dB-A pe Lewitt LCT 540 S, RT60, -14 LUFS și -23 LUFS TV."
+  description="Diferența reală dintre înregistratul acasă și cabina tratată din București: 4 dB-A pe Lewitt LCT 540 S, ecou de cameră, -14 LUFS online și -23 LUFS TV."
   headerSubtitle="GHID VOICE-OVER & PODCAST"
   breadcrumbLabel="Voice-Over & Podcast București"
   eyebrow="BROADCAST · RECLAME · AUDIOBOOK · PODCAST"
-  h1="Voice-Over și Podcast în București: cabina tratată acustic vs. înregistratul acasă"
-  lead="Un ascultător iartă o imagine video medie, dar închide în 5 secunde o reclamă, un curs online sau un audiobook cu ecou de cameră și fâșâit de fond. Mai jos comparăm tehnic ce se întâmplă când tragi acasă cu un microfon USB față de o cabină tratată acustic cu Lewitt LCT 540 S (4 dB-A) și când chiar merită fiecare variantă."
+  h1="Voice-Over și Podcast în București: cabina tratată vs. înregistratul acasă"
+  lead="Lumea mai iartă o imagine video medie, dar închide în 5 secunde o reclamă, un curs online sau un audiobook cu ecou de cameră și fâșâit în spate. Mai jos vezi concret ce diferență face o cabină tratată acustic cu Lewitt LCT 540 S (4 dB-A) față de un microfon USB acasă, și unde chiar merită fiecare variantă."
   waText="Salut Studio HustleHub! Vreau să programez o sesiune de Voice-Over / Podcast în cabina tratată acustic."
   waButtonLabel="Programează sesiune Voice-Over →"
   secondaryHref="/servicii/voice-over-podcast-bucuresti/"
   secondaryLabel="Vezi serviciul Voice-Over"
   heroImage="/images/gmaps_08_vocal_booth.webp"
   heroImageAlt="Cabina vocală tratată acustic din Studio HustleHub București cu microfon Lewitt LCT 540 S"
-  heroCaption="Cabina vocală izolată acustic din Studio HustleHub (Sector 4), echipată cu Lewitt LCT 540 S (4 dB-A) și monitorizare Apollo Twin X."
+  heroCaption="Cabina vocală izolată acustic din Studio HustleHub (Sector 4), cu Lewitt LCT 540 S (4 dB-A) și monitorizare Apollo Twin X."
   quickFacts={[
     { label: 'Zgomot propriu microfon', value: 'Lewitt LCT 540 S: doar 4 dB-A self-noise' },
     { label: 'Standarde livrare', value: '-14 LUFS online · -16 LUFS podcast · -23 LUFS TV/Radio' },
-    { label: 'Durată spot / IVR', value: '30-60 min cu mai multe variante de intonație' },
+    { label: 'Durată spot / IVR', value: '30-60 min cu mai multe variante de ton' },
     { label: 'Acces & Facturare', value: 'Sector 4 (M2 Brâncoveanu), parcare gratis, factură SRL' },
   ]}
   table={{
     eyebrow: 'COMPARAȚIE ACUSTICĂ & TEHNICĂ',
     heading: 'Microfon USB acasă vs. Cabina tratată Studio HustleHub',
-    intro: 'Diferența se vede în patru parametri măsurabili care decid dacă materialul trece verificarea de broadcast, agenție sau platformă.',
-    headers: ['Parametru tehnic', 'Acasă / la birou (cameră netratată)', 'Cabina HustleHub (Sector 4)'],
+    intro: 'Diferența se vede în câteva lucruri măsurabile care decid dacă materialul tău trece verificarea unei agenții, a unui post TV sau a platformelor de audiobook.',
+    headers: ['Parametru', 'Acasă / la birou (cameră netratată)', 'Cabina HustleHub (Sector 4)'],
     rows: [
       {
         cols: [
@@ -42,21 +42,21 @@ export const prerender = true;
       {
         cols: [
           'Timp de reverberație (RT60)',
-          '0.5-1.2 secunde: ecou metalic de pereți goi',
-          'Sub 0.2 secunde: voce uscată, intimă, directă',
+          '0.5-1.2 secunde: ecou de pereți goi',
+          'Sub 0.2 secunde: voce uscată, apropiată, curată',
         ],
       },
       {
         cols: [
           'Corecție zgomot (Denoise AI)',
-          'Obligatoriu, dar taie din căldura vocii și sună robotic',
-          'Nu e necesar: semnalul intră curat din sursă',
+          'Obligatoriu, dar taie căldura vocii și sună sintetic',
+          'Nu ai nevoie: semnalul intră curat din sursă',
         ],
       },
       {
         cols: [
           'Control nivel și dicție',
-          'Te verifici singur după ce ai terminat de tras',
+          'Te verifici singur abia după ce ai terminat',
           'Inginer dedicat live pe Apollo Twin X, prinde greșelile pe loc',
         ],
       },
@@ -68,125 +68,72 @@ export const prerender = true;
         ],
       },
     ],
-    note: 'Pentru reclame TV/radio (EBU R128, -23 LUFS) și audiobook-uri (ACX / Audible, noise floor sub -60 dB RMS), o cameră obișnuită de apartament nu trece verificarea tehnică fără degradarea vocii.',
+    note: 'Pentru reclame TV/radio (EBU R128, -23 LUFS) și audiobook-uri (ACX / Audible, noise floor sub -60 dB RMS), o cameră normală de apartament nu trece verificarea tehnică fără să strici vocea din filtre.',
   }}
   sections={[
     {
-      title: '1. De ce filtrele de „AI Denoise” nu înlocuiesc o cabină tratată acustic',
-      summary: 'Ce distrug concret pluginurile de curățare când încerci să salvezi o cameră cu ecou.',
+      title: '1. De ce filtrele de AI Denoise nu înlocuiesc o cabină tratată',
       open: true,
       paragraphs: [
-        'Multă lume crede azi că poate trage o reclamă sau un curs într-un birou gol și apoi o trece printr-un filtru AI de „Enhance Speech”. Pe telefon, la o ascultare rapidă de 10 secunde, pare acceptabil. Însă pe căști, pe sistemul audio al unei mașini sau la radio/TV, defectele ies imediat la suprafață: consoanele devin sticloase, finalurile de cuvânt se taie brusc, iar vocea pierde frecvențele calde din zona 150-300 Hz.',
-        'În cabina vocală de la Studio HustleHub, semnalul intră curat din prima datorită combinației dintre izolația acustică reală și microfonul Lewitt LCT 540 S, care are un zgomot propriu de doar 4 dB-A (practic sub pragul auzului uman). Asta înseamnă că nu trebuie să ascundem defecte cu filtre agresive: vocea rămâne naturală, clară și ușor de ascultat chiar și 60 de minute la rând.',
-      ],
-      bullets: [
-        {
-          label: 'Zero zgomot de fond pe pauze',
-          text: 'La un audiobook sau un spot de brand, pauzele dintre propoziții trebuie să fie curate, fără bâzâit de frigider, lift sau tramvai.',
-        },
-        {
-          label: 'Detaliu curat pe voce șoptită sau joasă',
-          text: 'Când vorbești calm și aproape de microfon (stil narativ sau reclamă premium), un microfon ieftin scoate fâșâit imediat ce ridici compresia. La 4 dB-A zgomotul lipsește.',
-        },
+        'Multă lume zice azi că trage o reclamă sau un curs într-un birou gol și după o trece printr-un filtru AI de Enhance Speech. Pe telefon, 10 secunde, poate părea ok. Doar că pe căști, în mașină sau la radio și TV se vede imediat problema: consoanele sună sticlos, finalurile de cuvânt se taie brusc și vocea pierde toată căldura din zona de 150-300 Hz.',
+        'În cabina de la Studio HustleHub semnalul intră curat din start. Avem izolație acustică reală și microfonul Lewitt LCT 540 S, care are un zgomot propriu de doar 4 dB-A, practic sub cât aude urechea umană. Asta înseamnă că nu trebuie să mascăm nimic cu filtre grele și vocea rămâne naturală chiar dacă cineva o ascultă 60 de minute la rând.',
+        'Se simte cel mai tare pe pauze și pe pasaje vorbite încet. La un audiobook sau un spot de brand, pauzele dintre propoziții trebuie să fie curate, fără bâzâit de frigider, lift sau tramvai de afară. Când vorbești calm și aproape de microfon, un microfon USB ieftin scoate imediat fâșâit cum ridici compresia. La 4 dB-A zgomotul pur și simplu nu există.',
+        'În plus, ai inginerul live pe Apollo Twin X care te aude în timp real. Dacă ai înghițit o literă, ai atins masa sau a scârțâit scaunul, te oprește pe loc și mai tragi doar fraza aia, nu te trezești acasă la montaj că trebuie să refaci jumătate de text.',
       ],
     },
     {
-      title: '2. Specificațiile de volum (LUFS) pe care ți le cer agențiile și platformele',
-      summary: 'Diferența dintre -14 LUFS (YouTube/Spotify), -16 LUFS (podcast) și -23 LUFS (TV/Radio).',
+      title: '2. Volumul (LUFS) pe care îl cer agențiile, platformele și posturile TV',
       open: false,
       paragraphs: [
-        'Un motiv frecvent pentru care un voice-over tras acasă este respins de o agenție sau sună prea încet într-o reclamă Meta Ads este lipsa calibrării de loudness (LUFS) și True Peak. Fiecare canal de distribuție are o țintă clară pe care o aplicăm direct la export în Studio HustleHub.',
-      ],
-      bullets: [
-        {
-          label: 'Reclame Social Media, YouTube, Spotify (-14 LUFS, -1.0 dBTP)',
-          text: 'Voce prezentă, cu dinamică controlată, care se aude clar atât pe difuzorul telefonului în metrou, cât și pe boxe, fără să fie tăiată de algoritmul platformei.',
-        },
-        {
-          label: 'Podcast Audio (-16 LUFS stereo / -19 LUFS mono)',
-          text: 'Standardul Apple Podcasts și Spotify pentru dialog lung, astfel încât ascultătorul să nu fie nevoit să tot dea mai tare și mai încet.',
-        },
-        {
-          label: 'Broadcast TV și Radio în România (-23 LUFS, EBU R128)',
-          text: 'Standardul european obligatoriu pentru posturile TV și radio. Dacă trimiți un spot masterizat greșit la -8 LUFS, postul îl respinge sau îl comprimă agresiv.',
-        },
-        {
-          label: 'Centrale telefonice (IVR)',
-          text: 'Voce extrem de articulată, cu EQ curat pe medii (300 Hz - 3.4 kHz, banda de telefonie), exportată exact în formatul cerut de centrala companiei (de obicei WAV mono 8 kHz / 16 kHz sau MP3).',
-        },
+        'O grămadă de voice-over-uri trase acasă pică verificarea la agenție sau se aud prea încet într-o reclamă Meta Ads dintr-un motiv simplu: nu sunt calibrate pe LUFS și True Peak. Fiecare loc unde urci audio-ul are o țintă clară, iar noi o reglăm direct la export.',
+        'Pentru reclame pe Social Media, YouTube și Spotify mergem pe -14 LUFS integrat cu True Peak la -1.0 dBTP. Vocea stă prezentă și curată, se aude bine și pe difuzorul telefonului în metrou, și pe boxe, fără să o taie algoritmul platformei.',
+        'Pentru podcast audio standardul e -16 LUFS stereo sau -19 LUFS mono, exact cât cer Apple Podcasts și Spotify ca ascultătorul să nu tot dea mai tare și mai încet între episoade. Pentru TV și radio în România regula e strictă: EBU R128 la -23 LUFS. Dacă trimiți un spot tras prea tare, pe la -8 LUFS, postul ți-l respinge sau îl comprimă agresiv și sună rău.',
+        'La centralele telefonice (IVR) e altă poveste. Acolo banda de telefonie e îngustă, între 300 Hz și 3.4 kHz, așa că vocea trebuie să fie foarte clar articulată, curățată pe medii și exportată fix în formatul centralei, de obicei WAV mono la 8 kHz sau 16 kHz, ori MP3.',
       ],
     },
     {
       title: '3. Cele 4 tipuri de proiecte pe care le tragem cel mai des în cabină',
-      summary: 'Cum organizăm sesiunea pentru spoturi, audiobook-uri, cursuri și mesaje IVR.',
       open: false,
       paragraphs: [
-        'Fiecare format cere un alt ritm de lucru. Un spot de 20 de secunde are nevoie de energie și 4-5 variante de intonație, pe când un audiobook sau un curs online cere confort, hidratare și consistență de ton pe parcursul mai multor ore.',
-      ],
-      ordered: [
-        {
-          label: 'Reclame TV, Radio și Social Media Ads',
-          text: 'Într-o sesiune de 30-60 de minute tragem 3-4 intenții diferite pe același text (energic, cald, autoritar, relaxat) și le sincronizăm la secundă pe durata spotului (15s, 20s sau 30s).',
-        },
-        {
-          label: 'Cursuri online și explicații YouTube',
-          text: 'Tragi capitolele curat, fără să te oprești pentru zgomote externe. Inginerul marchează pe loc dublele bune în Ableton Live 12 ca editarea să meargă rapid.',
-        },
-        {
-          label: 'Audiobook-uri și narațiune',
-          text: 'În sesiuni lungi ai pauze relaxate în Artist Lounge, apă la temperatura camerei și aceeași poziție la microfon de la capitolul 1 la capitolul 20, ca vocea să nu își schimbe timbrul.',
-        },
-        {
-          label: 'Mesaje IVR pentru companii',
-          text: 'Livrăm fișierele tăiate individual pe fiecare ramură de meniu („Apăsați 1 pentru vânzări...”), denumite clar și facturate pe ART & SOUND CREATION SRL.',
-        },
+        'Aici depinde mult de ce ai de tras, că un spot de 20 de secunde se lucrează complet altfel decât un curs de 3 ore. La reclame TV, radio sau Social Media Ads, într-o sesiune de 30-60 de minute tragem 3-4 intenții diferite pe același text, gen mai energic, mai cald, mai serios sau mai relaxat, și le potrivim la secundă pe durata de 15s, 20s sau 30s.',
+        'La cursuri online și explicații de YouTube contează viteza și lipsa întreruperilor. Tragi capitolele curat fără să stai după zgomotele de afară, iar inginerul pune markere live în Ableton Live 12 pe dublele bune, ca să meargă editarea rapid.',
+        'La audiobook-uri și narațiune lungă contează confortul și ca vocea să sune la fel de la capitolul 1 la capitolul 20. Facem pauze în Artist Lounge, ai apă la temperatura camerei și păstrăm exact aceeași poziție la microfon și aceleași setări pe toate sesiunile.',
+        'Pentru mesaje IVR de firmă tăiem fișierele separat pe fiecare ramură de meniu, gen „Apăsați 1 pentru vânzări”, le denumim clar ca să le încarci direct în centrală, și emitem factură pe ART & SOUND CREATION SRL.',
       ],
     },
     {
-      title: '4. Cum te pregătești în 10 minute înainte de sesiunea de Voice-Over',
-      summary: 'Detalii mici care elimină click-urile de gură și îți dublează viteza de citire.',
+      title: '4. Cum te pregătești în 10 minute înainte să intri la microfon',
       open: false,
       paragraphs: [
-        'Un microfon sensibil ca Lewitt LCT 540 S prinde inclusiv zgomotele mici de gură (mouth clicks) care apar când ești deshidratat sau ai băut cafea cu lapte fix înainte de sesiune. Câteva obiceiuri simple îți salvează zeci de minute.',
-      ],
-      bullets: [
-        {
-          label: 'Apă plată la temperatura camerei',
-          text: 'Hidratează-te cu 1-2 ore înainte și evită lactatele, băuturile carbogazoase sau apa foarte rece chiar înainte să intri în cabină.',
-        },
-        {
-          label: 'Textul pe tabletă sau foi fără foșnet',
-          text: 'Adu scriptul pe o tabletă silențioasă sau pe foi tipărite cu font mare (14-16 pt), cu spațiu între paragrafe și cuvintele dificile subliniate.',
-        },
-        {
-          label: 'Haine care nu foșnesc',
-          text: 'Evită gecile de fâș, brățările metalice sau colierele care pot atinge tricoul când gesticulezi în fața microfonului.',
-        },
+        'Un microfon atât de sensibil ca Lewitt LCT 540 S prinde absolut orice, inclusiv acele mici click-uri de gură care apar când ești deshidratat sau ai băut cafea cu lapte chiar înainte să intri în cabină. Câteva lucruri simple îți scutesc o groază de timp.',
+        'Bea apă plată la temperatura camerei cu 1-2 ore înainte de sesiune. Evită lactatele, sucurile carbogazoase și apa foarte rece fix înainte să vorbești, că îți îngroașă vocea sau scot sunete de gură care după trebuie curățate manual.',
+        'Adu textul pe o tabletă silențioasă sau pe foi tipărite cu font mare, pe la 14-16 pt, cu spațiu între paragrafe și cu cuvintele mai grele subliniate. Dacă citești de pe telefon cu font mic, te încurci mai des și pierzi ritmul natural.',
+        'Și ai grijă la ce porți. Evită gecile de fâș, brățările metalice sau lanțurile care se lovesc de tricou când dai din mâini. O bluză simplă de bumbac e cea mai bună alegere ca să nu intrăm peste zgomot de haine.',
       ],
     },
   ]}
   honestNoteTitle="Când poți trage liniștit acasă și când chiar ai nevoie de cabină"
-  honestNoteBody="Dacă faci clipuri zilnice scurte pentru TikTok sau Instagram Stories în stil spontan, o lavalieră bună într-o cameră cu perdele și covor e mai rapidă și complet suficientă. În schimb, când tragi o reclamă plătită în care bagi buget de Ads, un spot TV/radio, un audiobook de vândut, un curs premium sau mesajele IVR ale firmei tale, sunetul de studio îți protejează imaginea brandului din prima secundă."
+  honestNoteBody="Dacă faci clipuri zilnice scurte pe TikTok sau Instagram Stories în stil spontan, o lavalieră bună într-o cameră cu perdele și covor e mai rapidă și își face treaba fără probleme. Doar că atunci când tragi o reclamă plătită în care bagi buget de Ads, un spot TV sau radio, un audiobook de vândut, un curs serios sau mesajele IVR ale firmei tale, sunetul de cabină îți ține brandul la nivel din prima secundă."
   faqHeading="Întrebări frecvente despre Voice-Over și Podcast în cabină"
   faqs={[
     {
-      q: 'Ce tipuri de proiecte voice-over trageți la Studio HustleHub?',
-      a: 'Înregistrăm reclame TV și radio, spoturi Meta Ads, TikTok și YouTube, mesaje telefonice IVR, audiobook-uri, cursuri online, narațiune documentară și episoade de podcast audio.',
+      q: 'Ce tipuri de voice-over trageți la Studio HustleHub?',
+      a: 'Tragem reclame TV și radio, spoturi Meta Ads, TikTok și YouTube, mesaje telefonice IVR, audiobook-uri, cursuri online, narațiune și episoade de podcast audio.',
     },
     {
-      q: 'Livrați fișierele direct la volumul cerut de YouTube, Spotify sau TV/radio?',
-      a: 'Da. Putem livra atât vocea brută curată (WAV 24-bit), cât și varianta editată, curățată de respirații sau zgomote și masterizată exact la -14 LUFS (online), -16 LUFS (podcast) sau -23 LUFS (broadcast TV/radio).',
+      q: 'Livrați fișierele direct la volumul cerut de YouTube, Spotify sau TV?',
+      a: 'Da. Putem să îți dăm ori vocea brută curată (WAV 24-bit), ori varianta editată complet, curățată de respirații și zgomote și exportată exact la -14 LUFS online, -16 LUFS podcast sau -23 LUFS pentru TV și radio.',
     },
     {
-      q: 'Cât durează o sesiune pentru o reclamă de 30 de secunde sau un mesaj IVR?',
-      a: 'De regulă între 30 și 60 de minute, timp suficient ca să tragem mai multe variante de ton și ritm, să alegem dubla cea mai bună și să o exportăm curat.',
+      q: 'Cât durează o sesiune pentru o reclamă de 30 de secunde sau un IVR?',
+      a: 'De obicei între 30 și 60 de minute, cât să tragem câteva variante de ton și ritm, să o alegem pe cea mai bună și să o scoatem curat.',
     },
     {
       q: 'Emiteți factură pe firmă pentru agenții și companii?',
-      a: 'Da. Studio HustleHub operează prin ART & SOUND CREATION SRL și emitem factură pentru toate sesiunile de voice-over, reclame, IVR și podcast.',
+      a: 'Da. Lucrăm prin ART & SOUND CREATION SRL și emitem factură pentru toate sesiunile de voice-over, reclame, IVR și podcast.',
     },
     {
-      q: 'Unde este studioul și cum ajung cu echipa sau clientul?',
+      q: 'Unde e studioul și cum ajung cu clientul sau echipa?',
       a: 'Pe Intrarea Crișul Alb 17, Sector 4, 040726 București, la câteva minute de Metrou Constantin Brâncoveanu (M2, 6 min de Piața Unirii), cu parcare gratuită la intrare și program 24/7 cu programare.',
     },
   ]}
