@@ -86,58 +86,33 @@ const tracks = [
       </p>
     </div>
 
-    <!-- Filter pills (single-row horizontal swipeable carousel on both PC & mobile) + Carousel controls -->
-    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <!-- Artist filter pills: single-row continuous moving carousel on both PC & mobile (pauses on hover/touch) -->
+    <div class="hh-artist-marquee-wrap relative mt-6 overflow-hidden">
       <div
         data-yt-filters
-        class="flex min-w-0 flex-1 flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        class="hh-artist-marquee flex w-max flex-nowrap items-center gap-2.5 py-1"
         role="tablist"
         aria-label="Filtrează după artist"
       >
-        {artistFilters.map((artist, idx) => (
-          <button
-            type="button"
-            data-yt-filter={artist}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-            class={
-              idx === 0
-                ? 'shrink-0 whitespace-nowrap cursor-pointer rounded-lg border border-signal bg-signal px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_0_18px_rgba(249,90,31,0.3)] transition'
-                : 'shrink-0 whitespace-nowrap cursor-pointer rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-300 transition hover:border-white/35 hover:text-white'
-            }
-          >
-            {artist === 'ALL' ? 'Toți artiștii' : artist}
-          </button>
+        {[0, 1, 2].map((dupIdx) => (
+          <div class="flex shrink-0 flex-nowrap items-center gap-2.5" aria-hidden={dupIdx > 0 ? 'true' : undefined}>
+            {artistFilters.map((artist, idx) => (
+              <button
+                type="button"
+                tabindex={dupIdx > 0 ? -1 : 0}
+                data-yt-filter={artist}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class={
+                  idx === 0
+                    ? 'shrink-0 whitespace-nowrap cursor-pointer rounded-lg border border-signal bg-signal px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_0_18px_rgba(249,90,31,0.3)] transition'
+                    : 'shrink-0 whitespace-nowrap cursor-pointer rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-300 transition hover:border-white/35 hover:text-white'
+                }
+              >
+                {artist === 'ALL' ? 'Toți artiștii' : artist}
+              </button>
+            ))}
+          </div>
         ))}
-      </div>
-
-      <div class="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
-        <span data-yt-count class="font-mono text-xs text-zinc-400">{tracks.length} clipuri în selecție</span>
-        <div class="flex items-center gap-1.5">
-          <button
-            type="button"
-            data-yt-prev
-            aria-label="Clipurile anterioare"
-            class="cursor-pointer rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            data-yt-pause
-            aria-pressed="false"
-            class="cursor-pointer rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
-          >
-            Pauză
-          </button>
-          <button
-            type="button"
-            data-yt-next
-            aria-label="Clipurile următoare"
-            class="cursor-pointer rounded-lg border border-white/15 bg-white/[0.04] px-3 py-1.5 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
-          >
-            →
-          </button>
-        </div>
       </div>
     </div>
 
@@ -228,6 +203,34 @@ const tracks = [
   </div>
 </section>
 
+<style>
+  .hh-artist-marquee-wrap {
+    mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+  }
+  .hh-artist-marquee {
+    animation: hhArtistMarquee 44s linear infinite;
+    will-change: transform;
+  }
+  .hh-artist-marquee-wrap:hover .hh-artist-marquee,
+  .hh-artist-marquee-wrap:focus-within .hh-artist-marquee {
+    animation-play-state: paused;
+  }
+  @keyframes hhArtistMarquee {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-33.3333%, 0, 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hh-artist-marquee {
+      animation: none;
+    }
+  }
+</style>
+
 <script>
   document.querySelectorAll<HTMLElement>('[data-hh-yt-carousel]').forEach((root) => {
     if (root.dataset.ytInit === '1') return;
@@ -236,15 +239,10 @@ const tracks = [
     const track = root.querySelector<HTMLElement>('[data-yt-track]');
     const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-yt-card]'));
     const filterBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-yt-filter]'));
-    const countEl = root.querySelector<HTMLElement>('[data-yt-count]');
-    const prevBtn = root.querySelector<HTMLButtonElement>('[data-yt-prev]');
-    const nextBtn = root.querySelector<HTMLButtonElement>('[data-yt-next]');
-    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-yt-pause]');
     const progressEl = root.querySelector<HTMLElement>('[data-yt-progress]');
 
     if (!track) return;
 
-    let paused = false;
     let hovered = false;
     let activeVideoPlaying = false;
 
@@ -276,25 +274,17 @@ const tracks = [
     };
 
     const setActiveFilter = (artist: string) => {
-      let shown = 0;
       cards.forEach((card) => {
         const list = (card.dataset.artists || '').split(',').map((s) => s.trim());
         const match = artist === 'ALL' || list.includes(artist);
         card.classList.toggle('hidden', !match);
-        if (match) shown += 1;
       });
-      if (countEl) {
-        countEl.textContent = shown === 1 ? '1 clip în selecție' : `${shown} clipuri în selecție`;
-      }
       filterBtns.forEach((btn) => {
         const isOn = btn.dataset.ytFilter === artist;
         btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
         btn.className = isOn
-          ? 'shrink-0 whitespace-nowrap cursor-pointer rounded-lg border border-signal bg-signal px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_0_18px_rgba(249,90,31,0.3)] transition'
-          : 'shrink-0 whitespace-nowrap cursor-pointer rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-300 transition hover:border-white/35 hover:text-white';
-        if (isOn) {
-          btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
-        }
+          ? 'shrink-0 whitespace-nowrap cursor-pointer rounded-lg border border-signal bg-signal px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_0_18px_rgba(249,90,31,0.3)] transition'
+          : 'shrink-0 whitespace-nowrap cursor-pointer rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-300 transition hover:border-white/35 hover:text-white';
       });
       track.scrollTo({ left: 0, behavior: 'smooth' });
       setTimeout(updateProgress, 120);
@@ -302,14 +292,6 @@ const tracks = [
 
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => setActiveFilter(btn.dataset.ytFilter || 'ALL'));
-    });
-
-    prevBtn?.addEventListener('click', () => stepScroll(-1));
-    nextBtn?.addEventListener('click', () => stepScroll(1));
-    pauseBtn?.addEventListener('click', () => {
-      paused = !paused;
-      pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-      pauseBtn.textContent = paused ? 'Pornește' : 'Pauză';
     });
 
     let activeMedia: { el: HTMLElement; originalBtn: HTMLButtonElement } | null = null;
@@ -332,11 +314,6 @@ const tracks = [
         window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: '__youtube__' }));
         activeMedia = { el: media, originalBtn: btn };
         activeVideoPlaying = true;
-        if (pauseBtn && !paused) {
-          paused = true;
-          pauseBtn.setAttribute('aria-pressed', 'true');
-          pauseBtn.textContent = 'Pornește';
-        }
         const iframe = document.createElement('iframe');
         iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
         iframe.title = title;
@@ -363,7 +340,7 @@ const tracks = [
     updateProgress();
 
     window.setInterval(() => {
-      if (paused || hovered || activeVideoPlaying) return;
+      if (hovered || activeVideoPlaying) return;
       if (track.scrollWidth <= track.clientWidth + 8) return;
       stepScroll(1);
     }, 4500);
