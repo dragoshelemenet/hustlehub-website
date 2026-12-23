@@ -1,252 +1,198 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
-
-const canonicalPath = '/ghid/piesa-cadou-zi-de-nastere-nunta-felicitare-studio-bucuresti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
-const title = 'Piesă Cadou Zi de Naștere, Nuntă & Felicitare Studio | HustleHub';
-const description =
-  'Înregistrează o piesă cadou, dedicație sau felicitare audio pentru zi de naștere sau nuntă în București, cu copertă cadou de la WSOD.PROD, fără experiență necesară.';
-
-const waGiftHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau să înregistrez o piesă cadou / felicitare audio (zi de naștere / nuntă / aniversare).'
-)}`;
-
-const faqs = [
-  {
-    q: 'Pot înregistra o piesă cadou dacă nu am voce de cântăreț profesionist?',
-    a: 'Da, absolut! Majoritatea celor care vin pentru o piesă de zi de naștere, nuntă sau aniversare nu au mai fost niciodată într-un studio. Inginerul te ghidează pe fiecare vers, tragem pe bucăți scurte și facem corecție vocală naturală ca rezultatul să sune curat și emoționant.',
-  },
-  {
-    q: 'Ce fel de cadouri audio se trag cel mai des la studio?',
-    a: 'Cel mai des tragem cover-uri după melodia preferată a sărbătoritului, piese cu versuri personalizate (pe un negativ ales de tine), felicitări audio vorbite cu muzică pe fundal, surprize pentru dansul mirilor sau dedicații de la prieteni și familie.',
-  },
-  {
-    q: 'Putem veni 2-4 prieteni sau membri ai familiei să tragem împreună o surpriză?',
-    a: 'Da. Fiecare trage partea lui în cabină, apoi le legăm curat în mixaj. E o experiență distractivă și rămâne o amintire pe care o pot asculta ani la rând.',
-  },
-  {
-    q: 'De unde iau negativul (instrumentalul) pentru o piesă cadou?',
-    a: 'Ai două variante simple: fie găsim împreună online un instrumental potrivit sau folosim negativul unei piese deja cunoscute (atâta timp cât surpriza rămâne pentru familie sau petrecere și nu e lansată comercial, e complet ok), fie facem un instrumental custom special pentru tine în studio (costă mai mult, dar e 100% original).',
-  },
-  {
-    q: 'Primesc și o copertă personalizată ca să arate a cadou complet?',
-    a: 'Da. Prin parteneriatul oficial HustleHub × WSOD.PROD primești și cover art cadou (copertă grafică personalizată pentru piesa ta), ca să poți oferi un cadou complet, gata de trimis, postat sau printat.',
-  },
-  {
-    q: 'Cât durează sesiunea și când primesc piesa gata?',
-    a: 'O sesiune durează de regulă 1-2 ore, iar varianta finală editată și masterizată (MP3 + WAV, gata de pus la petrecere sau trimis pe WhatsApp) o primești rapid, de obicei în 24-72 de ore.',
-  },
-];
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Piesă cadou zi de naștere & felicitare', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Piesă cadou la studio: zi de naștere, nuntă, aniversare și felicitare audio în București',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_04_lounge.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
-  },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">PIESĂ CADOU &amp; FELICITARE</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Piesă cadou &amp; felicitare</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ZI DE NAȘTERE · NUNTĂ · ANIVERSARE · DEDICAȚIE</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Piesă cadou la studio: zi de naștere, nuntă, aniversare și felicitare audio
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          Vrei un cadou pe care nu îl uiți a doua zi? Poți înregistra o melodie cu vocea ta (sau împreună cu prietenii și familia), o dedicație vorbită cu muzică pe fundal sau un moment surpriză pentru nuntă și zi de naștere, direct la {studio.brandName} ({studio.address.street}, Sector 4, lângă {studio.address.metro}). În plus, prin parteneriatul cu <strong>WSOD.PROD</strong> primești și <strong>cover art cadou</strong>, ca surpriza să fie completă.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waGiftHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Rezervă sesiunea cadou pe WhatsApp →
-          </a>
-          <a
-            href="/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Cum decurge prima sesiune
-          </a>
-        </div>
-      </header>
-
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">4 idei care ies cel mai bine în studio</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">1. Piesă surpriză de zi de naștere + Cover Art cadou</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Cânți melodia preferată a sărbătoritului sau pui versuri personale peste un negativ ales împreună, iar noi facem vocea să sune clar și cald. Primești și <strong>cover art cadou de la WSOD.PROD</strong> ca să oferi un cadou complet.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">2. Moment de nuntă / dansul mirilor</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Un mesaj vorbit înainte de piesa de dans sau chiar piesa cântată de mire, mireasă, nași ori prieteni. O surpriză care ridică toată sala.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">3. Felicitare audio &amp; dedicație de grup</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Veniti 2-4 colegi sau prieteni, trageți mesaje și urări în cabina izolată peste o coloană sonoră caldă și plecați cu un fișier gata de trimis sau pus în boxe.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">4. Voucher / sesiune cadou pentru un artist</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Ai un prieten, partener sau adolescent care scrie versuri și visează să tragă într-un studio real? Îi poți programa direct o sesiune de înregistrare la HustleHub (24/7).
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <h2 class="text-xl font-bold text-white">Ce variante ai pentru instrumental</h2>
-          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
-            <li><strong class="text-white">Negativ găsit online sau piesă cunoscută:</strong> căutăm împreună instrumentalul potrivit sau folosim negativul melodiei preferate a sărbătoritului. Atâta timp cât piesa e doar pentru familie și prieteni (nu comercială), varianta asta e simplă, rapidă și accesibilă.</li>
-            <li><strong class="text-white">Instrumental custom făcut pentru tine:</strong> dacă vrei o melodie 100% originală construită de la zero în studio, o putem produce la comandă (bugetul e mai mare decât pe negativ existent, dar piesa rămâne unică).</li>
-          </ul>
-        </div>
-
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <h2 class="text-xl font-bold text-white">Cadou complet: audio + cover art de la WSOD.PROD</h2>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-300">
-            Ca să nu oferi doar un fișier audio simplu, prin parteneriatul oficial{' '}
-            <a href="/servicii/video-foto-artisti-bucuresti/" class="text-signal underline underline-offset-2 hover:text-white">HustleHub × WSOD.PROD</a>{' '}
-            primești <strong>cover art cadou</strong> personalizat pentru ziua de naștere sau evenimentul tău, plus opțiunea de clip/visualizer cu −25% reducere dacă vrei să ruleze pe ecran la petrecere.
-          </p>
-        </div>
-      </section>
-
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre piesele cadou și felicitări</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/ghid/inregistrari-colinde-craciun-studio-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SĂRBĂTORI</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Înregistrări colinde &amp; Crăciun</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
-          </a>
-          <a href="/ghid/studio-inregistrari-pop-rnb-cover-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">COVER VOCAL</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Studio Pop, R&amp;B &amp; Cover-uri</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi ghidul →</span>
-          </a>
-          <a href="/ghid/studio-inregistrari-langa-metrou-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">ACCES M2</div>
-            <div class="mt-1.5 text-sm font-bold text-white">6 min de Unirii + parcare gratis</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi traseul →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+<GuideArticle
+  canonicalPath="/ghid/piesa-cadou-zi-de-nastere-nunta-felicitare-studio-bucuresti/"
+  title="Piesă Cadou Zi de Naștere, Nuntă & Felicitare Studio | HustleHub"
+  description="Înregistrează o piesă cadou pentru zi de naștere sau nuntă în București (Sector 4), cu cover art cadou de la WSOD.PROD, negativ cunoscut sau beat custom."
+  headerSubtitle="PIESĂ CADOU & FELICITARE"
+  breadcrumbLabel="Piesă cadou zi de naștere și nuntă"
+  eyebrow="ZI DE NAȘTERE · NUNTĂ · ANIVERSARE · DEDICAȚIE"
+  h1="Piesă cadou la studio: zi de naștere, nuntă, aniversare și felicitare audio"
+  lead="Vrei un cadou personal pe care sărbătoritul îl ascultă cu emoție ani la rând? La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, lângă Metrou Constantin Brâncoveanu) poți înregistra o melodie cu vocea ta, o surpriză pentru dansul mirilor sau o felicitare de grup, chiar fără experiență de studio. În plus, prin parteneriatul oficial HustleHub × WSOD.PROD primești cover art cadou (copertă grafică personalizată), ca surpriza să fie completă."
+  waText="Salut Studio HustleHub! Vreau să înregistrez o piesă cadou / felicitare audio (zi de naștere / nuntă / aniversare)."
+  waButtonLabel="Rezervă sesiunea cadou pe WhatsApp →"
+  secondaryHref="/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/"
+  secondaryLabel="Cum decurge prima sesiune"
+  heroImage="/images/gmaps_04_lounge.webp"
+  heroImageAlt="Artist Lounge confortabil pentru prieteni și familie la Studio HustleHub București"
+  heroCaption="Artist Lounge Studio HustleHub: spațiu relaxat pentru tine, prieteni sau familie în timpul sesiunii cadou."
+  quickFacts={[
+    { label: 'Bonus inclus', value: 'Cover art cadou prin parteneriatul HustleHub × WSOD.PROD' },
+    { label: 'Experiență necesară', value: 'Zero experiență · inginerul te ghidează pe fiecare vers' },
+    { label: 'Durată & livrare', value: '1-2 ore în studio · WAV + MP3 gata în 24-72h' },
+    { label: 'Program & parcare', value: '24/7 cu programare · 6 min de Unirii (M2) + parcare gratis' },
+  ]}
+  table={{
+    eyebrow: 'OPȚIUNI DE INSTRUMENTAL & CADOU',
+    heading: 'Negativ cunoscut vs. instrumental custom + cover art cadou WSOD.PROD',
+    intro: 'Alegi simplu varianta de instrumental potrivită pentru bugetul și scopul surprizei tale. Ambele variante includ inginer dedicat, corecție vocală naturală și cover art cadou prin HustleHub × WSOD.PROD.',
+    headers: ['Criteriu', 'Negativ online / piesă cunoscută', 'Instrumental custom în studio', 'Bonus HustleHub × WSOD.PROD'],
+    rows: [
+      {
+        cols: [
+          'Muzica de fundal',
+          'Găsim împreună un instrumental online sau folosim negativul unei piese deja cunoscute',
+          'Construim de la zero un instrumental original în Ableton Live 12',
+          'Cover art cadou personalizat cu nume, dată și fotografie',
+        ],
+      },
+      {
+        cols: [
+          'Când se potrivește',
+          'Doar pentru familie, petrecere sau nuntă (nelansat comercial)',
+          'Atât pentru cadou, cât și dacă vrei o piesă 100% originală',
+          'Gata de trimis pe WhatsApp, afișat la sală sau printat',
+        ],
+      },
+      {
+        cols: [
+          'Buget și durată',
+          'Mult mai accesibil și rapid de pregătit (1-2 ore sesiune)',
+          'Costă mai mult și cere timp de producție, dar e 100% unic',
+          'Coperta grafică este cadou prin parteneriatul oficial',
+        ],
+      },
+      {
+        cols: [
+          'Opțiune proiecție',
+          'Rulezi piesa la DJ cu coperta afișată pe ecran',
+          'Piesă originală gata de proiecție sau clip',
+          'Opțional -25% reducere la primul video / visualizer WSOD.PROD',
+        ],
+      },
+    ],
+    note: 'Negativul unei piese deja cunoscute este complet ok și mult mai accesibil atâta timp cât piesa rămâne doar pentru familie sau petrecere și nu este lansată comercial.',
+  }}
+  sections={[
+    {
+      title: '1. Cele două variante pentru instrumental: negativ cunoscut sau beat custom',
+      summary: 'Explicate pe față, ca să alegi exact ce se potrivește pentru bugetul și surpriza ta.',
+      open: true,
+      paragraphs: [
+        'Prima întrebare când pregătești o piesă cadou este de unde iei muzica de fundal. Ai două variante clare. Prima variantă este cea mai populară: găsim împreună un instrumental potrivit online sau folosim negativul unei piese deja cunoscute (melodia preferată a sărbătoritului sau a mirilor). Atâta timp cât piesa rămâne doar pentru familie și petrecere și nu e lansată comercial, e complet ok și mult mai accesibil.',
+        'A doua variantă este pentru cei care vor ceva 100% original: facem un instrumental custom special pentru tine în studio, în Ableton Live 12. Costă mai mult decât o sesiune pe negativ existent, dar piesa este unică și construită exact pe tonalitatea vocii tale.',
+      ],
+      bullets: [
+        {
+          label: 'Putem ajusta tonalitatea negativului',
+          text: 'Dacă melodia preferată e puțin prea sus, o coborâm discret cu 1-2 semitonuri înainte de sesiune.',
+        },
+        {
+          label: 'Cover clasic sau versuri personalizate',
+          text: 'Poți cânta versurile originale ori poți rescrie textul cu amintiri și numele sărbătoritului.',
+        },
+      ],
+    },
+    {
+      title: '2. Cover art cadou prin parteneriatul oficial HustleHub × WSOD.PROD',
+      summary: 'Ca să nu oferi doar un fișier audio simplu, ci un cadou complet.',
+      open: false,
+      paragraphs: [
+        'Prin parteneriatul oficial HustleHub × WSOD.PROD primești cover art cadou (copertă grafică personalizată) pentru piesa ta, astfel încât cadoul de zi de naștere, nuntă sau aniversare să fie complet. Integrăm numele sărbătoritului, titlul, data și fotografia aleasă într-un design curat de copertă de album, gata de trimis, proiectat pe ecran la petrecere sau printat într-o ramă.',
+      ],
+      bullets: [
+        {
+          label: 'Opțional visualizer sau clip cu -25% reducere',
+          text: 'Dacă vrei să ruleze pe ecran un video cu poze sau versuri sincronizate, prin același parteneriat WSOD.PROD ai -25% la primul video.',
+        },
+      ],
+    },
+    {
+      title: '3. Patru idei de cadouri audio care ies cel mai bine în studio',
+      summary: 'Zi de naștere, dansul mirilor, dedicație de grup sau voucher de sesiune.',
+      open: false,
+      paragraphs: [
+        'Cele mai emoționante surprize sunt cele sincere, care spun o poveste reală despre omul sărbătorit, nu cele cu note dificile.',
+      ],
+      bullets: [
+        {
+          label: 'Piesă surpriză de zi de naștere',
+          text: 'Cânți melodia preferată a partenerului, mamei sau unui prieten, ori pui versuri personale peste un negativ ales împreună.',
+        },
+        {
+          label: 'Moment de nuntă și dansul mirilor',
+          text: 'Un mesaj vorbit cald peste intro-ul melodiei de dans sau piesa cântată de mire, mireasă ori nași.',
+        },
+        {
+          label: 'Felicitare audio și dedicație de grup',
+          text: 'Veniți 2-4 prieteni sau colegi, trageți fiecare partea voastră în cabină, iar noi le legăm curat peste o muzică caldă.',
+        },
+        {
+          label: 'Sesiune cadou pentru cineva pasionat de muzică',
+          text: 'Programezi o sesiune reală de studio la HustleHub (24/7) pentru un prieten sau adolescent care scrie versuri.',
+        },
+      ],
+    },
+    {
+      title: '4. Cum decurge sesiunea chiar dacă nu ai cântat niciodată în studio',
+      summary: 'Lucrăm pe bucăți scurte, fără presiune și cu corecție vocală naturală.',
+      open: false,
+      paragraphs: [
+        'Majoritatea celor care vin pentru o piesă cadou intră prima dată într-un studio. Tragem relaxat pe bucăți de 2-4 versuri pe microfonul Lewitt LCT 540 S, alegem cele mai bune duble și facem corecție discretă în Melodyne, verificată pe EVE Audio SC207. Vocea rămâne naturală, doar mai clară și mai sigură.',
+      ],
+      ordered: [
+        {
+          label: 'Stabilim ideea și data pe WhatsApp (0790 758 134)',
+          text: 'Recomandăm să programezi cu 4-7 zile înainte de eveniment ca să ai timp liniștit de ascultare.',
+        },
+        {
+          label: 'Înregistrarea în cabină (1-2 ore)',
+          text: 'Cu inginer răbdător, Artist Lounge pentru prieteni și parcare gratuită chiar la intrare.',
+        },
+        {
+          label: 'Livrare completă în 24-72h',
+          text: 'Primești WAV + MP3 gata de DJ sau WhatsApp împreună cu cover art-ul cadou de la WSOD.PROD.',
+        },
+      ],
+    },
+  ]}
+  honestNoteTitle="Nu trebuie să cânți ca un profesionist ca să faci un cadou memorabil"
+  honestNoteBody="Oamenii nu se emoționează la o nuntă sau la o zi de naștere pentru că ai cântat ca la conservator, ci pentru că își aud persoana dragă cântând special pentru ei. Noi avem grijă de partea tehnică și de sunetul cald, iar împreună cu cover art-ul cadou de la WSOD.PROD oferi o surpriză completă."
+  faqHeading="Întrebări frecvente despre piesele cadou și felicitările audio"
+  faqs={[
+    {
+      q: 'Pot înregistra o piesă cadou dacă nu am voce de cântăreț profesionist?',
+      a: 'Da, absolut. Majoritatea celor care vin pentru o piesă de zi de naștere sau nuntă nu au mai fost într-un studio. Inginerul te ghidează pe fiecare vers, tragem pe bucăți scurte și facem corecție vocală naturală.',
+    },
+    {
+      q: 'De unde iau negativul (instrumentalul) pentru o piesă cadou?',
+      a: 'Ai două variante: fie găsim împreună un instrumental potrivit online sau folosim negativul unei piese deja cunoscute (atâta timp cât piesa rămâne doar pentru familie sau petrecere și nu e lansată comercial, e complet ok și mult mai accesibil), fie facem un instrumental custom special pentru tine în studio (costă mai mult, dar e 100% original).',
+    },
+    {
+      q: 'Primesc într-adevăr și cover art cadou ca surpriza să fie completă?',
+      a: 'Da. Prin parteneriatul oficial HustleHub × WSOD.PROD primești cover art cadou (copertă grafică personalizată pentru piesa ta), gata de trimis, afișat la petrecere sau printat.',
+    },
+    {
+      q: 'Putem veni 2-4 prieteni sau membri ai familiei să tragem împreună o surpriză?',
+      a: 'Da. Fiecare trage partea lui pe rând în cabina izolată, apoi le legăm curat în mixaj. Restul grupului stă relaxat în Artist Lounge, iar parcarea este gratuită la intrare.',
+    },
+    {
+      q: 'Cât durează sesiunea și în cât timp primesc piesa gata?',
+      a: 'O sesiune durează de regulă 1-2 ore (program 24/7 pe WhatsApp la 0790 758 134), iar varianta finală (WAV + MP3) o primești de obicei în 24-72 de ore.',
+    },
+  ]}
+  relatedLinks={[
+    {
+      href: '/ghid/inregistrari-colinde-craciun-studio-bucuresti/',
+      tag: 'SĂRBĂTORI',
+      title: 'Înregistrări colinde & Crăciun',
+      cta: 'Citește ghidul →',
+    },
+    {
+      href: '/ghid/studio-inregistrari-pop-rnb-cover-bucuresti/',
+      tag: 'COVER VOCAL',
+      title: 'Studio Pop, R&B & Cover-uri',
+      cta: 'Vezi ghidul →',
+    },
+    {
+      href: '/ghid/studio-inregistrari-langa-metrou-bucuresti/',
+      tag: 'ACCES M2',
+      title: '6 min de Unirii + parcare gratis',
+      cta: 'Vezi traseul →',
+    },
+  ]}
+/>

@@ -1,225 +1,201 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
-
-const canonicalPath = '/ghid/studio-inregistrari-pop-rnb-cover-bucuresti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
-const title = 'Studio Înregistrări Pop, R&B & Cover-uri București | HustleHub';
-const description =
-  'Studio de înregistrări Pop, R&B, balade și cover-uri în București (Metrou Brâncoveanu): Lewitt LCT 540 S, corecție naturală Melodyne și inginer inclus.';
-
-const waPopHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau să programez o sesiune de înregistrare Pop / R&B / Cover.'
-)}`;
-
-const faqs = [
-  {
-    q: 'Pot veni să înregistrez un cover pe un negativ de pe YouTube sau karaoke?',
-    a: 'Da. Pentru un cover personal, cadou, YouTube sau auditie poți aduce negativul tău (ideal în format WAV sau un fișier cât mai curat), iar noi tragem vocea, armoniile și o aducem la un sunet plin și curat.',
-  },
-  {
-    q: 'Cum faceți corecția vocii pe Pop și balade fără să sune robotic?',
-    a: 'Folosim editare manuală notă cu notă (Melodyne), nu un Auto-Tune agresiv. Așa păstrăm timbrul cald, respirația și vibrato-ul natural al vocii tale, corectând discret doar micile scăpări.',
-  },
-  {
-    q: 'Trageți și backing vocals, armonii sau duete?',
-    a: 'Da. În cabina tratată acustic putem trage pe rând armonii, duble pe refren și voci secundare, apoi le aliniem și le plasăm stereo în mixaj ca refrenul să sune larg și cinematografic.',
-  },
-  {
-    q: 'Cât durează o sesiune pentru o piesă Pop sau un cover?',
-    a: 'De obicei 1-2 ore pentru un cover sau o piesă pregătită de acasă, cu inginer de sunet dedicat inclus. Lucrăm 24/7 cu programare pe WhatsApp la 0790 758 134.',
-  },
-];
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Studio Pop, R&B și Cover-uri', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Studio de înregistrări Pop, R&B, balade și cover-uri vocale în București',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_08_vocal_booth.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
-  },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">POP · R&amp;B · COVER VOCAL</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Studio Pop, R&amp;B &amp; Cover-uri</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">VOCE CURATĂ · ARMONII · CORECȚIE NATURALĂ</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Studio de înregistrări Pop, R&amp;B, balade și cover-uri vocale în București
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          Pe Pop, R&amp;B și balade, vocea stă complet în față și orice ecou de cameră sau sibilanță strică emoția piesei. La {studio.brandName} ({studio.address.street}, lângă {studio.address.metro}, 6 min de Unirii pe M2) tragem în cabină vocală izolată cu lanț audio curat și corecție naturală.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waPopHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Rezervă sesiune Pop / Cover →
-          </a>
-          <a
-            href="/servicii/inregistrari-vocale-bucuresti/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Vezi Înregistrări Vocale
-          </a>
-        </div>
-      </header>
-
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">De ce sună curat vocile Pop și R&amp;B la HustleHub</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">1. Detaliu fin fără zgomot</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Microfonul <a href="/echipamente/lewitt-lct-540-s/" class="text-signal underline underline-offset-2 hover:text-white">Lewitt LCT 540 S</a> (4 dB-A self-noise) prinde și pasajele cântate încet, șoptit, și refrenele puternice fără zgomot de fond.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">2. Corecție naturală (Melodyne)</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Păstrăm vibrato-ul și timbrul tău real. Citește mai jos diferența în ghidul <a href="/ghid/autotune-vs-melodyne-inregistrare-voce-studio/" class="text-signal underline underline-offset-2 hover:text-white">Auto-Tune vs. Melodyne</a>.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">3. Armonii, dublaje &amp; refren larg</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Construim straturi vocale curate (lead, terțe, octave, whisper tracks) și le echilibrăm pe <a href="/echipamente/eve-audio-sc207/" class="text-signal underline underline-offset-2 hover:text-white">EVE Audio SC207</a>.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">4. Atmosferă relaxată + acces M2</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Fără stres în cabină, cu inginer răbdător, Artist Lounge, parcare gratuită la ușă și acces direct cu metroul din Unirii, Romană sau Victoriei.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre înregistrări Pop, R&amp;B și Cover</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/ghid/autotune-vs-melodyne-inregistrare-voce-studio/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">VOCE</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Auto-Tune vs. Melodyne</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
-          </a>
-          <a href="/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">CHECKLIST</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Pregătire pentru prima sesiune</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi lista →</span>
-          </a>
-          <a href="/ghid/cat-costa-sa-inregistrezi-o-piesa-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">BUGET</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Cât costă să înregistrezi o piesă</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi detaliile →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+<GuideArticle
+  canonicalPath="/ghid/studio-inregistrari-pop-rnb-cover-bucuresti/"
+  title="Studio Înregistrări Pop, R&B & Cover-uri București | HustleHub"
+  description="Cum tragi voci Pop, R&B, balade și cover-uri curate în București (Metrou Brâncoveanu): Lewitt LCT 540 S, comping, armonii stereo și corecție Melodyne."
+  headerSubtitle="POP · R&B · COVER VOCAL"
+  breadcrumbLabel="Studio Pop, R&B și Cover-uri"
+  eyebrow="VOCE CURATĂ · ARMONII · CORECȚIE NATURALĂ"
+  h1="Studio de înregistrări Pop, R&B, balade și cover-uri vocale în București"
+  lead="Pe Pop, R&B, balade și cover-uri acustice, vocea stă complet în față și orice ecou de cameră sau corecție robotică taie emoția piesei. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, lângă Metrou Constantin Brâncoveanu) tragem în cabină izolată pe Lewitt LCT 540 S, cu vocal comping atent, armonii stereo și corecție naturală."
+  waText="Salut Studio HustleHub! Vreau să programez o sesiune de înregistrare Pop / R&B / Cover."
+  waButtonLabel="Rezervă sesiune Pop / Cover →"
+  secondaryHref="/servicii/inregistrari-vocale-bucuresti/"
+  secondaryLabel="Vezi Înregistrări Vocale"
+  heroImage="/images/gmaps_03_control_warm.webp"
+  heroImageAlt="Control Room cu lumină caldă și monitoare EVE Audio SC207 la Studio HustleHub București"
+  heroCaption="Control Room Studio HustleHub: monitorizare precisă pe EVE Audio SC207 pentru balade, armonii Pop și cover-uri."
+  quickFacts={[
+    { label: 'Microfon de precizie', value: 'Lewitt LCT 540 S (4 dB-A self-noise)' },
+    { label: 'Corecție vocală', value: 'Editare manuală Melodyne, fără efect robotic' },
+    { label: 'Durată tipică', value: '1-2 ore pentru un cover sau o piesă pregătită' },
+    { label: 'Locație & recenzii', value: 'Metrou Brâncoveanu (M2) · 5.0★ (58 recenzii Google)' },
+  ]}
+  table={{
+    eyebrow: 'FLUX DE STUDIO',
+    heading: 'Workflow de vocal comping, armonii și corecție pentru Pop și R&B',
+    intro: 'Așa transformăm o sesiune vocală într-o piesă curată, caldă și largă pe refren, fără să pierdem timbrul tău natural.',
+    headers: ['Etapă', 'Ce tragem în cabină', 'Cum procesăm în studio', 'Ce obții în piesa finală'],
+    rows: [
+      {
+        cols: [
+          '1. Încălzire și nivel',
+          'O trecere de probă pe strofă și refren',
+          'Setăm gain-ul pe Apollo Twin X și reverb discret în căști',
+          'Intri relaxat în piesă, fără presiune',
+        ],
+      },
+      {
+        cols: [
+          '2. Lead și Comping',
+          '3-5 duble pe secțiuni (strofă, pre-refren, refren)',
+          'Alegem cele mai bune fraze și emoții din fiecare dublă, lipite curat',
+          'Voce principală sigură, legată și expresivă',
+        ],
+      },
+      {
+        cols: [
+          '3. Corecție Melodyne',
+          'Verificare notă cu notă pe pasajele sensibile',
+          'Corectăm discret micile abateri, păstrând vibrato-ul natural',
+          'Intonație curată care sună 100% uman',
+        ],
+      },
+      {
+        cols: [
+          '4. Armonii & Dublaje',
+          'Terțe, octave, backing vocals și whisper tracks',
+          'Aliniere de timing și panoramare stereo L/R sub lead',
+          'Refren larg care se deschide clar față de strofă',
+        ],
+      },
+    ],
+    note: 'Pentru cover-uri de audiție, YouTube sau portofoliu, livrăm WAV și MP3 gata de postat, cu volum echilibrat.',
+  }}
+  sections={[
+    {
+      title: '1. De ce vocea Pop și R&B cere cabină tratată și 4 dB-A self-noise',
+      summary: 'Diferența reală dintre o înregistrare de acasă și una trasă curat în cabină.',
+      open: true,
+      paragraphs: [
+        'Pe o baladă cu pian sau chitară acustică, instrumentalul lasă mult spațiu gol. Când adaugi compresie în mixaj ca să aduci vocea aproape de ascultător, orice zgomot de cameră crește de câteva ori. La Studio HustleHub tragem în cabină izolată pe Lewitt LCT 540 S (4 dB-A self-noise) și Apollo Twin X Heritage, ca să poți trece de la pasaje șoptite la refrene puternice fără fâșâit.',
+      ],
+      bullets: [
+        {
+          label: 'Distanța corectă pe pasaje dinamice',
+          text: 'Pe strofele intime stai la 12-15 cm pentru căldură, iar pe refrenele în forță te retragi la 20-25 cm ca notele înalte să rămână aerisite.',
+        },
+        {
+          label: 'Căști închise fără scurgeri',
+          text: 'Negativul din căști nu intră în microfon pe pasajele liniștite, ceea ce ne lasă să procesăm vocea curat.',
+        },
+      ],
+    },
+    {
+      title: '2. Vocal comping: cum alegem cele mai bune duble fără să pierdem emoția',
+      summary: 'Lucrăm pe bucăți scurte și păstrăm interpretarea vie, nu o variantă rece.',
+      open: false,
+      paragraphs: [
+        'Nu trebuie să iasă toată piesa dintr-o singură încercare. Tragem pe secțiuni (strofă, pre-refren, refren, bridge) câte 3-5 variante, apoi facem comping: alegem cele mai bune fraze și le îmbinăm pe respirații naturale cu crossfade-uri invizibile.',
+      ],
+      ordered: [
+        {
+          label: 'Prima dublă de acomodare se înregistrează',
+          text: 'Uneori exact acolo iese cel mai natural frazaj, înainte să începi să analizezi tehnic fiecare notă.',
+        },
+        {
+          label: 'Pasajele grele se trag izolat',
+          text: 'Salturile mari din bridge sau melismele de R&B se repetă separat de 4-5 ori, fără să obosești toată vocea.',
+        },
+        {
+          label: 'Verificare pe EVE Audio SC207',
+          text: 'Controlăm fiecare tranziție și respirație ca să nu existe clicuri sau salturi de volum.',
+        },
+      ],
+    },
+    {
+      title: '3. Armonii, dublaje stereo și corecție naturală cu Melodyne',
+      summary: 'Cum construim un refren mare păstrând vibrato-ul tău real.',
+      open: false,
+      paragraphs: [
+        'Un refren Pop sună mare din contrastul cu strofa, nu din volum dat mai tare. Chiar dacă vii singur, tragem dublaje de refren, armonii la terță sau octavă panoramate stânga-dreapta și, pe R&B, piste fine de falset sau voce șoptită. Pentru intonație folosim Melodyne manual notă cu notă, ca să păstrăm vibrato-ul natural și să evităm efectul metalic.',
+      ],
+      bullets: [
+        {
+          label: 'Aliniere strânsă pe consoane',
+          text: 'Aliniem s, t și p pe dublaje în Ableton Live 12 și tăiem sibilanța de pe vocile secundare.',
+        },
+        {
+          label: 'Corecție mai strânsă pe armonii decât pe lead',
+          text: 'Vocile secundare stau impecabil pe pitch ca să susțină lead-ul, în timp ce vocea principală rămâne cât mai organică.',
+        },
+        {
+          label: 'Duete trase pe canale separate',
+          text: 'Fiecare voce are propriul canal ca să putem echilibra timbrul și volumul fără compromisuri.',
+        },
+      ],
+    },
+    {
+      title: '4. Cum te pregătești acasă pentru o sesiune de Pop sau Cover',
+      summary: 'Trei verificări rapide cu o zi înainte care fac sesiunea mult mai relaxată.',
+      open: false,
+      paragraphs: [
+        'Fie că tragi o piesă originală, un cover pentru YouTube sau o înregistrare de audiție, pregătirea negativului și a vocii îți salvează mult timp în cabină.',
+      ],
+      bullets: [
+        {
+          label: 'Verifică tonalitatea dinainte',
+          text: 'Dacă un cover îți e prea sus sau prea jos, spune-ne pe WhatsApp înainte ca să transpunem discret negativul cu 1-2 semitonuri.',
+        },
+        {
+          label: 'Negativ în format cât mai curat',
+          text: 'Ideal WAV cumpărat. Dacă ai doar un karaoke de pe YouTube, trimite-l dinainte să verificăm calitatea.',
+        },
+        {
+          label: 'Încălzire ușoară și apă la temperatura camerei',
+          text: 'Fă 10-15 minute de încălzire în ziua sesiunii și evită să forțezi notele înalte cu o seară înainte.',
+        },
+      ],
+    },
+  ]}
+  honestNoteTitle="Nu ai nevoie de voce perfectă ca să vii la studio"
+  honestNoteBody="O mare parte din oamenii care trag cover-uri, balade sau primele lor piese Pop la noi sunt emoționați la început. În cabină lucrăm calm, pe bucăți scurte, cu Artist Lounge separat și cu un inginer răbdător care te ghidează frază cu frază până când îți place sincer cum te auzi."
+  faqHeading="Întrebări frecvente despre înregistrări Pop, R&B și Cover-uri"
+  faqs={[
+    {
+      q: 'Pot veni să înregistrez un cover pe un negativ de pe YouTube sau karaoke?',
+      a: 'Da. Pentru un cover personal, YouTube, audiție sau cadou poți aduce negativul tău (ideal în format WAV sau un fișier cât mai curat), iar noi tragem vocea, armoniile și echilibrăm mixajul.',
+    },
+    {
+      q: 'Cum faceți corecția vocii pe Pop și balade fără să sune robotic?',
+      a: 'Folosim editare manuală notă cu notă în Melodyne, nu un Auto-Tune agresiv. Așa păstrăm timbrul cald, respirația și vibrato-ul natural al vocii tale.',
+    },
+    {
+      q: 'Trageți și backing vocals, armonii sau duete?',
+      a: 'Da. În cabina tratată acustic tragem pe rând armonii, duble pe refren și voci secundare, apoi le aliniem și le plasăm stereo în mixaj.',
+    },
+    {
+      q: 'Cât durează o sesiune pentru o piesă Pop sau un cover?',
+      a: 'De obicei 1-2 ore pentru un cover sau o piesă pregătită de acasă, cu inginer dedicat inclus. Lucrăm 24/7 cu programare pe WhatsApp la 0790 758 134.',
+    },
+    {
+      q: 'Pot primi și o copertă sau un material video pentru lansarea cover-ului?',
+      a: 'Da. Prin parteneriatul oficial HustleHub × WSOD.PROD, artiștii care înregistrează la noi beneficiază de copertă grafică bonus eligibilă și -25% reducere la primul video.',
+    },
+  ]}
+  relatedLinks={[
+    {
+      href: '/ghid/autotune-vs-melodyne-inregistrare-voce-studio/',
+      tag: 'VOCE',
+      title: 'Auto-Tune vs. Melodyne',
+      cta: 'Citește ghidul →',
+    },
+    {
+      href: '/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/',
+      tag: 'CHECKLIST',
+      title: 'Pregătire pentru prima sesiune',
+      cta: 'Vezi lista →',
+    },
+    {
+      href: '/ghid/cat-costa-sa-inregistrezi-o-piesa-bucuresti/',
+      tag: 'BUGET',
+      title: 'Cât costă să înregistrezi o piesă',
+      cta: 'Vezi detaliile →',
+    },
+  ]}
+/>

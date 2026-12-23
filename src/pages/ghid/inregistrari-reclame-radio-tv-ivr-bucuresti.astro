@@ -1,225 +1,208 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
 
 const canonicalPath = '/ghid/inregistrari-reclame-radio-tv-ivr-bucuresti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
 const title = 'Reclame Radio, TV, Ads & Mesaje IVR București | HustleHub';
 const description =
-  'Spoturi radio/TV, reclame TikTok/Meta Ads, voice-over corporate și mesaje IVR în București Sector 4: livrare rapidă la -23/-14 LUFS, factură firmă.';
+  'Spoturi radio și TV la -23 LUFS (EBU R128), reclame TikTok/Meta Ads la -14 LUFS și mesaje IVR (8 kHz u-law) în București Sector 4, cu factură pe firmă.';
 
-const waAdsHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau o ofertă pentru înregistrare reclamă radio/TV / spot online / mesaj IVR.'
-)}`;
+const quickFacts = [
+  { label: 'Standarde Livrare', value: '-23 LUFS (TV/Radio), -14 LUFS (Ads), 8 kHz u-law (IVR)' },
+  { label: 'Livrare Rapidă', value: 'În aceeași zi sau în 24h pentru campanii urgente' },
+  { label: 'Lanț Vocal', value: 'Lewitt LCT 540 S (4 dB-A) + Apollo Twin X Heritage' },
+  { label: 'Facturare B2B', value: 'ART & SOUND CREATION SRL (Sector 4, București)' },
+];
 
-const faqs = [
+const table = {
+  eyebrow: 'STANDARDE TEHNICE · BROADCAST & IVR',
+  heading: 'Specificații de livrare pentru Radio, TV, Online Ads și Centrale Telefonice',
+  intro:
+    'Un spot excelent poate fi respins la recepția tehnică TV sau poate suna distorsionat în centrala telefonică dacă nu este exportat pe standardul corect. Acestea sunt livrabilele noastre standard:',
+  headers: ['Canal / Utilizare', 'Nivel Loudness', 'True Peak', 'Format fișier'],
+  rows: [
+    {
+      cols: ['Spot TV & Radio (România / UE)', '-23.0 LUFS (+/- 0.5 LU) EBU R128', 'Maxim -1.0 dBTP', 'WAV 48 kHz / 24-bit stereo'],
+    },
+    {
+      cols: ['Reclame Meta Ads, TikTok, YouTube', '-14.0 LUFS (optim telefon)', 'Maxim -1.0 dBTP', 'WAV 48 kHz / 24-bit + MP3 320 kbps'],
+    },
+    {
+      cols: ['Prezentări corporate & E-learning', '-16.0 până la -14.0 LUFS', 'Maxim -1.0 dBTP', 'WAV 48 kHz / 24-bit (mono sau stereo)'],
+    },
+    {
+      cols: ['Centrală telefonică (IVR / Robot)', '-16 dB RMS curat, band-limited', 'Maxim -3.0 dB', '8 kHz 8-bit u-law / A-law sau PCM 16-bit mono'],
+    },
+    {
+      cols: ['Voce dry pentru editor video', 'Curățată, fără muzică și efecte', 'Maxim -3.0 dB', 'WAV 48 kHz / 24-bit mono'],
+    },
+  ],
+  note: 'Pentru spoturile de campanii livrăm la cerere atât mixul final (voce + muzică + SFX), cât și pista de voce separată (dry) plus varianta instrumentală (M&E), ca echipa video să poată face adaptări rapide.',
+};
+
+const sections = [
   {
-    q: 'Livrați spoturile direct la volumul cerut de posturile TV și radio?',
-    a: 'Da. Exportăm la -23 LUFS (standard broadcast EBU R128 pentru TV și radio) sau la -14 LUFS pentru YouTube, Meta Ads, TikTok și Spotify, în WAV 24-bit și MP3.',
+    title: '1. Câte cuvinte încap real într-un spot de 15s, 20s sau 30s',
+    summary: 'Calculul real de ritm care te scapă de reclamele citite pe fugă.',
+    open: true,
+    paragraphs: [
+      'Cea mai des întâlnită problemă la reclamele radio, TV și TikTok Ads este textul prea lung. Când încerci să înghesui 95 de cuvinte într-un spot de 25 de secunde, vocea intră în grabă, dispare dicția, iar ascultătorul nu reține nici numele brandului, nici oferta.',
+      'Înainte să intrăm în cabină, cronometrăm textul pe ritm natural de vorbire (aproximativ 2.5 cuvinte pe secundă în limba română, incluzând pauzele scurte care dau greutate mesajului) și îți spunem sincer dacă merită tăiate 10-15 cuvinte ca spotul să respire.',
+    ],
+    bullets: [
+      {
+        label: 'Spot de 15 secunde',
+        text: 'Ideal 32-38 de cuvinte. Ajunge pentru un hook scurt, beneficiul principal și un îndemn clar (call to action).',
+      },
+      {
+        label: 'Spot de 20 secunde',
+        text: 'Ideal 45-52 de cuvinte. Îți lasă loc pentru o frază de context, oferta principală și numele brandului rostit rar.',
+      },
+      {
+        label: 'Spot de 30 secunde',
+        text: 'Ideal 65-75 de cuvinte (sau 55-60 de cuvinte dacă ai și mențiuni legale la final, care cer 4-5 secunde separate).',
+      },
+    ],
   },
   {
-    q: 'Faceți și mesaje pentru centrale telefonice (IVR) cu tăiere pe fiecare replică?',
-    a: 'Da. Tragem toate mesajele (salut, meniu taste, program, în afara orelor) și le livrăm tăiate individual, denumite clar și convertite exact în formatul cerut de centrala companiei (WAV / MP3 / u-law).',
+    title: '2. Cum decurge înregistrarea unui spot în Studio HustleHub',
+    summary: '3-4 variante de intonație, direcție live din Control Room și export pe secundă exactă.',
+    open: false,
+    paragraphs: [
+      'Indiferent că vii cu actorul tău de voce, cu un coleg din echipă sau tragi chiar tu ca fondator al afacerii, sesiunea este scurtă și structurată. Cabina tratată acustic și microfonul Lewitt LCT 540 S (4 dB-A) prind vocea clară, fără ecou de birou, iar monitorizarea în Control Room pe EVE Audio SC207 îți permite să auzi exact cum va suna spotul pe difuzoare reale.',
+    ],
+    ordered: [
+      {
+        label: 'Verificare script și pronunții',
+        text: 'Stabilim exact cum se pronunță numele brandului, website-ul, numerele de telefon și cuvintele în engleză, ca să nu apară surprize după sesiune.',
+      },
+      {
+        label: 'Tragem 3-4 direcții de intonație',
+        text: 'De regulă tragem o variantă caldă și conversațională, una energică pentru social media și una corporate/instituțională, plus duble de siguranță pe slogan.',
+      },
+      {
+        label: 'Sincronizare și sound design (opțional)',
+        text: 'Putem livra doar vocea curată (dry) pentru editorul tău video sau putem monta spotul cap-coadă în Ableton Live 12 cu muzică originală fără copyright și efecte sonore.',
+      },
+    ],
   },
   {
-    q: 'Puteți adăuga și muzică de fundal sau efecte sonore pe spot?',
-    a: 'Da. Putem face atât vocea curată (dry) pentru echipa ta video, cât și spotul complet produs cu muzică originală și sound design gata de difuzare.',
+    title: '3. Mesaje IVR pentru centrale telefonice: cum le facem să sune clar pe telefon',
+    summary: 'De ce un fișier audio normal sună înfundat pe linia telefonică și cum pregătim corect replicile.',
+    open: false,
+    paragraphs: [
+      'Linia telefonică taie frecvențele joase sub 300 Hz și înaltele peste 3.4 kHz. Dacă urci în centrala firmei un MP3 tras la birou fără egalizare corectă, vocea va suna înfundat sau sâsâit, iar clienții nu vor înțelege tastele din meniu.',
+      'La Studio HustleHub tragem toate replicile într-o singură sesiune (mesaj de întâmpinare, meniu taste, redirecționare, mesaj în afara programului, sărbători legale), aplicăm procesare dedicată pentru claritate pe bandă telefonică și tăiem fiecare replică într-un fișier separat.',
+    ],
+    bullets: [
+      {
+        label: 'Denumire curată pe fișiere',
+        text: 'Primești folderul organizat exact după schema centralei (ex: 01_Salut_RO.wav, 02_Meniu_Taste.wav, 03_Program_Inchis.wav).',
+      },
+      {
+        label: 'Conversie în formatul exact al centralei',
+        text: 'Exportăm în 8 kHz 8-bit u-law / A-law, PCM 16-bit mono sau MP3, exact ce cere furnizorul tău de telefonie (Asterisk, 3CX, Orange, Vodafone, Digi, RingCentral etc.).',
+      },
+    ],
   },
   {
-    q: 'Se poate emite factură pe firmă?',
-    a: 'Da. Studio HustleHub operează prin ART & SOUND CREATION SRL (București, Sector 4), cu facturare pe firmă și plată cu cardul sau transfer.',
+    title: '4. Flux B2B rapid pentru firme și agenții, cu factură',
+    summary: 'Program 24/7 cu programare, acces ușor în Sector 4 și livrare în 24h.',
+    open: false,
+    paragraphs: [
+      'În marketing și publicitate, campaniile se aprobă des pe ultima sută de metri. De aceea lucrăm 24/7 cu programare și putem livra spoturile editate și masterizate în aceeași zi sau în maxim 24 de ore.',
+      'Studioul se află pe Intrarea Crișul Alb 17, Sector 4, 040726 București, la 6 minute de Piața Unirii pe M2 (Metrou Constantin Brâncoveanu), cu parcare gratuită la intrare. Toate serviciile se pot factura pe firmă prin ART & SOUND CREATION SRL.',
+    ],
+  },
+  {
+    title: '5. Greșeli care strică un spot comercial înainte de difuzare',
+    summary: 'Ce verificăm mereu înainte să trimitem fișierele finale către client.',
+    open: false,
+    bullets: [
+      {
+        label: 'Același master folosit și la TV, și pe TikTok',
+        text: 'Un spot de -23 LUFS (TV) urcat direct pe Meta Ads sau TikTok se va auzi mult mai încet decât reclamele concurenței. Noi îți putem exporta ambele versiuni din aceeași sesiune.',
+      },
+      {
+        label: 'Muzica de fundal prea tare peste voce',
+        text: 'Pe difuzorul mic al unui telefon, frecvențele medii ale muzicii se bat direct cu vocea. Facem loc clar vocii în mix ca fiecare cuvânt să se audă din prima.',
+      },
+      {
+        label: 'Lipsa fișierului dry de rezervă',
+        text: 'Dacă peste o lună vrei să schimbi muzica sau să refolosești vocea într-un clip nou, fișierul dry salvat la 48 kHz / 24-bit te scutește de o nouă sesiune.',
+      },
+    ],
   },
 ];
 
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Reclame Radio, TV & Mesaje IVR', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Înregistrări reclame radio/TV, spoturi social media și mesaje IVR în București',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_06_daw_amber.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
+const faqs = [
+  {
+    q: 'Livrați spoturile direct la volumul cerut de posturile TV și radio din România?',
+    a: 'Da. Exportăm la -23 LUFS (standard broadcast EBU R128 pentru TV și radio) și la -14 LUFS pentru YouTube, Meta Ads, TikTok și Spotify, în WAV 48 kHz / 24-bit și MP3 320 kbps.',
   },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
+  {
+    q: 'Faceți și mesaje pentru centrale telefonice (IVR) cu tăiere pe fiecare replică?',
+    a: 'Da. Tragem toate mesajele (salut, meniu taste, program, în afara orelor), le tăiem individual, le denumim clar și le convertim exact în formatul cerut de centrala ta (WAV PCM, 8 kHz u-law / A-law sau MP3).',
   },
-};
+  {
+    q: 'Puteți adăuga și muzică originală sau efecte sonore pe spot?',
+    a: 'Da. Putem livra atât vocea curată (dry) pentru echipa ta video, cât și spotul complet produs cu muzică originală fără riscuri de copyright și sound design gata de difuzare.',
+  },
+  {
+    q: 'În cât timp primesc fișierele finale dacă am campanie urgentă?',
+    a: 'Pentru spoturi scurte și pachete IVR livrăm de regulă în aceeași zi sau în 24 de ore de la sesiune. Ne poți scrie pe WhatsApp cu deadline-ul și ne organizăm după el.',
+  },
+  {
+    q: 'Se poate emite factură pe firmă?',
+    a: 'Da. Studio HustleHub operează prin ART & SOUND CREATION SRL (București, Sector 4), cu facturare pe firmă și plată prin transfer bancar sau card.',
+  },
+];
 
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
+const relatedLinks = [
+  {
+    href: '/ghid/jingle-intro-youtube-audio-branding-firme-bucuresti/',
+    tag: 'AUDIO BRANDING',
+    title: 'Jingle-uri, Intro YouTube & Sonic Logo',
+    cta: 'Vezi livrabilele →',
+  },
+  {
+    href: '/ghid/inregistrari-carti-audio-audiobook-studio-bucuresti/',
+    tag: 'AUDIOBOOK & CURSURI',
+    title: 'Cărți audio & e-learning în studio',
+    cta: 'Citește ghidul →',
+  },
+  {
+    href: '/ghid/studio-podcast-audio-bucuresti-sector-4/',
+    tag: 'PODCAST B2B',
+    title: 'Studio Podcast Audio București Sector 4',
+    cta: 'Vezi detalii →',
+  },
+];
 ---
 
-<Layout
+<GuideArticle
+  canonicalPath={canonicalPath}
   title={title}
   description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">RECLAME RADIO · TV · IVR</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Reclame Radio/TV &amp; IVR</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">SPOTURI COMERCIALE · B2B · BROADCAST</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Înregistrări reclame radio/TV, spoturi social media și mesaje IVR în București
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          Când rulezi reclame plătite sau ai clienți care sună în centrala companiei, un sunet curat de broadcast transmite imediat încredere. La {studio.brandName} ({studio.address.street}, Sector 4, 6 min de Unirii pe M2) tragem rapid spoturi comerciale, voice-over corporate și mesaje IVR cu facturare pe firmă și livrare în aceeași zi sau în 24h.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waAdsHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Cere ofertă B2B pe WhatsApp →
-          </a>
-          <a
-            href="/servicii/voice-over-podcast-bucuresti/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Vezi Voice-Over &amp; Podcast
-          </a>
-        </div>
-      </header>
-
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">Ce livrăm pentru firme și agenții</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">1. Spoturi Radio &amp; TV (-23 LUFS)</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Tragem 3-4 variante de ritm și intonație la secundă exactă (15s, 20s, 30s) și livrăm conform standardelor de difuzare radio și TV.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">2. Reclame Meta Ads, TikTok &amp; YouTube</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Voce clară, cu impact în primele 3 secunde, optimizată pentru telefon și difuzoare mici (-14 LUFS).
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">3. Mesaje centrale telefonice (IVR)</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Meniu de întâmpinare, robot telefonic și mesaje de așteptare, tăiate curat pe fișiere individuale și pregătite pentru centrala firmei tale.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">4. Prezentări video &amp; e-learning corporate</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Narațiune curată pentru clipuri de produs, prezentări de companie, training-uri interne și aplicații mobile.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări frecvente B2B</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/ghid/inregistrari-carti-audio-audiobook-studio-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">AUDIOBOOK</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Cărți audio &amp; cursuri online</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
-          </a>
-          <a href="/ghid/studio-podcast-audio-bucuresti-sector-4/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">PODCAST</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Studio Podcast Audio București</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi detalii →</span>
-          </a>
-          <a href="/ghid/studio-inregistrari-langa-metrou-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">ACCES M2</div>
-            <div class="mt-1.5 text-sm font-bold text-white">6 min de Unirii + parcare gratis</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi traseul →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+  headerSubtitle="RECLAME RADIO · TV · IVR"
+  breadcrumbLabel="Reclame Radio, TV & Mesaje IVR"
+  eyebrow="SPOTURI COMERCIALE · B2B · BROADCAST"
+  h1="Înregistrări reclame radio/TV, spoturi social media și mesaje IVR în București"
+  lead="Când rulezi reclame plătite sau ai clienți care sună în centrala firmei, un sunet curat de broadcast transmite imediat încredere. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, 6 min de Unirii pe M2) tragem rapid spoturi comerciale, voice-over corporate și mesaje IVR la standarde EBU R128 (-23 LUFS), -14 LUFS și 8 kHz u-law, cu factură pe firmă."
+  waText="Salut Studio HustleHub! Vreau o ofertă pentru înregistrare reclamă radio/TV / spot online / mesaj IVR."
+  waButtonLabel="Cere ofertă B2B pe WhatsApp →"
+  secondaryHref="/servicii/voice-over-podcast-bucuresti/"
+  secondaryLabel="Vezi Voice-Over & Podcast"
+  heroImage="/images/gmaps_06_daw_amber.webp"
+  heroImageAlt="Stație de producție audio Ableton Live 12 și monitorizare în Studio HustleHub București"
+  heroCaption="Mixaj broadcast și export multi-format în Studio HustleHub (Sector 4) · -23 LUFS, -14 LUFS și IVR."
+  quickFacts={quickFacts}
+  table={table}
+  sections={sections}
+  honestNoteTitle="Un spot bun începe cu un text scurt și un sunet fără compromis"
+  honestNoteBody="Dacă ne trimiți scriptul pe WhatsApp înainte de sesiune, îți spunem gratis în 5 minute dacă textul încape confortabil în 15, 20 sau 30 de secunde și ce formate trebuie să ceri de la televiziune, radio sau furnizorul de centrală IVR. Economisești timp și primești din prima exact fișierele corecte."
+  faqHeading="Întrebări frecvente despre reclame și mesaje IVR"
+  faqs={faqs}
+  relatedLinks={relatedLinks}
+/>

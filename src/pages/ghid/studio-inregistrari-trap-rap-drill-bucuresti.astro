@@ -1,225 +1,209 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
-
-const canonicalPath = '/ghid/studio-inregistrari-trap-rap-drill-bucuresti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
-const title = 'Studio Înregistrări Trap, Rap & Drill București | Studio HustleHub';
-const description =
-  'Studio de înregistrări pentru Trap, Rap, Drill și Hip-Hop în București (Sector 4, Metrou Brâncoveanu): Lewitt LCT 540 S, Apollo Twin X, Auto-Tune fără latență 24/7.';
-
-const waTrapHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau să programez o sesiune de înregistrare Trap / Rap / Drill.'
-)}`;
-
-const faqs = [
-  {
-    q: 'Mă aud cu Auto-Tune și efecte în căști când trag Trap sau Drill?',
-    a: 'Da. Pe interfața Universal Audio Apollo Twin X Heritage tragem monitorizarea direct în timp real, cu Auto-Tune, compresie și reverb fără întârziere, ca să poți da energia exact cum vrei să sune piesa finală.',
-  },
-  {
-    q: 'Pot veni la sesiune noaptea târziu?',
-    a: 'Da. Studio HustleHub lucrează 24/7 cu programare pe WhatsApp la 0790 758 134, iar sesiunile de seară și noapte sunt cele mai cerute pe Trap, Rap și Drill.',
-  },
-  {
-    q: 'Unde pot asculta piese reale trase și masterizate la voi?',
-    a: 'Pe pagina noastră /audio/ poți asculta direct Înainte și După Master pe piese reale lansate cu artiști HustleHub: WHITE, BARCA, PRESTO și ARME LETALE.',
-  },
-  {
-    q: 'Faceți și beat-uri custom de Trap, Drill sau Hip-Hop?',
-    a: 'Da. Putem construi instrumentalul de la zero direct în studio, alături de tine, pe BPM-ul și tonalitatea vocii tale, sau poți veni cu beat-ul tău deja pregătit.',
-  },
-];
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Studio Trap, Rap și Drill București', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Studio de înregistrări Trap, Rap, Drill și Hip-Hop în București',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_08_vocal_booth.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
-  },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">TRAP · RAP · DRILL · HIP-HOP</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Studio Trap, Rap și Drill București</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">VOCE CU IMPACT · 808 CURAT · PROGRAM 24/7</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Studio de înregistrări Trap, Rap, Drill și Hip-Hop în București
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          O piesă de Trap, Rap sau Drill stă sau pică din două lucruri: cât de tare taie vocea prin 808 și cât de relaxat ești în cabină când dai dublele. La {studio.brandName} ({studio.address.street}, lângă {studio.address.metro}, 6 min de Unirii pe M2) tragem zilnic genurile astea cu lanț audio dedicat și inginer inclus.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waTrapHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Rezervă sesiune pe WhatsApp →
-          </a>
-          <a
-            href="/audio/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Ascultă piese reale (/audio/)
-          </a>
-        </div>
-      </header>
-
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">Ce contează cel mai mult când tragi Trap, Rap sau Drill</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">1. Monitorizare zero latency</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Când tragi cu Auto-Tune și compresie live prin <a href="/echipamente/apollo-twin-x-heritage/" class="text-signal underline underline-offset-2 hover:text-white">Apollo Twin X Heritage</a>, te auzi din prima aproape de sound-ul final. Asta îți dă încredere în cabină și scurtează sesiunea.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">2. Microfon clar pe atac și ad-lib-uri</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              <a href="/echipamente/lewitt-lct-540-s/" class="text-signal underline underline-offset-2 hover:text-white">Lewitt LCT 540 S</a> prinde detaliul vocii fără să înfunde mediile și ține curat inclusiv când ridici volumul pe strofe agresive de Drill sau Rap.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">3. Control pe 808 și bass</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Mixăm în Control Room tratat acustic pe <a href="/echipamente/eve-audio-sc207/" class="text-signal underline underline-offset-2 hover:text-white">EVE Audio SC207</a>, ca 808-ul să lovească curat în mașină, în căști și în club, fără să înghită vocea.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">4. Atmosferă + Reels direct din studio</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Control Room-ul are iluminare modernă potrivită pentru teaser-e și Reels, iar prin <a href="/servicii/video-foto-artisti-bucuresti/" class="text-signal underline underline-offset-2 hover:text-white">HustleHub × WSOD.PROD</a> ai copertă bonus eligibilă și −25% la primul video.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre sesiunile Trap, Rap și Drill</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/audio/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">PORTOFOLIU</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Ascultă Înainte / După Master</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">WHITE, BARCA, PRESTO →</span>
-          </a>
-          <a href="/ghid/autotune-vs-melodyne-inregistrare-voce-studio/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">GHID VOCE</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Auto-Tune vs. Melodyne</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
-          </a>
-          <a href="/ghid/studio-inregistrari-langa-metrou-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">ACCES M2</div>
-            <div class="mt-1.5 text-sm font-bold text-white">6 min de Unirii + parcare gratis</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi timpii M2 →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+<GuideArticle
+  canonicalPath="/ghid/studio-inregistrari-trap-rap-drill-bucuresti/"
+  title="Studio Înregistrări Trap, Rap & Drill București | Studio HustleHub"
+  description="Ghid complet pentru înregistrări Trap, Rap și Drill în București (Sector 4, Metrou Brâncoveanu): lanț vocal, ad-lib-uri, 808 curat și Apollo Twin X 24/7."
+  headerSubtitle="TRAP · RAP · DRILL · HIP-HOP"
+  breadcrumbLabel="Studio Trap, Rap și Drill București"
+  eyebrow="VOCE CU IMPACT · 808 CURAT · PROGRAM 24/7"
+  h1="Studio de înregistrări Trap, Rap, Drill și Hip-Hop în București"
+  lead="O piesă de Trap, Rap sau Drill stă sau pică din două lucruri: cât de clar taie vocea prin 808 și cât de relaxat ești în cabină când dai strofele și ad-lib-urile. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, lângă Metrou Constantin Brâncoveanu, 6 min de Piața Unirii) tragem zilnic genurile astea cu monitorizare fără latență, inginer inclus și program 24/7."
+  waText="Salut Studio HustleHub! Vreau să programez o sesiune de înregistrare Trap / Rap / Drill."
+  waButtonLabel="Rezervă sesiune pe WhatsApp →"
+  secondaryHref="/audio/"
+  secondaryLabel="Ascultă piese reale (/audio/)"
+  heroImage="/images/gmaps_08_vocal_booth.webp"
+  heroImageAlt="Cabina vocală tratată acustic cu microfon Lewitt LCT 540 S la Studio HustleHub București"
+  heroCaption="Cabina vocală Studio HustleHub: Lewitt LCT 540 S (4 dB-A) pentru strofe agresive și ad-lib-uri curate."
+  quickFacts={[
+    { label: 'Lanț vocal', value: 'Lewitt LCT 540 S + Apollo Twin X Heritage' },
+    { label: 'Monitorizare', value: 'Auto-Tune și compresie în timp real fără latență' },
+    { label: 'Program & acces', value: '24/7 cu programare · 6 min de Unirii (M2) + parcare gratis' },
+    { label: 'Dovezi audio', value: 'WHITE, BARCA, PRESTO, ARME LETALE pe /audio/' },
+  ]}
+  table={{
+    eyebrow: 'STRUCTURĂ DE SESIUNE',
+    heading: 'Lanțul vocal și straturile pentru Trap, Rap și Drill',
+    intro: 'Așa împărțim pistele vocale în studio, ca piesa să aibă greutate în mașină, în căști și pe sisteme mari, fără să se aglomereze în medii.',
+    headers: ['Strat vocal', 'Rol în piesă', 'Cum îl tragem în cabină', 'Cum îl așezăm în mix'],
+    rows: [
+      {
+        cols: [
+          'Voce principală (Lead)',
+          'Dicția, ritmul și atitudinea piesei',
+          'La 15-20 cm de Lewitt LCT 540 S, pe bucăți de 4-8 măsuri cu punch-in curat',
+          'Centrat mono, compresie rapidă în două trepte, de-esser pe 6-8 kHz',
+        ],
+      },
+      {
+        cols: [
+          'Dublaje pe rime (Stacks)',
+          'Îngroașă finalurile de vers și refrenul',
+          'Aceeași energie ca pe lead, trase de două ori separat pentru stânga și dreapta',
+          'Panorate 60-80% L/R, tăiate sub 180 Hz și lăsate cu 8-12 dB sub lead',
+        ],
+      },
+      {
+        cols: [
+          'Ad-lib-uri de energie',
+          'Umplu golurile dintre versuri și ridică vibe-ul',
+          'Un pas în spate față de microfon, trase dintr-o trecere liberă cu efecte în căști',
+          'Filtru band-pass, delay sincronizat pe 1/4 și reverb scurt pe send',
+        ],
+      },
+      {
+        cols: [
+          'Hook / Refren',
+          'Deschide clar energia față de strofă',
+          'Lead plus un dublaj pe octavă joasă sau înaltă, în funcție de tonalitate',
+          'Reverb mai larg cu sidechain discret ca dicția să rămână curată',
+        ],
+      },
+    ],
+    note: 'Toate straturile sunt verificate pe monitoarele EVE Audio SC207 în Control Room-ul tratat acustic.',
+  }}
+  sections={[
+    {
+      title: '1. Pregătirea înainte de sesiune: beat, BPM și tonalitate',
+      summary: 'Ce aduci de acasă ca să tragi piesa curat în 1-2 ore fără timp pierdut.',
+      open: true,
+      paragraphs: [
+        'Când vii pregătit, timpul din studio merge în livrare și detalii de mix, nu în reparat un instrumental comprimat la maxim. Dacă ai cumpărat un beat online, cere întotdeauna formatul WAV și, ideal, trackout pe piste separate (kick, 808, snare, melodie). Un MP3 descărcat de pe YouTube are deja limiterul împins până la 0 dB și lasă puțin loc vocii.',
+      ],
+      bullets: [
+        {
+          label: 'BPM și tonalitate notate dinainte',
+          text: 'Setăm Auto-Tune-ul pe Apollo Twin X Heritage din primele minute, exact pe gama beat-ului, ca să intri imediat în atmosferă.',
+        },
+        {
+          label: 'Telefonul pe modul Avion în cabină',
+          text: 'O vibrație pe stativ sau o notificare poate strica cea mai bună dublă a serii.',
+        },
+        {
+          label: 'Respirațiile repetate pe Drill rapid',
+          text: 'Pe 140-145 BPM, o respirație pusă prost rupe flow-ul. Marchează-ți pauzele pe text înainte de sesiune.',
+        },
+        {
+          label: 'Beat custom în Ableton Live 12',
+          text: 'Dacă vrei instrumental 100% original, îl construim direct în studio pe tonalitatea vocii tale.',
+        },
+      ],
+    },
+    {
+      title: '2. Tehnica la microfon pe Lewitt LCT 540 S: distanță și atac',
+      summary: 'Cum stai față de capsulă pe pasaje melodice și pe strofe agresive.',
+      open: false,
+      paragraphs: [
+        'Lewitt LCT 540 S are zgomot propriu de doar 4 dB-A și captează orice detaliu. Pe Trap melodic stai constant la 15-20 cm de pop-filter, cu bărbia la același nivel. Pe Drill sau Rap agresiv, când urci brusc volumul pe un accent, faci un mic pas de 3-5 cm în spate ca preamplificatorul să rămână curat.',
+      ],
+      ordered: [
+        {
+          label: 'Gain reglat pe cel mai tare pasaj',
+          text: 'Facem proba la volumul real de refren ca semnalul pe Apollo Twin X să stea curat între -12 și -6 dBFS.',
+        },
+        {
+          label: 'Unghi ușor pentru consoane dure',
+          text: 'La 10-15 grade pe lângă axa gurii, aerul din p, b și t trece pe lângă membrană, iar vocea rămâne plină.',
+        },
+        {
+          label: 'Punch-in pe piste separate',
+          text: 'Când reiei din mijlocul strofei, lasă ultima silabă să se termine natural ca lipitura să fie invizibilă.',
+        },
+      ],
+    },
+    {
+      title: '3. Dublaje, ad-lib-uri și balanța cu 808-ul pe EVE Audio SC207',
+      summary: 'Cum facem vocea să taie curat peste 808 în mașină, căști și club.',
+      open: false,
+      paragraphs: [
+        'Tragem mai întâi lead-ul cap-coadă până când flow-ul e exact unde trebuie, apoi dublăm doar rimele și cuvintele de accent și închidem cu o trecere liberă de ad-lib-uri. În Control Room-ul tratat pe EVE Audio SC207 separăm clar fundamentala 808-ului de corpul vocii (100-250 Hz), astfel încât basul să lovească tare fără să înghită versurile.',
+      ],
+      bullets: [
+        {
+          label: 'Tăiere curată pe joase (80-110 Hz)',
+          text: 'Curățăm zona joasă a vocii și aplicăm EQ dinamic pe instrumental exact când intră versurile.',
+        },
+        {
+          label: '808 audibil și pe telefon',
+          text: 'Saturația controlată scoate armonicele superioare ale 808-ului ca piesa să aibă impact și pe difuzoare mici.',
+        },
+        {
+          label: 'Pachet vizual HustleHub × WSOD.PROD',
+          text: 'La finalizarea piesei în studio ai copertă grafică bonus eligibilă și -25% reducere la primul video sau visualizer.',
+        },
+      ],
+    },
+    {
+      title: '4. Greșeli care strică piesele de Trap și Drill înainte de mix',
+      summary: 'Trei lucruri simple de evitat ca să pleci cu un master gata de lansare.',
+      open: false,
+      paragraphs: [
+        'Unele greșeli făcute la înregistrare nu se mai pot repara 100% în mixaj. Le verificăm din start cu tine la fiecare sesiune.',
+      ],
+      bullets: [
+        {
+          label: 'Auto-Tune pe gama greșită',
+          text: 'Verificăm mereu tonalitatea beat-ului pe claviatură înainte de prima dublă, ca notele lungi să nu tragă fals.',
+        },
+        {
+          label: 'Prea multe dublaje pe toată strofa',
+          text: 'Dacă dublezi fiecare cuvânt, pierzi dicția. Păstrează dublajele doar pe rime și refren.',
+        },
+        {
+          label: 'Băuturi reci sau zahăr înainte de cabină',
+          text: 'Bea apă la temperatura camerei ca să eviți gâtul uscat și clicurile bucale pe microfon.',
+        },
+      ],
+    },
+  ]}
+  honestNoteTitle="Nu ai nevoie de 10 ore în studio ca să scoți o piesă bună"
+  honestNoteBody="Dacă vii cu versurile scrise, beat-ul în WAV și un minim de repetiție acasă, o piesă de Trap, Rap sau Drill se trage curat în 1-2 ore cu tot cu dublaje și ad-lib-uri. Dacă vrei să scrii direct pe beat sau să facem și instrumentalul în studio, ne spui pe WhatsApp și blocăm un slot mai lung, ziua sau noaptea."
+  faqHeading="Întrebări frecvente despre sesiunile Trap, Rap și Drill"
+  faqs={[
+    {
+      q: 'Mă aud cu Auto-Tune și efecte în căști când trag Trap sau Drill?',
+      a: 'Da. Pe interfața Universal Audio Apollo Twin X Heritage tragem monitorizarea direct în timp real, cu Auto-Tune, compresie și reverb fără latență, ca să poți da energia exact cum vrei să sune piesa finală.',
+    },
+    {
+      q: 'Pot veni la sesiune noaptea târziu sau în weekend?',
+      a: 'Da. Studio HustleHub funcționează 24/7 cu programare pe WhatsApp la 0790 758 134, iar parcarea gratuită este chiar la intrare.',
+    },
+    {
+      q: 'Unde pot asculta piese reale trase și masterizate la HustleHub?',
+      a: 'Pe pagina /audio/ poți asculta direct comparații Înainte și După Master pe piese reale lucrate la studio: WHITE, BARCA, PRESTO și ARME LETALE.',
+    },
+    {
+      q: 'Faceți și beat-uri custom de Trap, Drill sau Hip-Hop?',
+      a: 'Da. Putem construi instrumentalul de la zero în Ableton Live 12, direct alături de tine, pe BPM-ul și tonalitatea vocii tale, cu livrare WAV și piste separate.',
+    },
+    {
+      q: 'Unde este studioul și cum ajung cu metroul sau cu mașina?',
+      a: 'Ne găsești pe Intrarea Crișul Alb 17, Sector 4, București, lângă Metrou Constantin Brâncoveanu (M2, 6 minute de Piața Unirii), cu parcare gratuită la ușă.',
+    },
+  ]}
+  relatedLinks={[
+    {
+      href: '/audio/',
+      tag: 'PORTOFOLIU',
+      title: 'Ascultă Înainte / După Master',
+      cta: 'WHITE, BARCA, PRESTO →',
+    },
+    {
+      href: '/ghid/autotune-vs-melodyne-inregistrare-voce-studio/',
+      tag: 'GHID VOCE',
+      title: 'Auto-Tune vs. Melodyne',
+      cta: 'Citește ghidul →',
+    },
+    {
+      href: '/ghid/beat-custom-vs-type-beat-drepturi-spotify/',
+      tag: 'PRODUCȚIE',
+      title: 'Beat custom vs. Type Beat',
+      cta: 'Vezi diferențele →',
+    },
+  ]}
+/>

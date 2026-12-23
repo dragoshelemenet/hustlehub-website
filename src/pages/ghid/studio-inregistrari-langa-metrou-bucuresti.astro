@@ -1,313 +1,190 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
-
-const canonicalPath = '/ghid/studio-inregistrari-langa-metrou-bucuresti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
-const title = 'Studio de Înregistrări Lângă Metrou București (M2 · 24/7) | HustleHub';
-const description =
-  'Studio de înregistrări lângă Metrou Constantin Brâncoveanu (M2): 6 min de Unirii, 10 min de Romană, parcare gratuită și program 24/7 în Sector 4.';
-
-const waMetroHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau să rezerv o sesiune la studio (lângă Metrou Brâncoveanu).'
-)}`;
-
-const metroTimes = [
-  { from: 'Piața Sudului', stops: '1 stație (M2)', time: '~2 min', note: 'Direct, fără schimbat' },
-  { from: 'Eroii Revoluției', stops: '1 stație (M2)', time: '~2 min', note: 'Direct, fără schimbat' },
-  { from: 'Tineretului', stops: '2 stații (M2)', time: '~4 min', note: 'Direct, fără schimbat' },
-  { from: 'Piața Unirii (Centru)', stops: '3 stații (M2)', time: '~6 min', note: 'Legătură M1 / M3' },
-  { from: 'Universitate', stops: '4 stații (M2)', time: '~8 min', note: 'Direct, fără schimbat' },
-  { from: 'Piața Romană', stops: '5 stații (M2)', time: '~10 min', note: 'Direct, fără schimbat' },
-  { from: 'Piața Victoriei', stops: '6 stații (M2)', time: '~12 min', note: 'Legătură M1' },
-  { from: 'Berceni / Apărătorii Patriei', stops: '2-4 stații (M2)', time: '~4-8 min', note: 'Direct, fără schimbat' },
-  { from: 'Aurel Vlaicu / Pipera (Nord)', stops: '8-9 stații (M2)', time: '~18-20 min', note: 'Direct pe Magistrala M2' },
-];
-
-const faqs = [
-  {
-    q: 'Unde este exact Studio HustleHub și cât fac pe jos de la metrou?',
-    a: 'Suntem pe Intrarea Crișul Alb 17, Sector 4, București (cod poștal 040726), la câteva minute de mers pe jos de stația de metrou Constantin Brâncoveanu (Magistrala M2).',
-  },
-  {
-    q: 'Merită să vin dacă stau în Centru, Unirii, Romană, Victoriei sau Nord?',
-    a: 'Da. Pentru că Brâncoveanu e pe aceeași magistrală M2, faci 6 minute de la Unirii, 8 minute de la Universitate și 12 minute de la Victoriei fără să schimbi trenul. Dacă vii cu mașina, ai parcare gratuită la locație, fără grija locurilor plătite din centru.',
-  },
-  {
-    q: 'Există loc de parcare gratuit dacă vin cu mașina sau cu instrumente?',
-    a: 'Da, avem parcare gratuită la locație și pe stradă chiar lângă intrare, utilă mai ales dacă aduci chitară, clape, cameră video sau vii cu echipa de filmare.',
-  },
-  {
-    q: 'Pot programa o sesiune seara târziu sau noaptea?',
-    a: 'Da, studioul lucrează 24/7 cu programare în avans pe WhatsApp la 0790 758 134. Multe sesiuni de Trap, Hip-Hop și Drill se trag după ora 20:00, când orașul e liniștit.',
-  },
-  {
-    q: 'Ce echipament găsesc în studio și e inclus inginerul de sunet?',
-    a: 'Fiecare sesiune include inginer de sunet dedicat pe Ableton Live 12, cabină vocală tratată acustic cu microfon Lewitt LCT 540 S, interfață Universal Audio Apollo Twin X Heritage și monitoare EVE Audio SC207.',
-  },
-];
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Studio lângă metrou București', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Studio de înregistrări lângă metrou în București (Magistrala M2 · 24/7)',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_01_control_wide.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
-  },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">GHID ACCES · METROU M2</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Studio lângă metrou București</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">MAGISTRALA M2 · BRÂNCOVEANU · SECTOR 4</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Studio de înregistrări lângă metrou în București (6 min de Unirii)
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          Dacă vrei un studio tratat acustic unde să ajungi rapid din orice zonă a Bucureștiului fără să pierzi o oră în trafic sau să cauți parcare în centru, <strong>Studio HustleHub</strong> este pe <strong>Intrarea Crișul Alb 17</strong> (Sector 4), chiar lângă stația <strong>Metrou Constantin Brâncoveanu (M2)</strong>, cu parcare gratuită și program 24/7.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waMetroHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Rezervă sesiune pe WhatsApp →
-          </a>
-          <a
-            href={studio.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Deschide în Google Maps ↗
-          </a>
-        </div>
-      </header>
-
-      <!-- Tabel timpi metrou M2 -->
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">TIMPI REALI PE MAGISTRALA M2</p>
-        <h2 class="mt-1.5 text-xl font-bold text-white sm:text-2xl">
-          Cât faci cu metroul până la Studio HustleHub (Metrou Brâncoveanu)
-        </h2>
-        <p class="mt-2 text-sm text-zinc-300">
-          Linia albastră (M2) leagă direct Nordul și Centrul Bucureștiului de Sector 4, fără să schimbi magistrala.
-        </p>
-
-        <div class="mt-5 overflow-x-auto">
-          <table class="w-full min-w-[540px] border-collapse text-left text-sm">
-            <thead>
-              <tr class="border-b border-white/10 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400">
-                <th class="py-3 pr-4">De unde pleci</th>
-                <th class="py-3 pr-4">Traseu</th>
-                <th class="py-3 pr-4">Timp estimat</th>
-                <th class="py-3">Detaliu</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-white/[0.06] text-zinc-200">
-              {metroTimes.map((row) => (
-                <tr>
-                  <td class="py-3 pr-4 font-semibold text-white">{row.from}</td>
-                  <td class="py-3 pr-4 font-mono text-xs text-zinc-300">{row.stops}</td>
-                  <td class="py-3 pr-4 font-mono text-xs font-bold text-signal">{row.time}</td>
-                  <td class="py-3 text-xs text-zinc-400">{row.note}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Acces cu masina + sesiuni 24/7 -->
-      <section class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <h2 class="text-xl font-bold text-white">Vii cu mașina? Parcare gratuită la intrare</h2>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-300">
-            În zona Centru, Unirii sau Romană, o sesiune de 3 ore înseamnă de multe ori 30 de minute pierdute căutând loc de parcare și taxă pe oră. Pe <strong>Intrarea Crișul Alb 17</strong> ai parcare gratuită chiar la locație și pe stradă.
-          </p>
-          <ul class="mt-4 space-y-2 text-sm text-zinc-300">
-            <li><strong class="text-white">Acces rapid din bulevarde:</strong> Bd. Constantin Brâncoveanu, Șos. Olteniței și Bd. Tineretului.</li>
-            <li><strong class="text-white">Ideal pentru echipe:</strong> poți aduce instrumente, lumini sau cameră pentru Reels fără să le cari sute de metri.</li>
-            <li><strong class="text-white">Rating Google Maps:</strong> {studio.rating.value}★ din {studio.rating.count} recenzii verificate.</li>
-          </ul>
-        </div>
-
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <h2 class="text-xl font-bold text-white">Sesiuni 24/7 și ce găsești în cabină</h2>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-300">
-            Mulți artiști lucrează sau au facultate ziua și au energia creativă seara târziu. La HustleHub poți rezerva la orice oră (inclusiv noaptea și în weekend) printr-un mesaj pe WhatsApp.
-          </p>
-          <ul class="mt-4 space-y-2 text-sm text-zinc-300">
-            <li><strong class="text-white">Cabină vocală &amp; Control Room separate:</strong> tratate acustic cu panouri din lemn și bass traps.</li>
-            <li><strong class="text-white">Lanț audio profi:</strong> <a href="/echipamente/lewitt-lct-540-s/" class="text-signal underline underline-offset-2 hover:text-white">Lewitt LCT 540 S</a>, <a href="/echipamente/apollo-twin-x-heritage/" class="text-signal underline underline-offset-2 hover:text-white">Apollo Twin X</a> și <a href="/echipamente/eve-audio-sc207/" class="text-signal underline underline-offset-2 hover:text-white">EVE Audio SC207</a>.</li>
-            <li><strong class="text-white">Inginer inclus:</strong> monitorizare în timp real cu Auto-Tune și compresie UAD fără latență, plus Artist Lounge și Wi-Fi gratuit.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- Ce poti trage la HustleHub -->
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">Ce poți face într-o vizită la Studio HustleHub</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <a href="/servicii/inregistrari-vocale-bucuresti/" class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4 transition hover:border-signal/50">
-            <div class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-signal">01 · VOCE</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Înregistrări vocale</div>
-            <p class="mt-1 text-xs leading-relaxed text-zinc-400">Trap, Drill, Hip-Hop, Pop, Reggaeton, Afrotrap cu inginer inclus.</p>
-          </a>
-          <a href="/servicii/productie-beat-uri-custom/" class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4 transition hover:border-signal/50">
-            <div class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-signal">02 · PRODUCȚIE</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Beat-uri custom</div>
-            <p class="mt-1 text-xs leading-relaxed text-zinc-400">Instrumental original construit pe vocea ta, fără riscuri de copyright.</p>
-          </a>
-          <a href="/servicii/mix-master-bucuresti-remote/" class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4 transition hover:border-signal/50">
-            <div class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-signal">03 · SOUND</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Mix &amp; Master</div>
-            <p class="mt-1 text-xs leading-relaxed text-zinc-400">Master gata de Spotify, Apple Music și YouTube (studio sau remote).</p>
-          </a>
-          <a href="/servicii/voice-over-podcast-bucuresti/" class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4 transition hover:border-signal/50">
-            <div class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-signal">04 · MEDIA</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Voice-Over &amp; Podcast</div>
-            <p class="mt-1 text-xs leading-relaxed text-zinc-400">Reclame TV/radio, YouTube, audiobook și mesaje IVR în cabină izolată.</p>
-          </a>
-          <a href="/servicii/workshop-uri-ableton-live-12/" class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4 transition hover:border-signal/50">
-            <div class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-signal">05 · 1:1</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Workshop Ableton Live 12</div>
-            <p class="mt-1 text-xs leading-relaxed text-zinc-400">Ședințe individuale de producție, mixaj vocal și inginerie de sunet.</p>
-          </a>
-          <a href="/tur-360/" class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4 transition hover:border-signal/50">
-            <div class="font-mono text-[10.5px] uppercase tracking-[0.14em] text-signal">TUR VIRTUAL</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Vezi studioul în 360°</div>
-            <p class="mt-1 text-xs leading-relaxed text-zinc-400">Explorează Control Room-ul, cabina vocală și clădirea înainte să vii.</p>
-          </a>
-        </div>
-      </section>
-
-      <!-- FAQ -->
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre locație, metrou și programare</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <!-- Linkuri conexe -->
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Următorul pas</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/ghid/cat-costa-sa-inregistrezi-o-piesa-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">GHID BUGET</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Cât costă să înregistrezi o piesă</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
-          </a>
-          <a href="/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">CHECKLIST</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Cum te pregătești de prima sesiune</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi lista →</span>
-          </a>
-          <a href="/audio/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">PORTOFOLIU</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Ascultă Înainte / După Master</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Piese reale →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+<GuideArticle
+  canonicalPath="/ghid/studio-inregistrari-langa-metrou-bucuresti/"
+  title="Studio Înregistrări Lângă Metrou București (M2 · 24/7) | HustleHub"
+  description="Studio de înregistrări lângă Metrou Constantin Brâncoveanu (M2): 6 min de Unirii, parcare gratuită, cabină tratată și program 24/7 în Sector 4."
+  headerSubtitle="GHID ACCES · METROU M2"
+  breadcrumbLabel="Studio lângă metrou București"
+  eyebrow="MAGISTRALA M2 · BRÂNCOVEANU · SECTOR 4"
+  h1="Studio de înregistrări lângă metrou în București: acces rapid pe M2 și program 24/7"
+  lead="Când programezi o sesiune de voce sau producție în București, drumul și parcarea îți pot mânca jumătate din energie înainte să intri în cabină. Studio HustleHub (ART & SOUND CREATION SRL) este pe Intrarea Crișul Alb 17, Sector 4, la câteva minute pe jos de Metrou Constantin Brâncoveanu (Magistrala M2), cu parcare gratuită și program 24/7 cu programare."
+  waText="Salut Studio HustleHub! Vreau să rezerv o sesiune la studio (lângă Metrou Brâncoveanu)."
+  waButtonLabel="Rezervă sesiune pe WhatsApp →"
+  secondaryHref="/tur-360/"
+  secondaryLabel="Vezi studioul în 360°"
+  heroImage="/images/gmaps_01_control_wide.webp"
+  heroImageAlt="Control Room Studio HustleHub București, tratat acustic, aproape de Metrou Constantin Brâncoveanu"
+  heroCaption="Control Room-ul Studio HustleHub de pe Intrarea Crișul Alb 17, Sector 4, pregătit pentru sesiuni 24/7."
+  quickFacts={[
+    { label: 'Adresă exactă', value: 'Intrarea Crișul Alb 17, Sector 4, 040726 București' },
+    { label: 'Metrou direct', value: 'Constantin Brâncoveanu (M2, 6 min de Piața Unirii)' },
+    { label: 'Parcare & Program', value: 'Parcare gratuită la intrare · Program 24/7 cu programare' },
+    { label: 'Recenzii Google', value: '5.0★ (58 recenzii verificate) · Tel 0790 758 134' },
+  ]}
+  table={{
+    eyebrow: 'TIMPI REALI PE MAGISTRALA M2',
+    heading: 'Cât faci cu metroul până la Studio HustleHub (Metrou Brâncoveanu)',
+    intro: 'Magistrala M2 (linia albastră) leagă direct Nordul și Centrul Bucureștiului de Sector 4, fără să schimbi trenul. Timpii de mai jos sunt timpi reali de mers cu metroul până la stația Constantin Brâncoveanu.',
+    headers: ['Stația de plecare', 'Traseu', 'Timp în metrou', 'Avantaj practic'],
+    rows: [
+      { cols: ['Piața Sudului', '1 stație (M2)', '2 min', 'Direct spre centru, ideal pentru artiștii din Berceni'] },
+      { cols: ['Eroii Revoluției', '1 stație (M2)', '2 min', 'Direct, legătură rapidă și cu tramvaiul pe Olteniței'] },
+      { cols: ['Tineretului', '2 stații (M2)', '4 min', 'Direct, la două opriri distanță'] },
+      { cols: ['Piața Unirii (Centru)', '3 stații (M2)', '6 min', 'Nod cu M1 și M3, fără trafic de suprafață'] },
+      { cols: ['Universitate', '4 stații (M2)', '8 min', 'Direct, ajungi mai repede decât cu mașina la oră de vârf'] },
+      { cols: ['Piața Romană', '5 stații (M2)', '10 min', 'Direct, fără schimbat și fără taxă de parcare'] },
+      { cols: ['Piața Victoriei', '6 stații (M2)', '12 min', 'Nod cu M1, traseu previzibil la orice oră'] },
+      { cols: ['Aviatorilor / Aurel Vlaicu', '7-8 stații (M2)', '15-18 min', 'Direct din zona de nord până în Sector 4'] },
+      { cols: ['Pipera', '9 stații (M2)', '20 min', 'Direct pe aceeași linie, util după programul de birou'] },
+    ],
+    note: 'După ce ieși din stația Constantin Brâncoveanu, mai mergi câteva minute pe jos până pe Intrarea Crișul Alb 17. Dacă vii seara târziu după ultimul metrou, cursa cu ridesharing din Piața Unirii durează în jur de 7-10 minute.',
+  }}
+  sections={[
+    {
+      title: '1. Cum ajungi exact de la Metrou Constantin Brâncoveanu și din alte sectoare',
+      summary: 'Traseul concret pe jos, legăturile de pe M1/M3 și ce merită să știi dacă vii prima dată',
+      open: true,
+      paragraphs: [
+        'Când alegi un studio de înregistrări în București, locația contează mai mult decât pare la prima vedere. Dacă pierzi 45 de minute în trafic pe Ștefan cel Mare sau cauți loc de parcare în Centru, intri în cabină deja obosit și grăbit. La Studio HustleHub am ales zona Constantin Brâncoveanu tocmai pentru că e pe axa rapidă M2 și rămâne liniștită pentru înregistrări.',
+        'Dacă vii din Sector 1, Sector 2 sau Sector 3, cel mai simplu este să intri pe Magistrala M2 la Victoriei, Romană, Universitate sau Unirii. Nu ai de schimbat autobuze și știi la minut la ce oră ajungi la ușă, indiferent dacă afară plouă sau e ora 18:00.',
+      ],
+      ordered: [
+        {
+          label: 'Cobori la Constantin Brâncoveanu (M2)',
+          text: 'Este stația imediat după Eroii Revoluției dacă vii dinspre Piața Unirii, sau prima stație după Piața Sudului dacă vii dinspre Berceni.',
+        },
+        {
+          label: 'Deschizi pin-ul pe Intrarea Crișul Alb 17',
+          text: 'Codul poștal este 040726, Sector 4. Strada este ferită de bulevardul principal, așa că zgomotul de trafic nu intră peste sesiune.',
+        },
+        {
+          label: 'Anunți pe WhatsApp când ești pe drum',
+          text: 'Un mesaj scurt la 0790 758 134 cu 10-15 minute înainte ne ajută să avem proiectul pregătit în Ableton Live 12 și microfonul încălzit când intri.',
+        },
+      ],
+    },
+    {
+      title: '2. Vii cu mașina, instrumente sau echipă video? Cum stă treaba cu parcarea',
+      summary: 'Parcare gratuită chiar lângă intrare, utilă mai ales când ai chitară, clape sau lumini',
+      open: false,
+      paragraphs: [
+        'În studiourile din zona centrală (Unirii, Romană, Dorobanți), o sesiune de 3 ore înseamnă de multe ori 20-30 de minute pierdute căutând un loc liber, plus plata parcării pe oră. Dacă mai cari și o chitară, un controller MIDI sau o cameră pentru clipuri behind-the-scenes, logistica devine o bătaie de cap.',
+        'Pe Intrarea Crișul Alb 17 ai parcare gratuită la locație și pe stradă chiar lângă intrare. Asta contează enorm mai ales pentru proiectele cu mai mulți artiști (featuring), pentru sesiunile de voice-over cu clienți de agenție sau când vii împreună cu videograful să filmezi cadre pentru Reels și TikTok.',
+      ],
+      bullets: [
+        {
+          label: 'Acces rapid din bulevarde',
+          text: 'Ajungi ușor din Bd. Constantin Brâncoveanu, Șoseaua Olteniței, Bd. Tineretului și Șoseaua Giurgiului.',
+        },
+        {
+          label: 'Fără drum lung cu echipamentul',
+          text: 'Descarci instrumentele, laptopul sau luminile direct la intrare, fără să le cari sute de metri prin mulțime.',
+        },
+        {
+          label: 'Ideal pentru sesiuni de noapte',
+          text: 'După ora 21:00 traficul din Sector 4 scade complet, iar din nordul orașului faci în jur de 15-20 de minute cu mașina.',
+        },
+      ],
+    },
+    {
+      title: '3. De ce contează programul 24/7 și cum decurge o sesiune de seară sau noapte',
+      summary: 'Când ai job sau facultate ziua, sesiunile după 20:00 îți dau liniște și ritm',
+      open: false,
+      paragraphs: [
+        'Mulți artiști cu care lucrăm au program de birou, facultate sau alte proiecte între 09:00 și 18:00. Dacă un studio închide la 19:00, ești obligat să alergi de la muncă și să tragi vocea pe fugă. De aceea Studio HustleHub funcționează 24/7 cu programare în avans.',
+        'Sesiunile de seară și de noapte sunt printre cele mai productive pentru Trap, Drill, Hip-Hop, Reggaeton și Afrotrap. Orașul e liniștit, telefonul nu mai sună cu treburi de zi, iar tu te poți concentra 100% pe interpretare și pe duble.',
+      ],
+      bullets: [
+        {
+          label: 'Programare simplă pe WhatsApp',
+          text: 'Ne scrii la 0790 758 134 ziua, ora dorită și câte ore estimezi. Confirmăm disponibilitatea rapid și blocăm slotul doar pentru tine.',
+        },
+        {
+          label: 'Inginer dedicat la orice oră',
+          text: 'Nu închiriezi o cameră goală unde să te descurci singur cu cablurile. Indiferent dacă vii la 11:00 dimineața sau la 01:00 noaptea, ai inginerul de sunet în Control Room.',
+        },
+        {
+          label: 'Artist Lounge separat',
+          text: 'Între duble sau cât timp inginerul curăță o dublă vocală, ai zonă de relaxare și Wi-Fi gratuit ca să îți refaci energia.',
+        },
+      ],
+    },
+    {
+      title: '4. Ce lanț audio găsești efectiv în cabină când ajungi',
+      summary: 'Cabină tratată acustic, Lewitt LCT 540 S, Apollo Twin X Heritage și EVE Audio SC207',
+      open: false,
+      paragraphs: [
+        'O locație accesibilă nu te ajută cu nimic dacă în interior tragi cu un microfon modest într-o cameră care sună a ecou. La Studio HustleHub, cabina vocală și Control Room-ul sunt separate și tratate acustic cu panouri din lemn și bass traps, ca semnalul captat să fie curat încă de la microfon.',
+        'Toate piesele din portofoliul nostru de pe pagina /audio/ (inclusiv WHITE, BARCA, PRESTO și ARME LETALE) arată exact cum se aude acest lanț audio înainte și după procesare.',
+      ],
+      bullets: [
+        {
+          label: 'Microfon Lewitt LCT 540 S (4 dB-A)',
+          text: 'Zgomot propriu extrem de mic (4 dB-A), ceea ce înseamnă că prinde detaliile fine din voce fără fâșâit, chiar și atunci când comprimăm agresiv pe Trap sau Pop.',
+        },
+        {
+          label: 'Universal Audio Apollo Twin X Heritage',
+          text: 'Interfață cu procesare DSP în timp real. Te auzi în căști cu Auto-Tune, compresie și reverb fără latență, exact cum o să sune piesa.',
+        },
+        {
+          label: 'Monitoare EVE Audio SC207 & Ableton Live 12',
+          text: 'Ascultăm dublele și mixul pe monitoare cu tweeter AMT precis, ca să auzim imediat orice sibilanță, frecvență murdară sau problemă de bass 808.',
+        },
+        {
+          label: 'Bonus pentru lansare (HustleHub × WSOD.PROD)',
+          text: 'Artiștii care înregistrează la noi pot fi eligibili pentru o copertă grafică gratuită și primesc -25% reducere la primul video realizat prin parteneriatul cu WSOD.PROD.',
+        },
+      ],
+    },
+  ]}
+  honestNoteTitle="Nu alege un studio doar după distanță, dar nici nu pierde două ore pe drum"
+  honestNoteBody="Dacă găsești un studio la 5 minute de casă dar fără cabină tratată și fără inginer care să îți regleze monitorizarea, o să pierzi bani pe duble slabe pe care nu le salvează niciun mix. Invers, dacă studioul e bun dar te costă o oră de trafic doar la dus, o să ajungi obosit la microfon. La noi pe M2 ai ambele avantaje: ajungi în 6 minute de la Unirii, parchezi gratis dacă vii cu mașina și intri direct într-o cabină pregătită de tras."
+  faqHeading="Întrebări frecvente despre locație, metrou și programare"
+  faqs={[
+    {
+      q: 'Unde este exact Studio HustleHub și cât fac pe jos de la metrou?',
+      a: 'Studioul este pe Intrarea Crișul Alb 17, Sector 4, 040726 București, la câteva minute de mers pe jos de stația de metrou Constantin Brâncoveanu (Magistrala M2).',
+    },
+    {
+      q: 'Merită să vin dacă stau în Centru, Romană, Victoriei sau Pipera?',
+      a: 'Da. Pentru că Brâncoveanu este direct pe Magistrala M2, faci aproximativ 6 minute de la Piața Unirii, 10 minute de la Piața Romană, 12 minute de la Victoriei și 20 de minute de la Pipera, fără să schimbi trenul.',
+    },
+    {
+      q: 'Am unde să parchez gratuit dacă vin cu mașina sau cu instrumente?',
+      a: 'Da, ai parcare gratuită la locație și pe stradă chiar lângă intrare. Nu plătești parcare pe oră și nu trebuie să cari chitara sau echipamentul video sute de metri.',
+    },
+    {
+      q: 'Pot rezerva o sesiune după ora 22:00 sau în weekend?',
+      a: 'Da. Lucrăm 24/7 exclusiv cu programare în avans pe WhatsApp sau telefon la 0790 758 134, inclusiv noaptea și în weekend, cu inginer de sunet inclus.',
+    },
+    {
+      q: 'Pot asculta ceva tras în studio înainte să fac programarea?',
+      a: 'Sigur. Intră pe pagina /audio/ unde ai exemple reale Înainte și După Mix & Master (WHITE, BARCA, PRESTO, ARME LETALE), sau fă turul virtual pe /tur-360/ ca să vezi exact cabina și Control Room-ul.',
+    },
+  ]}
+  relatedLinks={[
+    {
+      href: '/ghid/cat-costa-sa-inregistrezi-o-piesa-bucuresti/',
+      tag: 'GHID BUGET',
+      title: 'Cât costă să înregistrezi o piesă în București',
+      cta: 'Vezi structura de buget →',
+    },
+    {
+      href: '/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/',
+      tag: 'CHECKLIST',
+      title: 'Cum te pregătești de prima sesiune',
+      cta: 'Citește ghidul →',
+    },
+    {
+      href: '/audio/',
+      tag: 'PORTOFOLIU REAL',
+      title: 'Ascultă Înainte / După Mix & Master',
+      cta: 'Ascultă piesele →',
+    },
+  ]}
+/>

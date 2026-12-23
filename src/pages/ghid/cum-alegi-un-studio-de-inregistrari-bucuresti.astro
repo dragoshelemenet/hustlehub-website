@@ -1,222 +1,218 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
-
-const canonicalPath = '/ghid/cum-alegi-un-studio-de-inregistrari-bucuresti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
-const title = 'Cum Alegi un Studio de Înregistrări Bun în București | HustleHub';
-const description =
-  '7 criterii concrete de verificat înainte să rezervi un studio de înregistrări în București: acustică, portofoliu real, inginer inclus, acces metrou și recenzii.';
-
-const waPickHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau să programez o sesiune și să văd disponibilitatea.'
-)}`;
-
-const faqs = [
-  {
-    q: 'Contează mai mult microfonul scump sau camera tratată acustic?',
-    a: 'Camera tratată acustic contează prima. Un microfon scump într-o cameră netratată va prinde și mai clar ecoul pereților. Ideal e combinația: cabină vocală separată și tratată + microfon condenser curat precum Lewitt LCT 540 S.',
-  },
-  {
-    q: 'Cum verific dacă un studio chiar scoate sunet bun înainte să plătesc?',
-    a: 'Cere să asculți piese reale Înainte și După Mix & Master și verifică recenziile recente pe Google Maps. Pe hustlehub.ro/audio/ poți comuta direct între varianta brută și masterul final.',
-  },
-  {
-    q: 'De ce e important să verifici dacă inginerul e inclus în sesiune?',
-    a: 'Unele studiouri afișează doar chiria camerei și taxează separat inginerul. La Studio HustleHub inginerul dedicat cu 10+ ani experiență este inclus în fiecare sesiune.',
-  },
-  {
-    q: 'Unde pot vedea studioul HustleHub înainte să vin?',
-    a: 'Poți face turul virtual 360° direct pe telefon la hustlehub.ro/tur-360/ și vezi exact Control Room-ul, cabina vocală și intrarea de pe Intrarea Crișul Alb 17 (lângă Metrou Brâncoveanu).',
-  },
-];
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Cum alegi un studio de înregistrări', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Cum alegi un studio de înregistrări bun în București: 7 lucruri de verificat',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_01_control_wide.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
-  },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">GHID ALEGERE STUDIO</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Cum alegi un studio de înregistrări</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">CHECKLIST DE SELECȚIE · BUCUREȘTI</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Cum alegi un studio de înregistrări bun în București: 7 lucruri de verificat
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          În București găsești zeci de studiouri pe Google și Instagram, de la dormitoare cu doi bureți pe perete până la studiouri tratate complet. Ca să nu pierzi timp și bani pe o sesiune care sună plat, verifică aceste 7 puncte concrete înainte să rezervi.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waPickHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Programează la HustleHub →
-          </a>
-          <a
-            href="/tur-360/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Vezi Tur 360°
-          </a>
-        </div>
-      </header>
-
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">Cele 7 criterii care chiar fac diferența</h2>
-        <ol class="mt-5 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-zinc-200">
-          <li>
-            <strong class="text-white">Cabină vocală separată de Control Room:</strong> îți dă izolare față de zgomotul de ventilator sau boxe și o voce uscată, ușor de mixat. Vezi cum arată <a href="/echipamente/acustica-control-room-vocal-booth/" class="text-signal underline underline-offset-2 hover:text-white">cabina noastră tratată acustic</a>.
-          </li>
-          <li>
-            <strong class="text-white">Portofoliu real cu Înainte și După:</strong> nu te lua doar după poze cu LED-uri. Ascultă piese reale pe genul tău, cum poți face direct pe <a href="/audio/" class="text-signal underline underline-offset-2 hover:text-white">hustlehub.ro/audio/</a>.
-          </li>
-          <li>
-            <strong class="text-white">Inginer de sunet inclus și răbdător:</strong> un inginer bun te ajută la timing, respirație și energie, mai ales dacă ești la început.
-          </li>
-          <li>
-            <strong class="text-white">Monitorizare live fără latență:</strong> dacă ai întârziere în căști când cânți, îți strică imediat flow-ul. Verifică ce interfață audio folosește studioul (noi lucrăm pe <a href="/echipamente/apollo-twin-x-heritage/" class="text-signal underline underline-offset-2 hover:text-white">Apollo Twin X Heritage</a>).
-          </li>
-          <li>
-            <strong class="text-white">Acces ușor cu metroul și parcare:</strong> contează enorm să ajungi relaxat, nu stresat de trafic. Lângă <a href="/ghid/studio-inregistrari-langa-metrou-bucuresti/" class="text-signal underline underline-offset-2 hover:text-white">Metrou Brâncoveanu (M2)</a> faci 6 min de la Unirii și ai parcare gratuită la intrare.
-          </li>
-          <li>
-            <strong class="text-white">Program flexibil (inclusiv seară și noapte):</strong> dacă lucrezi ziua, un studio cu program 24/7 cu programare îți dă libertatea să tragi când ai chef și voce bună.
-          </li>
-          <li>
-            <strong class="text-white">Recenzii verificate pe Google Maps:</strong> verifică dacă artiștii se întorc în același loc. Studio HustleHub are {studio.rating.value}★ din {studio.rating.count} recenzii Google.
-          </li>
-        </ol>
-      </section>
-
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări înainte de rezervare</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/ghid/cat-costa-sa-inregistrezi-o-piesa-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">BUGET</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Cât costă să înregistrezi o piesă</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
-          </a>
-          <a href="/ghid/studio-inregistrari-langa-metrou-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">ACCES M2</div>
-            <div class="mt-1.5 text-sm font-bold text-white">6 min de Unirii + parcare gratis</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi traseul →</span>
-          </a>
-          <a href="/tur-360/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">TUR VIRTUAL</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Explorează studioul în 360°</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Deschide turul →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+<GuideArticle
+  canonicalPath="/ghid/cum-alegi-un-studio-de-inregistrari-bucuresti/"
+  title="Cum Alegi un Studio de Înregistrări în București | HustleHub"
+  description="7 criterii tehnice de verificat înainte să rezervi un studio în București: acustică reală vs. burete ieftin, portofoliu Înainte/După, inginer și acces M2."
+  headerSubtitle="GHID ALEGERE STUDIO"
+  breadcrumbLabel="Cum alegi un studio de înregistrări"
+  eyebrow="CHECKLIST TEHNIC · BUCUREȘTI"
+  h1="Cum alegi un studio de înregistrări bun în București: 7 verificări concrete înainte să plătești"
+  lead="Pe Instagram și Google Maps, zeci de studiouri din București arată bine în poze cu benzi LED. Problema e că luminile nu tratează reflexiile camerei și nu fac un mix să sune clar în mașină. Mai jos ai cele 7 verificări practice pe care să le faci înainte să rezervi o sesiune, ca să nu plătești de două ori pentru aceeași piesă."
+  waText="Salut Studio HustleHub! Vreau să văd disponibilitatea pentru o sesiune în studio și să discutăm despre proiectul meu."
+  waButtonLabel="Programează la HustleHub →"
+  secondaryHref="/tur-360/"
+  secondaryLabel="Vezi Tur 360°"
+  heroImage="/images/gmaps_01_control_wide.webp"
+  heroImageAlt="Control Room Studio HustleHub București cu tratament acustic, monitoare EVE Audio SC207 și cabină vocală"
+  heroCaption="Control Room tratat acustic și cabină vocală separată la Studio HustleHub, Intrarea Crișul Alb 17, Sector 4, București."
+  quickFacts={[
+    { label: 'Locație & Acces', value: 'Sector 4, lângă Metrou Brâncoveanu (M2, 6 min de Unirii)' },
+    { label: 'Parcare & Program', value: 'Parcare gratuită la intrare · 24/7 cu programare' },
+    { label: 'Lanț principal', value: 'Lewitt LCT 540 S · Apollo Twin X · EVE Audio SC207' },
+    { label: 'Recenzii verificate', value: '5.0★ din 58 recenzii reale pe Google Maps' },
+  ]}
+  table={{
+    eyebrow: 'CHECKLIST DE EVALUARE ÎN 7 PUNCTE',
+    heading: 'Studio real vs. dormitor cu LED-uri: ce verifici în 2 minute',
+    intro: 'Folosește tabelul de mai jos când compari 2-3 studiouri din București. Semnalele roșii apar de obicei chiar din poze și din primul mesaj pe WhatsApp.',
+    headers: ['Criteriu de verificat', 'Semn de studio profesionist', 'Semnal roșu de evitat'],
+    rows: [
+      {
+        cols: [
+          '1. Tratament acustic real',
+          'Panouri groase cu vată minerală, bass traps în colțuri, RT60 controlat',
+          'Doar burete piramidal subțire de 2-3 cm lipit pe pereți goi',
+        ],
+      },
+      {
+        cols: [
+          '2. Cabină vocală separată',
+          'Izolare față de ventilatoare PC și monitoare, voce uscată la sursă',
+          'Tragi în aceeași cameră lângă calculator, cu zgomot de fond constant',
+        ],
+      },
+      {
+        cols: [
+          '3. Portofoliu Înainte / După',
+          'Piese reale comparabile brut vs. master (ex. hustlehub.ro/audio/)',
+          'Doar clipuri scurte cu poze din studio, fără audio real comparabil',
+        ],
+      },
+      {
+        cols: [
+          '4. Inginer inclus în sesiune',
+          'Inginer dedicat inclus, care te ajută pe timing, dicție și duble',
+          'Preț mic doar pe chiria camerei, cu inginerul taxat separat',
+        ],
+      },
+      {
+        cols: [
+          '5. Monitorizare fără latență',
+          'Interfață DSP dedicată (ex. Apollo Twin X), zero întârziere în căști',
+          'Latență audibilă în căști când activezi Auto-Tune sau reverb',
+        ],
+      },
+      {
+        cols: [
+          '6. Acces și program',
+          'Aproape de metrou, parcare, program flexibil inclusiv seară/noapte',
+          'Greu accesibil, fără parcare, program rigid doar 10:00-18:00',
+        ],
+      },
+      {
+        cols: [
+          '7. Recenzii Google Maps',
+          'Recenzii recente, detaliate, de la artiști care revin în același loc',
+          'Fără profil Google verificat sau recenzii generice de un singur cuvânt',
+        ],
+      },
+    ],
+    note: 'Poți verifica dinainte cum arată fizic Studio HustleHub prin turul virtual 360° de pe hustlehub.ro/tur-360/, fără surprize când ajungi la ușă.',
+  }}
+  sections={[
+    {
+      title: '1. Acustica reală (bass traps și RT60) vs. buretele ieftin de pe perete',
+      summary: 'De ce un microfon scump într-o cameră proastă sună mai rău decât un microfon curat într-o cabină tratată.',
+      open: true,
+      paragraphs: [
+        'Cea mai frecventă capcană când alegi un studio în București este să te uiți doar la numele microfonului. Un microfon condenser sensibil prinde tot ce există în cameră: ecoul pereților, rezonanțele de joase din colțuri și zgomotul de stradă. Buretele subțire de 2-3 cm (spumă piramidală ieftină) absoarbe doar frecvențele foarte înalte peste 2-3 kHz și lasă complet netratate frecvențele joase și medii-joase (100-500 Hz), exact zona care face vocea să sune înfundată și greu de mixat.',
+        'Într-un studio tratat corect găsești panouri absorbante groase cu vată minerală densă, bass traps în colțuri pentru a controla undele staționare și un timp de reverberație (RT60) scurt și uniform. În Control Room, acustica corectă îi permite inginerului să audă exact ce face basul pe monitoarele de referință (la noi EVE Audio SC207), ca piesa să nu sune cu prea mult sau prea puțin bas când o pui în mașină.',
+      ],
+      bullets: [
+        {
+          label: 'Testul palmei în cabină',
+          text: 'Când intri într-o cabină vocală bună și bați o dată din palme, nu trebuie să auzi niciun ecou metalic (flutter echo) și nici o coadă lungă de cameră.',
+        },
+        {
+          label: 'Izolarea față de zgomotul de PC',
+          text: 'Cabina separată elimină zgomotul de ventilatoare și îți dă intimitate reală când tragi pasaje cu emoție sau strigăte pe refren.',
+        },
+        {
+          label: 'Self-noise mic la microfon',
+          text: 'În cabina HustleHub lucrăm pe Lewitt LCT 540 S (4 dB-A zgomot propriu), care captează detaliul vocii fără fâșâit, chiar și când ridici mult compresia la mixaj.',
+        },
+      ],
+    },
+    {
+      title: '2. Portofoliu real Înainte / După și ce să asculți concret în demo-uri',
+      summary: 'Cum deosebești un mixaj profesionist de un beat tare cu o voce pusă deasupra.',
+      open: false,
+      paragraphs: [
+        'Înainte să trimiți avans sau să blochezi o zi, cere linkuri cu piese reale trase și mixate acolo. Ideal este să asculți o comparație directă Înainte (brut din sesiune) și După (master final), așa cum am pus transparent pe hustlehub.ro/audio/ cu piese reale: WHITE, BARCA, PRESTO și ARME LETALE.',
+        'Nu asculta portofoliul doar pe difuzorul telefonului la volum mic. Pune o pereche de căști normale și ascultă 30 de secunde din refren, urmărind trei lucruri simple.',
+      ],
+      ordered: [
+        {
+          label: 'Claritatea vocii fără sibilanță agresivă',
+          text: 'Literele S și Ș trebuie să fie curate, fără să zgârie urechea la volum mare. Dacă vocea pare ori prea înfundată, ori prea ascuțită, mixul are probleme de EQ și de-essing.',
+        },
+        {
+          label: 'Separarea dintre voce și instrumental',
+          text: 'Vocea trebuie să stea integrată în beat, nu lipită deasupra ca un voice-over și nici îngropată sub 808 și hi-hat.',
+        },
+        {
+          label: 'Controlul basului pe sisteme diferite',
+          text: 'Basul trebuie să lovească ferm și definit, fără să acopere cuvintele sau să distorsioneze când dai volumul la 80%.',
+        },
+      ],
+    },
+    {
+      title: '3. Inginerul de sunet, atmosfera și monitorizarea live fără latență',
+      summary: 'De ce 50% din rezultatul unei sesiuni depinde de omul de la consolă.',
+      open: false,
+      paragraphs: [
+        'Echipamentul scump nu cântă în locul tău și nu îți spune când o dublă a fost lipsită de energie. Un inginer cu experiență (la Studio HustleHub ai inclus inginer cu peste 10 ani de studio) face diferența prin felul în care conduce sesiunea: îți reglează instant nivelul în căști, te oprește când un cuvânt nu se înțelege clar, îți sugerează o dublă pe refren sau un adlib care leagă strofa.',
+        'Verifică din mesaj dacă inginerul este inclus în prețul sesiunii și ce interfață audio folosește studioul pentru monitorizare. Pe Apollo Twin X Heritage cu procesare DSP UAD, poți trage cu Auto-Tune, compresie și reverb în căști în timp real, cu latență sub 2 ms. Dacă un studio are latență audibilă în căști, îți strică flow-ul din primele 5 minute.',
+      ],
+      bullets: [
+        {
+          label: 'Întreabă direct cine stă la consolă',
+          text: 'Asigură-te că lucrezi cu cineva care înțelege genul tău (Trap, Rap, Drill, Pop, R&B, Rock sau Voice-Over) și are răbdare să scoată cea mai bună dublă, nu doar să dea REC și STOP.',
+        },
+        {
+          label: 'Verifică politica de fișiere la plecare',
+          text: 'Întreabă dinainte dacă primești un rough mix la finalul sesiunii și în ce condiții poți primi pistele brute (stems) dacă vrei să le păstrezi.',
+        },
+      ],
+    },
+    {
+      title: '4. Locație, program 24/7, factură și recenzii reale în București',
+      summary: 'Detaliile logistice care îți salvează nervii înainte să intri la microfon.',
+      open: false,
+      paragraphs: [
+        'Traficul din București îți poate strica starea de sesiune înainte să deschizi microfonul. Dacă ajungi transpirat după 40 de minute de căutat loc de parcare, primele 30 de minute plătite în studio se duc doar ca să te liniștești. De aceea contează enorm accesul direct la metrou și parcarea.',
+        'Studio HustleHub este pe Intrarea Crișul Alb 17, Sector 4, 040726 București, la câteva minute de Metrou Constantin Brâncoveanu (Magistrala M2, 6 minute de Piața Unirii), cu parcare gratuită la intrare. Lucrăm 24/7 cu programare pe WhatsApp la 0790 758 134, inclusiv seara târziu sau în weekend, și emitem factură prin ART & SOUND CREATION SRL pentru artiști, agenții și companii.',
+      ],
+      bullets: [
+        {
+          label: 'Verifică recenziile recente pe Google Maps',
+          text: 'Caută mențiuni concrete despre sunet, răbdarea inginerului și respectarea termenelor. Studio HustleHub are 5.0★ din 58 de recenzii verificate.',
+        },
+        {
+          label: 'Evită costurile ascunse',
+          text: 'Clarifică dinainte pe WhatsApp ce include pachetul tău: orele de înregistrare, inginerul, editarea vocală, mixajul, masterul și numărul de revizii.',
+        },
+      ],
+    },
+  ]}
+  honestNoteTitle="Când merită să tragi acasă și când merită un studio tratat"
+  honestNoteBody="Dacă ești în etapa în care scrii versuri, testezi melodii și faci 10 schițe pe săptămână, un microfon de 150-200 de euro acasă e perfect pentru demo-uri și pre-producție. Nu are sens să plătești ore de studio ca să scrii textul de la zero pe loc. Dar când ai piesa gata, versurile învățate și vrei să o lansezi pe Spotify, YouTube sau să o trimiți la playlist-uri și label-uri, 1-2 ore într-o cabină tratată acustic cu inginer inclus ridică nivelul piesei mai mult decât orice plugin cumpărat ulterior."
+  faqHeading="Întrebări frecvente înainte să rezervi un studio"
+  faqs={[
+    {
+      q: 'Contează mai mult microfonul scump sau camera tratată acustic?',
+      a: 'Camera tratată acustic contează prima. Un microfon scump într-o cameră netratată va prinde și mai clar ecoul pereților. Combinația ideală este o cabină vocală separată și tratată plus un microfon curat cu zgomot propriu mic, precum Lewitt LCT 540 S.',
+    },
+    {
+      q: 'Cum verific dacă un studio chiar scoate sunet bun înainte să plătesc?',
+      a: 'Ascultă piese reale Înainte și După Mix & Master pe genul tău și verifică recenziile de pe Google Maps. Pe hustlehub.ro/audio/ poți comuta direct între varianta brută și masterul final pe 4 piese reale.',
+    },
+    {
+      q: 'De ce e important să verific dacă inginerul e inclus în sesiune?',
+      a: 'Unele studiouri afișează doar chiria camerei și taxează separat inginerul de sunet. La Studio HustleHub inginerul dedicat este inclus în fiecare sesiune, fără costuri ascunse.',
+    },
+    {
+      q: 'Pot veni la studio seara după muncă sau noaptea?',
+      a: 'Da. La Studio HustleHub lucrăm 24/7 cu programare în avans pe WhatsApp la 0790 758 134, inclusiv seara târziu și în weekend.',
+    },
+    {
+      q: 'Unde pot vedea studioul HustleHub înainte să vin?',
+      a: 'Poți face turul virtual 360° direct de pe telefon pe hustlehub.ro/tur-360/ și vezi Control Room-ul, cabina vocală și zona de lounge de pe Intrarea Crișul Alb 17, Sector 4.',
+    },
+  ]}
+  relatedLinks={[
+    {
+      href: '/ghid/cat-costa-sa-inregistrezi-o-piesa-bucuresti/',
+      tag: 'BUGET',
+      title: 'Cât costă să înregistrezi o piesă în București',
+      cta: 'Citește ghidul →',
+    },
+    {
+      href: '/ghid/studio-inregistrari-langa-metrou-bucuresti/',
+      tag: 'ACCES M2',
+      title: '6 min de Piața Unirii + parcare gratuită',
+      cta: 'Vezi traseul →',
+    },
+    {
+      href: '/tur-360/',
+      tag: 'TUR VIRTUAL',
+      title: 'Explorează Control Room-ul și cabina în 360°',
+      cta: 'Deschide turul →',
+    },
+  ]}
+/>

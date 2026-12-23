@@ -1,225 +1,189 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
-
-const canonicalPath = '/ghid/inregistrari-colinde-craciun-studio-bucuresti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
-const title = 'Înregistrări Colinde & Cântece de Crăciun București | HustleHub';
-const description =
-  'Înregistrări de colinde și cântece de Crăciun în studio în București (Sector 4, Metrou Brâncoveanu): solo, copii, grupuri mici, mixaj curat și livrare rapidă.';
-
-const waColindeHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau să programez o sesiune pentru înregistrare colinde / cântec de Crăciun.'
-)}`;
-
-const faqs = [
-  {
-    q: 'Putem veni cu un grup mic (2-4 persoane sau copii) să tragem un colind?',
-    a: 'Da. Putem înregistra pe rând fiecare voce pentru claritate maximă și apoi să le suprapunem ca un cor curat în mixaj, sau în grup restrâns în cabina tratată acustic, în funcție de piesă.',
-  },
-  {
-    q: 'Pot veni dacă nu am mai înregistrat niciodată într-un studio?',
-    a: 'Da. Inginerul nostru te ajută cu poziția la microfon, respirația și ritmul, astfel încât și copiii sau artiștii aflați la prima sesiune să se simtă relaxați.',
-  },
-  {
-    q: 'În cât timp primesc colindul final gata de postat pe YouTube, Facebook sau TikTok?',
-    a: 'În mod normal în 24-72 de ore, iar în sezonul de sărbători ne poți spune pe WhatsApp termenul tău și stabilim prioritatea încă de la programare.',
-  },
-  {
-    q: 'Unde este studioul și putem parca ușor dacă venim cu copii sau costume populare?',
-    a: 'Suntem pe Intrarea Crișul Alb 17, Sector 4, București (lângă Metrou Constantin Brâncoveanu), cu parcare gratuită chiar la intrare și zonă de Artist Lounge unde părinții pot aștepta confortabil.',
-  },
-];
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Înregistrări colinde București', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Înregistrări de colinde și cântece de Crăciun în studio în București',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_08_vocal_booth.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
-  },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">COLINDE &amp; CÂNTECE DE CRĂCIUN</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Înregistrări colinde București</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">SOLO · COPII · GRUPURI MICI · FAMILII</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Înregistrări de colinde și cântece de Crăciun în studio în București
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          Fie că ești artist și lansezi un colind pe YouTube, fie că vii cu copilul, cu un grup de elevi sau cu familia ca să păstrați o amintire curată de sărbători, la {studio.brandName} ({studio.address.street}, Sector 4, lângă {studio.address.metro}) tragem colinde cu sunet cald, natural și livrare rapidă.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waColindeHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Programează sesiune de colinde →
-          </a>
-          <a
-            href="/tur-360/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Vezi studioul în 360°
-          </a>
-        </div>
-      </header>
-
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">Cum lucrăm o sesiune de colinde</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">1. Voce caldă, fără ecou</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Înregistrăm pe <a href="/echipamente/lewitt-lct-540-s/" class="text-signal underline underline-offset-2 hover:text-white">Lewitt LCT 540 S</a> în cabină izolată, apoi adăugăm un reverb natural de sală ca colindul să sune cald și autentic.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">2. Solo, duet sau voci suprapuse</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Putem trage pe rând strofele și refrenul în armonie, astfel încât chiar și 2-3 voci să sune plin și echilibrat ca un cor.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">3. Corecție fină, fără efect robotic</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Păstrăm emoția și naturalețea vocii, cu ajustări discrete doar unde e nevoie, ca piesa să sune curat și la prima ascultare în familie.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">4. Program 24/7 &amp; parcare gratis</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Ajungi în 6 min de la Unirii cu metroul M2 sau parchezi gratuit direct la intrare. Primești fișierul final în WAV + MP3 gata de YouTube, Facebook sau cadou.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre înregistrările de colinde</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/ghid/piesa-cadou-zi-de-nastere-nunta-felicitare-studio-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">CADOU AUDIO</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Piesă cadou zi de naștere / nuntă</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
-          </a>
-          <a href="/ghid/studio-inregistrari-pop-rnb-cover-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">COVER VOCAL</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Studio Pop, R&amp;B &amp; Cover-uri</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi ghidul →</span>
-          </a>
-          <a href="/ghid/studio-inregistrari-langa-metrou-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">ACCES M2</div>
-            <div class="mt-1.5 text-sm font-bold text-white">6 min de Unirii + parcare gratis</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi traseul →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+<GuideArticle
+  canonicalPath="/ghid/inregistrari-colinde-craciun-studio-bucuresti/"
+  title="Înregistrări Colinde & Cântece de Crăciun București | HustleHub"
+  description="Ghid pentru înregistrări de colinde de Crăciun în București (Sector 4, Metrou Brâncoveanu): solo, copii, grupuri mici, mix natural și livrare 24-72h."
+  headerSubtitle="COLINDE & CÂNTECE DE CRĂCIUN"
+  breadcrumbLabel="Înregistrări colinde București"
+  eyebrow="SOLO · COPII · GRUPURI MICI · FAMILII"
+  h1="Înregistrări de colinde și cântece de Crăciun în studio în București"
+  lead="Fie că ești artist și lansezi un colind pe YouTube, fie că vii cu copilul, cu elevi sau cu familia ca să păstrați o amintire curată de sărbători, un colind are nevoie de căldură și mixaj natural. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, lângă Metrou Constantin Brâncoveanu) tragem colinde în cabină izolată, cu parcare gratuită la ușă, Artist Lounge pentru părinți și livrare în 24-72 de ore."
+  waText="Salut Studio HustleHub! Vreau să programez o sesiune pentru înregistrare colinde / cântec de Crăciun."
+  waButtonLabel="Programează sesiune de colinde →"
+  secondaryHref="/tur-360/"
+  secondaryLabel="Vezi studioul în 360°"
+  heroImage="/images/gmaps_06_daw_amber.webp"
+  heroImageAlt="Stație de lucru Ableton Live 12 și Control Room cu lumină caldă la Studio HustleHub București"
+  heroCaption="Editare și mixaj cald în Ableton Live 12 pe EVE Audio SC207, cu livrare WAV + MP3 în 24-72h."
+  quickFacts={[
+    { label: 'Formate acceptate', value: 'Solo, copii, duete și grupuri mici (2-4 persoane)' },
+    { label: 'Sunet natural', value: 'Lewitt LCT 540 S + reverb cald de sală, fără efect robotic' },
+    { label: 'Livrare rapidă', value: '24-72h (WAV + MP3 gata de YouTube, Facebook, TikTok)' },
+    { label: 'Confort & parcare', value: 'Parcare gratuită la intrare + Artist Lounge pentru părinți' },
+  ]}
+  table={{
+    eyebrow: 'ALEGEREA FORMATULUI',
+    heading: 'Cum înregistrăm colinde: solo, copii sau grup mic',
+    intro: 'Metoda de înregistrare face diferența la claritate. Așa lucrăm fiecare tip de sesiune ca rezultatul să sune curat și echilibrat.',
+    headers: ['Format', 'Cum tragem în cabină', 'Durată estimată', 'Avantaj principal'],
+    rows: [
+      {
+        cols: [
+          'Artist solo',
+          'Lead curat plus 2-3 duble pe refren și armonii discrete',
+          '1-2 ore',
+          'Control maxim pe dinamica vocii și emoție',
+        ],
+      },
+      {
+        cols: [
+          'Copil (prima sesiune)',
+          'Pe strofe scurte, cu pauze dese și ghidaj calm',
+          '1 oră',
+          'Fără stres și fără oboseală, voce naturală',
+        ],
+      },
+      {
+        cols: [
+          'Grup mic (2-4 persoane)',
+          'Fiecare voce trasă separat, apoi suprapuse ca un cor',
+          '1.5-2.5 ore',
+          'Putem echilibra volumul fiecăruia și alinia intrările',
+        ],
+      },
+      {
+        cols: [
+          'Duet părinte-copil',
+          'Strofe pe rând și refren cântat în armonie sau unison',
+          '1-2 ore',
+          'Păstrează emoția dialogului cu volum egal',
+        ],
+      },
+    ],
+    note: 'Când tragem vocile pe rând în cabină și le combinăm în mixaj, chiar și 2-3 persoane sună plin și curat ca un mic cor.',
+  }}
+  sections={[
+    {
+      title: '1. Solo, duet sau grup mic: cum scoatem un sunet cald de cor',
+      summary: 'De ce trasul pe piste separate bate aproape mereu un singur microfon pus în cameră.',
+      open: true,
+      paragraphs: [
+        'Când 3-4 persoane cântă simultan la un singur microfon, vocea cea mai puternică acoperă restul grupului, iar orice mică greșeală obligă pe toată lumea să reia dubla. La Studio HustleHub tragem mai întâi o voce de ghid, apoi fiecare membru intră pe rând la Lewitt LCT 540 S. Când suprapunem pistele în Ableton Live 12 și le distribuim ușor stereo cu un reverb cald de sală, colindul sună bogat și curat.',
+      ],
+      bullets: [
+        {
+          label: 'Zero stres dacă cineva greșește un vers',
+          text: 'Reluăm doar 2-3 cuvinte pe canalul persoanei respective, fără să obosim tot grupul.',
+        },
+        {
+          label: 'A capella sau pe negativ orchestral',
+          text: 'Lucrăm curat atât pe colinde tradiționale fără acompaniament, cât și pe negative cu pian, corzi sau orchestră.',
+        },
+      ],
+    },
+    {
+      title: '2. Cum pregătești copiii sau persoanele fără experiență de studio',
+      summary: 'Sfaturi practice ca cei mici să cânte relaxat și cu bucurie.',
+      open: false,
+      paragraphs: [
+        'Începem mereu cu 2-3 minute de acomodare în care copilul își aude vocea în căști și se obișnuiește cu distanța față de microfon. Părinții sau profesorul pot urmări sesiunea relaxat din Control Room sau din Artist Lounge.',
+      ],
+      ordered: [
+        {
+          label: 'Alegeți 1-2 colinde bine știute',
+          text: 'Mai bine un colind impecabil și vesel decât 3 colinde trase pe fugă.',
+        },
+        {
+          label: 'Versurile tipărite cu font mare',
+          text: 'O foaie pusă pe stativ la nivelul ochilor e mult mai comodă decât ecranul mic al unui telefon.',
+        },
+        {
+          label: 'Apă la temperatura camerei',
+          text: 'Evitați dulciurile lipicioase sau sucurile reci exact înainte de cabină.',
+        },
+      ],
+    },
+    {
+      title: '3. Alegerea negativului, tonalitatea și mixajul natural',
+      summary: 'Cum păstrăm căldura vocii fără efect robotic.',
+      open: false,
+      paragraphs: [
+        'Trimite-ne negativul pe WhatsApp cu 1-2 zile înainte ca să verificăm calitatea și, dacă îți e prea sus sau prea jos, să îl transpunem discret cu 1-2 semitonuri. În mixaj curățăm respirațiile tari, echilibrăm strofele cu refrenul pe EVE Audio SC207 și aplicăm corecție fină manuală în Melodyne doar unde e nevoie, plus un reverb cald de sală.',
+      ],
+      bullets: [
+        {
+          label: 'Livrare WAV + MP3 în 24-72h',
+          text: 'Primești WAV la calitate maximă pentru montaj video și MP3 gata de WhatsApp, YouTube și Facebook.',
+        },
+        {
+          label: 'Opțional copertă personalizată WSOD.PROD',
+          text: 'Prin parteneriatul HustleHub × WSOD.PROD poți adăuga și copertă grafică pentru lansarea de Crăciun.',
+        },
+      ],
+    },
+    {
+      title: '4. Logistică de sezon: programare 24/7 și parcare gratuită la ușă',
+      summary: 'Cum prinzi loc în noiembrie-decembrie fără aglomerație.',
+      open: false,
+      paragraphs: [
+        'În noiembrie și decembrie cererea crește rapid pentru filmări de sezon și serbări. Lucrăm 24/7 cu programare pe WhatsApp la 0790 758 134, inclusiv după școală sau în weekend. Studioul este pe Intrarea Crișul Alb 17, Sector 4, la 6 minute de Piața Unirii pe M2 (Metrou Constantin Brâncoveanu), cu parcare gratuită chiar la intrare.',
+      ],
+      bullets: [
+        {
+          label: 'Termen de livrare stabilit din start',
+          text: 'Dacă ai filmare sau serbare la o dată fixă, stabilim prioritatea încă de la programare.',
+        },
+      ],
+    },
+  ]}
+  honestNoteTitle="Nu lăsa înregistrarea colindului pe 22 decembrie"
+  honestNoteBody="Dacă vrei să filmezi și un clip sau să trimiți colindul familiei de Crăciun fără stres, programează sesiunea cu cel puțin 5-7 zile înainte. Îți rămâne timp liniștit pentru ascultare, mici ajustări la mixaj și montaj, fără grabă de sărbători."
+  faqHeading="Întrebări frecvente despre înregistrările de colinde"
+  faqs={[
+    {
+      q: 'Putem veni cu un grup mic (2-4 persoane sau copii) să tragem un colind?',
+      a: 'Da. Cel mai curat iese când înregistrăm pe rând fiecare voce pe Lewitt LCT 540 S și apoi le suprapunem ca un cor echilibrat în mixaj, dar adaptăm metoda după piesă și vârstă.',
+    },
+    {
+      q: 'Pot veni dacă nu am mai înregistrat niciodată într-un studio?',
+      a: 'Da. Inginerul nostru te ajută cu poziția la microfon, respirația și ritmul, astfel încât și copiii sau persoanele aflate la prima sesiune să se simtă relaxate.',
+    },
+    {
+      q: 'În cât timp primesc colindul final gata de postat pe YouTube sau Facebook?',
+      a: 'În mod normal în 24-72 de ore, în format WAV și MP3. Ne poți spune pe WhatsApp termenul tău încă de la programare.',
+    },
+    {
+      q: 'Unde este studioul și putem parca ușor dacă venim cu copii sau costume populare?',
+      a: 'Suntem pe Intrarea Crișul Alb 17, Sector 4, București, lângă Metrou Constantin Brâncoveanu (M2, 6 min de Unirii), cu parcare gratuită la intrare și Artist Lounge pentru părinți.',
+    },
+    {
+      q: 'Ce fac dacă nu am încă un negativ bun pentru colind?',
+      a: 'Scrie-ne pe WhatsApp ce colind vrei să cânți. Te ajutăm să alegi un negativ curat potrivit tonalității tale sau tragem colindul a capella pe mai multe voci.',
+    },
+  ]}
+  relatedLinks={[
+    {
+      href: '/ghid/piesa-cadou-zi-de-nastere-nunta-felicitare-studio-bucuresti/',
+      tag: 'CADOU AUDIO',
+      title: 'Piesă cadou zi de naștere / nuntă',
+      cta: 'Citește ghidul →',
+    },
+    {
+      href: '/ghid/studio-inregistrari-pop-rnb-cover-bucuresti/',
+      tag: 'COVER VOCAL',
+      title: 'Studio Pop, R&B & Cover-uri',
+      cta: 'Vezi ghidul →',
+    },
+    {
+      href: '/ghid/studio-inregistrari-langa-metrou-bucuresti/',
+      tag: 'ACCES M2',
+      title: '6 min de Unirii + parcare gratis',
+      cta: 'Vezi traseul →',
+    },
+  ]}
+/>

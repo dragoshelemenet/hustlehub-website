@@ -1,217 +1,223 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
-
-const canonicalPath = '/ghid/autotune-vs-melodyne-inregistrare-voce-studio/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
-const title = 'Auto-Tune vs. Melodyne în Studio: Ce Alegi | Studio HustleHub';
-const description =
-  'Diferența practică între Auto-Tune live (fără latență pe Apollo Twin X) și corecția naturală cu Melodyne în mixaj. Când folosești fiecare metodă la studio.';
-
-const waTuneHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau o sesiune de înregistrare vocală cu monitorizare Auto-Tune live.'
-)}`;
-
-const faqs = [
-  {
-    q: 'Dacă folosesc Auto-Tune în cabină, se imprimă definitiv pe voce?',
-    a: 'La alegerea ta. Putem monitoriza cu Auto-Tune live prin Apollo Twin X în timp ce înregistrăm vocea curată (dry), ca să putem regla fin intensitatea efectului la mixaj fără să fim blocați într-o singură setare.',
-  },
-  {
-    q: 'Pot combina Melodyne și Auto-Tune pe aceeași piesă?',
-    a: 'Da, chiar asta fac multe piese moderne de Pop, Trap melodic și Reggaeton: corectăm mai întâi manual notele greșite cu Melodyne, apoi adăugăm un Auto-Tune curat doar pentru textura modernă.',
-  },
-  {
-    q: 'De ce contează să știm tonalitatea (key-ul) beat-ului înainte să înregistrăm?',
-    a: 'Auto-Tune lucrează pe gama piesei. Dacă gama e setată greșit, vocea va trage spre note false chiar dacă tu cânți bine. La studio verificăm exact gama beat-ului înainte de prima dublă.',
-  },
-  {
-    q: 'Merge Auto-Tune dacă nu am voce de operă?',
-    a: 'Da, dar nu face minuni dacă vocea e total pe lângă ritm sau fără energie. În studio te ghidăm pe timing, respirație și intonație ca corecția să sune natural și curat.',
-  },
-];
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Auto-Tune vs. Melodyne', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Auto-Tune vs. Melodyne în studio: corecție naturală sau efect modern',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_07_control_neon.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
-  },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">CORECȚIE VOCE ÎN STUDIO</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Auto-Tune vs. Melodyne</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">TEHNICĂ VOCALĂ · MONITORIZARE LIVE</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Auto-Tune vs. Melodyne în studio: când folosești corecție naturală și când efect modern
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          Ambele corectează intonația vocii, dar fac lucruri complet diferite. Dacă știi dinainte ce vrei să obții pe piesa ta (voce curată și naturală sau efect modern de Trap melodic), sesiunea merge mult mai repede și mixul iese exact cum îl auzi în cap.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waTuneHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Rezervă sesiune vocală →
-          </a>
-          <a
-            href="/echipamente/apollo-twin-x-heritage/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Vezi Apollo Twin X
-          </a>
-        </div>
-      </header>
-
-      <section class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">REAL-TIME ÎN CABINĂ</p>
-          <h2 class="mt-1.5 text-xl font-bold text-white">Când alegi Auto-Tune</h2>
-          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
-            <li><strong class="text-white">Trap melodic, Reggaeton, Afrotrap, Pop modern:</strong> unde efectul face parte din stilul piesei.</li>
-            <li><strong class="text-white">Monitorizare live în căști:</strong> pe Apollo Twin X tragi cu Auto-Tune în timp real fără latență și simți imediat melodia.</li>
-            <li><strong class="text-white">Reglabil fin:</strong> poate fi setat discret (doar să țină notele curate) sau agresiv (retune speed rapid).</li>
-          </ul>
-        </div>
-
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">EDITARE MANUALĂ ÎN MIX</p>
-          <h2 class="mt-1.5 text-xl font-bold text-white">Când alegi Melodyne</h2>
-          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
-            <li><strong class="text-white">Pop acustic, balade, voci calde:</strong> unde vrei ca ascultătorul să nu simtă niciun efect robotic.</li>
-            <li><strong class="text-white">Control notă cu notă:</strong> inginerul corectează manual doar silabele scăpate ușor din tonalitate, păstrând vibrato-ul natural.</li>
-            <li><strong class="text-white">Ideal înainte de Auto-Tune:</strong> dacă lași note curate din Melodyne, Auto-Tune-ul de după lucrează mult mai fin, fără artefacte.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre corecția vocală</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/ghid/studio-inregistrari-trap-rap-drill-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">GENURI</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Studio Trap, Rap &amp; Drill București</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
-          </a>
-          <a href="/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">CHECKLIST</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Pregătire pentru prima sesiune</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi lista →</span>
-          </a>
-          <a href="/servicii/inregistrari-vocale-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SERVICIU 01</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Înregistrări Vocale 24/7</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi detalii →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+<GuideArticle
+  canonicalPath="/ghid/autotune-vs-melodyne-inregistrare-voce-studio/"
+  title="Auto-Tune vs. Melodyne în Studio: Ce Alegi | HustleHub"
+  description="Diferența tehnică între Auto-Tune live fără latență pe Apollo Twin X și editarea manuală în Melodyne: Retune Speed, Flex-Tune, vibrato și când le combini."
+  headerSubtitle="CORECȚIE VOCE ÎN STUDIO"
+  breadcrumbLabel="Auto-Tune vs. Melodyne"
+  eyebrow="TEHNICĂ VOCALĂ · MONITORIZARE LIVE"
+  h1="Auto-Tune vs. Melodyne în studio: corecție invizibilă, efect modern și cum le combinăm"
+  lead="Ambele lucrează pe intonația vocii, dar o fac în moduri complet diferite. Dacă înțelegi ce face Retune Speed, Humanize și Flex-Tune în Auto-Tune față de editarea manuală pe note din Melodyne, știi exact ce să ceri la sesiune și nu te trezești cu o voce artificială când voiai un sunet cald."
+  waText="Salut Studio HustleHub! Vreau să programez o sesiune de înregistrare vocală cu monitorizare Auto-Tune live și editare profesională."
+  waButtonLabel="Rezervă sesiune vocală →"
+  secondaryHref="/echipamente/apollo-twin-x-heritage/"
+  secondaryLabel="Vezi Apollo Twin X"
+  heroImage="/images/gmaps_07_control_neon.webp"
+  heroImageAlt="Control Room Studio HustleHub cu monitorizare UAD Apollo Twin X Heritage și iluminare de studio"
+  heroCaption="Monitorizare Auto-Tune live prin DSP-ul Apollo Twin X Heritage, fără latență în căști, în Control Room-ul din Sector 4."
+  quickFacts={[
+    { label: 'Monitorizare live', value: 'Apollo Twin X Heritage (latență sub 2 ms)' },
+    { label: 'Înregistrare sigură', value: 'Auzi efectul live, dar salvăm și vocea dry' },
+    { label: 'Microfon lanț vocal', value: 'Lewitt LCT 540 S în cabină tratată acustic' },
+    { label: 'Workflow hibrid', value: 'Melodyne manual + Auto-Tune curat în mix' },
+  ]}
+  table={{
+    eyebrow: 'COMPARAȚIE TEHNICĂ DIRECTĂ',
+    heading: 'Auto-Tune vs. Melodyne: ce face fiecare pe vocea ta',
+    intro: 'Cele două unelte au scopuri diferite și adesea se completează. Tabelul de mai jos arată exact unde excelează fiecare în sesiunile reale din studio.',
+    headers: ['Criteriu tehnic', 'Auto-Tune (Real-Time / Pro)', 'Melodyne (Editare grafică)'],
+    rows: [
+      {
+        cols: [
+          'Momentul în care lucrează',
+          'Live la înregistrare (DSP UAD) și în mixaj',
+          'Doar post-înregistrare, înainte de mixaj',
+        ],
+      },
+      {
+        cols: [
+          'Control pe note',
+          'Automat pe gama piesei (Key & Scale)',
+          'Manual, notă cu notă, silabă cu silabă',
+        ],
+      },
+      {
+        cols: [
+          'Păstrarea vibrato-ului',
+          'Necesită Humanize și Flex-Tune bine reglate',
+          'Control separat pe Pitch Center și Pitch Modulation',
+        ],
+      },
+      {
+        cols: [
+          'Corecție de timing (ritm)',
+          'Nu modifică ritmul silabelor',
+          'Poți muta începutul și durata fiecărei silabe',
+        ],
+      },
+      {
+        cols: [
+          'Genuri potrivite',
+          'Trap melodic, Drill melodic, Reggaeton, Afrotrap, Pop',
+          'Pop acustic, balade, Rock, R&B, voci calde naturale',
+        ],
+      },
+      {
+        cols: [
+          'Riscul principal',
+          'Artefacte robotice dacă gama e greșită sau nota e prea departe',
+          'Consumă mai mult timp dacă interpretarea brută e foarte falsă',
+        ],
+      },
+    ],
+    note: 'Pe majoritatea pieselor moderne din portofoliul nostru folosim metoda combinată: curățăm notele scăpate cu Melodyne, apoi punem Auto-Tune lejer pentru luciu și coeziune.',
+  }}
+  sections={[
+    {
+      title: '1. Parametrii reali din Auto-Tune: Retune Speed, Flex-Tune și Humanize',
+      summary: 'De ce același plugin poate suna robotic sau complet natural în funcție de 3 rotițe.',
+      open: true,
+      paragraphs: [
+        'Când artiștii spun „vreau Auto-Tune, dar să nu se simtă că e robot”, de fapt vorbesc despre echilibrul dintre trei parametri esențiali: Retune Speed, Flex-Tune și Humanize. Dacă inginerul trage doar Retune Speed la 0 și uită de restul, orice alunecare naturală a vocii devine un pas brusc de tip hard-tune.',
+        'La Studio HustleHub setăm mai întâi exact tonalitatea și modul beat-ului (Major, Minor, Harmonic Minor). Un beat în Fa minor care are un acord împrumutat poate cere dezactivarea unei singure note din claviatură, altfel Auto-Tune trage vocea fals pe pasajul respectiv chiar dacă tu ai cântat corect.',
+      ],
+      bullets: [
+        {
+          label: 'Retune Speed (0-5 ms vs. 15-35 ms)',
+          text: 'Între 0 și 5 ms obții efectul clasic de Trap melodic și Afrotrap, unde tranzițiile dintre note sunt rapide și clare. Între 15 și 35 ms corecția devine discretă și lasă atacul natural al cuvintelor să respire.',
+        },
+        {
+          label: 'Flex-Tune (0-40)',
+          text: 'Permite expresivitate și glissando-uri naturale atunci când cânți aproape de notă, dar intervine doar când te îndepărtezi spre marginea semitonului. E cel mai bun prieten al vocilor de Pop și R&B.',
+        },
+        {
+          label: 'Humanize (20-60)',
+          text: 'Protejează notele lungi și vibrato-ul de la final de vers. Fără Humanize, o notă ținută două secunde devine o linie dreaptă sintetică.',
+        },
+        {
+          label: 'Tracking și Formant',
+          text: 'Setarea de Formant păstrează timbrul natural al gâtului când corecția e mare, iar Tracking-ul ajută algoritmul să nu se încurce în respirații sau consoane aspre.',
+        },
+      ],
+    },
+    {
+      title: '2. Monitorizarea live pe Apollo Twin X fără latență și regula înregistrării dry',
+      summary: 'Cum cânți „în efect” în cabină fără să blochezi mixajul ulterior.',
+      open: false,
+      paragraphs: [
+        'În Trap melodic sau Pop modern, Auto-Tune funcționează aproape ca un instrument muzical. Felul în care ataci o notă când auzi efectul live în căști îți schimbă imediat melodia și încrederea. Problema la un setup obișnuit acasă este latența: dacă procesezi pluginul prin DAW cu buffer mare, te auzi în căști cu întârziere și pierzi ritmul.',
+        'În Control Room-ul HustleHub rulăm Auto-Tune direct pe procesoarele DSP ale interfeței Apollo Twin X Heritage (UAD Console). Latența scade sub 2 milisecunde, insesizabilă pentru ureche. În același timp, în Ableton Live 12 înregistrăm semnalul curat (dry), cu setările exacte de monitorizare salvate separat.',
+      ],
+      ordered: [
+        {
+          label: 'Verificăm gama beat-ului înainte de prima dublă',
+          text: 'Confirmăm tonalitatea cu urechea și cu analizor de key direct pe negativ, ca să nu cânti niciodată pe o gamă greșită.',
+        },
+        {
+          label: 'Setăm lanțul de monitorizare în căști',
+          text: 'Îți dăm în căști compresie ușoară, EQ curat, Auto-Tune la viteza dorită și un pic de reverb/delay, ca să te simți deja într-o piesă mixată.',
+        },
+        {
+          label: 'Imprimăm vocea curată în Ableton Live 12',
+          text: 'Dacă la mixaj ne dăm seama că pe strofă sună mai bine un Retune Speed de 12 ms în loc de 3 ms, putem schimba oricând fără să mai reînregistrezi.',
+        },
+      ],
+    },
+    {
+      title: '3. Cum lucrăm cu Melodyne pentru o voce 100% naturală',
+      summary: 'Editare chirurgicală pe note, vibrato, sibilanță și timing fără urme artificiale.',
+      open: false,
+      paragraphs: [
+        'Melodyne analizează întreaga pistă vocală după înregistrare și afișează fiecare notă ca un bloc grafic pe un grid muzical. Inginerul vede exact unde ai intrat cu 20 de cenți mai jos sau unde ai urcat ușor prea sus pe finalul unui cuvânt.',
+        'Secretul unei editări invizibile în Melodyne este să nu tragi toate notele la 100% Pitch Center. Vocea umană are mici variații organice la începutul și finalul silabelor. Dacă corectezi doar notele care deranjează urechea la 75-85% și lași vibrato-ul (Pitch Modulation) neatins, ascultătorul simte doar o interpretare impecabilă, nu un software.',
+      ],
+      bullets: [
+        {
+          label: 'Separarea consoanelor (Note Separation)',
+          text: 'Înainte să mutăm o notă, separăm literele S, Ș, T, F și respirațiile. Dacă corectezi o sibilantă, sunetul devine metalic și nenatural.',
+        },
+        {
+          label: 'Corecția de Pitch Drift',
+          text: 'Uneori nota începe corect, dar cade ușor pe final din lipsă de aer. Pitch Drift îndreaptă linia fără să strice vibrato-ul natural.',
+        },
+        {
+          label: 'Alinierea de timing pe duble',
+          text: 'Melodyne ne permite să aliniem și ritmic dublele de refren pe vocea principală, ca vocile duble să lovească exact în aceeași milisecundă.',
+        },
+      ],
+    },
+    {
+      title: '4. Metoda hibridă (Melodyne + Auto-Tune): secretul pieselor comerciale',
+      summary: 'De ce cele mai curate piese din topuri le folosesc pe amândouă în serie.',
+      open: false,
+      paragraphs: [
+        'Mulți cred că trebuie să aleagă ori una, ori alta. În producția modernă, cele două unelte funcționează cel mai bine împreună, în această ordine exactă: întâi Melodyne, apoi Auto-Tune.',
+        'Când o notă brută e la jumătate de semiton distanță de țintă, Auto-Tune lucrează greu și produce acel „tremurat” neplăcut între două note. Dacă inginerul așază mai întâi nota aproape de centru în Melodyne, Auto-Tune-ul de după nu mai sare greșit și adaugă doar textura lucioasă și modernă specifică pieselor de top. Poți auzi cum stă vocea tratată curat în mixurile reale de pe hustlehub.ro/audio/ (WHITE, BARCA, PRESTO, ARME LETALE).',
+      ],
+      bullets: [
+        {
+          label: 'Pasul 1: Comping din 3-5 duble curate',
+          text: 'Niciun software nu poate repara o dublă lipsită de energie sau trasă fără ritm. Alegem cele mai bune fraze din dublele trase în cabină.',
+        },
+        {
+          label: 'Pasul 2: Curățare manuală în Melodyne',
+          text: 'Corectăm manual doar silabele scăpate și stabilizăm notele lungi de pe refren.',
+        },
+        {
+          label: 'Pasul 3: Auto-Tune pentru caracter',
+          text: 'Adăugăm Auto-Tune cu setări curate pentru luciu modern, exact cât cere genul piesei.',
+        },
+      ],
+    },
+  ]}
+  honestNoteTitle="Ce nu poate repara nici Auto-Tune, nici Melodyne"
+  honestNoteBody="Oricât de bune ar fi uneltele, ele nu pot crea emoție, dicție clară sau groove pe beat. Dacă o dublă e trasă obosit, pe lângă ritm sau cu ecou puternic din cameră, corecția de pitch va scoate și mai tare în evidență defectele. De asta în sesiunile de la Studio HustleHub lucrăm mai întâi cu tine pe respirație, energie și 3-4 duble solide în cabina tratată acustic, și abia apoi intrăm în corecția fină."
+  faqHeading="Întrebări frecvente despre Auto-Tune și Melodyne"
+  faqs={[
+    {
+      q: 'Dacă folosesc Auto-Tune în cabină, se imprimă definitiv pe voce?',
+      a: 'Nu, decât dacă ne ceri explicit asta. Pe Apollo Twin X Heritage îți oferim monitorizare live cu Auto-Tune în căști fără latență, dar în Ableton Live 12 înregistrăm semnalul curat (dry), astfel încât să putem regla fin efectul la mixaj.',
+    },
+    {
+      q: 'Pot combina Melodyne și Auto-Tune pe aceeași piesă?',
+      a: 'Da, este metoda standard pentru Pop modern, Trap melodic, Reggaeton și Afrotrap. Melodyne rezolvă chirurgical notele scăpate, iar Auto-Tune adaugă textura modernă fără artefacte.',
+    },
+    {
+      q: 'De ce sună uneori Auto-Tune fals chiar dacă eu cânt bine?',
+      a: 'Cel mai des din cauza tonalității setate greșit (Key sau Scale incorect) sau a unei note de pasaj din beat care lipsește din gamă. În studio verificăm exact gama negativului înainte de prima dublă.',
+    },
+    {
+      q: 'Merge să vin la înregistrare dacă nu am studii muzicale sau voce de operă?',
+      a: 'Da. Majoritatea artiștilor independenți nu au conservator. Inginerul te ghidează pe frazare, timing și dublări, iar combinația dintre cabina curată, Lewitt LCT 540 S și editarea atentă în Melodyne sau Auto-Tune face diferența.',
+    },
+    {
+      q: 'Pot primi editare Melodyne și pentru o voce trasă deja acasă (remote)?',
+      a: 'Da. Dacă ne trimiți pista de voce uscată (dry WAV) și negativul, putem face editarea manuală în Melodyne și mixajul complet 100% remote, cu livrare în 24-72h.',
+    },
+  ]}
+  relatedLinks={[
+    {
+      href: '/ghid/studio-inregistrari-trap-rap-drill-bucuresti/',
+      tag: 'GENURI',
+      title: 'Studio Trap, Rap & Drill în București',
+      cta: 'Citește ghidul →',
+    },
+    {
+      href: '/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/',
+      tag: 'CHECKLIST',
+      title: 'Cum te pregătești pentru prima sesiune la studio',
+      cta: 'Vezi lista →',
+    },
+    {
+      href: '/servicii/inregistrari-vocale-bucuresti/',
+      tag: 'SERVICIU 01',
+      title: 'Înregistrări Vocale 24/7 cu inginer inclus',
+      cta: 'Vezi detalii →',
+    },
+  ]}
+/>

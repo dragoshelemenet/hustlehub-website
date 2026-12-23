@@ -1,217 +1,245 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
 
 const canonicalPath = '/ghid/inregistrari-instrumente-acustice-studio-bucuresti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
 const title = 'Înregistrări Instrumente Acustice București | HustleHub';
 const description =
-  'Înregistrări profesionale pentru chitară acustică, electrică, vioară, violoncel, saxofon, trompetă, acordeon, nai, flaut și clarinet în studio în București Sector 4.';
+  'Înregistrări pentru chitară, vioară, violoncel, saxofon, trompetă, acordeon, nai și flaut în București Sector 4. Matrice microfonare, DI și parcare gratuită.';
 
-const waInstrHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau să programez o sesiune de înregistrare pentru instrument (solo / overdub).'
-)}`;
+const quickFacts = [
+  { label: 'Tip Sesiuni', value: 'Instrumente solo și overdubs (nu sală de repetiții)' },
+  { label: 'Captare & Conversie', value: 'Lewitt LCT 540 S + Apollo Twin X Heritage (Hi-Z / Unison)' },
+  { label: 'DAW & Monitorizare', value: 'Ableton Live 12 + monitoare EVE Audio SC207' },
+  { label: 'Logistică', value: 'Parcare gratuită la intrare + M2 Brâncoveanu, 24/7' },
+];
 
-const instruments = [
-  { group: 'Corzi & Ciupite', items: 'Chitară acustică, chitară clasică, chitară electrică (DI + amp sim UAD), chitară bass, ukulele, mandolină, cobză, țambal mic.' },
-  { group: 'Corzi cu Arcuș', items: 'Vioară, violă, violoncel (captare curată fără reflexii dure de cameră, ideală pentru solo-uri, balade, folclor sau trap orchestral).' },
-  { group: 'Suflători', items: 'Saxofon, trompetă, clarinet, flaut, nai, caval, fluier (cabină izolată care ține dinamica mare fără să satureze).' },
-  { group: 'Clape, Acordeon & Percuții ușoare', items: 'Acordeon, clape / sintetizatoare (linie stereo sau MIDI pe Ableton Live 12), cajon, darbuka, shaker, tamburină.' },
+const table = {
+  eyebrow: 'MATRICE CAPTARE · MICROFON & DI',
+  heading: 'Cum captăm fiecare grupă de instrumente în Studio HustleHub',
+  intro:
+    'Fiecare instrument are altă dinamică și altă zonă de rezonanță. Mai jos vezi exact cum îl tragem în studio, ca să știi la ce să te aștepți înainte de sesiune:',
+  headers: ['Instrument', 'Metodă de captare', 'Poziționare / Semnal', 'Rezultat la mixaj'],
+  rows: [
+    {
+      cols: [
+        'Chitară acustică & clasică',
+        'Microfon condenser Lewitt LCT 540 S',
+        '20-30 cm orientat spre tasta 12 (nu direct în rozetă)',
+        'Corzi clare, atac natural, fără boom pe frecvențele joase',
+      ],
+    },
+    {
+      cols: [
+        'Chitară electrică & Bass',
+        'Intrare Hi-Z Apollo Twin X + UAD amp sim',
+        'Monitorizare fără latență + pistă DI curată salvată separat',
+        'Ton gata de ascultat pe loc + flexibilitate totală de re-amp',
+      ],
+    },
+    {
+      cols: [
+        'Vioară, violă, violoncel',
+        'Lewitt LCT 540 S în cabină tratată',
+        '40-60 cm ușor deasupra corpului, evitând zgomotul de arcuș',
+        'Timbru cald, fără reflexii metalice de cameră',
+      ],
+    },
+    {
+      cols: [
+        'Saxofon, trompetă, clarinet',
+        'Lewitt LCT 540 S cu pad de atenuare dacă e nevoie',
+        '30-50 cm ușor off-axis față de pâlnie, headroom generos',
+        'Ține pasajele forte fără distorsiune și fără stridență',
+      ],
+    },
+    {
+      cols: [
+        'Flaut, nai, caval, fluier',
+        'Lewitt LCT 540 S + pop-filter',
+        '25-35 cm ușor deasupra embouchure-ului, fără șuierat de aer',
+        'Aer muzical curat, detalii fine fără zgomot de fond (4 dB-A)',
+      ],
+    },
+    {
+      cols: [
+        'Acordeon, clape, percuții ușoare',
+        'Condenser cabină (acordeon / cajon / darbuka) sau linie stereo / MIDI (clape)',
+        'Distanță echilibrată stânga-dreapta la acordeon, linie curată în Apollo la clape',
+        'Corp plin, atac precis, ușor de așezat peste un beat sau negativ',
+      ],
+    },
+  ],
+  note: 'Notă importantă: Studio HustleHub este optimizat pentru instrumente solo și overdubs trase pe rând, cu inginer de sunet inclus. Nu închiriem spațiul ca sală de repetiții și nu înregistrăm seturi complete de tobe acustice live cu trupă întreagă.',
+};
+
+const sections = [
+  {
+    title: '1. Pentru ce proiecte este potrivit studioul (și ce nu facem)',
+    summary: 'Transparență de la început: overdubs curate, solo-uri și recitaluri, fără tobe acustice live.',
+    open: true,
+    paragraphs: [
+      'Un instrument real tras curat schimbă imediat energia unei piese. Lucrăm des cu instrumentiști care vin să tragă o chitară acustică peste o baladă Pop, un solo de vioară sau saxofon peste un instrumental Trap melodic, un acordeon sau clarinet pentru muzică de petrecere și balcanic, ori o piesă solo pentru portofoliu și admitere.',
+      'Preferăm să fim direcți de la primul mesaj: nu suntem sală de repetiții pentru trupe rock și nu avem cameră de live pentru un kit complet de tobe acustice. Cabina noastră este construită pentru captare ultra-curată de voce și instrumente solo sau overdubs trase pe rând, cu zero zgomot exterior și control precis al dinamicii.',
+    ],
+    bullets: [
+      {
+        label: 'Overdubs peste beat sau negativ',
+        text: 'Încărcăm instrumentalul tău în Ableton Live 12, setăm exact BPM-ul și tonalitatea și tragem instrumentul direct în grilă.',
+      },
+      {
+        label: 'Sesiuni solo și piese acustice',
+        text: 'Ideal pentru chitariști, violoniști, saxofoniști, naisti sau acordeoniști care au nevoie de înregistrări curate pentru YouTube, Spotify sau clienți din străinătate.',
+      },
+      {
+        label: 'Remote session musicians',
+        text: 'Dacă ești instrumentist și ai de livrat piste pentru un producător din alt oraș sau din diaspora, tragem la 48 kHz / 24-bit WAV și trimitem fișierele aliniate exact de la secunda 0.',
+      },
+    ],
+  },
+  {
+    title: '2. Poziționarea microfonului și lanțul Apollo Twin X Heritage',
+    summary: 'Cum evităm sunetul înfundat, rezonanțele dure și distorsiunea la instrumente cu dinamică mare.',
+    open: false,
+    paragraphs: [
+      'La instrumentele acustice, 80% din sunetul final se decide în primele 5 minute, când așezăm microfonul. Dacă pui microfonul direct în gaura de rezonanță a unei chitare acustice, obții un bas gros și murdar greu de reparat la mix. Dacă îl pui direct în pâlnia unei trompete sau a unui saxofon, vârfurile devin stridente și obositoare.',
+      'Lucrăm pe Lewitt LCT 540 S (4 dB-A self-noise), care prinde toate armonicele fine ale instrumentelor liniștite (chitară clasică, nai, flaut) fără fâșâit, dar suportă și presiune sonoră ridicată pentru suflători puternici sau acordeon. Pentru chitară electrică și bass intrăm prin intrarea Hi-Z de pe Universal Audio Apollo Twin X Heritage, cu monitorizare fără latență prin simulări de amplificator UAD.',
+    ],
+    ordered: [
+      {
+        label: 'Soundcheck rapid de 5-10 minute',
+        text: 'Cânți cel mai liniștit și cel mai tare pasaj din piesă, ca să reglăm preamp-ul cu headroom sigur și să verificăm sunetul pe monitoarele EVE Audio SC207.',
+      },
+      {
+        label: 'Păstrăm pista curată (DI / raw)',
+        text: 'La chitară electrică și bass salvăm mereu și semnalul DI neprocesat, ca la mixaj să putem schimba tonul de amplificator dacă cere piesa.',
+      },
+      {
+        label: 'Monitorizare comodă în căști',
+        text: 'Îți facem balansul exact în căști (cu un pic de reverb doar de confort în monitorizare, fără să îl imprimăm pe pistă), ca să cânți relaxat și cu groove.',
+      },
+    ],
+  },
+  {
+    title: '3. Cum pregătești instrumentul înainte de sesiune',
+    summary: 'Detalii mici care fac diferența între un solo curat și unul plin de zgomote mecanice.',
+    open: false,
+    paragraphs: [
+      'Microfonul de studio aude tot: corzi vechi fără strălucire, clape care clămpăne, un stativ care vibrează sau un acordaj care fuge după 10 minute. Cu câteva pregătiri simple acasă, folosești timpul de studio pentru interpretare, nu pentru reparații.',
+    ],
+    bullets: [
+      {
+        label: 'Corzi noi cu 24-48 de ore înainte',
+        text: 'La chitară acustică, electrică sau bass, nu pune corzi noi chiar în dimineața sesiunii, pentru că se dezacordează constant. Montează-le cu 1-2 zile înainte și cântă puțin pe ele ca să se așeze.',
+      },
+      {
+        label: 'Verifică părțile mecanice',
+        text: 'La saxofon, clarinet sau acordeon, verifică tamponașele și curelele care ar putea scârțâi. La vioară sau violoncel, ai grijă cu excesul de sacâz pe corzi.',
+      },
+      {
+        label: 'Trimite negativul și BPM-ul dinainte',
+        text: 'Trimite-ne pe WhatsApp negativul (WAV sau MP3 320 kbps), BPM-ul și tonalitatea cu o zi înainte. Când intri pe ușă, proiectul în Ableton Live 12 este deja pregătit.',
+      },
+    ],
+  },
+  {
+    title: '4. Cum lucrăm pe duble, comping și integrare în mix',
+    summary: 'De la 3-4 duble complete până la solo-ul final curățat și aliniat pe ritm.',
+    open: false,
+    paragraphs: [
+      'Nu te presăm să iasă totul din prima dublă. De obicei tragem 3-4 duble complete cap-coadă ca să prindem cea mai bună expresivitate, apoi facem punch-in doar pe măsurile unde vrei un atac mai bun sau o frazare mai precisă.',
+      'La final poți pleca doar cu pistele WAV 24-bit curate (pentru a le trimite la alt studio de mixaj) sau putem face noi comping-ul, editarea de ritm și mixajul complet peste instrumentalul tău.',
+    ],
+    bullets: [
+      {
+        label: 'Comping pe loc',
+        text: 'Ascultăm dublele împreună în Control Room pe EVE Audio SC207 și alegem pasajele cu cel mai bun ton și cea mai bună dinamică.',
+      },
+      {
+        label: 'Export aliniat de la 0:00',
+        text: 'Toate pistele exportate pleacă exact de la începutul piesei, cu același sample rate (44.1 kHz sau 48 kHz, 24-bit WAV), ca să intre direct în orice DAW.',
+      },
+    ],
+  },
+  {
+    title: '5. Acces cu instrumente voluminoase, program 24/7 și facturare',
+    summary: 'Parcare gratuită chiar la intrare în Sector 4, fără cărat instrumente pe străzi aglomerate.',
+    open: false,
+    paragraphs: [
+      'Știm cât de neplăcut este să cari un violoncel, un acordeon, un saxofon sau două huse de chitară prin centrul Bucureștiului și să cauți loc de parcare 20 de minute. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, 040726 București) ai parcare gratuită chiar la intrare.',
+      'Dacă vii fără mașină, suntem la câțiva pași de Metrou Constantin Brâncoveanu (M2, la 6 minute de Piața Unirii). Lucrăm 24/7 cu programare, iar pentru case de discuri, producători și instrumentiști cu firmă emitem factură prin ART & SOUND CREATION SRL.',
+    ],
+  },
 ];
 
 const faqs = [
   {
     q: 'Înregistrați și trupe întregi cu tobe acustice live?',
-    a: 'Nu. Studio HustleHub este optimizat pentru sesiuni solo, instrumente acustice/electrice trase pe rând (overdubs), voce și producție cu inginer inclus. Nu funcționăm ca sală de repetiții pentru trupe cu set complet de tobe acustice.',
+    a: 'Nu. Studio HustleHub este construit pentru sesiuni solo, instrumente acustice și electrice trase pe rând (overdubs), voce și producție cu inginer inclus. Nu funcționăm ca sală de repetiții pentru trupe cu set complet de tobe acustice.',
   },
   {
     q: 'Cum trageți chitara electrică sau basul la studio?',
-    a: 'Intrăm direct prin intrarea Hi-Z a interfeței Universal Audio Apollo Twin X Heritage cu simulări de amplificatoare UAD fără latență (sau poți aduce procesorul tău de efecte), păstrând și pista DI curată pentru flexibilitate la mixaj.',
+    a: 'Intrăm prin intrarea Hi-Z a interfeței Universal Audio Apollo Twin X Heritage cu simulări de amplificatoare UAD fără latență (sau poți aduce procesorul tău de efecte) și păstrăm mereu și pista DI curată pentru flexibilitate la mixaj.',
   },
   {
     q: 'Pot veni cu instrumentistul meu să tragem un solo de vioară, saxofon sau acordeon peste un beat?',
-    a: 'Da, facem des asta pentru piese de Pop, Trap melodic, Balcanic sau Muzică de petrecere. Încărcăm negativul în Ableton Live 12 și tragem instrumentul solo exact pe BPM și tonalitate.',
+    a: 'Da, facem des asta pentru piese Pop, Trap melodic, Balcanic sau Muzică de petrecere. Încărcăm negativul în Ableton Live 12 și tragem instrumentul solo exact pe BPM și tonalitate.',
   },
   {
     q: 'Există parcare aproape dacă vin cu instrumente grele sau voluminoase?',
-    a: 'Da. Avem parcare gratuită chiar la intrarea studioului de pe Intrarea Crișul Alb 17 (Sector 4, lângă Metrou Brâncoveanu), ca să nu cari instrumentele pe distanțe mari.',
+    a: 'Da. Avem parcare gratuită chiar la intrarea studioului de pe Intrarea Crișul Alb 17 (Sector 4, lângă Metrou Constantin Brâncoveanu), ca să descarci direct la ușă.',
+  },
+  {
+    q: 'Pot primi doar pistele brute WAV ca să le trimit la alt inginer de mixaj?',
+    a: 'Da. Exportăm pistele curate (dry) în WAV 24-bit, 44.1 kHz sau 48 kHz, aliniate exact de la secunda 0:00, gata de importat în orice DAW.',
   },
 ];
 
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Înregistrări instrumente în studio', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Înregistrări instrumente acustice și solo în studio în București',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_08_vocal_booth.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
+const relatedLinks = [
+  {
+    href: '/ghid/studio-inregistrari-langa-metrou-bucuresti/',
+    tag: 'ACCES & PARCARE',
+    title: 'Parcare gratuită la ușă + M2 Brâncoveanu',
+    cta: 'Vezi traseul →',
   },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
+  {
+    href: '/servicii/mix-master-bucuresti-remote/',
+    tag: 'MIX & MASTER',
+    title: 'Mix & Master București & Remote',
+    cta: 'Vezi procesul →',
   },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
+  {
+    href: '/ghid/studio-inregistrari-manele-muzica-petrecere-bucuresti/',
+    tag: 'BALCANIC & PETRECERE',
+    title: 'Studio Manele & Muzică de Petrecere',
+    cta: 'Citește ghidul →',
+  },
+];
 ---
 
-<Layout
+<GuideArticle
+  canonicalPath={canonicalPath}
   title={title}
   description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">SESIUNI INSTRUMENTE SOLO</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Înregistrări instrumente</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">CHITARĂ · VIOARĂ · SAXOFON · ACORDEON · SUFLĂTORI</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Înregistrări instrumente acustice și solo în studio în București
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          Un instrument real tras curat schimbă complet o piesă, fie că adaugi o chitară acustică, un solo de saxofon, vioară, acordeon sau nai peste un instrumental modern, fie că tragi un recital solo. La {studio.brandName} ({studio.address.street}, Sector 4, parcare gratuită la intrare) captăm instrumentele pe <a href="/echipamente/lewitt-lct-540-s/" class="text-signal underline underline-offset-2 hover:text-white">Lewitt LCT 540 S</a> și <a href="/echipamente/apollo-twin-x-heritage/" class="text-signal underline underline-offset-2 hover:text-white">Apollo Twin X Heritage</a>.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waInstrHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Programează sesiune instrument →
-          </a>
-          <a
-            href="/echipamente/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Vezi echipamentele
-          </a>
-        </div>
-      </header>
-
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">Ce instrumente poți înregistra la Studio HustleHub</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {instruments.map((row) => (
-            <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-              <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">{row.group}</div>
-              <p class="mt-2 text-sm leading-relaxed text-zinc-200">{row.items}</p>
-            </div>
-          ))}
-        </div>
-        <p class="mt-4 text-xs text-zinc-400">
-          Notă: lucrăm sesiuni profesionale de înregistrare solo și overdubs cu inginer inclus (nu închiriem studioul ca sală de repetiții pentru trupe cu tobe acustice live).
-        </p>
-      </section>
-
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre sesiunile de instrumente</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/ghid/studio-inregistrari-langa-metrou-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">ACCES &amp; PARCARE</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Parcare gratuită la ușă + M2</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi detalii →</span>
-          </a>
-          <a href="/servicii/mix-master-bucuresti-remote/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SERVICIU 03</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Mix &amp; Master București &amp; Remote</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi procesul →</span>
-          </a>
-          <a href="/ghid/studio-inregistrari-manele-muzica-petrecere-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">BALCANIC &amp; PETRECERE</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Studio Manele &amp; Muzică de Petrecere</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+  headerSubtitle="SESIUNI INSTRUMENTE SOLO"
+  breadcrumbLabel="Înregistrări instrumente acustice"
+  eyebrow="CHITARĂ · VIOARĂ · SAXOFON · ACORDEON · SUFLĂTORI"
+  h1="Înregistrări instrumente acustice și solo în studio în București"
+  lead="Un instrument real tras curat ridică imediat nivelul unei piese, fie că adaugi o chitară acustică, un solo de saxofon, vioară, acordeon sau nai peste un instrumental modern, fie că tragi o sesiune solo. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, parcare gratuită la intrare) captăm instrumentele pe Lewitt LCT 540 S și Apollo Twin X Heritage, cu inginer de sunet inclus."
+  waText="Salut Studio HustleHub! Vreau să programez o sesiune de înregistrare pentru instrument (solo / overdub)."
+  waButtonLabel="Programează sesiune instrument →"
+  secondaryHref="/echipamente/"
+  secondaryLabel="Vezi echipamentele"
+  heroImage="/images/gmaps_01_control_wide.webp"
+  heroImageAlt="Control Room Studio HustleHub București cu monitoare EVE Audio SC207 și spațiu pentru sesiuni"
+  heroCaption="Control Room Studio HustleHub (Sector 4) · Monitorizare EVE Audio SC207 și interfață Apollo Twin X Heritage."
+  quickFacts={quickFacts}
+  table={table}
+  sections={sections}
+  honestNoteTitle="Un instrument real nu poate fi imitat complet din plugin-uri"
+  honestNoteBody="Dacă ai o piesă bună, 1-2 ore în studio cu o chitară reală, o vioară, un saxofon sau un acordeon îi dau viață și caracter pe care niciun preset MIDI nu le egalează. Scrie-ne pe WhatsApp ce instrument vrei să tragi și dacă ai deja negativul pregătit, iar noi îți pregătim sesiunea dinainte."
+  faqHeading="Întrebări despre sesiunile de instrumente"
+  faqs={faqs}
+  relatedLinks={relatedLinks}
+/>

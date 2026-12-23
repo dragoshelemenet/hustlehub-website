@@ -1,265 +1,212 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
-
-const canonicalPath = '/ghid/cat-costa-sa-inregistrezi-o-piesa-bucuresti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
-const title = 'Cât Costă să Înregistrezi o Piesă în București | Studio HustleHub';
-const description =
-  'Ghid complet de buget pentru o piesă în București: beat custom vs licență, înregistrare vocală, mix & master și vizual. Cum obții oferta exactă la HustleHub.';
-
-const waQuoteHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau o ofertă exactă pentru piesa mea (înregistrare / beat / mix & master).'
-)}`;
-
-const faqs = [
-  {
-    q: 'De ce nu au toate piesele același preț la studio?',
-    a: 'Costul depinde de câte etape vrei să acoperi la studio: doar înregistrarea vocală (1-2 ore cu inginer), înregistrare + mix & master (pe beat stereo sau pe trackout complet) sau pachet complet care include și beat custom construit de la zero.',
-  },
-  {
-    q: 'Inginerul de sunet se plătește separat la Studio HustleHub?',
-    a: 'Nu. La Studio HustleHub fiecare sesiune de înregistrare vocală include inginer de sunet dedicat pe Ableton Live 12, monitorizare UAD fără latență, cabina tratată acustic și parcare gratuită.',
-  },
-  {
-    q: 'Pot veni cu propriul meu beat ca să reduc bugetul?',
-    a: 'Da. Dacă ai deja un beat cumpărat cu licență curată (ideal WAV sau trackout cu piste separate), plătești doar sesiunea de înregistrare și, dacă dorești, serviciul de Mix & Master.',
-  },
-  {
-    q: 'Cum primesc bonusul de copertă și reducerea la video?',
-    a: 'Prin parteneriatul oficial HustleHub × WSOD.PROD, artiștii care înregistrează piesa la Studio HustleHub pot fi eligibili pentru o copertă grafică gratuită și primesc automat −25% reducere la primul video animat sau filmat.',
-  },
-  {
-    q: 'Cum aflu prețul exact pentru piesa mea?',
-    a: 'Ne scrii pe WhatsApp la 0790 758 134 ce ai deja pregătit (beat propriu sau vrei beat custom, câte persoane trageți și dacă vrei și Mix & Master) și îți răspundem pe loc cu oferta exactă.',
-  },
-];
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Cât costă să înregistrezi o piesă', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Cât costă să înregistrezi o piesă în București: ghid complet de buget',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_08_vocal_booth.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
-  },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">GHID BUGET STUDIO</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Cât costă să înregistrezi o piesă</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">BUGET &amp; PLANIFICARE · BUCUREȘTI</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Cât costă să înregistrezi o piesă în București: din ce se compune bugetul real
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          Când artiștii caută prețul unei sesiuni de studio în București, compară adesea lucruri diferite: o oră goală de înregistrare vs. o piesă completă gata de Spotify. Mai jos ai cele 4 componente reale ale bugetului, ca să știi exact pe ce dai banii și cum economisești fără să tai din calitate.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waQuoteHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Cere ofertă exactă pe WhatsApp →
-          </a>
-          <a
-            href="/audio/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Ascultă Înainte / După
-          </a>
-        </div>
-      </header>
-
-      <!-- Cele 4 blocuri de cost -->
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">Cele 4 etape care formează costul unei piese</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">1. Instrumentalul (Beat)</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Poți veni cu beat-ul tău cumpărat (WAV sau trackout cu piste separate) sau poți comanda un{' '}
-              <a href="/servicii/productie-beat-uri-custom/" class="text-signal underline underline-offset-2 hover:text-white">beat custom exclusiv</a>{' '}
-              construit pe timbrul vocii tale, fără probleme de Content ID la lansare.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">2. Sesiunea de înregistrare vocală</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              O piesă obișnuită (strofe, refren, dublaje și ad-lib-uri) durează de regulă <strong>1-2 ore</strong> dacă știi textul bine. La HustleHub, inginerul de sunet pe Ableton Live 12 și monitorizarea UAD fără latență sunt incluse în sesiune.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">3. Mix &amp; Master</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Aici piesa capătă claritate, spațiu și volum competitiv pentru Spotify, Apple Music și YouTube. Diferența de muncă (și de cost) vine din complexitate: voce peste negativ stereo (2 piste) vs.{' '}
-              <a href="/ghid/cum-pregatesti-stems-mix-master/" class="text-signal underline underline-offset-2 hover:text-white">trackout complet pe stems</a>.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">4. Copertă &amp; Video (Bonus HustleHub)</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              O lansare completă are nevoie de copertă și un visualizer sau videoclip. Dacă înregistrezi piesa la HustleHub, prin parteneriatul{' '}
-              <a href="/servicii/video-foto-artisti-bucuresti/" class="text-signal underline underline-offset-2 hover:text-white">HustleHub × WSOD.PROD</a>{' '}
-              ești eligibil pentru o copertă grafică gratuită și primești −25% la primul video.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Cum economisesti fara sa scazi calitatea -->
-      <section class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <h2 class="text-xl font-bold text-white">Ce scumpește inutil o sesiune</h2>
-          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
-            <li><strong class="text-white">Textul neînvățat:</strong> dacă scrii sau schimbi versuri în cabină, o sesiune de o oră se transformă ușor în 3-4 ore.</li>
-            <li><strong class="text-white">Beat MP3 descărcat de pe YouTube:</strong> pierde claritate și forțează inginerul să repare defecte în mix în loc să scoată vocea în față.</li>
-            <li><strong class="text-white">Costuri ascunse de logistică:</strong> drumuri lungi cu taxiul sau parcare cu plată în centru. La noi vii direct pe M2 (6 min de Unirii) sau parchezi gratuit la intrare.</li>
-          </ul>
-        </div>
-
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <h2 class="text-xl font-bold text-white">Cum primești oferta exactă în 2 minute</h2>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-300">
-            Trimite un mesaj scurt pe WhatsApp la <strong>{studio.phoneShort}</strong> cu 4 detalii simple:
-          </p>
-          <ol class="mt-3 list-decimal space-y-2 pl-5 text-sm text-zinc-300">
-            <li>Ce ai deja: beat propriu (WAV / stems) sau vrei beat custom.</li>
-            <li>Câți artiști trageți pe piesă (solo sau featuring).</li>
-            <li>Dacă vrei doar înregistrare sau pachet complet cu Mix &amp; Master.</li>
-            <li>Ziua și intervalul dorit (lucrăm 24/7 cu programare).</li>
-          </ol>
-          <p class="mt-4 text-xs text-zinc-400">
-            Acceptăm și plată cu cardul direct în studio ({studio.address.street}, lângă {studio.address.metro}).
-          </p>
-        </div>
-      </section>
-
-      <!-- FAQ -->
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre buget și pachete</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <!-- Linkuri conexe -->
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/ghid/studio-inregistrari-langa-metrou-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">ACCES M2</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Studio lângă metrou (6 min de Unirii)</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi timpii pe M2 →</span>
-          </a>
-          <a href="/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">CHECKLIST</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Pregătire pentru prima sesiune</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește lista →</span>
-          </a>
-          <a href="/servicii/inregistrari-vocale-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SERVICIU 01</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Înregistrări Vocale 24/7</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi detalii →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+<GuideArticle
+  canonicalPath="/ghid/cat-costa-sa-inregistrezi-o-piesa-bucuresti/"
+  title="Cât Costă să Înregistrezi o Piesă în București | Studio HustleHub"
+  description="Ghid practic de buget pentru o piesă în București: beat, înregistrare vocală, mix & master și vizual. Ce scumpește sesiunea și cum economisești."
+  headerSubtitle="GHID BUGET STUDIO"
+  breadcrumbLabel="Cât costă să înregistrezi o piesă"
+  eyebrow="BUGET & PLANIFICARE · BUCUREȘTI"
+  h1="Cât costă să înregistrezi o piesă în București: din ce se compune bugetul real"
+  lead="Când artiștii caută prețul unei sesiuni de studio în București, compară adesea lucruri complet diferite: o oră simplă de tras voce versus o piesă întreagă cu beat custom, mix, master și vizual de lansare. Mai jos ai cele 4 etape reale ale bugetului, fără cifre aruncate la întâmplare, ca să știi exact pe ce dai banii și cum reduci costurile fără să pierzi din sunet."
+  waText="Salut Studio HustleHub! Vreau o ofertă exactă pentru piesa mea (înregistrare / beat / mix & master)."
+  waButtonLabel="Cere ofertă exactă pe WhatsApp →"
+  secondaryHref="/audio/"
+  secondaryLabel="Ascultă Înainte / După"
+  heroImage="/images/gmaps_03_control_warm.webp"
+  heroImageAlt="Studio HustleHub București Control Room, spațiu de înregistrare și mixaj"
+  heroCaption="Sesiunile la Studio HustleHub includ inginer de sunet pe Ableton Live 12 și monitorizare UAD fără latență."
+  quickFacts={[
+    { label: 'Durată tipică voce', value: '1-2 ore pentru o piesă pregătită bine' },
+    { label: 'Inginer de sunet', value: 'Inclus în sesiune (Ableton Live 12 + Apollo Twin X)' },
+    { label: 'Bonus lansare', value: 'Copertă eligibilă gratuită + -25% la primul video (WSOD.PROD)' },
+    { label: 'Ofertă exactă', value: 'Pe WhatsApp la 0790 758 134 în funcție de proiect' },
+  ]}
+  table={{
+    eyebrow: 'STRUCTURA BUGETULUI PE ETAPE',
+    heading: 'Din ce se compune costul real al unei piese de la idee la Spotify',
+    intro: 'Nu trebuie să plătești toate etapele odată dacă ai deja o parte din materiale. Tabelul arată ce influențează prețul în fiecare etapă și ce poți face ca să nu plătești ore în plus.',
+    headers: ['Etapă', 'Ce include concret', 'Ce crește costul', 'Cum optimizezi bugetul'],
+    rows: [
+      {
+        cols: [
+          '1. Instrumental (Beat)',
+          'Licență WAV/trackout cumpărată sau beat custom exclusiv produs de la zero',
+          'Exclusivitatea, instrumentele live sau schimbările majore de structură pe parcurs',
+          'Pentru un demo folosești o licență WAV curată. Pentru un single cu promovare, alegi beat custom',
+        ],
+      },
+      {
+        cols: [
+          '2. Înregistrare vocală',
+          'Cabină tratată (Lewitt LCT 540 S), monitorizare Apollo Twin X, inginer inclus',
+          'Versuri neînvățate, schimbări de flow în cabină sau mai mulți artiști nepregătiți',
+          'Exersezi textul de 5-6 ori acasă și trimiți beat-ul WAV înainte, ca să tragi totul în 1-2 ore',
+        ],
+      },
+      {
+        cols: [
+          '3. Mix & Master',
+          'Curățare respirații, EQ, compresie, spațiu, echilibru 808 și master -14 LUFS / streaming',
+          'Număr mare de piste (trackout complet), voce trasă acasă cu ecou sau 5+ runde de revizii',
+          'Tragi vocea curat în cabină și trimiți 1-2 piese de referință clar alese de la început',
+        ],
+      },
+      {
+        cols: [
+          '4. Copertă & Video',
+          'Copertă 3000x3000 px pentru Spotify și clip 9:16 sau videoclip pentru lansare',
+          'Să le cumperi separat pe ultima sută de metri, fără o direcție vizuală legată de piesă',
+          'Folosești parteneriatul HustleHub × WSOD.PROD (copertă gratuită eligibilă + -25% la primul video)',
+        ],
+      },
+    ],
+    note: 'Fiecare piesă are complexitatea ei (solo vs. featuring, negativ stereo vs. trackout pe 25 de piste). De aceea calculăm oferta exactă pe WhatsApp la 0790 758 134 după ce vedem exact ce ai nevoie.',
+  }}
+  sections={[
+    {
+      title: '1. O oră de tras voce versus o piesă gata de lansare',
+      summary: 'De ce ofertele de pe internet par greu de comparat și ce întrebări să pui din start',
+      open: true,
+      paragraphs: [
+        'Cea mai frecventă confuzie la primul contact cu un studio este diferența dintre înregistrare și produsul final. Înregistrarea înseamnă captarea curată a vocii principale, a dublajelor și a ad-lib-urilor în cabină. După ce ieși din cabină, piesa sună deja bine în rough mix, dar încă are nevoie de Mix & Master ca să stea la același volum și claritate cu piesele de pe Spotify și Apple Music.',
+        'Când ceri o ofertă oriunde în București, verifică mereu trei lucruri: dacă inginerul de sunet este inclus în prețul orei, dacă primești fișierele WAV curate sau doar un MP3 rapid, și dacă mixajul este inclus ori se calculează separat.',
+      ],
+      bullets: [
+        {
+          label: 'Sesiune doar de înregistrare',
+          text: 'Potrivită dacă ai deja inginerul tău de mixaj sau dacă vrei să tragi un demo curat pe Lewitt LCT 540 S și să pleci cu pistele WAV 24-bit.',
+        },
+        {
+          label: 'Înregistrare + Mix & Master (pe negativ stereo)',
+          text: 'Varianta aleasă de majoritatea artiștilor care vin cu beat-ul lor în format WAV. Separăm vocea, dublajele și ad-lib-urile, apoi livrăm masterul gata de distribuitor.',
+        },
+        {
+          label: 'Pachet complet (Beat Custom + Voce + Mix & Master)',
+          text: 'Când vrei un single 100% original, fără riscuri de Content ID, lucrat cap-coadă în același studio, de la instrumental până la master.',
+        },
+      ],
+    },
+    {
+      title: '2. Ce scumpește inutil o sesiune de înregistrare',
+      summary: 'Patru greșeli simple care dublează timpul petrecut în cabină fără să îmbunătățească piesa',
+      open: false,
+      paragraphs: [
+        'În studio plătești timpul și munca inginerului, așa că pregătirea de acasă este cel mai direct mod prin care îți protejezi bugetul. O piesă bine repetată se trage lejer în 1-2 ore, inclusiv dublaje și ad-lib-uri. Aceeași piesă, dacă este scrisă pe loc în cabină, poate ajunge ușor la 4 ore.',
+      ],
+      bullets: [
+        {
+          label: 'Scrisul versurilor în cabină',
+          text: 'E plăcut să simți vibe-ul studioului, dar dacă petreci prima oră căutând rime pe telefon, plătești timp de studio pentru ceva ce puteai face gratis acasă.',
+        },
+        {
+          label: 'Negativ MP3 descărcat de pe YouTube',
+          text: 'Un MP3 ripat are compresie murdară pe înalte și bas necontrolat. Inginerul pierde timp încercând să repare negativul în loc să facă vocea să strălucească.',
+        },
+        {
+          label: 'Lipsa unei referințe de sound',
+          text: 'Când spui doar „să sune tare”, e greu să ghicim dacă vrei mult Auto-Tune și reverb lung sau o voce uscată și agresivă. Două linkuri de Spotify scutesc 2-3 runde de modificări.',
+        },
+        {
+          label: 'Costuri ascunse de drum și parcare',
+          text: 'Taxiul la oră de vârf și parcarea plătită în centru se adună la fiecare vizită. La HustleHub vii pe Magistrala M2 (6 min de Unirii) sau parchezi gratis chiar pe Intrarea Crișul Alb 17.',
+        },
+      ],
+    },
+    {
+      title: '3. Diferența de muncă la Mix & Master: 2-track vs. Trackout (Stems)',
+      summary: 'De ce mixul pe piste separate costă altfel și când face diferența reală',
+      open: false,
+      paragraphs: [
+        'Dacă aduci beat-ul ca un singur fișier stereo (WAV 2-track), inginerul lucrează cu vocea ta peste instrumentalul deja echilibrat. Putem face un mix curat și puternic prin EQ dinamic și sidechain fin, dar nu putem da mai încet doar hi-hat-ul sau să modificăm separat 808-ul.',
+        'Când vii cu trackout (stems separate: kick, snare, hi-hat, 808, melodie, pad-uri) sau când producem beat-ul custom în studio, controlăm fiecare element. Putem face loc exact pentru timbrul vocii tale în mijlocul mixului și putem scoate un master mai curat și mai tare pe monitoarele EVE Audio SC207. Vezi exemplele reale Înainte/După pe /audio/ (WHITE, BARCA, PRESTO, ARME LETALE).',
+      ],
+      ordered: [
+        {
+          label: 'Verifici ce fișiere ai de la producător',
+          text: 'Dacă ai cumpărat licența cu stems, adu folderul complet WAV 24-bit. Dacă ai doar WAV stereo, lucrăm direct pe 2-track.',
+        },
+        {
+          label: 'Decizi scopul piesei',
+          text: 'Pentru un single principal cu videoclip și promovare, trackout-ul merită diferența. Pentru un freestyle sau un release rapid de test, varianta pe 2-track își face treaba excelent.',
+        },
+      ],
+    },
+    {
+      title: '4. Cum economisești pe partea vizuală și cum ceri oferta exactă',
+      summary: 'Bonusurile HustleHub × WSOD.PROD și cele 4 detalii care ne ajută să îți răspundem pe loc',
+      open: false,
+      paragraphs: [
+        'Mulți artiști își cheltuiesc tot bugetul pe audio și rămân fără bani pentru copertă sau pentru clipul de lansare de pe TikTok și Reels. O piesă bună urcată cu o poză făcută în grabă pe telefon pierde din start la click-uri.',
+        'Prin parteneriatul oficial HustleHub × WSOD.PROD, artiștii care înregistrează piesa la Studio HustleHub pot fi eligibili pentru o copertă grafică gratuită și primesc automat -25% reducere la primul video (visualizer, lyric video sau clip filmat).',
+      ],
+      ordered: [
+        {
+          label: 'Spune-ne ce ai deja',
+          text: 'Ai beat-ul tău (WAV stereo sau trackout) ori vrei să construim un beat custom în studio?',
+        },
+        {
+          label: 'Precizează câți artiști trageți',
+          text: 'O piesă solo durează diferit față de un featuring cu 2 sau 3 voci.',
+        },
+        {
+          label: 'Alege etapa dorită',
+          text: 'Vrei doar sesiune de înregistrare vocală, doar Mix & Master remote sau pachet complet?',
+        },
+        {
+          label: 'Scrie ziua și ora preferată',
+          text: 'Trimite cele 4 detalii pe WhatsApp la 0790 758 134 și îți răspundem pe loc cu oferta exactă și sloturile libere (lucrăm 24/7).',
+        },
+      ],
+    },
+  ]}
+  honestNoteTitle="Când merită să investești tot bugetul și când e mai inteligent să începi simplu"
+  honestNoteBody="Dacă ești la prima ta piesă și încă îți cauți stilul vocal, nu are sens să arunci tot bugetul pe un beat custom scump și pe un videoclip mare din prima zi. Mai bine începi cu un beat WAV curat, o sesiune de 1-2 ore în cabină cu inginer și un Mix & Master solid, ca să vezi cum reacționează publicul. Când ai o piesă în care crezi 100% și vrei să o promovezi serios, atunci merită pachetul complet cu beat custom, trackout și vizual."
+  faqHeading="Întrebări frecvente despre buget și oferte"
+  faqs={[
+    {
+      q: 'De ce nu există un singur preț fix pentru orice piesă?',
+      a: 'Pentru că o piesă poate însemna doar 1 oră de înregistrare pe un beat gata făcut sau un proiect complet cu beat custom, featuring cu 3 artiști și mixaj pe 30 de piste separate. Preferăm să îți dăm oferta exactă pe situația ta, fără surprize la final.',
+    },
+    {
+      q: 'Inginerul de sunet se plătește separat la Studio HustleHub?',
+      a: 'Nu. Fiecare sesiune de înregistrare include inginerul de sunet pe Ableton Live 12, cabina tratată cu Lewitt LCT 540 S, monitorizarea fără latență prin Apollo Twin X Heritage și parcarea gratuită.',
+    },
+    {
+      q: 'Pot plăti cu cardul la studio?',
+      a: 'Da, acceptăm și plată cu cardul direct în studio (ART & SOUND CREATION SRL, Intrarea Crișul Alb 17, Sector 4).',
+    },
+    {
+      q: 'Cum funcționează bonusul de copertă gratuită și -25% la video?',
+      a: 'Prin parteneriatul HustleHub × WSOD.PROD, artiștii care înregistrează piesa la noi pot primi o copertă grafică bonus (în condițiile eligibilității campaniei) și beneficiază de -25% reducere la primul video.',
+    },
+    {
+      q: 'Dacă nu pot ajunge în București, pot lucra doar pe Mix & Master remote?',
+      a: 'Da. Ne trimiți pistele WAV pe Google Drive sau WeTransfer conform ghidului de export stems, lucrăm piesa în Control Room pe EVE Audio SC207 și îți livrăm masterul final în 24-72h.',
+    },
+  ]}
+  relatedLinks={[
+    {
+      href: '/ghid/studio-inregistrari-langa-metrou-bucuresti/',
+      tag: 'ACCES M2',
+      title: 'Studio lângă metrou (6 min de Unirii)',
+      cta: 'Vezi timpii pe M2 →',
+    },
+    {
+      href: '/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/',
+      tag: 'CHECKLIST',
+      title: 'Pregătire pentru prima sesiune',
+      cta: 'Economisește ore în cabină →',
+    },
+    {
+      href: '/servicii/inregistrari-vocale-bucuresti/',
+      tag: 'SERVICIU 01',
+      title: 'Înregistrări Vocale 24/7',
+      cta: 'Vezi detalii →',
+    },
+  ]}
+/>

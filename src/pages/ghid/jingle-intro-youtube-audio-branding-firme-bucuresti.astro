@@ -1,225 +1,207 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
 
 const canonicalPath = '/ghid/jingle-intro-youtube-audio-branding-firme-bucuresti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
 const title = 'Jingle-uri, Intro YouTube & Audio Branding | HustleHub';
 const description =
-  'Muzică originală 100% fără copyright pentru branduri, reclame, canale YouTube, podcasturi, aplicații mobile și jocuri. Producție audio B2B în București Sector 4.';
+  'Ghid de audio branding și muzică originală fără Content ID în București: sonic logo 3-5s, jingle 15-30s, intro YouTube, loop-uri, SFX și factură pe firmă.';
 
-const waBrandHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau o ofertă pentru un jingle / intro YouTube / muzică originală de brand.'
-)}`;
+const quickFacts = [
+  { label: 'Drepturi & Content ID', value: '100% muzică originală, zero riscuri pe YouTube / Meta' },
+  { label: 'Producție & Mix', value: 'Ableton Live 12 + monitorizare EVE Audio SC207' },
+  { label: 'Livrare Multi-Canal', value: '-14 LUFS (Online/YouTube) + -23 LUFS (Radio/TV)' },
+  { label: 'Colaborare B2B', value: 'Studio București Sector 4 sau 100% remote + factură SRL' },
+];
+
+const table = {
+  eyebrow: 'LIVRABILE · PACHET AUDIO BRANDING',
+  heading: 'Ce conține un pachet complet de Audio Branding, Jingle sau Intro YouTube',
+  intro:
+    'Un brand sau un canal de YouTube are nevoie de câteva formate scurte care se leagă între ele, nu doar de o singură piesă lungă. Mai jos sunt livrabilele practice pe care le producem cel mai des:',
+  headers: ['Livrabil', 'Durată tipică', 'Unde se folosește', 'Format & Nivel'],
+  rows: [
+    {
+      cols: ['Sonic Logo (Semnătură sonoră)', '3-5 secunde', 'Final de reclame TV/Radio, logo animat video, Reels', 'WAV 48 kHz / 24-bit (-14 & -23 LUFS)'],
+    },
+    {
+      cols: ['Jingle principal / Temă brand', '15-30 secunde', 'Spoturi radio/TV, campanii Meta Ads & TikTok Ads', 'Mix complet + variantă instrumentală (fără voce)'],
+    },
+    {
+      cols: ['Intro & Outro YouTube / Podcast', '5-12 secunde', 'Deschidere și închidere episoade fără să scadă retenția', 'WAV + MP3 320 kbps (-14 LUFS)'],
+    },
+    {
+      cols: ['Loop de fundal (Underscore)', '30-60s seamless', 'Clipuri explicative, vloguri, așteptare telefon IVR', 'Loop curat fără tăietură audibilă, spațiu pentru voce'],
+    },
+    {
+      cols: ['Pachet SFX & UI Sounds', '0.2-2 secunde', 'Tranziții video, notificări aplicații mobile, jocuri indie', 'WAV 48 kHz / 24-bit + OGG/MP3 la cerere'],
+    },
+  ],
+  note: 'Toate elementele sunt compuse în aceeași tonalitate și cu aceeași paletă sonoră, astfel încât sonic logo-ul de 3 secunde și loop-ul de 60 de secunde să pară din același univers.',
+};
+
+const sections = [
+  {
+    title: '1. De ce muzica stock îți sabotează brandul și aduce surprize cu Content ID',
+    summary: 'Cum elimini riscul de demonetizare și faci reclama sau canalul ușor de recunoscut din prima secundă.',
+    open: true,
+    paragraphs: [
+      'Când iei o piesă populară de pe o bibliotecă stock, ai două probleme reale. Prima este identitatea: exact aceeași melodie apare în alte mii de reclame și clipuri, deci brandul tău nu rămâne în mintea nimănui. A doua este riscul de Content ID: mulți creatori și firme primesc blocări sau revendicări pe YouTube, TikTok și Meta Ads chiar și după ce au cumpărat o licență standard, din cauza unor sample-uri înregistrate ulterior de alți utilizatori.',
+      'La Studio HustleHub compunem muzica de la zero în Ableton Live 12, special pentru proiectul tău, fără loop-uri reciclate din pachete cu restricții. Primești fișiere curate pe drepturi, gata de folosit pe YouTube, Spotify, Meta Ads, TikTok, TV și radio.',
+    ],
+    bullets: [
+      {
+        label: 'Recunoaștere imediată în 3 secunde',
+        text: 'Un sonic logo scurt (3-5 note clare) la finalul fiecărui clip video sau al fiecărei reclame creează reflex de brand chiar și când clientul nu se uită direct la ecran.',
+      },
+      {
+        label: 'Fără griji la campanii plătite',
+        text: 'Când investești buget în reclame plătite, ultimul lucru pe care îl vrei este un clip oprit din cauza drepturilor audio.',
+      },
+    ],
+  },
+  {
+    title: '2. Procesul nostru de producție: de la brief la fișierele finale',
+    summary: 'Cum transformăm direcția brandului tău într-un sunet unic, fără ghicit în orb.',
+    open: false,
+    paragraphs: [
+      'Nu trebuie să știi termeni muzicali ca să comanzi un jingle sau un intro. E suficient să ne arăți 2-3 reclame sau canale al căror vibe îți place și să ne spui ce vrei să simtă publicul tău: energie, seriozitate corporate, relaxare, vibe urban sau tradițional modern.',
+    ],
+    ordered: [
+      {
+        label: 'Brief scurt și referințe (15 minute)',
+        text: 'Stabilim canalele unde va rula audio-ul (YouTube, TV, TikTok, aplicație), duratele exacte și dacă există și o replică vorbită sau cântată.',
+      },
+      {
+        label: '2 schițe direcționale scurte',
+        text: 'Îți trimitem 2 direcții muzicale diferite (10-15s fiecare), ca să alegi exact culoarea sonoră care se potrivește brandului tău.',
+      },
+      {
+        label: 'Producție completă, mix și master dublu',
+        text: 'Dezvoltăm direcția aleasă în Ableton Live 12 (cu sintetizatoare sau instrumente reale trase în studio), o mixăm pe monitoarele EVE Audio SC207 și exportăm toate duratele convenite.',
+      },
+    ],
+  },
+  {
+    title: '3. Ce versiuni merită să ceri din prima ca să nu plătești de două ori',
+    summary: 'Cum extragem maximul dintr-o singură compoziție pentru echipa ta de montaj video.',
+    open: false,
+    paragraphs: [
+      'O greșeală clasică este să comanzi doar o versiune de 30 de secunde și să descoperi peste două săptămâni că editorul video are nevoie de o variantă de 5 secunde pentru Reels și de un fundal fără tobe pentru un interviu. Din același proiect de producție putem exporta ușor toate variațiile utile:',
+    ],
+    bullets: [
+      {
+        label: 'Varianta Full + varianta Bed (fără melodie principală)',
+        text: 'Varianta Bed păstrează ritmul și atmosfera, dar lasă frecvențele medii libere ca să poți vorbi confortabil peste ea.',
+      },
+      {
+        label: 'Stinger de 3-5 secunde',
+        text: 'Ideal pentru tranziții între capitole pe YouTube sau ca închidere de logo pe TikTok și Instagram Reels.',
+      },
+      {
+        label: 'Master -14 LUFS și master -23 LUFS',
+        text: 'Ai direct fișierul optim pentru online și fișierul conform EBU R128 dacă intri și pe radio sau TV.',
+      },
+    ],
+  },
+  {
+    title: '4. Pachet complet cu Voice-Over și Sound Design în același studio',
+    summary: 'Muzică compusă pe ritmul replicii, voce pe Lewitt LCT 540 S și factură pe firmă.',
+    open: false,
+    paragraphs: [
+      'Când muzica și vocea sunt făcute în locuri diferite, de multe ori accentele muzicale nu pică pe cuvintele cheie ale reclamei. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, București) putem combina compoziția originală cu înregistrarea de voice-over în cabina noastră de 4 dB-A, astfel încât tot spotul să respire unitar.',
+      'Lucrăm atât fizic în București (6 min de Piața Unirii pe M2, parcare gratuită la intrare), cât și 100% remote pentru firme, agenții și creatori din toată România și diaspora. Facturăm pe firmă prin ART & SOUND CREATION SRL.',
+    ],
+  },
+  {
+    title: '5. Greșeli frecvente în audio branding și intro-uri YouTube',
+    summary: 'Detalii practice care îți protejează retenția și claritatea mesajului.',
+    open: false,
+    bullets: [
+      {
+        label: 'Intro YouTube de 15-20 de secunde',
+        text: 'Pe YouTube, un intro animat lung face spectatorii să dea skip sau să iasă din clip. Un stinger energic de 3-5 secunde pus după hook-ul de început funcționează mult mai bine.',
+      },
+      {
+        label: 'Sonic logo prea complicat',
+        text: 'Cele mai memorabile semnături sonore au 3-5 note clare. Dacă pui prea multe instrumente într-un clip de 4 secunde, se pierde ideea principală pe difuzorul telefonului.',
+      },
+      {
+        label: 'Lipsa verificării pe telefon',
+        text: 'Verificăm fiecare jingle și intro atât pe monitoarele de studio EVE Audio SC207, cât și în mono și pe difuzoare mici, ca să sune clar oriunde îl ascultă clienții tăi.',
+      },
+    ],
+  },
+];
 
 const faqs = [
   {
     q: 'Muzica produsă de voi pentru brand sau YouTube are probleme cu Content ID?',
-    a: 'Nu. Compunem jingle-ul, intro-ul sau sound logo-ul de la zero special pentru proiectul tău, fără sample-uri cu restricții, ca să îl poți folosi curat pe YouTube, TikTok, Meta Ads, TV și radio.',
+    a: 'Nu. Compunem jingle-ul, intro-ul sau sonic logo-ul de la zero special pentru proiectul tău, fără sample-uri cu restricții, ca să îl poți folosi curat pe YouTube, TikTok, Meta Ads, TV și radio.',
   },
   {
     q: 'Ce formate livrați pentru un pachet de audio branding sau jingle?',
-    a: 'Putem livra tema principală (de exemplu 15s-30s), variante scurte de 3-5s (stinger / sonic logo), varianta de fundal (loop) și fișiere WAV 24-bit + MP3 aliniate la -14 LUFS și -23 LUFS.',
+    a: 'Putem livra tema principală (15-30s), variante scurte de 3-5s (stinger / sonic logo), varianta de fundal fără melodie principală (loop / bed) și fișiere WAV 48 kHz / 24-bit + MP3 320 kbps la -14 LUFS și -23 LUFS.',
   },
   {
-    q: 'Faceți și muzică originală pentru jocuri indie sau aplicații mobile?',
-    a: 'Da. Compunem teme de meniu, loop-uri ambientale și sunete de interfață în Ableton Live 12, livrate exact pe cerințele echipei tale de development.',
+    q: 'Faceți și muzică originală sau efecte sonore pentru jocuri indie și aplicații mobile?',
+    a: 'Da. Compunem teme de meniu, loop-uri ambientale și sunete de interfață (UI SFX) în Ableton Live 12, exportate exact pe cerințele echipei tale de development.',
   },
   {
-    q: 'Puteți lucra remote cu firme din afara Bucureștiului și emiteți factură?',
-    a: 'Da. Lucrăm 100% online cu firme și creatori din toată România și diaspora, cu facturare pe firmă prin ART & SOUND CREATION SRL.',
+    q: 'Putem include și o voce (jingle cântat sau voice-over) în același pachet?',
+    a: 'Da. Avem cabină vocală tratată acustic cu Lewitt LCT 540 S și Apollo Twin X Heritage, deci putem trage atât sloganul vorbit, cât și linia vocală cântată și le integrăm direct în compoziție.',
+  },
+  {
+    q: 'Lucrați remote cu firme din afara Bucureștiului și emiteți factură?',
+    a: 'Da. Lucrăm 100% online cu firme, agenții și creatori din toată România și diaspora, cu facturare pe firmă prin ART & SOUND CREATION SRL.',
   },
 ];
 
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Jingle-uri & Audio Branding', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Jingle-uri, Intro YouTube și Audio Branding original pentru firme și creatori',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_07_control_neon.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
+const relatedLinks = [
+  {
+    href: '/ghid/inregistrari-reclame-radio-tv-ivr-bucuresti/',
+    tag: 'SPOTURI B2B',
+    title: 'Reclame Radio/TV & Mesaje IVR',
+    cta: 'Citește ghidul →',
   },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
+  {
+    href: '/ghid/studio-podcast-audio-bucuresti-sector-4/',
+    tag: 'PODCAST',
+    title: 'Studio Podcast Audio București',
+    cta: 'Vezi detalii →',
   },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
+  {
+    href: '/servicii/productie-beat-uri-custom/',
+    tag: 'PRODUCȚIE CUSTOM',
+    title: 'Producție Muzicală Custom București',
+    cta: 'Vezi serviciul →',
+  },
+];
 ---
 
-<Layout
+<GuideArticle
+  canonicalPath={canonicalPath}
   title={title}
   description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">JINGLE &amp; AUDIO BRANDING</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Jingle-uri &amp; Audio Branding</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">BRANDURI · YOUTUBE · PODCAST · APLICAȚII &amp; JOCURI</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Jingle-uri, Intro YouTube și Audio Branding original pentru firme și creatori
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          Muzica stock luată de pe aceleași site-uri face ca reclama sau canalul tău de YouTube să sune la fel cu alte mii de clipuri și uneori aduce surprize cu Content ID. La {studio.brandName} compunem teme originale, jingle-uri și sound design unic, 100% curat pe drepturi, livrat rapid cu factură pe firmă.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waBrandHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Cere ofertă Audio Branding →
-          </a>
-          <a
-            href="/servicii/productie-beat-uri-custom/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Vezi Producție Muzicală
-          </a>
-        </div>
-      </header>
-
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">Ce producem pentru firme, creatori și aplicații</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">1. Jingle-uri &amp; Sonic Logo</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Semnătură sonoră de 3-5 secunde și teme de 15-30s care fac brandul ușor de recunoscut în reclame radio, TV, Reels și TikTok.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">2. Intro / Outro YouTube &amp; Podcast</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Teme originale construite pe energia canalului tău, fără risc de demonetizare pe YouTube sau Spotify.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">3. Muzică &amp; SFX pentru aplicații și jocuri</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Loop-uri de fundal, teme de meniu și efecte sonore curate, exportate în formatele cerute de echipa ta de dezvoltare.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">4. Pachet complet cu Voice-Over</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Combinăm muzica originală cu <a href="/ghid/inregistrari-reclame-radio-tv-ivr-bucuresti/" class="text-signal underline underline-offset-2 hover:text-white">înregistrarea de voice-over</a> în aceeași echipă, ca spotul final să fie gata de difuzare.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre jingle-uri și audio branding</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/ghid/inregistrari-reclame-radio-tv-ivr-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SPOTURI B2B</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Reclame Radio/TV &amp; Mesaje IVR</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
-          </a>
-          <a href="/ghid/studio-podcast-audio-bucuresti-sector-4/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">PODCAST</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Studio Podcast Audio București</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi detalii →</span>
-          </a>
-          <a href="/servicii/productie-beat-uri-custom/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SERVICIU 02</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Producție Muzicală Custom</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi serviciul →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+  headerSubtitle="JINGLE & AUDIO BRANDING"
+  breadcrumbLabel="Jingle-uri & Audio Branding"
+  eyebrow="BRANDURI · YOUTUBE · PODCAST · APLICAȚII & JOCURI"
+  h1="Jingle-uri, Intro YouTube și Audio Branding original pentru firme și creatori"
+  lead="Muzica stock luată de pe aceleași site-uri face ca reclama sau canalul tău de YouTube să sune la fel cu alte mii de clipuri și aduce uneori surprize cu Content ID. La Studio HustleHub compunem sonic logo-uri, jingle-uri, intro-uri și pachete SFX originale, 100% curate pe drepturi, livrate rapid din București sau remote cu factură pe firmă."
+  waText="Salut Studio HustleHub! Vreau o ofertă pentru un jingle / intro YouTube / audio branding original."
+  waButtonLabel="Cere ofertă Audio Branding →"
+  secondaryHref="/servicii/productie-beat-uri-custom/"
+  secondaryLabel="Vezi Producție Muzicală"
+  heroImage="/images/gmaps_07_control_neon.webp"
+  heroImageAlt="Studio de producție muzicală și audio branding Studio HustleHub București cu iluminare neon"
+  heroCaption="Producție audio branding și compoziție originală în Ableton Live 12 · Studio HustleHub București."
+  quickFacts={quickFacts}
+  table={table}
+  sections={sections}
+  honestNoteTitle="Un sunet propriu costă o singură dată și lucrează pentru brandul tău ani de zile"
+  honestNoteBody="Fie că ai un canal de YouTube în creștere, un podcast nou, o aplicație mobilă sau o firmă care rulează reclame constant, un pachet scurt și coerent de audio branding îți dă o identitate pe care nimeni altcineva nu o mai are. Trimite-ne pe WhatsApp 2 exemple de stil care îți plac și unde vrei să folosești sunetul, iar noi îți propunem structura potrivită."
+  faqHeading="Întrebări frecvente despre jingle-uri și audio branding"
+  faqs={faqs}
+  relatedLinks={relatedLinks}
+/>

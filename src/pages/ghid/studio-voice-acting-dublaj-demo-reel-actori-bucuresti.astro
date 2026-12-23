@@ -1,225 +1,199 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
 
 const canonicalPath = '/ghid/studio-voice-acting-dublaj-demo-reel-actori-bucuresti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
 const title = 'Voice Acting, Dublaj & Demo Reel București | HustleHub';
 const description =
-  'Cabină vocală silențioasă (4 dB-A) pentru actori, voice acting, dublaj animații/jocuri video și demo reel de voce în București Sector 4 (lângă Metrou Brâncoveanu).';
+  'Ghid pentru actori în București Sector 4: structura unui demo reel de 60-90s, probe de dublaj, jocuri video și captare în cabină 4 dB-A pe Lewitt LCT 540 S.';
 
-const waActHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau să programez o sesiune de Voice Acting / Dublaj / Demo Reel.'
-)}`;
+const quickFacts = [
+  { label: 'Cabină & Microfon', value: 'Lewitt LCT 540 S (4 dB-A) + Apollo Twin X Heritage' },
+  { label: 'Durată Demo Reel', value: '60-90 secunde, 4-5 registre clare, zero umplutură' },
+  { label: 'Standard Dublaj / Gaming', value: '48 kHz / 24-bit mono WAV, livrare dry + master' },
+  { label: 'Probe Urgente Casting', value: 'Program 24/7 cu programare, 6 min de Unirii (M2)' },
+];
+
+const table = {
+  eyebrow: 'STRUCTURĂ DEMO REEL · 60-90 SECUNDE',
+  heading: 'Cum ar trebui să arate un Voice Demo Reel pe care directorii de casting îl ascultă până la final',
+  intro:
+    'Agențiile de publicitate și studiourile de dublaj decid în primele 5-8 secunde dacă o voce merită salvată în baza de date. O structură curată, cu 4-5 registre contrastante și tranziții rapide, bate mereu un fișier lung de 3 minute:',
+  headers: ['Segment', 'Durată', 'Registru & Energie', 'Montaj / Mix'],
+  rows: [
+    {
+      cols: ['1. Deschidere (cel mai bun registru)', '12-15s', 'Comercial cald, natural, conversațional', 'Fără intro de 10s, intri direct în voce cu fundal discret'],
+    },
+    {
+      cols: ['2. Narativ / Documentar', '15-18s', 'Calm, credibil, ritm așezat (audiobook / film)', 'Muzică ambientală foarte jos sau voce curată solo'],
+    },
+    {
+      cols: ['3. Promo / Retail / Radio', '10-12s', 'Energic, ritmat, zâmbet audibil în voce', 'Stinger scurt de tranziție (0.3-0.5s), prezență clară'],
+    },
+    {
+      cols: ['4. Personaj / Animație / Joc video', '15-20s', 'Schimbare clară de timbru, intenție și dinamică', 'SFX subtile care ajută scena fără să acopere dicția'],
+    },
+    {
+      cols: ['5. Corporate / E-learning', '12-15s', 'Clar, profesionist, dicție impecabilă', 'Final curat, -14 LUFS, gata de urcat pe site / agenții'],
+    },
+  ],
+  note: 'Dacă vrei să aplici separat pe reclame și pe animație/gaming, recomandăm două demo reel-uri scurte (unul Comercial de 60s și unul de Personaje/Dublaj de 60s), nu un singur fișier amestecat.',
+};
+
+const sections = [
+  {
+    title: '1. Cum construiești un Demo Reel pe care agențiile îl țin minte',
+    summary: 'Fără introduceri lungi, cel mai puternic registru în primele 5 secunde și texte scrise pe vocea ta.',
+    open: true,
+    paragraphs: [
+      'Un director de casting primește zeci de fișiere MP3 pe săptămână. Dacă demo-ul tău începe cu 8 secunde de muzică și cu o prezentare lungă de tip CV, mulți ascultători trec la următorul candidat înainte să îți audă cu adevărat jocul vocal.',
+      'La Studio HustleHub construim demo reel-ul din 4-5 fragmente scurte (10-20 de secunde fiecare), alese exact pe zonele unde vocea ta are cea mai mare șansă să prindă proiecte: comercial, narativ, promo, personaje de animație sau jocuri video. Tragem fiecare registru separat în cabină, alegem cele mai bune duble pe monitoarele EVE Audio SC207 și montăm totul strâns, cu tranziții curate.',
+    ],
+    bullets: [
+      {
+        label: 'Primul fragment = semnătura ta',
+        text: 'Pune la început registrul în care ești cel mai natural și cel mai ușor de angajat (de obicei comercial conversațional sau narativ cald).',
+      },
+      {
+        label: 'Contrast real între segmente',
+        text: 'Fiecare fragment trebuie să schimbe ritmul, intenția și energia față de precedentul, ca ascultătorul să îți vadă rapid plaja vocală.',
+      },
+      {
+        label: 'Primești și varianta dry, și montajul final',
+        text: 'Multe platforme internaționale de casting cer voce 100% uscată (dry), fără muzică. Exportăm din aceeași sesiune ambele variante.',
+      },
+    ],
+  },
+  {
+    title: '2. Tehnica de cabină pentru dublaj, animație și jocuri video',
+    summary: 'Cum prindem curat atât replicile șoptite, cât și strigătele de personaj fără clipping.',
+    open: false,
+    paragraphs: [
+      'Voice acting-ul și dublajul pun presiune mare pe microfon și pe cameră. Într-o singură pagină de scenariu poți avea o replică șoptită foarte aproape de microfon, urmată peste 3 secunde de un strigăt de luptă dintr-un joc video.',
+      'Combinația dintre cabina noastră tratată acustic, microfonul Lewitt LCT 540 S (4 dB-A zgomot propriu) și preamp-urile curate de pe Universal Audio Apollo Twin X Heritage ne permite să prindem șoaptele fără fâșâit și să lăsăm headroom generos pentru pasajele intense, fără să distorsioneze.',
+    ],
+    ordered: [
+      {
+        label: 'Poziționare la 15-20 cm, ușor off-axis',
+        text: 'Întoarcem capsula cu 15-20 de grade față de axul gurii, cu pop-filter la mijloc. Așa eliminăm exploziile pe P, B și T fără să pierdem claritatea consoanelor.',
+      },
+      {
+        label: 'Mișcare controlată la strigăte',
+        text: 'La replicile de acțiune sau țipete, faci jumătate de pas în spate sau întorci ușor capul, iar inginerul ajustează rapid gain-ul din Control Room.',
+      },
+      {
+        label: 'Replici în grupuri de 3 (ABC takes)',
+        text: 'Pentru jocurile video și dublaj, tragem 2-3 intenții diferite pe fiecare replică la rând, ca regizorul de sunet al clientului să aibă de unde alege.',
+      },
+    ],
+  },
+  {
+    title: '3. Livrare pe specificațiile studiourilor de dublaj și gaming',
+    summary: '48 kHz / 24-bit mono WAV, naming exact pe cod de replică și zero procesare când cere brief-ul.',
+    open: false,
+    paragraphs: [
+      'Când tragi probe de casting (auditions) sau sesiuni reale pentru clienți din România sau din străinătate, partea tehnică este la fel de importantă ca interpretarea. Un fișier livrat în stereo când brief-ul cere mono sau cu efecte aplicate peste voce poate fi respins automat.',
+      'În Ableton Live 12 lucrăm organizat pe markere și exportăm exact cum cere documentul de producție: 48 kHz / 24-bit mono WAV (standard video și gaming), curățat de pauze moarte, fără compresie agresivă și denumit exact după codurile din script.',
+    ],
+  },
+  {
+    title: '4. Probe de casting (Auditions) cu deadline de pe o zi pe alta',
+    summary: 'Program 24/7 cu programare în Sector 4, 6 min de Unirii pe M2 și parcare gratuită.',
+    open: false,
+    paragraphs: [
+      'În lumea de casting și voice-over, brief-urile vin des seara la 19:00 cu termen de predare a doua zi la 10:00. Pentru că Studio HustleHub lucrează 24/7 cu programare, putem deschide rapid o fereastră de 30-60 de minute și pleci acasă cu fișierele WAV și MP3 gata de trimis.',
+      'Suntem pe Intrarea Crișul Alb 17, Sector 4, 040726 București, la câțiva pași de Metrou Constantin Brâncoveanu (M2) și cu parcare gratuită la intrare. Pentru actori cu PFA/SRL sau case de producție emitem factură prin ART & SOUND CREATION SRL.',
+    ],
+  },
+  {
+    title: '5. Greșeli frecvente la primul Demo Reel de actor',
+    summary: 'Ce să eviți ca să nu pierzi timp și bani pe un portofoliu care nu aduce proiecte.',
+    open: false,
+    bullets: [
+      {
+        label: 'Demo prea lung (2-3 minute)',
+        text: 'Nimeni nu ascultă 3 minute la prima selecție. 60-90 de secunde cu 4-5 registre puternice au impact mult mai bun.',
+      },
+      {
+        label: 'Copierea cuvânt cu cuvânt a reclamelor celebre',
+        text: 'Dacă folosești texte cunoscute de pe TV, riști comparația directă cu vocea originală. Mai bine adaptăm texte scurte și originale care îți pun în valoare propriul timbru.',
+      },
+      {
+        label: 'Muzică de fundal prea tare',
+        text: 'Pe un demo reel de voce, muzica este doar un decor discret care schimbă atmosfera între registre. Vocea trebuie să rămână 100% în față.',
+      },
+    ],
+  },
+];
 
 const faqs = [
   {
     q: 'Ce ar trebui să conțină un demo reel bun pentru actori și voice-over?',
-    a: 'Un demo reel eficient durează 60-90 de secunde și arată 4-5 registre clare (comercial cald, narativ documentar, energic promo, personaj / animație), cu treceri curate și muzică discretă de fundal care nu acoperă dicția.',
+    a: 'Un demo reel eficient durează 60-90 de secunde și arată 4-5 registre clare (comercial cald, narativ documentar, promo energic, personaj/animație și corporate), cu treceri curate și muzică discretă care nu acoperă dicția.',
   },
   {
     q: 'Pot trage probe de casting (auditions) pentru jocuri video sau dublaj cu termen rapid?',
-    a: 'Da. Pentru că lucrăm 24/7 cu programare, putem prinde rapid o fereastră de 30-60 de minute și primești fișierele WAV / MP3 curate pe loc sau în câteva ore.',
+    a: 'Da. Lucrăm 24/7 cu programare, deci putem prinde rapid o fereastră de 30-60 de minute și primești fișierele WAV și MP3 curate pe loc sau în câteva ore.',
   },
   {
-    q: 'De ce contează nivelul de zgomot (4 dB-A) la voice acting?',
-    a: 'În voice acting și dublaj ai multe pasaje șoptite, pauze dramatice și replici intense. Microfonul Lewitt LCT 540 S în cabină tratată prinde nuanțele fine fără zgomot de fond și ține curat strigătele fără distorsiune.',
+    q: 'De ce contează nivelul de zgomot (4 dB-A) la voice acting și dublaj?',
+    a: 'În voice acting ai multe pasaje șoptite, pauze dramatice și replici intense. Microfonul Lewitt LCT 540 S în cabină tratată prinde nuanțele fine fără zgomot de fond și ține curat strigătele fără distorsiune.',
   },
   {
-    q: 'Puteți adăuga și muzică / efecte sonore pe demo reel-ul meu?',
-    a: 'Da. Putem livra atât vocea uscată (dry) cerută de agențiile de casting, cât și demo reel-ul complet montat cu muzică și tranziții curate.',
+    q: 'Puteți livra atât varianta dry, cât și demo reel-ul montat cu muzică și SFX?',
+    a: 'Da. Primești atât înregistrarea uscată (dry) la 48 kHz / 24-bit cerută de agenții și studiouri de jocuri, cât și demo reel-ul complet montat și masterizat la -14 LUFS.',
+  },
+  {
+    q: 'Emiteți factură pe PFA sau firmă pentru actori și agenții de casting?',
+    a: 'Da. Operăm prin ART & SOUND CREATION SRL (București, Sector 4), cu facturare pe firmă sau PFA și plată cu cardul sau prin transfer.',
   },
 ];
 
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Voice Acting, Dublaj & Demo Reel', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Studio Voice Acting, Dublaj și Demo Reel pentru actori în București',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_08_vocal_booth.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
+const relatedLinks = [
+  {
+    href: '/ghid/inregistrari-carti-audio-audiobook-studio-bucuresti/',
+    tag: 'AUDIOBOOK',
+    title: 'Înregistrări cărți audio & cursuri online',
+    cta: 'Citește ghidul →',
   },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
+  {
+    href: '/ghid/inregistrari-reclame-radio-tv-ivr-bucuresti/',
+    tag: 'BROADCAST',
+    title: 'Reclame Radio/TV & Mesaje IVR',
+    cta: 'Vezi detalii →',
   },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
+  {
+    href: '/servicii/voice-over-podcast-bucuresti/',
+    tag: 'VOICE-OVER',
+    title: 'Servicii Voice-Over & Podcast București',
+    cta: 'Vezi serviciul →',
+  },
+];
 ---
 
-<Layout
+<GuideArticle
+  canonicalPath={canonicalPath}
   title={title}
   description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">VOICE ACTING &amp; DUBLAJ</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Voice Acting &amp; Demo Reel</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ACTORI · CASTING · DUBLAJ · JOCURI VIDEO</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Studio Voice Acting, Dublaj și Demo Reel pentru actori în București
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          Agențiile de casting și producătorii de animații, jocuri video sau reclame caută voci care sună curat din prima secundă. La {studio.brandName} ({studio.address.street}, Sector 4, 6 min de Unirii pe M2) ai cabină tratată acustic, microfon sub-zero self-noise și inginer dedicat pentru demo reel-uri și probe de dublaj.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waActHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Rezervă sesiune Voice Acting →
-          </a>
-          <a
-            href="/echipamente/lewitt-lct-540-s/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Vezi Lewitt LCT 540 S
-          </a>
-        </div>
-      </header>
-
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">Ce poți trage în cabina HustleHub</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">1. Voice Demo Reel (comercial &amp; narativ)</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Tragem 4-5 registre diferite și montăm un portofoliu audio de 60-90s gata de trimis la agenții de publicitate, case de producție și platforme de casting.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">2. Dublaj animații, filme &amp; jocuri video</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Cabină izolată care prinde curat atât replicile șoptite, cât și strigătele de personaj, cu export exact pe naming-ul și rata cerută de client (48 kHz / 24-bit).
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">3. Probe de casting (Auditions) rapide</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Program flexibil 24/7 cu programare, util când primești un brief seara și trebuie să trimiți proba a doua zi dimineață.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">4. Piese dry + varianta masterizată</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Primești și înregistrarea curată fără procesare (pentru inginerul clientului), și varianta pregătită de ascultare la volum optim.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări pentru actori și voice actors</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/ghid/inregistrari-carti-audio-audiobook-studio-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">AUDIOBOOK</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Cărți audio &amp; cursuri online</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
-          </a>
-          <a href="/ghid/inregistrari-reclame-radio-tv-ivr-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">BROADCAST</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Reclame Radio/TV &amp; IVR</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi detalii →</span>
-          </a>
-          <a href="/servicii/voice-over-podcast-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SERVICIU 04</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Voice-Over &amp; Podcast București</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi serviciul →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+  headerSubtitle="VOICE ACTING & DUBLAJ"
+  breadcrumbLabel="Voice Acting, Dublaj & Demo Reel"
+  eyebrow="ACTORI · CASTING · DUBLAJ · JOCURI VIDEO"
+  h1="Studio Voice Acting, Dublaj și Demo Reel pentru actori în București"
+  lead="Agențiile de casting și producătorii de animații, jocuri video sau reclame caută voci care sună curat din prima secundă. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, 6 min de Unirii pe M2) ai cabină tratată acustic, microfon Lewitt LCT 540 S (4 dB-A) și inginer dedicat pentru demo reel-uri, dublaj și probe de casting."
+  waText="Salut Studio HustleHub! Vreau să programez o sesiune de Voice Acting / Dublaj / Demo Reel."
+  waButtonLabel="Rezervă sesiune Voice Acting →"
+  secondaryHref="/echipamente/lewitt-lct-540-s/"
+  secondaryLabel="Vezi Lewitt LCT 540 S"
+  heroImage="/images/gmaps_03_control_warm.webp"
+  heroImageAlt="Control Room Studio HustleHub București cu iluminare caldă și monitorizare EVE Audio SC207"
+  heroCaption="Control Room Studio HustleHub (Sector 4) · Direcție vocală și montaj precis de Demo Reel."
+  quickFacts={quickFacts}
+  table={table}
+  sections={sections}
+  honestNoteTitle="Un Demo Reel scurt și curat îți deschide uși ani de zile"
+  honestNoteBody="Nu ai nevoie de 10 minute de materiale ca să prinzi primele proiecte de voice-over sau dublaj. Ai nevoie de 60-90 de secunde impecabile, în care vocea ta sună cald, clar și credibil pe 4-5 registre reale. Scrie-ne pe WhatsApp ce direcții vrei să acoperi și pregătim sesiunea împreună."
+  faqHeading="Întrebări frecvente pentru actori și voice actors"
+  faqs={faqs}
+  relatedLinks={relatedLinks}
+/>

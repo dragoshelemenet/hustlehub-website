@@ -1,225 +1,193 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
-
-const canonicalPath = '/ghid/studio-inregistrari-manele-muzica-petrecere-bucuresti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
-const title = 'Studio Manele & Muzică de Petrecere București | HustleHub';
-const description =
-  'Studio voce pentru manele, balcanic și muzică de petrecere în București (Metrou Brâncoveanu): program 24/7, parcare gratuită și mix clar YouTube.';
-
-const waPartyHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau să programez o sesiune de înregistrare vocală / Mix & Master.'
-)}`;
-
-const faqs = [
-  {
-    q: 'Putem programa sesiunea noaptea sau dimineața devreme, după evenimente?',
-    a: 'Da. Studioul funcționează 24/7 cu programare pe WhatsApp la 0790 758 134, iar parcarea este gratuită chiar la intrarea de pe Intrarea Crișul Alb 17 (Sector 4).',
-  },
-  {
-    q: 'Păstrați ornamentele și vibrato-ul natural al vocii la mixaj?',
-    a: 'Da. Pe manele și muzică de petrecere nu strici vocea cu efecte robotice. Tragem pe microfonul Lewitt LCT 540 S în cabină izolată și folosim corecție fină doar unde e nevoie, plus reverb și delay curate care pun vocea în față.',
-  },
-  {
-    q: 'Pot veni cu negativul meu și să facem doar înregistrarea vocală + Mix & Master?',
-    a: 'Da. Aduci negativul (ideal WAV sau trackout cu piste separate), tragem vocea principală, dublajele și intervențiile, iar apoi facem Mix & Master calibrat pentru YouTube, Spotify și sisteme de evenimente.',
-  },
-  {
-    q: 'Lucrați și colaborări (featuring cu 2-3 voci pe aceeași piesă)?',
-    a: 'Da. Putem trage pe rând toate vocile în aceeași sesiune sau în zile diferite, păstrând același timbru și echilibru de volum pe toată piesa.',
-  },
-];
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Studio Manele & Muzică de Petrecere', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Studio de înregistrări Manele, Balcanic și Muzică de Petrecere în București (24/7)',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_08_vocal_booth.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
-  },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">MANELE · BALCANIC · PETRECERE</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Studio Manele &amp; Muzică de Petrecere</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">VOCE PUTERNICĂ · PROGRAM 24/7 · PARCARE GRATUITĂ</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Studio de înregistrări Manele, Balcanic și Muzică de Petrecere în București
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          Pe muzica de petrecere, balcanic și manele moderne, vocea trebuie să fie clară, prezentă și curată pe ornamente, iar basul să sune plin atât pe YouTube și în mașină, cât și pe boxele de la evenimente. La {studio.brandName} ({studio.address.street}, Sector 4, lângă {studio.address.metro}) lucrăm 24/7 cu programare și ai parcare gratuită chiar la intrare.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waPartyHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Rezervă sesiune pe WhatsApp →
-          </a>
-          <a
-            href="/servicii/inregistrari-vocale-bucuresti/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Vezi Înregistrări Vocale
-          </a>
-        </div>
-      </header>
-
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">Ce contează în studio pe acest gen</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">1. Ornamente curate fără distorsiune</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Microfonul <a href="/echipamente/lewitt-lct-540-s/" class="text-signal underline underline-offset-2 hover:text-white">Lewitt LCT 540 S</a> + preamplificarea <a href="/echipamente/apollo-twin-x-heritage/" class="text-signal underline underline-offset-2 hover:text-white">Apollo Twin X</a> țin pasul cu pasajele puternice și notele înalte fără să taie din claritate.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">2. Reverb &amp; Delay controlate</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Spațiul vocal e esențial în genul ăsta, dar dacă e pus neglijent îneacă versurile. Îl dozăm curat pe send-uri și automatizăm cozile pe final de frază.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">3. Volum tare pentru YouTube &amp; mașină</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Masterizăm pe <a href="/echipamente/eve-audio-sc207/" class="text-signal underline underline-offset-2 hover:text-white">EVE Audio SC207</a> ca piesa să aibă prezență și impact din prima secundă pe YouTube, TikTok și sisteme auto.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">4. Flexibilitate 24/7 + parcare gratis</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Poți programa sesiunea inclusiv noaptea sau în cursul săptămânii, cu parcare gratuită la ușă și Artist Lounge separat de cabină.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări frecvente</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/ghid/studio-inregistrari-langa-metrou-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">ACCES M2</div>
-            <div class="mt-1.5 text-sm font-bold text-white">6 min de Unirii + parcare gratis</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi traseul →</span>
-          </a>
-          <a href="/ghid/cat-costa-sa-inregistrezi-o-piesa-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">BUGET</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Cât costă să înregistrezi o piesă</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
-          </a>
-          <a href="/servicii/video-foto-artisti-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">VIZUAL</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Copertă &amp; Video HustleHub × WSOD</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi bonusurile →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+<GuideArticle
+  canonicalPath="/ghid/studio-inregistrari-manele-muzica-petrecere-bucuresti/"
+  title="Studio Manele & Muzică de Petrecere București | HustleHub"
+  description="Înregistrări vocale pentru manele, balcanic și muzică de petrecere în București (Sector 4): ornamente curate, reverb controlat, 24/7 și parcare gratis."
+  headerSubtitle="MANELE · BALCANIC · PETRECERE"
+  breadcrumbLabel="Studio Manele și Muzică de Petrecere"
+  eyebrow="VOCE PUTERNICĂ · PROGRAM 24/7 · PARCARE GRATUITĂ"
+  h1="Studio de înregistrări Manele, Balcanic și Muzică de Petrecere în București"
+  lead="Pe manele moderne, balcanic și muzică de petrecere, vocea duce toată greutatea piesei. Ornamentele trebuie să rămână curate, notele înalte nu au voie să distorsioneze, iar reverbul și delay-ul trebuie dozate precis ca versurile să se audă clar pe YouTube, în mașină și pe boxele de eveniment. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, lângă Metrou Constantin Brâncoveanu) lucrăm 24/7 cu parcare gratuită la intrare."
+  waText="Salut Studio HustleHub! Vreau să programez o sesiune de înregistrare vocală / Mix & Master pentru o piesă de petrecere / manele."
+  waButtonLabel="Rezervă sesiune pe WhatsApp →"
+  secondaryHref="/servicii/inregistrari-vocale-bucuresti/"
+  secondaryLabel="Vezi Înregistrări Vocale"
+  heroImage="/images/gmaps_01_control_wide.webp"
+  heroImageAlt="Control Room spațios cu monitoare EVE Audio SC207 la Studio HustleHub București"
+  heroCaption="Control Room Studio HustleHub: mixaj și masterizare pe EVE Audio SC207 pentru YouTube, mașină și evenimente."
+  quickFacts={[
+    { label: 'Program flexibil', value: '24/7 cu programare, inclusiv noaptea după evenimente' },
+    { label: 'Lanț vocal', value: 'Lewitt LCT 540 S + Apollo Twin X Heritage' },
+    { label: 'Acces & confort', value: 'Parcare gratuită la intrare + Artist Lounge separat' },
+    { label: 'Locație', value: 'Intrarea Crișul Alb 17, Sector 4 (Metrou Brâncoveanu)' },
+  ]}
+  table={{
+    eyebrow: 'CONTROL VOCAL ÎN MIX',
+    heading: 'Ornamente, reverb și delay pe manele și muzică de petrecere',
+    intro: 'În acest gen, micile decizii din lanțul vocal fac diferența între o voce prezentă pe YouTube și una înecată în efecte.',
+    headers: ['Element', 'Ce se întâmplă când e greșit', 'Cum lucrăm la Studio HustleHub', 'Efectul pe YouTube și boxe'],
+    rows: [
+      {
+        cols: [
+          'Ornamente și vibrato',
+          'Auto-Tune agresiv le aplatizează mecanic',
+          'Corecție fină manuală doar unde e nevoie, păstrând frazajul natural',
+          'Vocea păstrează căldura și semnătura artistului',
+        ],
+      },
+      {
+        cols: [
+          'Note înalte în forță',
+          'Microfonul intră în clip și sună strident',
+          'Gain calibrat pe cel mai tare pasaj + Lewitt LCT 540 S curat',
+          'Voce puternică și clară la volum mare',
+        ],
+      },
+      {
+        cols: [
+          'Reverb de sală / plate',
+          'Pus direct pe canal, murdărește dicția',
+          'Trimis pe send separat, tăiat sub 250 Hz, cu sidechain ușor',
+          'Spațiu bogat, dar fiecare cuvânt stă în față',
+        ],
+      },
+      {
+        cols: [
+          'Delay pe final de frază',
+          'Se încalecă peste versul următor',
+          'Automatizat doar pe pauze și finaluri de refren, cu filtru cald',
+          'Efect curat care susține energia piesei',
+        ],
+      },
+    ],
+    note: 'Toate reglajele sunt verificate pe EVE Audio SC207, ca piesa să sune la fel de tare și clar pe YouTube, în mașină și pe sisteme PA.',
+  }}
+  sections={[
+    {
+      title: '1. Captarea ornamentelor vocale și a pasajelor în forță fără distorsiune',
+      summary: 'Setarea microfonului și a distanței pentru voci puternice cu dinamică mare.',
+      open: true,
+      paragraphs: [
+        'Soliștii de manele și muzică de petrecere trec rapid de la pasaje calde la note lungi în forță, cu vibrato și ornamente rapide. Facem proba de nivel direct pe cel mai tare pasaj din refren pe Lewitt LCT 540 S și Apollo Twin X Heritage, lăsând headroom real ca să cânți liber fără distorsiune, în timp ce zgomotul propriu de 4 dB-A păstrează curate și intrările joase.',
+      ],
+      bullets: [
+        {
+          label: 'Distanța la microfon',
+          text: 'Stai la 15-20 cm pe strofe pentru corp și faci un pas de 5 cm în spate pe notele de vârf.',
+        },
+        {
+          label: 'Monitorizare cu spațiu în căști',
+          text: 'Îți punem reverb și delay plăcut în căști fără latență, în timp ce înregistrăm semnalul curat pentru mixaj precis.',
+        },
+      ],
+    },
+    {
+      title: '2. Reverb și delay controlate: spațiu mare fără să îneci versurile',
+      summary: 'Cum dozăm efectele în Ableton Live 12 ca dicția să rămână impecabilă.',
+      open: false,
+      paragraphs: [
+        'Separăm complet efectele pe send-uri dedicate. Tăiem frecvențele joase din reverb (sub 250-300 Hz) ca să nu se adune noroi peste bass și clape, și aplicăm un sidechain discret: cât timp cânți, reverbul stă în spate, iar pe final de frază coada se deschide curat.',
+      ],
+      ordered: [
+        {
+          label: 'Pre-delay calculat pe BPM (30-60 ms)',
+          text: 'Atacul fiecărui cuvânt se aude clar înainte să intre coada de reverb.',
+        },
+        {
+          label: 'Automatizare pe finaluri de frază',
+          text: 'Delay-ul intră exact pe cuvintele cheie și pe trecerile spre solo-ul instrumental.',
+        },
+        {
+          label: 'Echilibru cu acordeonul, vioara sau clarinetul',
+          text: 'Curățăm zona de 2-4 kHz ca instrumentul solo și vocea să nu se bată pe același spațiu.',
+        },
+      ],
+    },
+    {
+      title: '3. Negativ stereo vs. trackout și sesiuni de featuring cu 2-3 voci',
+      summary: 'Cum lucrăm pe negativ adus de acasă și cum echilibrăm colaborările.',
+      open: false,
+      paragraphs: [
+        'Putem lucra fără probleme pe negativ stereo (ideal WAV trimis ca Document pe WhatsApp sau WeTransfer, nu comprimat), dar pe trackout cu piste separate putem așeza fiecare instrument în jurul vocii. Pentru colaborări cu 2-3 artiști tragem vocile pe același lanț audio, în aceeași sesiune sau în zile diferite, ca toate strofele să aibă aceeași prezență și greutate.',
+      ],
+      bullets: [
+        {
+          label: 'Artist Lounge separat de cabină',
+          text: 'Restul echipei poate aștepta confortabil în lounge fără să încurce înregistrarea.',
+        },
+        {
+          label: 'Intervenții și dublaje de atmosferă',
+          text: 'Tragem separat strigăturile și dublajele de refren, panoramate stereo ca să ridice energia piesei.',
+        },
+      ],
+    },
+    {
+      title: '4. Program 24/7 după evenimente, parcare gratuită și livrare YouTube',
+      summary: 'Logistică simplă și opțiuni vizuale pentru lansare.',
+      open: false,
+      paragraphs: [
+        'Știm că programul de evenimente nu se potrivește cu orele clasice de birou. Studio HustleHub funcționează 24/7 cu programare pe WhatsApp la 0790 758 134, pe Intrarea Crișul Alb 17, Sector 4, cu parcare gratuită direct la intrare.',
+      ],
+      bullets: [
+        {
+          label: 'Master calibrat pentru YouTube, mașină și live',
+          text: 'Primești WAV + MP3 cu impact din prima secundă, plus opțional varianta cu backing pentru cântări live sau filmare videoclip.',
+        },
+        {
+          label: 'Copertă și video prin HustleHub × WSOD.PROD',
+          text: 'Artiștii care înregistrează la noi beneficiază de copertă grafică bonus eligibilă și -25% reducere la primul video.',
+        },
+      ],
+    },
+  ]}
+  honestNoteTitle="Vocea bună nu are nevoie să fie ascunsă sub tone de efecte"
+  honestNoteBody="În studio urmărim ca vocea ta să sune mare, caldă și recunoscută din prima secundă, nu înecată în reverb sau stricată cu Auto-Tune forțat. Dacă aduci un negativ curat și îți lași 1-2 ore fără grabă, pleci cu o înregistrare pe care o poți pune cu încredere pe YouTube și pe orice sistem de boxe."
+  faqHeading="Întrebări frecvente despre înregistrările de manele și petrecere"
+  faqs={[
+    {
+      q: 'Putem programa sesiunea noaptea sau dimineața devreme, după evenimente?',
+      a: 'Da. Studio HustleHub funcționează 24/7 cu programare pe WhatsApp la 0790 758 134, iar parcarea este gratuită chiar la intrarea de pe Intrarea Crișul Alb 17 (Sector 4).',
+    },
+    {
+      q: 'Păstrați ornamentele și vibrato-ul natural al vocii la mixaj?',
+      a: 'Da. Tragem pe microfonul Lewitt LCT 540 S în cabină izolată și folosim corecție fină doar unde e nevoie, plus reverb și delay controlate pe send-uri.',
+    },
+    {
+      q: 'Pot veni cu negativul meu și să facem doar înregistrarea vocală + Mix & Master?',
+      a: 'Da. Aduci negativul (ideal WAV sau trackout cu piste separate), tragem vocea principală, dublajele și intervențiile, iar apoi facem Mix & Master calibrat pentru YouTube și evenimente.',
+    },
+    {
+      q: 'Lucrați și colaborări (featuring cu 2-3 voci pe aceeași piesă)?',
+      a: 'Da. Putem trage pe rând toate vocile în aceeași sesiune sau în zile diferite, păstrând același timbru și echilibru de volum pe toată piesa.',
+    },
+    {
+      q: 'Primesc și varianta pentru filmare videoclip sau copertă pentru YouTube?',
+      a: 'Da. Livrăm masterul WAV + MP3 gata de YouTube și filmare, iar prin parteneriatul HustleHub × WSOD.PROD poți beneficia de copertă grafică bonus eligibilă și -25% la primul video.',
+    },
+  ]}
+  relatedLinks={[
+    {
+      href: '/ghid/studio-inregistrari-langa-metrou-bucuresti/',
+      tag: 'ACCES M2',
+      title: '6 min de Unirii + parcare gratis',
+      cta: 'Vezi traseul →',
+    },
+    {
+      href: '/ghid/cat-costa-sa-inregistrezi-o-piesa-bucuresti/',
+      tag: 'BUGET',
+      title: 'Cât costă să înregistrezi o piesă',
+      cta: 'Citește ghidul →',
+    },
+    {
+      href: '/servicii/video-foto-artisti-bucuresti/',
+      tag: 'VIZUAL',
+      title: 'Copertă & Video HustleHub × WSOD',
+      cta: 'Vezi bonusurile →',
+    },
+  ]}
+/>

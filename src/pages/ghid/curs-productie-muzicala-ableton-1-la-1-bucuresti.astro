@@ -1,250 +1,197 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
-
-const canonicalPath = '/ghid/curs-productie-muzicala-ableton-1-la-1-bucuresti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
-const title = 'Curs Producție Muzicală & Mix Master 1:1 București | HustleHub';
-const description =
-  'Workshop-uri 1:1 de producție muzicală, Ableton Live 12 și mix & master în București (lângă Metrou Brâncoveanu): practică pe proiectele tale în Control Room.';
-
-const waCourseHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Vreau detalii despre cursul / workshop-ul 1:1 de producție muzicală și Mix & Master.'
-)}`;
-
-const faqs = [
-  {
-    q: 'Trebuie să știu deja Ableton Live sau teorie muzicală ca să încep?',
-    a: 'Nu. Fiecare ședință 1:1 se adaptează exact nivelului tău, fie că abia deschizi Ableton Live 12 prima dată, fie că faci deja beat-uri și vrei să treci la un mix și master curat.',
-  },
-  {
-    q: 'De ce e mai eficient mentoratul 1:1 în studio față de un curs de grup sau tutoriale YouTube?',
-    a: 'Pe YouTube primești sfaturi generale, fără să auzi pe monitoare de studio ce greșești concret în proiectul tău. În Control Room lucrăm 100% pe piesele și întrebările tale, pe EVE Audio SC207 în cameră tratată acustic.',
-  },
-  {
-    q: 'Pot veni cu laptopul sau cu proiectele mele începute?',
-    a: 'Da, chiar recomandăm asta. Rezolvăm blocajele reale din piesele tale și pleci acasă cu un template curat de vocal chain și mixaj pe care îl poți refolosi imediat.',
-  },
-  {
-    q: 'Cât durează o ședință și se poate programa seara sau în weekend?',
-    a: 'O ședință standard durează 2 ore, cu program flexibil inclusiv seara sau în weekend. Putem face o singură sesiune intensivă sau un plan pe mai multe ședințe.',
-  },
-];
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Curs producție muzicală & Mix Master 1:1', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Curs producție muzicală, Ableton Live 12 și Mix & Master 1:1 în București',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_01_control_wide.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
-  },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">MENTORAT &amp; CURSURI 1:1</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Curs producție muzicală &amp; Mix Master</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ABLETON LIVE 12 · MIX &amp; MASTER · 1:1 ÎN STUDIO</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Curs de producție muzicală și Mix &amp; Master 1:1 în București (vs. tutoriale YouTube)
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          Ai văzut zeci de tutoriale pe YouTube, dar beat-urile tale tot nu au punch și vocea tot nu stă curat în mix? Cel mai rapid rezolvi asta când lucrezi direct pe proiectul tău, cu feedback pe loc într-o cameră tratată acustic.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waCourseHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Programează o ședință 1:1 →
-          </a>
-          <a
-            href="/servicii/workshop-uri-ableton-live-12/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Vezi pagina Workshop 1:1
-          </a>
-        </div>
-      </header>
-
-      <!-- 4 module practice -->
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">Ce înveți concret în ședințele 1:1 la Studio HustleHub</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">Modul 1 · Beat-making &amp; Structură</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Workflow rapid în <a href="/echipamente/ableton-live-12-inginer/" class="text-signal underline underline-offset-2 hover:text-white">Ableton Live 12</a>: selecție de sunete, groove de tobe, acordaj și aliniere 808 cu kick-ul, aranjament de piesă care nu plictisește.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">Modul 2 · Înregistrare vocală curată</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Gain staging corect, poziționarea la microfon, setarea Auto-Tune și monitorizarea fără latență, editare de duble, respirații și timing.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">Modul 3 · Mixaj vocal &amp; balans</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              EQ curat (cum scoți frecvențele care înfundă), compresie, de-essing, reverb/delay pe send-uri și cum faci loc vocii într-un beat aglomerat.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">Modul 4 · Pregătire de Master</div>
-            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
-              Ascultare critică pe <a href="/echipamente/eve-audio-sc207/" class="text-signal underline underline-offset-2 hover:text-white">EVE Audio SC207</a>, referințe, loudness competitiv pentru Spotify/YouTube și export fără distorsiuni.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- De ce in studio langa metrou -->
-      <section class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <h2 class="text-xl font-bold text-white">Ce primești la finalul ședinței</h2>
-          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
-            <li>Template-ul de proiect lucrat împreună, gata de folosit pe următoarele tale piese.</li>
-            <li>Notițe clare cu setările și pașii exacți, fără presupuneri.</li>
-            <li>Feedback sincer pe piesele tale actuale (ce merge deja și ce te trage în jos).</li>
-          </ul>
-        </div>
-
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <h2 class="text-xl font-bold text-white">Unde au loc ședințele în București</h2>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-300">
-            Direct în Control Room-ul {studio.brandName} ({studio.address.street}, Sector 4): ajungi în 6 minute de la Piața Unirii pe Magistrala M2 (stația Constantin Brâncoveanu) sau cu mașina, cu parcare gratuită la intrare.
-          </p>
-          <p class="mt-3 text-xs text-zinc-400">
-            Program flexibil cu programare pe WhatsApp la {studio.phoneShort} (inclusiv seară și weekend).
-          </p>
-        </div>
-      </section>
-
-      <!-- FAQ -->
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre cursul 1:1</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <!-- Linkuri conexe -->
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/servicii/workshop-uri-ableton-live-12/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SERVICIU 06</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Workshop-uri Ableton Live 12</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi detalii →</span>
-          </a>
-          <a href="/ghid/cum-pregatesti-stems-mix-master/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">GHID TEHNIC</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Export Stems pentru Mix &amp; Master</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
-          </a>
-          <a href="/audio/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">PORTOFOLIU</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Ascultă Înainte / După Master</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Piese reale →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+<GuideArticle
+  canonicalPath="/ghid/curs-productie-muzicala-ableton-1-la-1-bucuresti/"
+  title="Curs Producție Muzicală & Ableton 1:1 București | HustleHub"
+  description="Mentorat 1:1 de producție muzicală în Ableton Live 12 și Mix & Master în București Sector 4: lucrezi direct pe piesele tale pe monitoare EVE Audio SC207."
+  headerSubtitle="MENTORAT & CURSURI 1:1"
+  breadcrumbLabel="Curs producție muzicală & Mix Master 1:1"
+  eyebrow="ABLETON LIVE 12 · MIX & MASTER · 1:1 ÎN STUDIO"
+  h1="Curs de producție muzicală, Ableton Live 12 și Mix & Master 1:1 în București"
+  lead="După zeci de tutoriale pe YouTube, mulți producători rămân blocați în același punct: 808-ul nu lovește curat cu kick-ul, aranjamentul se oprește la un loop de 8 măsuri, iar vocea nu stă în mix. În ședințele 1:1 din Control Room-ul HustleHub (Sector 4, lângă Metrou Brâncoveanu) lucrăm direct pe proiectele tale, pe monitoare EVE Audio SC207, fără teorie inutilă."
+  waText="Salut Studio HustleHub! Vreau detalii și disponibilitate pentru cursul / mentoratul 1:1 de Ableton Live 12 și Mix & Master."
+  waButtonLabel="Programează o ședință 1:1 →"
+  secondaryHref="/servicii/workshop-uri-ableton-live-12/"
+  secondaryLabel="Vezi pagina Workshop 1:1"
+  heroImage="/images/gmaps_03_control_warm.webp"
+  heroImageAlt="Control Room Studio HustleHub București pregătit pentru sesiuni 1:1 de Ableton Live 12 și mixaj"
+  heroCaption="Ședințe practice 1:1 în Control Room Studio HustleHub: Ableton Live 12, Apollo Twin X Heritage și monitoare EVE Audio SC207."
+  quickFacts={[
+    { label: 'Format ședință', value: '1:1 în studio (standard 2 ore / ședință)' },
+    { label: 'Software & Monitorizare', value: 'Ableton Live 12 + EVE Audio SC207' },
+    { label: 'Ce iei acasă', value: 'Template propriu de beat/mix + notițe clare' },
+    { label: 'Program & Locație', value: 'Flexibil (seară/weekend) · Sector 4, M2' },
+  ]}
+  table={{
+    eyebrow: 'PROGRAMĂ MODULARĂ 1:1',
+    heading: 'Ce lucrăm concret în cele 4 module (poți alege unul sau toate)',
+    intro: 'Nu urmăm o programă rigidă de școală. Alegem exact modulele care rezolvă blocajele tale actuale, direct pe laptopul și proiectele tale.',
+    headers: ['Modul', 'Focus tehnic în Ableton Live 12', 'Rezultat concret la finalul ședinței'],
+    rows: [
+      {
+        cols: [
+          'Modul 1 · Beat-making & Structură',
+          'Selecție sunete, groove tobe, aliniere în fază 808 + kick, aranjament complet',
+          'Treci din loop de 8 măsuri într-un beat complet cu tranziții curate',
+        ],
+      },
+      {
+        cols: [
+          'Modul 2 · Înregistrare vocală',
+          'Gain staging (-18 / -6 dB), poziție la microfon, monitorizare Auto-Tune, comping',
+          'Știi să tragi voci curate fără clipping, cu duble aliniate ritmic',
+        ],
+      },
+      {
+        cols: [
+          'Modul 3 · Mixaj & Vocal Chain',
+          'EQ substractiv, compresie serială, de-essing, send-uri reverb/delay, balans',
+          'Pleci cu un Vocal Chain și template de mixaj salvat în Ableton',
+        ],
+      },
+      {
+        cols: [
+          'Modul 4 · Pregătire de Master',
+          'Ascultare critică pe EVE Audio SC207, referințe, clipping/limiting, LUFS',
+          'Export curat fără distorsiuni, gata de Spotify și YouTube',
+        ],
+      },
+    ],
+    note: 'Dacă lucrezi deja în FL Studio sau Logic Pro, principiile de mixaj, gain staging, 808 phase alignment și masterizare sunt 100% transferabile pe DAW-ul tău.',
+  }}
+  sections={[
+    {
+      title: '1. De ce tutorialele YouTube te blochează și ce schimbă o cameră tratată',
+      summary: 'Auzi pentru prima dată ce se întâmplă cu adevărat sub 100 Hz în piesele tale.',
+      open: true,
+      paragraphs: [
+        'Tutorialele gratuite de pe YouTube au un defect major: autorul lucrează pe o piesă care sună deja bine și aplică niște setări care nu se potrivesc cu camera, microfonul sau sample-urile tale. În plus, dacă mixezi acasă într-o cameră netratată pe boxe mici sau căști de gaming, auzi un bas mincinos: fie prea mult în colțuri, fie aproape deloc în centrul camerei.',
+        'Când deschizi proiectul tău în Control Room-ul Studio HustleHub, pe monitoare EVE Audio SC207 într-o cameră tratată acustic, auzi imediat în 30 de secunde de ce mixul tău suna înfundat în mașină. Îți arătăm concret unde se bat frecvențele și cum să iei decizii rapide de EQ și volum, fără să pui 12 pluginuri inutile pe un singur canal.',
+      ],
+      bullets: [
+        {
+          label: 'Zero timp pierdut pe ce știi deja',
+          text: 'Într-un curs de grup de 15 persoane pierzi jumătate din timp cu întrebările altora. În 1:1 lucrăm 100% pe nivelul și genul tău (Trap, Rap, Drill, Pop, Electronic, R&B).',
+        },
+        {
+          label: 'Corecție pe loc pe proiectul tău',
+          text: 'Vii cu 2-3 proiecte începute. Le deschidem împreună, le reparăm pas cu pas și îți explicăm logica din spatele fiecărei mișcări.',
+        },
+      ],
+    },
+    {
+      title: '2. Workflow rapid în Ableton Live 12: de la idee la beat finisat',
+      summary: 'Template de pornire, selecție de sunete, groove și alinierea 808 cu kick-ul.',
+      open: false,
+      paragraphs: [
+        'Cel mai mare dușman al unui beat-maker este să piardă două ore căutând un snare sau reparând un 808 care se anulează în fază cu kick-ul. În Modulul 1 construim un workflow rapid în Ableton Live 12: librărie organizată, template cu grupuri pre-rutate (Drums, Bass, Melodics, FX) și scurtături de tastatură care îți reduc la jumătate timpul de lucru.',
+        'Punem accent mare pe low-end: cum acordezi 808-ul exact în tonalitatea piesei, cum verifici faza dintre kick și 808 cu un osciloscop, când folosești sidechain scurt vs. sidechain dinamic pe frecvențe joase și cum adaugi saturație controlată ca basul să se audă clar și pe difuzorul telefonului.',
+      ],
+      ordered: [
+        {
+          label: 'Selecția de sunete bate mixajul greu',
+          text: 'Învățăm să alegem din start un kick și un snare care se potrivesc ca timbru, ca să nu pierzi timp încercând să salvezi un sample slab cu 5 pluginuri.',
+        },
+        {
+          label: 'Groove și micro-timing',
+          text: 'Cum folosești Groove Pool și mici deplasări de hi-hat și percusiuni ca beat-ul să aibă mișcare, nu să sune rigid ca un metronom.',
+        },
+        {
+          label: 'Aranjament care lasă loc vocii',
+          text: 'Structură clară (Intro, Strofă, Pre-refren, Refren, Bridge) cu tăieri scurte înainte de drop și spațiu în zona 1-4 kHz pentru artist.',
+        },
+      ],
+    },
+    {
+      title: '3. Mixaj vocal curat: Vocal Chain, EQ, compresie și efecte pe send-uri',
+      summary: 'Cum faci vocea să stea în față fără să urli în microfon și fără să sune subțire.',
+      open: false,
+      paragraphs: [
+        'Vocea este elementul pe care ascultătorul îl judecă în primele 3 secunde. În Modulul 3 construim pas cu pas un Vocal Chain curat pe care îl salvezi ca preset în Ableton Live 12 și îl poți refolosi pe următoarele 20 de piese.',
+        'Explicăm clar ordinea logică a procesoarelor: curățare (high-pass filter la 80-100 Hz și tăieri înguste pe rezonanțele camerei), control dinamic prin două compresoare ușoare în serie (unul rapid care prinde vârfurile, al doilea mai lent care aduce densitate), de-essing țintit pe 5-8 kHz și abia apoi EQ de caracter pentru aer și prezență.',
+      ],
+      bullets: [
+        {
+          label: 'Reverb și Delay pe Return Tracks (Send-uri)',
+          text: 'Nu punem reverbul direct pe canalul vocii. Îl punem pe un Return Track cu high-pass la 250-300 Hz și sidechain ușor din voce, ca spațiul să fie mare dar cuvintele să rămână clare.',
+        },
+        {
+          label: 'Automatizare de volum înainte de compresor',
+          text: 'Câteva minute de clip gain pe silabele prea tari sau prea încete fac compresorul să lucreze mult mai muzical.',
+        },
+        {
+          label: 'Cum cureți frecvențele care înfundă (200-400 Hz)',
+          text: 'Învățăm să recunoști „noroiul” din medii-joase și să îl tai curat cu EQ dinamic, fără să lași vocea subțire.',
+        },
+      ],
+    },
+    {
+      title: '4. Pregătire de Master, referințe și export fără distorsiuni',
+      summary: 'Cum verifici piesa față de o referință reală și cum atingi volum competitiv.',
+      open: false,
+      paragraphs: [
+        'Multe piese făcute acasă sună bine la 50% volum în cameră, dar se prăbușesc când intră în playlist lângă o piesă de pe Spotify. În Modulul 4 lucrăm pe ascultare critică cu piese de referință aliniate la același volum (level-matched), ca urechea să nu fie păcălită de ce e mai tare.',
+        'Îți arătăm cum pregătești mix bus-ul (compresie de glue cu 1-2 dB gain reduction, soft clipping discret pe tranzienți de tobe și limiter curat cu True Peak la -1.0 dBTP), ce înseamnă concret LUFS integrat vs. short-term și cum exporți fișierele WAV și MP3 fără clipping inter-sample.',
+      ],
+      bullets: [
+        {
+          label: 'Ascultare pe referințe reale',
+          text: 'Comparăm proiectul tău cu piese comerciale și cu mixurile noastre reale de pe hustlehub.ro/audio/ (WHITE, BARCA, PRESTO, ARME LETALE).',
+        },
+        {
+          label: 'Verificare Mono',
+          text: 'Testăm mixul în Mono ca să prindem imediat problemele de fază pe refren sau pe synth-uri stereo prea late.',
+        },
+      ],
+    },
+  ]}
+  honestNoteTitle="Pentru cine merită mentoratul 1:1 și când mai bine înveți gratis acasă"
+  honestNoteBody="Dacă abia ieri ai instalat Ableton și nu știi încă unde e butonul de Play sau cum să încarci un sample, merită să petreci 1-2 săptămâni acasă cu tutorialele de bază ca să te obișnuiești cu interfața. Mentoratul 1:1 în studio îți aduce cel mai mare salt atunci când ai deja câteva proiecte începute, știi ce vrei să sune, dar te blochezi la calitate, low-end, voce sau finisare. O singură ședință de 2 ore pe proiectele tale îți economisește luni de încercări pe ghicite."
+  faqHeading="Întrebări frecvente despre cursul 1:1 de producție și Mix & Master"
+  faqs={[
+    {
+      q: 'Trebuie să știu deja Ableton Live sau teorie muzicală ca să încep?',
+      a: 'Nu este obligatoriu. Adaptăm fiecare ședință exact nivelului tău, fie că ești la primele beat-uri în Ableton Live 12, fie că produci deja de 1-2 ani și vrei să treci la un mix și master curat.',
+    },
+    {
+      q: 'Pot veni cu laptopul meu și cu proiectele la care lucrez acum?',
+      a: 'Da, chiar asta recomandăm. Lucrăm direct pe proiectele tale ca să rezolvăm blocajele reale și să pleci acasă cu template-ul și setările salvate chiar pe laptopul tău.',
+    },
+    {
+      q: 'Funcționează și dacă folosesc FL Studio sau Logic Pro?',
+      a: 'Da. Pentru partea de înregistrare vocală, EQ, compresie, balans, 808 și masterizare, principiile sunt identice în orice DAW. Putem lucra fie pe Ableton Live 12 în studio, fie direct pe laptopul tău cu FL Studio sau Logic Pro.',
+    },
+    {
+      q: 'Cât durează o ședință și se poate programa seara sau în weekend?',
+      a: 'O ședință standard durează 2 ore, timp suficient ca să intrăm în profunzime fără să obosim urechea. Programul este flexibil, cu programare pe WhatsApp la 0790 758 134, inclusiv seara și în weekend.',
+    },
+    {
+      q: 'Unde au loc ședințele și pot parca ușor?',
+      a: 'Ședințele au loc în Control Room-ul Studio HustleHub, pe Intrarea Crișul Alb 17, Sector 4, București, la câteva minute de Metrou Constantin Brâncoveanu (M2, 6 min de Piața Unirii), cu parcare gratuită chiar la intrare.',
+    },
+  ]}
+  relatedLinks={[
+    {
+      href: '/servicii/workshop-uri-ableton-live-12/',
+      tag: 'SERVICIU 06',
+      title: 'Workshop-uri Ableton Live 12 & Mix 1:1',
+      cta: 'Vezi detalii →',
+    },
+    {
+      href: '/ghid/cum-pregatesti-stems-mix-master/',
+      tag: 'GHID TEHNIC',
+      title: 'Cum exporți stems corect pentru Mix & Master',
+      cta: 'Citește ghidul →',
+    },
+    {
+      href: '/audio/',
+      tag: 'PORTOFOLIU',
+      title: 'Ascultă Înainte / După Master (piese reale)',
+      cta: 'Ascultă acum →',
+    },
+  ]}
+/>

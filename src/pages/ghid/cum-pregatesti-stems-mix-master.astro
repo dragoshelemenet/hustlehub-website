@@ -1,311 +1,211 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
-
-const canonicalPath = '/ghid/cum-pregatesti-stems-mix-master/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
-const title = 'Cum Pregătești Stems pentru Mix & Master Remote | HustleHub';
-const description =
-  'Ghid practic de export stems pentru mix și master remote (Ableton Live, FL Studio, Logic Pro): WAV 24-bit, -6 dB headroom, fără limiter pe master.';
-
-const waRemoteHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! Am pregătit fișierele pentru Mix & Master remote și vreau o ofertă.'
-)}`;
-
-const faqs = [
-  {
-    q: 'În ce format trimit piesa pentru mix și master remote?',
-    a: 'Trimite fișiere WAV la 24-bit și 44.1 kHz sau 48 kHz (în rata proiectului tău), exportate din același punct de start (măsura 1, secunda 0:00). Evită MP3, fiindcă pierde detalii care nu se mai recuperează în mixaj.',
-  },
-  {
-    q: 'Las efectele pe voce sau pe canalul master când export?',
-    a: 'Scoate orice limiter, maximizer sau compresor pus pe canalul master. Pentru voce trimite pistele uscate (dry), fără reverb și delay, dar poți adăuga și o referință separată (rough mix) ca să auzim vibe-ul pe care îl urmărești.',
-  },
-  {
-    q: 'Ce fac dacă am doar negativul într-un singur fișier și vocea separat?',
-    a: 'Putem lucra și așa (două piste: negativ + voce principală + dublaje/ad-lib-uri separate). Dacă ai însă și trackout-ul beat-ului (tobe, bass 808, melodii separate), mixul iese mai curat și vocea stă mult mai natural în instrumental.',
-  },
-  {
-    q: 'Cât durează livrarea și ce fișiere primesc înapoi?',
-    a: 'În mod normal livrăm în 24 până la 72 de ore, în funcție de complexitatea proiectului. Primești varianta de preview pentru feedback și, după revizii, masterul final în WAV 24-bit și MP3 320 kbps.',
-  },
-  {
-    q: 'Cum trimit fișierele și cum aflu prețul exact?',
-    a: 'Urcă arhiva ZIP sau folderul în Google Drive sau WeTransfer și trimite linkul pe WhatsApp la 0790 758 134, alături de numărul de piste, BPM și o piesă de referință. Îți răspundem cu oferta și termenul de livrare.',
-  },
-];
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Ghid export stems', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Cum pregătești stems și voce pentru Mix & Master remote',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_06_daw_amber.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
-  },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">GHID MIX &amp; MASTER</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Ghid export stems</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">GHID TEHNIC · STUDIO &amp; REMOTE</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Cum pregătești stems și voce pentru Mix &amp; Master remote
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          O piesă bună sună mai clar la mixaj dacă fișierele pleacă curate din proiectul tău. Urmează lista scurtă de mai jos înainte să încarci arhiva pe Google Drive sau WeTransfer.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waRemoteHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Trimite linkul pe WhatsApp →
-          </a>
-          <a
-            href="/audio/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Ascultă Înainte / După
-          </a>
-        </div>
-      </header>
-
-      <!-- Checklist rapid -->
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">Checklist rapid înainte de export</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">Format</div>
-            <p class="mt-1.5 text-sm leading-relaxed text-zinc-200">
-              WAV lossless 24-bit, la 44.1 kHz sau 48 kHz (exact rata sesiunii tale). Nu converti din MP3 în WAV și nu schimba sample rate-ul la export.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">Nivel și headroom</div>
-            <p class="mt-1.5 text-sm leading-relaxed text-zinc-200">
-              Păstrează vârfurile în jur de −6 dB (fără clipping / roșu pe canal). Fără limiter, maximizer sau compresor pe canalul Master.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">Aliniere și lungime</div>
-            <p class="mt-1.5 text-sm leading-relaxed text-zinc-200">
-              Toate pistele încep din același punct (0:00 / măsura 1) și au aceeași durată, inclusiv liniștea până la finalul cozii de reverb.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">Denumire și context</div>
-            <p class="mt-1.5 text-sm leading-relaxed text-zinc-200">
-              Numește pistele simplu (Lead_Vocal, Dublaj_Stanga, Adlib, Beat, 808) și include un fișier rough_mix.mp3 plus BPM, tonalitatea și 1-2 piese de referință.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Dry vs Wet + Piste -->
-      <section class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <h2 class="text-xl font-bold text-white">Ce să lași activ vs. ce să oprești</h2>
-          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
-            <li><strong class="text-emerald-400">Oprește:</strong> reverb, delay, EQ/compresie puse în grabă și orice plugin pe Master bus.</li>
-            <li><strong class="text-emerald-400">Lasă activ doar dacă ține de sound:</strong> Auto-Tune cu setările exacte pe care le vrei păstrate (poți trimite și dubla dry fără Auto-Tune, ca siguranță) sau efecte creative pe un ad-lib specific.</li>
-            <li><strong class="text-emerald-400">Adaugă separat:</strong> o variantă rough mix ca să auzim balanța de volum și ideea ta de atmosferă.</li>
-          </ul>
-        </div>
-
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <h2 class="text-xl font-bold text-white">2 variante acceptate</h2>
-          <ul class="mt-4 space-y-3 text-sm leading-relaxed text-zinc-300">
-            <li>
-              <strong class="text-white">Voce + negativ (2 piste):</strong> funcționează rapid pentru single-uri pe beat stereo. Separă măcar Lead Vocal, dublajele și ad-lib-urile pe piste diferite.
-            </li>
-            <li>
-              <strong class="text-white">Trackout / stems complet:</strong> tobele, kick, snare, bass/808, melodiile și vocile fiecare pe pista ei. Așa putem face loc vocii în instrumental și obține un master mai curat și mai puternic.
-            </li>
-          </ul>
-          <p class="mt-4 text-xs text-zinc-400">
-            Vezi cum sună piesele reale lucrate în Control Room pe monitoare{' '}
-            <a href="/echipamente/eve-audio-sc207/" class="text-signal underline underline-offset-2 hover:text-white">EVE Audio SC207</a>
-            {' '}în pagina{' '}
-            <a href="/audio/" class="text-signal underline underline-offset-2 hover:text-white">/audio/</a>.
-          </p>
-        </div>
-      </section>
-
-      <!-- Pași pe DAW (details native, scurte pe mobil, indexate 100%) -->
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">PAȘI RAPIZI ÎN DAW</p>
-        <h2 class="mt-2 text-2xl font-bold text-white">Cum exporți corect din programul tău</h2>
-        <div class="mt-5 space-y-3">
-          <details open class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-              <span>Ableton Live 12 (Export All Individual Tracks)</span>
-              <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-            </summary>
-            <div class="border-t border-white/[0.08] px-5 py-4 text-sm leading-relaxed text-zinc-300">
-              Selectează întreaga lungime a piesei din măsura 1 până după ultima coadă de efect. Intră la <strong>File → Export Audio/Video</strong>, la <strong>Rendered Track</strong> alege <strong>All Individual Tracks</strong>, oprește <strong>Include Return and Master Effects</strong> (pentru voce uscată), setează <strong>WAV, 24-bit, 44.1 kHz / 48 kHz, Dither: No Dither</strong>, <strong>Normalize: Off</strong> și salvează într-un folder nou.
-            </div>
-          </details>
-
-          <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-              <span>FL Studio (Split Mixer Tracks)</span>
-              <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-            </summary>
-            <div class="border-t border-white/[0.08] px-5 py-4 text-sm leading-relaxed text-zinc-300">
-              Asigură-te că fiecare voce și instrument e rutat pe propriul canal din Mixer și dezactivează plugin-urile de pe canalul Master. Intră la <strong>File → Export → Wave file</strong>, bifează <strong>Split mixer tracks</strong>, alege <strong>Full song</strong>, <strong>24Bit int</strong>, <strong>Trim PDC silence: On</strong> și <strong>Enable insert effects</strong> doar dacă păstrezi un Auto-Tune necesar. Șterge fișierul <code>Current</code> și <code>Master</code> rezultate din folder înainte de arhivare.
-            </div>
-          </details>
-
-          <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-              <span>Logic Pro (All Tracks as Audio Files)</span>
-              <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-            </summary>
-            <div class="border-t border-white/[0.08] px-5 py-4 text-sm leading-relaxed text-zinc-300">
-              Alege <strong>File → Export → All Tracks as Audio Files</strong>. Bifează <strong>Bypass Effect Plug-ins</strong> (dacă vrei piste dry curate), setează <strong>Format: Wave</strong>, <strong>Bit Depth: 24-bit</strong>, <strong>Normalize: Off</strong> și <strong>Range: Extend File Length to Project End</strong>, ca toate pistele să înceapă și să se termine în exact același loc.
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <!-- Greșeli frecvente -->
-      <section class="lg-glass mt-12 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">5 greșeli care întârzie sau strică mixul</h2>
-        <ol class="mt-4 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-zinc-300">
-          <li>Limiter sau „mastering preset” lăsat pornit pe canalul Master.</li>
-          <li>Piste exportate de la începutul fiecărui clip vocal, nu de la 0:00 (se pierde sincronizarea).</li>
-          <li>Fișiere MP3 sau înregistrări direct din telefon / WhatsApp trimise pentru masterizare.</li>
-          <li>Reverb și delay imprimate prea tare pe vocea principală (nu mai pot fi scoase la mix).</li>
-          <li>Lipsa fișierului de referință sau a notei despre BPM și tonalitate (mai ales când lucrăm și cu Auto-Tune).</li>
-        </ol>
-      </section>
-
-      <!-- FAQ -->
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre Mix &amp; Master remote</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <!-- Linkuri conexe -->
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/servicii/mix-master-bucuresti-remote/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SERVICIU 03</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Mix &amp; Master București &amp; Remote</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi cum lucrăm →</span>
-          </a>
-          <a href="/audio/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">PORTOFOLIU AUDIO</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Ascultă Înainte / După Master</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">12 piese reale →</span>
-          </a>
-          <a href="/servicii/inregistrari-vocale-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SERVICIU 01</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Înregistrări Vocale Sector 4</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Cabină tratată 24/7 →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+<GuideArticle
+  canonicalPath="/ghid/cum-pregatesti-stems-mix-master/"
+  title="Cum Pregătești Stems pentru Mix & Master Remote | HustleHub"
+  description="Ghid tehnic de export stems pentru Mix & Master remote (Ableton Live 12, FL Studio, Logic Pro): WAV 24-bit, -6 dB headroom, fără limiter pe master."
+  headerSubtitle="GHID MIX & MASTER"
+  breadcrumbLabel="Ghid export stems"
+  eyebrow="GHID TEHNIC · STUDIO & REMOTE"
+  h1="Cum pregătești stems și voce pentru Mix & Master remote fără să pierzi calitate"
+  lead="Jumătate din claritatea unui mix remote se decide înainte ca fișierele să ajungă în Control Room. Dacă exporți corect din Ableton Live 12, FL Studio sau Logic Pro, inginerul intră direct în mixaj și masterizare pe monitoarele EVE Audio SC207 în loc să repare clipping, decalaje de ritm sau reverb imprimat prea tare."
+  waText="Salut Studio HustleHub! Am pregătit fișierele pentru Mix & Master remote și vreau o ofertă."
+  waButtonLabel="Trimite linkul pe WhatsApp →"
+  secondaryHref="/audio/"
+  secondaryLabel="Ascultă Înainte / După"
+  heroImage="/images/gmaps_06_daw_amber.webp"
+  heroImageAlt="Sesiune de mixaj și masterizare în Ableton Live 12 la Studio HustleHub București"
+  heroCaption="Mix & Master în Control Room Studio HustleHub pe Ableton Live 12 și monitoare EVE Audio SC207."
+  quickFacts={[
+    { label: 'Format obligatoriu', value: 'WAV lossless 24-bit · 44.1 kHz sau 48 kHz' },
+    { label: 'Headroom & Master', value: 'Vârfuri în jur de -6 dB · Fără limiter pe Master' },
+    { label: 'Aliniere piste', value: 'Toate pornesc din 0:00 (măsura 1), lungime identică' },
+    { label: 'Livrare standard', value: '24-72h (WAV 24-bit + MP3 320 kbps pentru streaming)' },
+  ]}
+  table={{
+    eyebrow: 'MATRICE EXPORT PE DAW',
+    heading: 'Setări exacte de export pentru cele mai folosite programe',
+    intro: 'Folosește tabelul de mai jos ca verificare rapidă înainte să apeși Export. Păstrează întotdeauna rata de eșantionare (sample rate) nativă a proiectului tău.',
+    headers: ['DAW', 'Meniu export', 'Setări cheie', 'Atenție la'],
+    rows: [
+      {
+        cols: [
+          'Ableton Live 12',
+          'File → Export Audio/Video',
+          'Rendered Track: All Individual Tracks · WAV · 24-bit · Dither: No Dither · Normalize: Off',
+          'Oprește Include Return and Master Effects ca vocile să iasă curate (dry)',
+        ],
+      },
+      {
+        cols: [
+          'FL Studio',
+          'File → Export → Wave file',
+          'Split mixer tracks: On · Mode: Full song · 24Bit int · Trim PDC silence: On',
+          'Fiecare track trebuie rutat pe canal separat în Mixer. Șterge fișierele Master și Current din folder',
+        ],
+      },
+      {
+        cols: [
+          'Logic Pro',
+          'File → Export → All Tracks as Audio Files',
+          'Format: Wave · Bit Depth: 24-bit · Normalize: Off · Range: Extend File Length to Project End',
+          'Bifează Bypass Effect Plug-ins pentru piste uscate și scoate plugin-urile de pe Stereo Out',
+        ],
+      },
+      {
+        cols: [
+          'Pro Tools / Cubase / Reaper',
+          'Commit / Export Selected Tracks (Render Stems)',
+          'WAV 24-bit · 44.1/48 kHz · din măsura 1 până după coada ultimului sunet',
+          'Verifică dacă pistele mono (voce, kick, 808) rămân mono și nu devin stereo inutile',
+        ],
+      },
+    ],
+    note: 'Nu converti niciodată un fișier MP3 în WAV sperând să îi crești calitatea. Exportă mereu direct din proiectul original.',
+  }}
+  sections={[
+    {
+      title: '1. Specificațiile tehnice de bază: format, sample rate și headroom',
+      summary: 'De ce cerem WAV 24-bit, -6 dB headroom și zero procesare pe canalul Master',
+      open: true,
+      paragraphs: [
+        'Când lucrezi pe 24-bit, păstrezi o plajă dinamică uriașă fără zgomot de cuantizare, chiar dacă semnalul e mai încet. De aceea nu ai nevoie să împingi volumul aproape de 0 dB înainte de mixaj. Un mix care ajunge la noi cu vârfuri în jur de -6 dB (și fără clipping pe niciun canal individual) ne lasă spațiu curat pentru compresie analog-style, saturație și mastering.',
+        'La fel de important este să lași rata de eșantionare a sesiunii tale. Dacă ai tras la 44.1 kHz, exporți la 44.1 kHz. Dacă ai lucrat la 48 kHz (standard bun și pentru video/YouTube), exporți la 48 kHz. Schimbarea inutilă între 44.1 și 48 kHz în timpul exportului nu adaugă calitate.',
+      ],
+      bullets: [
+        {
+          label: 'Format fișiere',
+          text: 'WAV 24-bit (fără compresie, fără MP3, fără M4A). Nu bifa Normalize la export, pentru că îți strică echilibrul și ridică zgomotul de fond.',
+        },
+        {
+          label: 'Canalul Master curat',
+          text: 'Dezactivează orice limiter, maximizer, Ozone sau compresor de pe Master Bus. Dacă ai un limiter pornit, dinamica e deja zdrobită și nu se mai poate desface la mastering.',
+        },
+        {
+          label: 'Master final pentru streaming',
+          text: 'Noi calibrăm masterul pentru platformele reale: loudness competitiv pentru Spotify și Apple Music (referința de normalizare e -14 LUFS, iar pentru broadcast TV/video -23 LUFS), cu True Peak controlat sub -1 dBTP ca să nu distorsioneze la conversia în AAC/OGG.',
+        },
+      ],
+    },
+    {
+      title: '2. Dry vs. Wet: ce efecte oprești și ce poți lăsa pornit',
+      summary: 'Cum procedezi cu Auto-Tune, reverb, delay și efectele creative',
+      open: false,
+      paragraphs: [
+        'Regula de aur în Mix & Master remote este simplă: efectele de spațiu (reverb, delay) și EQ-ul sau compresia puse în grabă se opresc înainte de export. Un reverb imprimat pe vocea principală nu mai poate fi scos, iar atunci când comprimăm vocea în mix, reverbul urcă în față și face vocea să sune îndepărtat și murdar.',
+        'Există însă efecte care fac parte din identitatea piesei, cum ar fi Auto-Tune setat agresiv pe Trap sau un filtru de tip telefon pe un ad-lib. Pentru acestea avem o metodă sigură.',
+      ],
+      bullets: [
+        {
+          label: 'Oprește obligatoriu',
+          text: 'Reverb, delay, chorus pus pe voce, limiter, clippers agresivi și orice plugin de pe Master.',
+        },
+        {
+          label: 'Auto-Tune și efecte creative',
+          text: 'Dacă ții neapărat la setarea ta de Auto-Tune, trimite atât pista cu Auto-Tune (etichetată Lead_Vocal_AT), cât și dubla complet uscată (Lead_Vocal_DRY). Dacă ne dai tonalitatea, îl putem seta noi curat în studio.',
+        },
+        {
+          label: 'Trimite mereu un Rough Mix',
+          text: 'Exportă separat un rough_mix.mp3 cu toate efectele tale pornite. Nu mixăm pe el, dar ne arată în 30 de secunde exact ce atmosferă, ce volum pe voce și ce efecte ai avut în cap.',
+        },
+      ],
+    },
+    {
+      title: '3. Două variante de trimitere: 2-track vs. Trackout complet',
+      summary: 'Ce piste separăm minim și cum le denumești ca să nu pierdem timp',
+      open: false,
+      paragraphs: [
+        'Acceptăm ambele variante de lucru, în funcție de ce ai disponibil. Nu trebuie să te blochezi dacă producătorul beat-ului nu ți-a dat trackout-ul, dar e bine să știi ce se poate face în fiecare caz.',
+      ],
+      bullets: [
+        {
+          label: 'Varianta 1: Negativ stereo + voci separate',
+          text: 'Ne trimiți beat-ul în WAV stereo și pistele vocale separate: Lead_Vocal, Dublaj_Refren_L, Dublaj_Refren_R, Adlibs. Nu lipi niciodată vocea peste beat într-un singur fișier.',
+        },
+        {
+          label: 'Varianta 2: Trackout / Stems complet',
+          text: 'Kick, Snare, Clap, HiHat, 808, Melody_1, Melody_2, FX, plus toate pistele vocale separate. Este varianta optimă pentru single-uri, fiindcă putem controla separat impactul kick-ului cu 808-ul și putem face loc vocii fără să tăiem din energia beat-ului.',
+        },
+        {
+          label: 'Denumire clară a fișierelor',
+          text: 'Evită nume precum Audio_01_Take_14.wav. Folosește nume scurte și clare (01_Beat.wav, 02_Lead_Strof1.wav, 03_Refren_Lead.wav, 04_Adlibs.wav) și pune în numele folderului BPM-ul și tonalitatea, de exemplu: Artist_Piesa_140BPM_Fm.',
+        },
+      ],
+    },
+    {
+      title: '4. Cum verifici arhiva în 2 minute înainte să o încarci',
+      summary: 'Testul simplu care prinde 99% din erorile de export înainte de trimitere',
+      open: false,
+      paragraphs: [
+        'Înainte să arhivezi folderul și să îl urci pe Google Drive sau WeTransfer, fă un test rapid care durează mai puțin de două minute. Îți garantează că nu pierdem o zi dus-întors cu re-exporturi.',
+      ],
+      ordered: [
+        {
+          label: 'Deschide un proiect gol în DAW',
+          text: 'Trage toate fișierele WAV exportate din folder direct pe măsura 1 (0:00) în proiectul gol.',
+        },
+        {
+          label: 'Apasă Play și ascultă 30 de secunde pe strofă și refren',
+          text: 'Verifică dacă vocea este sincronizată perfect pe beat, dacă nu lipsește niciun ad-lib și dacă nu apare vreun click sau tăietură bruscă.',
+        },
+        {
+          label: 'Verifică lipsa clipping-ului',
+          text: 'Uită-te pe master meter în proiectul gol. Dacă totul stă sub 0 dB și sună curat, fișierele sunt pregătite.',
+        },
+        {
+          label: 'Arhivează și trimite linkul',
+          text: 'Pune totul într-o arhivă ZIP împreună cu rough_mix.mp3 și un fișier text cu BPM, tonalitate și 1-2 linkuri de referință, apoi trimite linkul pe WhatsApp la 0790 758 134.',
+        },
+      ],
+    },
+  ]}
+  honestNoteTitle="Mixajul bun nu salvează o înregistrare trasă în ecou și clipping"
+  honestNoteBody="Îți spunem sincer de la început: dacă ai tras vocea acasă într-o cameră goală cu ecou puternic sau cu microfonul dat prea tare în roșu, niciun plugin din lume nu o poate face să sune ca într-o cabină tratată. Dacă ești în București și ai dubii despre calitatea dublelor tale, mai bine ne trimiți un fragment de 15 secunde pe WhatsApp înainte să plătești mixajul. Îți spunem pe loc dacă merită mixată așa sau dacă ieși mai bine și mai ieftin să retragi vocea într-o oră în cabina noastră cu Lewitt LCT 540 S."
+  faqHeading="Întrebări frecvente despre exportul de stems și Mix & Master remote"
+  faqs={[
+    {
+      q: 'În ce format trebuie să trimit fișierele pentru Mix & Master remote?',
+      a: 'Trimite fișiere WAV 24-bit la 44.1 kHz sau 48 kHz (exact rata proiectului tău), toate aliniate din măsura 1 (0:00). Evită MP3, fiindcă pierde frecvențe care nu mai pot fi recuperate.',
+    },
+    {
+      q: 'Ce fac dacă am tras doar pe telefon sau pe un microfon USB ieftin?',
+      a: 'Trimite-ne un sample scurt de 15-20 de secunde pe WhatsApp la 0790 758 134. Îl ascultăm gratuit pe monitoarele EVE Audio SC207 și îți spunem sincer dacă putem scoate un mix curat sau dacă merită o reînregistrare în cabină.',
+    },
+    {
+      q: 'Pot trimite și un proiect întreg de Ableton Live 12 în loc de stems?',
+      a: 'Da. Pentru că lucrăm nativ în Ableton Live 12, dacă folosești același DAW poți face Collect All and Save și să trimiți folderul proiectului. Totuși, dacă folosești plugin-uri terțe specifice, stems-urile WAV 24-bit rămân cea mai sigură metodă.',
+    },
+    {
+      q: 'Cât durează livrarea și ce primesc la final?',
+      a: 'Livrarea standard este de 24-72h, în funcție de complexitatea proiectului. Primești mai întâi varianta de preview pentru feedback și revizii, apoi masterul final în WAV 24-bit (gata de Spotify/Apple Music) și MP3 320 kbps.',
+    },
+    {
+      q: 'Unde pot asculta cum sună piesele mixate și masterizate la HustleHub?',
+      a: 'Intră pe pagina /audio/ de pe site, unde poți comuta live între Înainte și După Mix & Master pe piese reale lucrate în studio, precum WHITE, BARCA, PRESTO și ARME LETALE.',
+    },
+  ]}
+  relatedLinks={[
+    {
+      href: '/servicii/mix-master-bucuresti-remote/',
+      tag: 'SERVICIU 03',
+      title: 'Mix & Master București & Remote',
+      cta: 'Vezi cum lucrăm →',
+    },
+    {
+      href: '/audio/',
+      tag: 'PORTOFOLIU AUDIO',
+      title: 'Ascultă Înainte / După Master',
+      cta: 'Ascultă piese reale →',
+    },
+    {
+      href: '/ghid/cum-lansezi-o-piesa-pe-spotify-romania/',
+      tag: 'GHID LANSARE',
+      title: 'Cum lansezi piesa pe Spotify & TikTok',
+      cta: 'Vezi pașii următori →',
+    },
+  ]}
+/>

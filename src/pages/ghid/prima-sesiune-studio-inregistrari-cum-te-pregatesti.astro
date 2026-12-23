@@ -1,256 +1,223 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import BassBackdrop from '../../components/BassBackdrop.astro';
-import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
-import { studio } from '../../data/studio';
+import GuideArticle from '../../components/GuideArticle.astro';
 
 export const prerender = true;
-
-const canonicalPath = '/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/';
-const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
-const title = 'Prima Sesiune la Studio de Înregistrări: Checklist | Studio HustleHub';
-const description =
-  'Cum te pregătești pentru prima sesiune la studio de înregistrări în București: format beat, voce, versuri și ce se întâmplă în cabină cu inginerul.';
-
-const waFirstHref = `https://wa.me/40790758134?text=${encodeURIComponent(
-  'Salut Studio HustleHub! E prima mea sesiune la studio și vreau să programăm o înregistrare.'
-)}`;
-
-const faqs = [
-  {
-    q: 'Pot veni la studio dacă nu am mai înregistrat niciodată profesional?',
-    a: 'Da. Inginerul nostru lucrează cu tine pas cu pas: poziția față de microfon, respirație, timing și cum să scoți cea mai bună dublă fără stres.',
-  },
-  {
-    q: 'Cum aduc negativul (beat-ul) la studio?',
-    a: 'Cel mai bine îl trimiți în avans pe WhatsApp/Drive sau îl aduci pe stick în format WAV (ideal și cu BPM-ul și tonalitatea notate). Dacă ai doar MP3, putem lucra și așa pentru un demo, dar pentru lansare recomandăm WAV sau trackout.',
-  },
-  {
-    q: 'Mă aud cu Auto-Tune și efecte în căști în timp ce cânt?',
-    a: 'Da. Folosim interfața Universal Audio Apollo Twin X Heritage cu procesare în timp real, așa că te auzi direct în căști cu Auto-Tune, compresie și reverb fără întârziere (latență zero).',
-  },
-  {
-    q: 'Cât durează de obicei prima sesiune pentru o piesă?',
-    a: 'Dacă vii cu versurile exersate acasă, o piesă completă (lead vocal, dublaje pe refren și ad-lib-uri) se trage confortabil în 1 până la 2 ore.',
-  },
-  {
-    q: 'Pot aduce un prieten cu mine la sesiune?',
-    a: 'Da, avem zonă de Artist Lounge separată de cabina vocală. Totuși, pentru concentrare maximă la prima sesiune, recomandăm să vii singur sau cu cel mult o persoană de încredere.',
-  },
-];
-
-const breadcrumbLd = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
-    { '@type': 'ListItem', position: 3, name: 'Prima sesiune la studio', item: canonicalUrl },
-  ],
-};
-
-const articleLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: 'Prima sesiune la studio de înregistrări: cum te pregătești ca să scoți vocea din prima',
-  description,
-  url: canonicalUrl,
-  mainEntityOfPage: canonicalUrl,
-  inLanguage: 'ro-RO',
-  datePublished: '2026-12-23',
-  dateModified: '2026-12-23',
-  image: `${studio.domain}/images/gmaps_08_vocal_booth.webp`,
-  author: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: studio.brandName,
-    url: `${studio.domain}/`,
-    logo: {
-      '@type': 'ImageObject',
-      url: `${studio.domain}/images/logo-hustlehub.png`,
-    },
-  },
-};
-
-const faqLd = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((f) => ({
-    '@type': 'Question',
-    name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
-  })),
-};
 ---
 
-<Layout
-  title={title}
-  description={description}
-  canonicalPath={canonicalPath}
-  includeFaqSchema={false}
->
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
-
-  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
-    <BassBackdrop />
-
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/" class="flex items-center gap-3">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
-          <div class="leading-tight">
-            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
-            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">CHECKLIST SESIUNE</div>
-          </div>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
-            Toate ghidurile
-          </a>
-          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Acasă
-          </a>
-          <LanguageSwitcher compact />
-        </div>
-      </div>
-    </header>
-
-    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
-      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
-        <span>/</span>
-        <span class="text-signal">Prima sesiune la studio</span>
-      </nav>
-
-      <header class="max-w-3xl">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">CHECKLIST PENTRU ARTIȘTI · BUCUREȘTI</p>
-        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-          Prima sesiune la studio de înregistrări: cum te pregătești ca să scoți vocea din prima
-        </h1>
-        <p class="mt-4 text-base leading-relaxed text-zinc-300">
-          Emoțiile de la prima intrare în cabină sunt normale, dar diferența dintre o sesiune reușită într-o oră și una blocată în trei ore ține aproape mereu de pregătirea dinainte. Iată lista scurtă pe care le-o dăm artiștilor înainte să vină la Studio HustleHub.
-        </p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a
-            href={waFirstHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
-          >
-            Programează sesiunea pe WhatsApp →
-          </a>
-          <a
-            href="/tur-360/"
-            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
-          >
-            Vezi cabina în 360°
-          </a>
-        </div>
-      </header>
-
-      <!-- Checklist 4 puncte -->
-      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
-        <h2 class="text-xl font-bold text-white sm:text-2xl">Ce pregătești cu o zi înainte</h2>
-        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">1. Negativul (Beat-ul)</div>
-            <p class="mt-1.5 text-sm leading-relaxed text-zinc-200">
-              Trimite beat-ul pe WhatsApp/Drive înainte de sesiune în format <strong>WAV</strong> (nu link de YouTube) și notează BPM-ul + tonalitatea dacă le ai. Așa intrăm direct în înregistrare din minutul 1.
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">2. Versurile și respirația</div>
-            <p class="mt-1.5 text-sm leading-relaxed text-zinc-200">
-              Cântă piesa cap-coadă de 4-5 ori acasă cu voce tare, nu în șoaptă. Marchează unde iei aer și pune textul într-o notiță curată pe telefon (cu luminozitatea setată și modul Avion pregătit).
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">3. Vocea și hidratarea</div>
-            <p class="mt-1.5 text-sm leading-relaxed text-zinc-200">
-              Bea apă la temperatura camerei și odihnește-te înainte. Evită băuturile foarte reci, lactatele grele sau alcoolul chiar înainte să intri în cabină (îngroașă saliva și obosesc corzile vocale).
-            </p>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-4">
-            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">4. 1-2 piese de referință</div>
-            <p class="mt-1.5 text-sm leading-relaxed text-zinc-200">
-              Adu 1-2 linkuri Spotify/YouTube cu sound-ul care îți place (cât Auto-Tune, cât reverb, ce energie pe ad-lib-uri). Ne ajută să setăm din start lanțul vocal exact pe gustul tău.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Ce se intampla concret in cabina -->
-      <section class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <h2 class="text-xl font-bold text-white">Cum decurge sesiunea pas cu pas</h2>
-          <ol class="mt-4 list-decimal space-y-2.5 pl-5 text-sm leading-relaxed text-zinc-300">
-            <li><strong class="text-white">Setup rapid (5-10 min):</strong> încărcăm negativul în Ableton Live 12, setăm tonalitatea și monitorizarea în căști prin <a href="/echipamente/apollo-twin-x-heritage/" class="text-signal underline underline-offset-2 hover:text-white">Apollo Twin X</a>.</li>
-            <li><strong class="text-white">Test de nivel la microfon:</strong> reglăm gain-ul pe <a href="/echipamente/lewitt-lct-540-s/" class="text-signal underline underline-offset-2 hover:text-white">Lewitt LCT 540 S</a> și distanța ideală față de pop-filter.</li>
-            <li><strong class="text-white">Tragerea dublelor principale:</strong> lucrăm pe secțiuni (strofă, refren) sau cap-coadă, câte duble e nevoie până iese energia potrivită.</li>
-            <li><strong class="text-white">Dublaje și ad-lib-uri:</strong> completăm refrenul și accentele ca piesa să aibă greutate, apoi ascultăm împreună în Control Room pe <a href="/echipamente/eve-audio-sc207/" class="text-signal underline underline-offset-2 hover:text-white">EVE Audio SC207</a>.</li>
-          </ol>
-        </div>
-
-        <div class="lg-glass rounded-3xl p-6 sm:p-7">
-          <h2 class="text-xl font-bold text-white">5 greșeli ușor de evitat</h2>
-          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
-            <li><strong class="text-white">Haine care foșnesc sau bijuterii zgomotoase:</strong> microfonul condenser de studio prinde orice fermoar sau brățară care lovește.</li>
-            <li><strong class="text-white">Telefonul pe vibrații în buzunar:</strong> pune-l pe modul Avion când intri în cabină ca să nu strice cea mai bună dublă.</li>
-            <li><strong class="text-white">Mișcatul brusc față de microfon:</strong> păstrează o palmă constantă față de pop-filter ca volumul vocii să rămână uniform.</li>
-            <li><strong class="text-white">Rușinea de a cere încă o dublă:</strong> în studio nu trebuie să iasă din prima. E complet normal să tragem 3-5 variante și să păstrăm ce sună cel mai bine.</li>
-            <li><strong class="text-white">Întârzierea din cauza traficului:</strong> dacă vii cu metroul pe M2 faci 6 min de la Unirii până la Brâncoveanu, iar cu mașina ai parcare gratuită la intrare.</li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- FAQ -->
-      <section class="mt-12">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
-        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări de la prima sesiune</h2>
-        <div class="mt-6 space-y-3">
-          {faqs.map((faq) => (
-            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
-              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
-                <span>{faq.q}</span>
-                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
-              </summary>
-              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
-                {faq.a}
-              </div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <!-- Linkuri conexe -->
-      <section class="mt-12 border-t border-white/[0.08] pt-10">
-        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
-        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <a href="/ghid/studio-inregistrari-langa-metrou-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">ACCES M2</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Studio lângă metrou (6 min de Unirii)</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi traseul →</span>
-          </a>
-          <a href="/ghid/cat-costa-sa-inregistrezi-o-piesa-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">BUGET</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Cât costă să înregistrezi o piesă</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi detaliile →</span>
-          </a>
-          <a href="/servicii/inregistrari-vocale-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
-            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SERVICIU 01</div>
-            <div class="mt-1.5 text-sm font-bold text-white">Înregistrări Vocale 24/7</div>
-            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Rezervă acum →</span>
-          </a>
-        </div>
-      </section>
-    </main>
-  </div>
-</Layout>
+<GuideArticle
+  canonicalPath="/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/"
+  title="Prima Sesiune la Studio de Înregistrări: Ghid Complet | HustleHub"
+  description="Cum te pregătești pentru prima sesiune la studio în București: beat WAV, voce, distanța la microfon, monitorizare Apollo Twin X și ce eviți în cabină."
+  headerSubtitle="CHECKLIST SESIUNE"
+  breadcrumbLabel="Prima sesiune la studio"
+  eyebrow="CHECKLIST PENTRU ARTIȘTI · BUCUREȘTI"
+  h1="Prima sesiune la studio de înregistrări: cum te pregătești ca să scoți vocea din prima"
+  lead="Emoțiile la prima intrare în cabină sunt complet normale. Diferența dintre o sesiune în care tragi piesa curat într-o oră și una în care te blochezi trei ore ține aproape mereu de ce faci cu 24 de ore înainte. Mai jos ai ghidul practic pe care îl trimitem artiștilor înainte să vină la Studio HustleHub."
+  waText="Salut Studio HustleHub! E prima mea sesiune la studio și vreau să programăm o înregistrare."
+  waButtonLabel="Programează sesiunea pe WhatsApp →"
+  secondaryHref="/tur-360/"
+  secondaryLabel="Vezi cabina în 360°"
+  heroImage="/images/gmaps_08_vocal_booth.webp"
+  heroImageAlt="Cabina vocală tratată acustic cu microfon Lewitt LCT 540 S la Studio HustleHub București"
+  heroCaption="Cabina vocală Studio HustleHub cu microfon Lewitt LCT 540 S (4 dB-A) și tratament acustic complet."
+  quickFacts={[
+    { label: 'Format beat ideal', value: 'WAV 24-bit / 44.1-48 kHz + BPM și tonalitate' },
+    { label: 'Distanța la microfon', value: '15-20 cm constant față de pop-filter' },
+    { label: 'Monitorizare în căști', value: 'Apollo Twin X Heritage (Auto-Tune fără latență)' },
+    { label: 'Durată recomandată', value: '1-2 ore pentru piesă completă (lead + dublaje + ad-lib)' },
+  ]}
+  table={{
+    eyebrow: 'CRONOLOGIA PREGĂTIRII',
+    heading: 'Ce faci din seara dinainte până în ultimele 10 minute',
+    intro: 'Dacă respecți pașii de mai jos, intri în cabină relaxat și începi să tragi efectiv din primele 10 minute ale sesiunii.',
+    headers: ['Moment', 'Ce pregătești concret', 'De ce contează în cabină'],
+    rows: [
+      {
+        cols: [
+          'Cu 24h înainte',
+          'Repeți piesa cap-coadă de 4-5 ori cu voce tare și marchezi pauzele de respirație',
+          'Vocea tare se comportă diferit față de fredonatul în șoaptă, iar ritmul intră în reflex',
+        ],
+      },
+      {
+        cols: [
+          'Cu 12h înainte',
+          'Trimiți beat-ul WAV pe WhatsApp/Drive + BPM, tonalitate și 1-2 piese de referință',
+          'Încărcăm negativul în Ableton Live 12 dinainte și nu pierdem minute din sesiune pe transferuri',
+        ],
+      },
+      {
+        cols: [
+          'Cu 2-3h înainte',
+          'Bei apă la temperatura camerei, mănânci ușor, eviți băuturile foarte reci și lactatele grele',
+          'Corzile vocale rămân elastice și eviți sunetele de salivă groasă prinse de condenser',
+        ],
+      },
+      {
+        cols: [
+          'Înainte de plecare',
+          'Pui versurile într-o notiță curată pe telefon (font mare) și iei haine care nu foșnesc',
+          'Microfonul Lewitt LCT 540 S are 4 dB-A zgomot propriu și prinde orice fermoar sau geacă din fâș',
+        ],
+      },
+      {
+        cols: [
+          'La intrare în cabină',
+          'Pui telefonul pe modul Avion și îți lași ceasul sau brățările zgomotoase în lounge',
+          'O singură notificare cu vibrații poate strica exact cea mai bună dublă din refren',
+        ],
+      },
+    ],
+    note: 'Dacă nu știi BPM-ul sau tonalitatea beat-ului, nu e nicio problemă. Le detectăm rapid în studio înainte de prima dublă.',
+  }}
+  sections={[
+    {
+      title: '1. Ce aduci cu tine și în ce format pregătești beat-ul',
+      summary: 'WAV curat în loc de link de YouTube, plus cum organizezi textul pe telefon',
+      open: true,
+      paragraphs: [
+        'Cea mai mare pierdere de timp la prima sesiune apare atunci când artistul vine cu un link de YouTube și trebuie să căutăm fișierul pe loc. Chiar dacă YouTube pare comod, audio-ul de acolo este comprimat agresiv și pierde claritate pe înalte și pe bas. Dacă vrei să lansezi piesa, adu beat-ul în format WAV (24-bit, 44.1 kHz sau 48 kHz) sau folderul de trackout.',
+        'La fel de important este cum citești versurile. Dacă dai scroll nervos pe un ecran mic în timp ce cânți, pierzi din atitudine și din timing. Copiază textul într-o notiță simplă, cu spațiu clar între strofe și refren, și scoate blocarea automată a ecranului pe durata sesiunii.',
+      ],
+      bullets: [
+        {
+          label: 'Beat-ul trimis în avans',
+          text: 'Îl poți urca pe Google Drive sau WeTransfer și ne dai linkul pe WhatsApp la 0790 758 134 înainte să pleci spre studio.',
+        },
+        {
+          label: '1-2 piese de referință',
+          text: 'Alege două piese de pe Spotify care au exact nivelul de Auto-Tune, spațiu și agresivitate pe care îl vrei. Așa setăm monitorizarea din prima pe gustul tău.',
+        },
+        {
+          label: 'Încărcător de telefon',
+          text: 'Sesiunile trec repede când intri în ritm, iar dacă citești de pe telefon e bine să nu rămâi la 5% baterie la jumătatea refrenului.',
+        },
+      ],
+    },
+    {
+      title: '2. Cum îți protejezi vocea cu o zi înainte și în ziua sesiunii',
+      summary: 'Hidratare, odihnă și ce să eviți cu 3 ore înainte de microfon',
+      open: false,
+      paragraphs: [
+        'Nu trebuie să faci exerciții complicate de canto ca să scoți o voce bună pe Trap, Hip-Hop sau Pop, dar vocea ta este un instrument fizic. Dacă dormi 4 ore și bei un suc cu gheață pe drum, timbrul se subțiază, iar după 30 de minute începi să răgușești exact când ajungi la refren.',
+        'Încălzește-ți vocea 5-10 minute acasă sau pe drum: cântă refrenul la volum normal, fă câteva respirații adânci și bea apă la temperatura camerei. În cabină avem mereu pauze scurte între secțiuni, nu tragem pe bandă rulantă.',
+      ],
+      bullets: [
+        {
+          label: 'Ce ajută',
+          text: 'Apă plată la temperatura camerei, ceai cald (nu fierbinte), somn bun și o masă ușoară cu 1-2 ore înainte.',
+        },
+        {
+          label: 'Ce merită să eviți înainte de cabină',
+          text: 'Băuturi foarte reci, lactate grele (îngroașă mucusul și dau click-uri în voce), cafea în exces care usucă gâtul și alcoolul care îți strică controlul pe ritm și intonație.',
+        },
+      ],
+    },
+    {
+      title: '3. Cum decurge concret o sesiune la Studio HustleHub',
+      summary: 'De la setup-ul pe Ableton Live 12 și Apollo Twin X până la duble, dublaje și ad-lib-uri',
+      open: false,
+      paragraphs: [
+        'Când ajungi pe Intrarea Crișul Alb 17, nu te aruncăm direct în fața microfonului. Ne luăm 5-10 minute să ascultăm beat-ul împreună, să verificăm tonalitatea și să îți reglăm căștile exact cum te simți confortabil.',
+        'Folosim interfața Universal Audio Apollo Twin X Heritage cu procesare DSP în timp real. Asta înseamnă că te auzi direct în căști cu Auto-Tune (dacă stilul o cere), EQ, compresie și reverb, fără nicio întârziere (latență zero), în timp ce în Ableton Live 12 înregistrăm curat ca să avem control total la mix.',
+      ],
+      ordered: [
+        {
+          label: 'Test de nivel și poziție (5 min)',
+          text: 'Reglăm gain-ul pe Lewitt LCT 540 S astfel încât vârfurile să stea curate, cu headroom sănătos, fără clipping. Îți arătăm poziția corectă: 15-20 cm față de pop-filter.',
+        },
+        {
+          label: 'O dublă de încălzire',
+          text: 'Tragem prima dată cap-coadă fără presiune, doar ca să intri în vibe și să auzi cum stă vocea pe beat.',
+        },
+        {
+          label: 'Înregistrarea pe secțiuni (strofe și refren)',
+          text: 'Tragem 2-4 duble pe fiecare parte și facem punch-in acolo unde un vers merită mai multă energie sau dicție mai clară.',
+        },
+        {
+          label: 'Dublaje, armonii și ad-lib-uri',
+          text: 'Adăugăm dublaje pe refren (stânga/dreapta), accente pe final de vers și ad-lib-uri care dau greutate piesei.',
+        },
+        {
+          label: 'Ascultare în Control Room',
+          text: 'Ieși din cabină și ascultăm împreună pe monitoarele EVE Audio SC207. Dacă un vers poate fi tras mai bine, reintrăm 5 minute și îl rezolvăm pe loc.',
+        },
+      ],
+    },
+    {
+      title: '4. 5 greșeli de începător pe care le poți evita din prima secundă',
+      summary: 'Lucruri mărunte care se aud imediat pe un microfon condenser de studio',
+      open: false,
+      paragraphs: [
+        'Un microfon de studio precum Lewitt LCT 540 S are o sensibilitate enormă. Tocmai de aceea scoate o voce cristalină, dar în același timp prinde și obiceiurile mici care nu se auzeau când înregistrai pe telefon.',
+      ],
+      bullets: [
+        {
+          label: 'Mișcatul capului stânga-dreapta',
+          text: 'Dacă întorci capul ca să citești de pe telefonul ținut într-o parte, volumul și tonul vocii se schimbă brusc. Ține telefonul pe stativ, drept în fața ta, și păstrează 15-20 cm față de pop-filter.',
+        },
+        {
+          label: 'Haine zgomotoase și bijuterii',
+          text: 'Gecile din fâș, lanțurile care se lovesc între ele sau brățările metalice se imprimă direct pe pista de voce și nu mai pot fi scoase curat.',
+        },
+        {
+          label: 'Prea mulți prieteni în studio',
+          text: 'Avem Artist Lounge, dar la prima sesiune e mai bine să vii singur sau cu cel mult o persoană de încredere. O gașcă de 5 oameni pune presiune inutilă și transformă sesiunea în petrecere.',
+        },
+        {
+          label: 'Rușinea de a cere încă o dublă',
+          text: 'Nici artiștii cu zeci de piese lansate nu scot totul din prima. E normal să tragem 3-5 variante pentru un refren până iese exact emoția potrivită.',
+        },
+        {
+          label: 'Atingerea stativului sau a pop-filter-ului',
+          text: 'Orice lovitură ușoară în stativ trimite un bum de frecvență joasă direct în capsula microfonului. Ține mâinile libere sau pe lângă corp.',
+        },
+      ],
+    },
+  ]}
+  honestNoteTitle="Nu aștepta să fii perfect înainte de prima sesiune"
+  honestNoteBody="Mulți artiști amână luni de zile intrarea în studio pentru că au impresia că trebuie să știe deja totul despre mixaj, tonalități și tehnică vocală. Asta e treaba inginerului din Control Room. Treaba ta e simplă: să vii cu beat-ul curat, să îți știi versurile pe de rost sau aproape pe de rost și să ai chef să tragi. De restul ne ocupăm împreună pas cu pas."
+  faqHeading="Întrebări frecvente despre prima sesiune la studio"
+  faqs={[
+    {
+      q: 'Pot veni la Studio HustleHub dacă nu am mai intrat niciodată într-o cabină profesională?',
+      a: 'Da. Inginerul nostru te ghidează pe tot parcursul sesiunii: unde stai față de pop-filter, cum reglezi volumul în căști, când merită să mai tragem o dublă și cum construim dublajele pe refren.',
+    },
+    {
+      q: 'Mă aud cu Auto-Tune și efecte în căști în timp ce cânt?',
+      a: 'Da. Interfața Universal Audio Apollo Twin X Heritage rulează procesarea în timp real, așa că te auzi în căști cu Auto-Tune, compresie și reverb fără nicio întârziere.',
+    },
+    {
+      q: 'Cât timp trebuie să rezerv pentru prima mea piesă?',
+      a: 'Dacă vii cu versurile repetate acasă, 1-2 ore sunt suficiente pentru lead vocal, dublaje pe refren și ad-lib-uri. Dacă vrei să și modificăm structura sau trageți doi artiști, recomandăm 2-3 ore.',
+    },
+    {
+      q: 'Primesc ceva la finalul sesiunii ca să ascult piesa acasă?',
+      a: 'Da. La final îți exportăm un rough mix rapid ca să asculți cum a ieșit piesa în mașină sau în căști, iar dacă alegi și Mix & Master, continuăm procesarea până la varianta finală de Spotify.',
+    },
+    {
+      q: 'Pot veni cu un prieten să mă susțină sau să filmeze câteva cadre?',
+      a: 'Da, avem Artist Lounge separat de cabină. Pentru prima sesiune recomandăm totuși maximum o persoană, ca să poți rămâne concentrat pe interpretare.',
+    },
+  ]}
+  relatedLinks={[
+    {
+      href: '/ghid/studio-inregistrari-langa-metrou-bucuresti/',
+      tag: 'ACCES M2',
+      title: 'Studio lângă metrou (6 min de Unirii)',
+      cta: 'Vezi cum ajungi →',
+    },
+    {
+      href: '/ghid/cat-costa-sa-inregistrezi-o-piesa-bucuresti/',
+      tag: 'BUGET',
+      title: 'Cât costă să înregistrezi o piesă',
+      cta: 'Vezi structura de cost →',
+    },
+    {
+      href: '/servicii/inregistrari-vocale-bucuresti/',
+      tag: 'SERVICIU 01',
+      title: 'Înregistrări Vocale 24/7',
+      cta: 'Rezervă sesiunea →',
+    },
+  ]}
+/>
