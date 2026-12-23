@@ -20,9 +20,9 @@ const lyricsData = trackLyrics[track.id] || { lines: [] };
 const canonicalPath = `/versuri/${track.id}/`;
 const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
 const title = `${track.artist} - ${track.title} (Versuri) | Studio HustleHub`;
-const description = `Ascultă și citește versurile pentru ${track.artist} - ${track.title}, piesă trasă și masterizată la Studio HustleHub București.`;
+const description = `Ascultă și citește versurile sincronizate pentru ${track.artist} - ${track.title}, piesă trasă și masterizată la Studio HustleHub București.`;
 
-const otherTracks = audioCatalog.filter((t) => t.id !== track.id).slice(0, 4);
+const otherTracks = audioCatalog.filter((t) => t.id !== track.id).slice(0, 6);
 
 const breadcrumbLd = {
   '@context': 'https://schema.org',
@@ -70,70 +70,59 @@ function fmtTime(sec: number): string {
   <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
     <BassBackdrop />
 
-    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/85 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1040px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-        <a href="/audio/" class="flex items-center gap-2.5 text-sm font-bold text-white hover:text-signal">
-          <img src="/images/logo-hustlehub-sm.webp" alt="Logo HustleHub" width="34" height="34" class="h-8.5 w-8.5 rounded-full" />
-          <span>VERSURI HUSTLEHUB</span>
-        </a>
-        <div class="flex items-center gap-2.5">
-          <a href="/audio/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
-            ← Toate piesele
+    <!-- Compact sticky top bar: Back + Song Title + Copy (leaves 100% viewport for lyrics immediately) -->
+    <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-obsidian/90 backdrop-blur-xl">
+      <div class="mx-auto flex h-14 max-w-[1040px] items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
+        <div class="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <a
+            href="/audio/"
+            aria-label="Înapoi la Catalog Audio"
+            class="inline-flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white/[0.05] text-sm font-bold text-zinc-200 transition hover:border-signal/60 hover:text-white"
+          >
+            ←
           </a>
+          {track.cover && (
+            <img
+              src={track.cover}
+              alt={`${track.artist} - ${track.title}`}
+              width="36"
+              height="36"
+              class="h-9 w-9 shrink-0 rounded-lg border border-white/15 object-cover"
+            />
+          )}
+          <div class="min-w-0">
+            <h1 class="truncate text-sm font-bold leading-tight text-white sm:text-base">
+              {track.artist} - {track.title}
+            </h1>
+            <p class="truncate font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+              VERSURI SINCRONIZATE · CLICK PE VERS PENTRU PLAY
+            </p>
+          </div>
+        </div>
+
+        <div class="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            data-copy-lyrics
+            class="cursor-pointer rounded-lg border border-white/15 bg-white/[0.05] px-3 py-1.5 font-mono text-[10.5px] font-semibold text-zinc-200 transition hover:border-signal/60 hover:text-white"
+          >
+            Copiază
+          </button>
           <LanguageSwitcher compact />
         </div>
       </div>
     </header>
 
-    <main class="relative z-10 mx-auto max-w-[920px] px-4 py-8 sm:px-6 lg:px-10 lg:py-12">
-      <nav aria-label="Breadcrumb" class="mb-5 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
-        <a href="/" class="hover:text-white">Acasă</a>
-        <span>/</span>
-        <a href="/audio/" class="hover:text-white">Catalog Audio</a>
-        <span>/</span>
-        <span class="text-signal">{track.artist} - {track.title}</span>
-      </nav>
-
-      <header class="mb-6">
-        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">VERSURI · HUSTLEHUB MUSIC</p>
-        <h1 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-          {track.artist} - {track.title}
-        </h1>
-        <p class="mt-2 text-sm text-zinc-400">
-          Apasă pe orice vers ca să sari direct la secunda respectivă. Piesa continuă automat exact de unde a rămas.
-        </p>
-      </header>
-
-      <!-- Live Player (continues seamlessly from / or /audio/) -->
-      <div class="mb-8">
-        <LiquidAudioCard track={track} barCount={36} showLyricsLink={false} />
-      </div>
-
-      <!-- Synced Lyrics Card -->
-      <section
-        data-lyrics-box={track.id}
-        class="lg-glass rounded-3xl border border-white/[0.08] p-5 sm:p-8"
-      >
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-          <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-signal">
-            VERSURI SINCRONIZATE (PREVIEW 0:45)
-          </div>
-          <button
-            type="button"
-            data-copy-lyrics
-            class="cursor-pointer rounded-lg border border-white/15 bg-white/[0.05] px-3 py-1.5 font-mono text-[11px] font-semibold text-zinc-200 transition hover:border-signal/60 hover:text-white"
-          >
-            Copiază versurile
-          </button>
-        </div>
-
+    <!-- Main stage: Lyrics IMMEDIATELY visible above the fold, zero scrolling needed -->
+    <main class="relative z-10 mx-auto max-w-[900px] px-4 pt-4 pb-52 sm:px-6 sm:pt-6 sm:pb-48">
+      <section data-lyrics-box={track.id}>
         {lyricsData.note && (
-          <p class="mb-4 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs text-zinc-300">
+          <p class="mb-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-xs text-zinc-300">
             {lyricsData.note}
           </p>
         )}
 
-        <div class="space-y-2" data-lyrics-lines>
+        <div class="space-y-1 sm:space-y-1.5" data-lyrics-lines>
           {lyricsData.lines.map((line, idx) => (
             <button
               type="button"
@@ -141,58 +130,91 @@ function fmtTime(sec: number): string {
               data-start={line.start}
               data-end={line.end}
               data-idx={idx}
-              class="flex w-full cursor-pointer items-baseline gap-3 rounded-xl border border-transparent px-3 py-2 text-left transition hover:border-white/10 hover:bg-white/[0.04]"
+              class="group flex w-full cursor-pointer items-baseline gap-3 rounded-xl border border-transparent px-3 py-2 text-left transition duration-200 hover:border-white/10 hover:bg-white/[0.04] sm:px-4 sm:py-2.5"
             >
-              <span class="w-10 shrink-0 font-mono text-[11px] tabular-nums text-zinc-500">
+              <span class="w-9 shrink-0 font-mono text-[11px] tabular-nums text-zinc-500 transition group-hover:text-signal">
                 {fmtTime(line.start)}
               </span>
-              <span class="text-base leading-relaxed text-zinc-200 sm:text-lg">
+              <span class="text-lg font-medium leading-snug text-zinc-300 transition duration-200 group-hover:text-white sm:text-2xl">
                 {line.text}
               </span>
             </button>
           ))}
         </div>
 
-        <p class="mt-6 border-t border-white/[0.08] pt-4 font-mono text-[11px] text-zinc-500">
-          Transcriere realizată automat cu Whisper din preview-ul audio. Înregistrat și masterizat la {studio.brandName}.
+        <p class="mt-6 border-t border-white/[0.07] pt-3 font-mono text-[10.5px] text-zinc-500">
+          Transcriere Whisper din preview-ul audio · {studio.brandName}
         </p>
       </section>
 
-      <!-- Other songs with lyrics -->
-      <section class="mt-10 border-t border-white/[0.08] pt-8">
+      <!-- Other songs with lyrics (below, if user scrolls) -->
+      <section class="mt-10 border-t border-white/[0.08] pt-7">
         <div class="mb-4 flex items-center justify-between">
-          <h2 class="text-lg font-bold text-white">Alte piese cu versuri</h2>
-          <a href="/audio/" class="font-mono text-xs text-signal hover:text-white">Vezi toate ({audioCatalog.length}) →</a>
+          <h2 class="text-base font-bold text-white">Alte piese cu versuri</h2>
+          <a href="/audio/" class="font-mono text-xs text-signal hover:text-white">Toate ({audioCatalog.length}) →</a>
         </div>
-        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {otherTracks.map((ot) => (
             <a
               href={`/versuri/${ot.id}/`}
-              class="lg-glass lg-glass-hover flex items-center gap-3 rounded-2xl p-3.5 transition"
+              class="lg-glass lg-glass-hover flex items-center gap-3 rounded-2xl p-3 transition"
             >
               {ot.cover && (
-                <img src={ot.cover} alt={`${ot.artist} - ${ot.title}`} width="44" height="44" loading="lazy" class="h-11 w-11 shrink-0 rounded-xl object-cover" />
+                <img src={ot.cover} alt={`${ot.artist} - ${ot.title}`} width="40" height="40" loading="lazy" class="h-10 w-10 shrink-0 rounded-lg object-cover" />
               )}
               <div class="min-w-0 flex-1">
-                <div class="truncate text-sm font-bold text-white">{ot.artist} - {ot.title}</div>
-                <div class="font-mono text-[10.5px] text-zinc-400">Vezi versuri →</div>
+                <div class="truncate text-xs font-bold text-white">{ot.artist} - {ot.title}</div>
+                <div class="font-mono text-[10px] text-zinc-400">Versuri →</div>
               </div>
             </a>
           ))}
         </div>
       </section>
     </main>
+
+    <!-- Sticky bottom player dock (Spotify / Apple Music style — always accessible while reading lyrics) -->
+    <div class="fixed inset-x-0 bottom-0 z-50 border-t border-white/12 bg-obsidian/92 px-3 py-2.5 shadow-[0_-16px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:px-6 sm:py-3">
+      <div class="mx-auto max-w-[900px] hh-lyrics-dock">
+        <LiquidAudioCard track={track} barCount={32} showLyricsLink={false} />
+      </div>
+    </div>
   </div>
+
+  <style>
+    /* Compact dock tuning so the sticky bottom player stays sleek on both phone and desktop */
+    .hh-lyrics-dock :global(.lg-audio-card) {
+      padding: 10px 14px !important;
+      border-radius: 16px !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+    }
+    .hh-lyrics-dock :global([data-lp-deck]) {
+      margin-top: 8px !important;
+    }
+    .hh-lyrics-dock :global(.lg-audio-play-btn) {
+      width: 38px !important;
+      height: 38px !important;
+    }
+    .hh-lyrics-dock :global(.lg-audio-card > div:last-child) {
+      display: none !important;
+    }
+    @media (max-width: 639px) {
+      .hh-lyrics-dock :global(img[data-lp-cover]) {
+        width: 34px !important;
+        height: 34px !important;
+      }
+    }
+  </style>
 
   <script>
     import { initLiquidAudioPlayers } from '../../scripts/liquidAudio';
     initLiquidAudioPlayers();
 
     const box = document.querySelector<HTMLElement>('[data-lyrics-box]');
+    const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-lyrics]');
     if (box) {
       const trackId = box.dataset.lyricsBox || '';
       const lineBtns = Array.from(box.querySelectorAll<HTMLButtonElement>('[data-lyric-line]'));
-      const copyBtn = box.querySelector<HTMLButtonElement>('[data-copy-lyrics]');
+      let lastActiveIdx = -1;
 
       lineBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -205,19 +227,34 @@ function fmtTime(sec: number): string {
         const d = (e as CustomEvent<{ id: string; time: number }>).detail;
         if (!d || d.id !== trackId) return;
         const t = d.time;
-        lineBtns.forEach((btn) => {
+        let currentIdx = -1;
+        lineBtns.forEach((btn, idx) => {
           const s = Number(btn.dataset.start || '0');
           const en = Number(btn.dataset.end || '0');
           const active = t >= s && t < en;
-          btn.classList.toggle('border-signal/50', active);
+          if (active) currentIdx = idx;
+          btn.classList.toggle('border-signal/45', active);
           btn.classList.toggle('bg-signal/15', active);
-          const txtSpan = btn.querySelectorAll('span')[1];
+          const spans = btn.querySelectorAll('span');
+          const timeSpan = spans[0];
+          const txtSpan = spans[1];
+          if (timeSpan) {
+            timeSpan.classList.toggle('text-signal', active);
+            timeSpan.classList.toggle('text-zinc-500', !active);
+          }
           if (txtSpan) {
             txtSpan.classList.toggle('text-white', active);
-            txtSpan.classList.toggle('font-semibold', active);
-            txtSpan.classList.toggle('text-zinc-200', !active);
+            txtSpan.classList.toggle('font-bold', active);
+            txtSpan.classList.toggle('text-zinc-300', !active);
           }
         });
+
+        // Smoothly keep the active lyric centered on screen like Spotify/Apple Music
+        if (currentIdx !== -1 && currentIdx !== lastActiveIdx) {
+          lastActiveIdx = currentIdx;
+          const activeBtn = lineBtns[currentIdx];
+          activeBtn?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       });
 
       copyBtn?.addEventListener('click', () => {
@@ -227,7 +264,7 @@ function fmtTime(sec: number): string {
           .join('\n');
         navigator.clipboard?.writeText(allText).then(() => {
           copyBtn.textContent = 'Copiat ✓';
-          setTimeout(() => { copyBtn.textContent = 'Copiază versurile'; }, 1800);
+          setTimeout(() => { copyBtn.textContent = 'Copiază'; }, 1800);
         }).catch(() => {});
       });
     }
