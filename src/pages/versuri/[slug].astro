@@ -16,7 +16,8 @@ export function getStaticPaths() {
 }
 
 const { track } = Astro.props;
-const lyricsData = trackLyrics[track.id] || { lines: [] };
+const lyricsData = trackLyrics[track.id] || { id: track.id, lines: [] };
+const fullTrack = lyricsData.fullSrc ? { ...track, afterSrc: lyricsData.fullSrc } : track;
 const canonicalPath = `/versuri/${track.id}/`;
 const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
 const title = `${track.artist} - ${track.title} (Versuri) | Studio HustleHub`;
@@ -136,9 +137,9 @@ function fmtTime(sec: number): string {
               )}
             </div>
 
-            <!-- Embedded unified player right under the square cover -->
+            <!-- Embedded unified player right under the square cover (FULL track on /versuri/) -->
             <div class="hh-split-player mt-4">
-              <LiquidAudioCard track={track} barCount={28} showLyricsLink={false} />
+              <LiquidAudioCard track={fullTrack} barCount={28} showLyricsLink={false} />
             </div>
           </div>
 
