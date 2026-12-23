@@ -5,7 +5,7 @@ export const studio = {
   domain: 'https://hustlehub.ro',
   tagline: 'Sunetul care definește hitul tău.',
   description:
-    'Studio de înregistrări și producție muzicală profesională în București (lângă metrou Constantin Brâncoveanu). Înregistrări vocale, beat-uri custom, mix & master, voice-over, foto/video artiști și workshop-uri 1:1. Rating 5.0★ din 58 recenzii Google.',
+    'Studio de înregistrări în București, Sector 4 (metrou Brâncoveanu): voce, beat-uri custom, mix & master, voice-over și workshop-uri 1:1. 24/7, 5.0★ (58).',
   phoneDisplay: '+40 790 758 134',
   phoneShort: '0790 758 134',
   phoneHref: 'tel:+40790758134',
@@ -94,7 +94,7 @@ export const services: ServiceItem[] = [
     tone: 'featured',
     seoTitle: 'Înregistrări Vocale București Sector 4 (24/7) | Studio HustleHub',
     seoDescription:
-      'Studio profesional de înregistrări vocale în București Sector 4 (lângă metrou Brâncoveanu): cabină vocală tratată acustic, Lewitt LCT 540 S, Apollo Twin X Heritage și inginer de sunet inclus 24/7.',
+      'Înregistrări vocale în București Sector 4 (metrou Brâncoveanu): cabină tratată, Lewitt LCT 540 S, Apollo Twin X și inginer de sunet inclus 24/7.',
     image: '/images/gmaps_08_vocal_booth.webp',
     summary:
       'Trage vocea curat, cu impact și energie, într-o cabină vocală tratată acustic în București Sector 4 (Intrarea Crișul Alb 17, lângă metrou Constantin Brâncoveanu). Fiecare sesiune include inginer de sunet dedicat pe Ableton Live 12, monitorizare în timp real cu Auto-Tune și compresie UAD fără latență.',
@@ -139,7 +139,7 @@ export const services: ServiceItem[] = [
     tone: 'rose',
     seoTitle: 'Producție Muzicală & Beat-uri Custom București | Studio HustleHub',
     seoDescription:
-      'Beat-uri originale custom (Trap, Drill, Hip-Hop, Pop, Reggaeton, Afrotrap, Phunk) și producție muzicală completă în București Sector 4 sau remote la Studio HustleHub.',
+      'Beat-uri custom (Trap, Drill, Hip-Hop, Pop, Reggaeton, Afrotrap) și producție muzicală completă în București Sector 4 sau remote la HustleHub.',
     image: '/images/gmaps_07_control_neon.webp',
     summary:
       'Vrei un instrumental unic, construit exact pe timbrul vocii și flow-ul tău, fără riscuri de copyright pe YouTube sau Spotify? La Studio HustleHub producem beat-uri originale custom și aranjamente complete direct în studio (alături de tine) sau remote.',
@@ -184,7 +184,7 @@ export const services: ServiceItem[] = [
     tone: 'amber',
     seoTitle: 'Mix & Master Profesional București & Remote | Studio HustleHub',
     seoDescription:
-      'Servicii profesionale de Mix & Master în București (Sector 4) și Remote. Sound curat, voce clară și loudness competitiv pentru Spotify, Apple Music și YouTube. Ascultă Înainte / După.',
+      'Mix & master în București Sector 4 sau remote: sound curat, voce clară și loudness pentru Spotify, Apple Music și YouTube. Ascultă înainte/după.',
     image: '/images/gmaps_06_daw_amber.webp',
     summary:
       'Transformăm piesa ta într-un master gata de lansare pe Spotify, Apple Music, TikTok și YouTube. Lucrăm în Control Room tratat acustic pe monitoare EVE Audio SC207 cu lanț hibrid analog-digital UAD, atât pentru piesele trase la noi, cât și în regim 100% remote.',
@@ -229,7 +229,7 @@ export const services: ServiceItem[] = [
     tone: 'violet',
     seoTitle: 'Studio Voice-Over, Reclame & Podcast București | Studio HustleHub',
     seoDescription:
-      'Înregistrări audio cristaline pentru reclame TV/radio, spoturi online, podcasturi, YouTube, audiobook-uri și mesaje IVR în cabină tratată acustic (Sector 4, București).',
+      'Voice-over, reclame TV/radio, podcast, YouTube, audiobook și mesaje IVR în cabină tratată acustic la Studio HustleHub, București Sector 4.',
     image: '/images/gmaps_04_lounge.webp',
     summary:
       'Ai nevoie de o voce curată, caldă și fără ecou de cameră pentru reclame, podcast, canal de YouTube, curs online, audiobook sau centrală telefonică (IVR)? Cabina noastră tratată acustic și microfonul sub-zero self-noise Lewitt LCT 540 S oferă un sunet broadcast impecabil.',
@@ -274,7 +274,7 @@ export const services: ServiceItem[] = [
     tone: 'amber',
     seoTitle: 'Videoclipuri Muzicale, Visualizer & Coperți Artiști | HustleHub × WSOD.PROD',
     seoDescription:
-      'Coperți grafice, visualizer animat, lyric video și videoclipuri muzicale 4K în parteneriat oficial HustleHub × WSOD.PROD. Bonus copertă gratuită și −25% reducere pentru artiștii care înregistrează la noi.',
+      'Coperți, visualizer, lyric video și videoclipuri 4K (HustleHub × WSOD.PROD). Copertă bonus și -25% la primul video dacă înregistrezi în studio.',
     image: '/images/releases/arme-letale-cover.webp',
     summary:
       'O piesă bună are nevoie de un vizual pe măsură. Prin parteneriatul oficial HustleHub × WSOD.PROD, oferim pachet complet: copertă grafică, visualizer animat, lyric video, Reels de promovare și videoclipuri muzicale filmate 4K (exemple: WHITE, BARCA, PRESTO, ARME LETALE).',
@@ -429,7 +429,7 @@ export const gearList: GearItem[] = [
     spec: 'Conversie de elită și preamplificare analogică Unison în timp real, cu latență aproape zero.',
     seoTitle: 'Universal Audio Apollo Twin X Heritage în Studio București | Studio HustleHub',
     seoDescription:
-      'Înregistrează voce și instrumente prin Universal Audio Apollo Twin X Heritage cu preamplificare Unison și conversie 24-bit/192 kHz la Studio HustleHub București (Sector 4, Brâncoveanu).',
+      'Înregistrări vocale prin Universal Audio Apollo Twin X Heritage (preamp Unison, 24-bit/192 kHz) la Studio HustleHub, București Sector 4.',
     image: '/images/gear/apollo-twin-x.webp?v=3',
     imageBg: 'white',
     summary:
@@ -469,7 +469,7 @@ export const gearList: GearItem[] = [
     spec: 'Microfon condenser sub-zero self-noise, ideal pentru voci detaliate, rap, trap, pop și voice-over.',
     seoTitle: 'Înregistrări Vocale cu Microfon Lewitt LCT 540 S București | Studio HustleHub',
     seoDescription:
-      'Microfon condenser de studio Lewitt LCT 540 S (sub-zero self-noise) în cabină tratată acustic la Studio HustleHub București. Voce cristalină pentru trap, rap, pop și voice-over.',
+      'Microfon condenser Lewitt LCT 540 S (sub-zero self-noise) în cabină tratată la Studio HustleHub București, pentru rap, trap, pop și voice-over.',
     image: '/images/gear/lewitt-lct-540s.webp?v=3',
     imageBg: 'white',
     summary:
@@ -588,7 +588,7 @@ export const gearList: GearItem[] = [
     spec: 'Fiecare sesiune include inginer de sunet specializat și pachet complet de procesare analog & digital.',
     seoTitle: 'Sesiuni Ableton Live 12 cu Inginer de Sunet Dedicat București | Studio HustleHub',
     seoDescription:
-      'Înregistrări vocale, producție muzicală și workshop-uri 1:1 pe Ableton Live 12 cu inginer de sunet dedicat inclus în fiecare sesiune la Studio HustleHub București.',
+      'Sesiuni de înregistrare, producție și workshop-uri 1:1 pe Ableton Live 12, cu inginer de sunet dedicat inclus la Studio HustleHub București.',
     image: '/images/gear/ableton-live-12.webp?v=3',
     imageBg: 'white',
     summary:
@@ -628,7 +628,7 @@ export const gearList: GearItem[] = [
     spec: 'Spațiu complet tratat acustic, cu panouri din lemn și absorbție calibrată, plus zonă de lounge.',
     seoTitle: 'Cabină Vocală & Control Room Tratate Acustic București Sector 4 | Studio HustleHub',
     seoDescription:
-      'Studio de înregistrări complet tratat acustic în București Sector 4 (Intrarea Crișul Alb 17, lângă metrou Constantin Brâncoveanu): Control Room, Vocal Booth izolat și Artist Lounge.',
+      'Control Room și cabină vocală tratate acustic în București Sector 4 (Intrarea Crișul Alb 17, lângă Brâncoveanu), plus Artist Lounge.',
     image: '/images/gmaps_08_vocal_booth.webp',
     imageBg: 'dark',
     summary:
@@ -872,7 +872,7 @@ export const serviceChats: ServiceChatFlow[] = [
     messages: [
       { from: 'client', text: 'Salut! Vreau să vin să trag o piesă la voi. Trebuie să aduc ceva?', time: '14:12' },
       { from: 'studio', text: 'Salut! 🎙️ Doar instrumentalul (WAV sau MP3) și versurile. De restul ne ocupăm noi.', time: '14:12' },
-      { from: 'studio', img: '/images/gmaps_08_vocal_booth.webp', imgAlt: 'Cabină vocală HustleHub', imgHref: '/tur-360', imgBadge: 'Vezi în Tur 360° ↗', text: 'Tragi în cabină tratată acustic cu microfon Lewitt LCT 540 S + Apollo Twin X Heritage, iar inginerul nostru stă cu tine pe toată sesiunea (Ableton 12).', time: '14:13' },
+      { from: 'studio', img: '/images/gmaps_08_vocal_booth.webp', imgAlt: 'Cabină vocală HustleHub', imgHref: '/tur-360/', imgBadge: 'Vezi în Tur 360° ↗', text: 'Tragi în cabină tratată acustic cu microfon Lewitt LCT 540 S + Apollo Twin X Heritage, iar inginerul nostru stă cu tine pe toată sesiunea (Ableton 12).', time: '14:13' },
       { from: 'client', text: 'Super! Când aveți liber și unde sunteți exact?', time: '14:13' },
       { from: 'studio', text: 'Lucrăm 24/7 cu programare pe Intrarea Crișul Alb 17 (lângă metrou Constantin Brâncoveanu, ai și parcare gratuită). Zi-mi ziua și ora și te trecem! 🔥', time: '14:14' },
     ],

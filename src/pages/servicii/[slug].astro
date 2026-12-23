@@ -21,7 +21,8 @@ interface Props {
 const { service } = Astro.props;
 const relatedServices = services.filter((s) => s.slug !== service.slug);
 const usedGear = gearList.filter((g) => service.gearSlugs.includes(g.slug));
-const canonicalUrl = `https://hustlehub.ro/servicii/${service.slug}`;
+const canonicalPath = `/servicii/${service.slug}/`;
+const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
 const waBookHref = `https://wa.me/40790758134?text=${encodeURIComponent(service.whatsappText)}`;
 
 const breadcrumbLd = {
@@ -29,7 +30,7 @@ const breadcrumbLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Servicii Studio', item: 'https://hustlehub.ro/servicii' },
+    { '@type': 'ListItem', position: 2, name: 'Servicii Studio', item: 'https://hustlehub.ro/servicii/' },
     { '@type': 'ListItem', position: 3, name: service.title, item: canonicalUrl },
   ],
 };
@@ -42,7 +43,8 @@ const serviceLd = {
   url: canonicalUrl,
   areaServed: { '@type': 'City', name: 'București' },
   provider: {
-    '@type': 'LocalBusiness',
+    '@type': 'MusicRecordingStudio',
+    '@id': `${studio.domain}/#studio`,
     name: 'Studio HustleHub București',
     telephone: '+40790758134',
     address: {
@@ -70,11 +72,12 @@ const faqLd = {
 <Layout
   title={service.seoTitle}
   description={service.seoDescription}
-  canonical={canonicalUrl}
+  canonicalPath={canonicalPath}
+  includeFaqSchema={false}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
   <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
     <BassBackdrop />
@@ -89,7 +92,7 @@ const faqLd = {
           </div>
         </a>
         <div class="flex items-center gap-2.5">
-          <a href="/servicii" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
+          <a href="/servicii/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
             Toate serviciile
           </a>
           <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
@@ -104,7 +107,7 @@ const faqLd = {
       <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
         <a href="/" class="hover:text-white">Acasă</a>
         <span>/</span>
-        <a href="/servicii" class="hover:text-white">Servicii</a>
+        <a href="/servicii/" class="hover:text-white">Servicii</a>
         <span>/</span>
         <span class="text-signal">{service.title}</span>
       </nav>
@@ -146,7 +149,7 @@ const faqLd = {
               Sună: {studio.phoneShort}
             </a>
             <a
-              href="/audio"
+              href="/audio/"
               class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3 font-mono text-xs text-zinc-300 transition hover:border-signal hover:text-white"
             >
               Ascultă piese
@@ -197,8 +200,17 @@ const faqLd = {
           </div>
           <div class="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4 font-mono text-xs text-zinc-300">
             <div><strong class="text-white">{studio.address.street}, {studio.address.sector}, București</strong></div>
-            <div class="mt-1 text-zinc-400">Lângă {studio.address.metro} · ★ {studio.rating.value} ({studio.rating.count} recenzii Google)</div>
+            <div class="mt-1 text-zinc-400">Lângă {studio.address.metro} (acces rapid din Tineretului, Berceni, Piața Sudului) · ★ {studio.rating.value} ({studio.rating.count} recenzii Google)</div>
           </div>
+          {service.slug === 'mix-master-bucuresti-remote' && (
+            <a
+              href="/ghid/cum-pregatesti-stems-mix-master/"
+              class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-signal/35 bg-signal/10 px-4 py-3 text-xs text-zinc-100 transition hover:border-signal hover:bg-signal/20"
+            >
+              <span><strong class="text-white">Ghid practic:</strong> Cum exporți stems pentru Mix &amp; Master remote (Ableton, FL Studio, Logic)</span>
+              <span class="shrink-0 font-mono text-signal">→</span>
+            </a>
+          )}
         </section>
       </div>
 
@@ -209,7 +221,7 @@ const faqLd = {
           <h2 class="mt-1.5 text-2xl font-bold text-white">Lanțul tehnic pentru {service.title}</h2>
           <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
             {usedGear.map((g) => (
-              <a href={`/echipamente/${g.slug}`} class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+              <a href={`/echipamente/${g.slug}/`} class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
                 <div class="font-mono text-[10px] font-semibold tracking-[0.15em] text-signal">{g.category}</div>
                 <h3 class="mt-1.5 text-base font-bold text-white">{g.name}</h3>
                 <p class="mt-2 text-xs leading-relaxed text-zinc-400">{g.spec}</p>
@@ -245,13 +257,13 @@ const faqLd = {
             <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ALTE SERVICII STUDIO</p>
             <h2 class="mt-1.5 text-2xl font-bold text-white">Explorează toate serviciile HustleHub</h2>
           </div>
-          <a href="/servicii" class="font-mono text-xs text-zinc-300 underline decoration-signal underline-offset-4 hover:text-white">
+          <a href="/servicii/" class="font-mono text-xs text-zinc-300 underline decoration-signal underline-offset-4 hover:text-white">
             Toate serviciile →
           </a>
         </div>
         <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {relatedServices.map((rel) => (
-            <a href={`/servicii/${rel.slug}`} class="lg-glass lg-glass-hover flex flex-col justify-between rounded-2xl p-4 transition">
+            <a href={`/servicii/${rel.slug}/`} class="lg-glass lg-glass-hover flex flex-col justify-between rounded-2xl p-4 transition">
               <div>
                 <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">{rel.number}</div>
                 <h3 class="mt-1.5 text-sm font-bold text-white">{rel.title}</h3>

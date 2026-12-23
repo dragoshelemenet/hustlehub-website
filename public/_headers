@@ -49,3 +49,9 @@
 /sitemap-0.xml
   ! Cache-Control
   Cache-Control: public, max-age=3600
+
+/3d/hustlehub-control-room-3d/hustlehub-control-room-3d
+  X-Robots-Tag: noindex, follow
+
+/3d/hustlehub-control-room-3d/hustlehub-control-room-3d.html
+  X-Robots-Tag: noindex, follow

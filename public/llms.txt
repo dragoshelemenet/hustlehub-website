@@ -16,32 +16,34 @@
 - Operator legal: ART & SOUND CREATION SRL (CUI 46440042, J40/13058/2022, București Sector 4)
 
 ## Servicii principale (pagini dedicate)
-- Hub servicii: https://hustlehub.ro/servicii
-1. Înregistrări Vocale — https://hustlehub.ro/servicii/inregistrari-vocale-bucuresti
-2. Producție & Beat-uri Custom — https://hustlehub.ro/servicii/productie-beat-uri-custom
-3. Mix & Master (Studio & Remote) — https://hustlehub.ro/servicii/mix-master-bucuresti-remote
-4. Voice-Over & Podcast — https://hustlehub.ro/servicii/voice-over-podcast-bucuresti
-5. Video & Foto Artiști (HustleHub × WSOD.PROD) — https://hustlehub.ro/servicii/video-foto-artisti-bucuresti
-6. Workshop-uri 1:1 Ableton Live 12 — https://hustlehub.ro/servicii/workshop-uri-ableton-live-12
+- Hub servicii: https://hustlehub.ro/servicii/
+1. Înregistrări Vocale — https://hustlehub.ro/servicii/inregistrari-vocale-bucuresti/
+2. Producție & Beat-uri Custom — https://hustlehub.ro/servicii/productie-beat-uri-custom/
+3. Mix & Master (Studio & Remote) — https://hustlehub.ro/servicii/mix-master-bucuresti-remote/
+4. Voice-Over & Podcast — https://hustlehub.ro/servicii/voice-over-podcast-bucuresti/
+5. Video & Foto Artiști (HustleHub × WSOD.PROD) — https://hustlehub.ro/servicii/video-foto-artisti-bucuresti/
+6. Workshop-uri 1:1 Ableton Live 12 — https://hustlehub.ro/servicii/workshop-uri-ableton-live-12/
 
 ## Echipamente studio (pagini dedicate)
-- Hub echipamente: https://hustlehub.ro/echipamente
-- Interfață audio: Universal Audio Apollo Twin X Heritage (https://hustlehub.ro/echipamente/apollo-twin-x-heritage)
-- Microfon condenser: Lewitt LCT 540 S (https://hustlehub.ro/echipamente/lewitt-lct-540-s)
-- Monitoare studio: EVE Audio SC207 (https://hustlehub.ro/echipamente/eve-audio-sc207)
-- Căști monitorizare & MIDI: Audio-Technica + Clapă MIDI (https://hustlehub.ro/echipamente/casti-audio-technica-midi)
-- DAW & Workflow: Ableton Live 12 + Inginer Dedicat (https://hustlehub.ro/echipamente/ableton-live-12-inginer)
-- Acustică: Control Room & Vocal Booth Tratate (https://hustlehub.ro/echipamente/acustica-control-room-vocal-booth)
+- Hub echipamente: https://hustlehub.ro/echipamente/
+- Interfață audio: Universal Audio Apollo Twin X Heritage (https://hustlehub.ro/echipamente/apollo-twin-x-heritage/)
+- Microfon condenser: Lewitt LCT 540 S (https://hustlehub.ro/echipamente/lewitt-lct-540-s/)
+- Monitoare studio: EVE Audio SC207 (https://hustlehub.ro/echipamente/eve-audio-sc207/)
+- Căști monitorizare & MIDI: Audio-Technica + Clapă MIDI (https://hustlehub.ro/echipamente/casti-audio-technica-midi/)
+- DAW & Workflow: Ableton Live 12 + Inginer Dedicat (https://hustlehub.ro/echipamente/ableton-live-12-inginer/)
+- Acustică: Control Room & Vocal Booth Tratate (https://hustlehub.ro/echipamente/acustica-control-room-vocal-booth/)
 
 ## Pagini cheie
-- Portofoliu Audio Înainte / După Master: https://hustlehub.ro/audio
-- Tur Virtual 360° Studio: https://hustlehub.ro/tur-360
-- Tur Foto Real (6 stații Google Maps): https://hustlehub.ro/tur-virtual
+- Portofoliu Audio Înainte / După Master: https://hustlehub.ro/audio/
+- Tur Virtual 360° Studio: https://hustlehub.ro/tur-360/
+- Tur 360° Realist Control Room: https://hustlehub.ro/tur-360-realist/
+- Tur Foto Real (6 stații Google Maps): https://hustlehub.ro/tur-virtual/
+- Ghid pregătire stems pentru Mix & Master remote: https://hustlehub.ro/ghid/cum-pregatesti-stems-mix-master/
 
 ## Mențiuni importante
 - Sesiunile se desfășoară exclusiv în scop profesional cu inginer de sunet inclus (nu se închiriază ca sală de repetiții pentru trupe).
 
 ## Pagini legale
-- Politica de confidențialitate: https://hustlehub.ro/confidentialitate
-- Termeni și condiții: https://hustlehub.ro/termeni
-- Politica de cookie-uri: https://hustlehub.ro/cookies
+- Politica de confidențialitate: https://hustlehub.ro/confidentialitate/
+- Termeni și condiții: https://hustlehub.ro/termeni/
+- Politica de cookie-uri: https://hustlehub.ro/cookies/

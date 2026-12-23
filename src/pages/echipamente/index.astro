@@ -11,17 +11,18 @@ const breadcrumbLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Echipamente & Acustică Studio', item: 'https://hustlehub.ro/echipamente' },
+    { '@type': 'ListItem', position: 2, name: 'Echipamente & Acustică Studio', item: 'https://hustlehub.ro/echipamente/' },
   ],
 };
 ---
 
 <Layout
   title="Echipamente & Acustică Studio Înregistrări București | Studio HustleHub"
-  description="Descoperă lanțul complet de studio de la Studio HustleHub București (Sector 4, Brâncoveanu): Universal Audio Apollo Twin X Heritage, Lewitt LCT 540 S, EVE Audio SC207, Ableton Live 12 și cabină vocală tratată acustic."
-  canonical="https://hustlehub.ro/echipamente"
+  description="Echipamente Studio HustleHub București: Apollo Twin X Heritage, Lewitt LCT 540 S, EVE Audio SC207, Ableton Live 12 și cabină vocală tratată acustic."
+  canonicalPath="/echipamente/"
+  includeFaqSchema={false}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
 
   <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
     <BassBackdrop />
@@ -64,7 +65,7 @@ const breadcrumbLd = {
       <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {gearList.map((item, idx) => (
           <a
-            href={`/echipamente/${item.slug}`}
+            href={`/echipamente/${item.slug}/`}
             class="lg-glass lg-glass-hover group flex flex-col overflow-hidden rounded-2xl transition"
           >
             <div
@@ -112,10 +113,10 @@ const breadcrumbLd = {
           </p>
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="/audio" class="rounded-lg bg-white px-5 py-2.5 text-xs font-bold text-obsidian transition hover:bg-zinc-200">
+          <a href="/audio/" class="rounded-lg bg-white px-5 py-2.5 text-xs font-bold text-obsidian transition hover:bg-zinc-200">
             Ascultă Piese Audio →
           </a>
-          <a href="/tur-360" class="rounded-lg bg-signal px-5 py-2.5 text-xs font-bold text-white transition hover:bg-signal-hover">
+          <a href="/tur-360/" class="rounded-lg bg-signal px-5 py-2.5 text-xs font-bold text-white transition hover:bg-signal-hover">
             Deschide Tur 360° →
           </a>
         </div>

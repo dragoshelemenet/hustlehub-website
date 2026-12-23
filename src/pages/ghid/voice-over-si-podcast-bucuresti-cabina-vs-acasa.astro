@@ -1,0 +1,251 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BassBackdrop from '../../components/BassBackdrop.astro';
+import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
+import { studio } from '../../data/studio';
+
+export const prerender = true;
+
+const canonicalPath = '/ghid/voice-over-si-podcast-bucuresti-cabina-vs-acasa/';
+const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
+const title = 'Studio Voice-Over & Podcast București: Cabină vs. Acasă | HustleHub';
+const description =
+  'Când merită să tragi voice-over, reclame TV/radio, audiobook sau podcast într-o cabină tratată acustic în București (lângă Metrou Brâncoveanu, parcare gratuită).';
+
+const waVoHref = `https://wa.me/40790758134?text=${encodeURIComponent(
+  'Salut Studio HustleHub! Vreau să programez o sesiune de Voice-Over / Podcast.'
+)}`;
+
+const faqs = [
+  {
+    q: 'Ce tipuri de proiecte voice-over trageți la Studio HustleHub?',
+    a: 'Înregistrăm reclame TV și radio, spoturi Meta Ads / TikTok / YouTube, mesaje telefonice IVR, audiobook-uri, cursuri online și episoade de podcast audio.',
+  },
+  {
+    q: 'Livrați fișierele direct la volumul cerut de YouTube, Spotify sau TV/radio?',
+    a: 'Da. Putem livra atât vocea brută curată, cât și varianta editată, curățată de respirații/zgomote și masterizată la −14 LUFS (YouTube, Spotify, online) sau −23 LUFS (broadcast TV/radio).',
+  },
+  {
+    q: 'Cât durează o sesiune pentru o reclamă de 30 de secunde sau un mesaj IVR?',
+    a: 'De obicei între 30 și 60 de minute, timp suficient ca să tragem mai multe variante de ton și ritm, să alegem dubla cea mai bună și să o exportăm curat.',
+  },
+  {
+    q: 'Unde este studioul și cum ajung cu echipa sau cu un invitat?',
+    a: 'Suntem pe Intrarea Crișul Alb 17, Sector 4, București — la câteva minute de Metrou Constantin Brâncoveanu (6 min de Unirii pe M2) și cu parcare gratuită chiar la intrare.',
+  },
+];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
+    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
+    { '@type': 'ListItem', position: 3, name: 'Voice-Over și Podcast în București', item: canonicalUrl },
+  ],
+};
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Voice-Over și Podcast în București: cabină tratată acustic vs. înregistrat acasă',
+  description,
+  url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
+  inLanguage: 'ro-RO',
+  datePublished: '2026-12-23',
+  dateModified: '2026-12-23',
+  image: `${studio.domain}/images/gmaps_04_lounge.webp`,
+  author: {
+    '@type': 'Organization',
+    name: studio.brandName,
+    url: `${studio.domain}/`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: studio.brandName,
+    url: `${studio.domain}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${studio.domain}/images/logo-hustlehub.png`,
+    },
+  },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  includeFaqSchema={false}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
+    <BassBackdrop />
+
+    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <a href="/" class="flex items-center gap-3">
+          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
+          <div class="leading-tight">
+            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
+            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">GHID VOICE-OVER &amp; PODCAST</div>
+          </div>
+        </a>
+        <div class="flex items-center gap-2.5">
+          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
+            Toate ghidurile
+          </a>
+          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
+            ← Acasă
+          </a>
+          <LanguageSwitcher compact />
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
+        <a href="/" class="hover:text-white">Acasă</a>
+        <span>/</span>
+        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
+        <span>/</span>
+        <span class="text-signal">Voice-Over &amp; Podcast București</span>
+      </nav>
+
+      <header class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">BROADCAST · RECLAME · AUDIOBOOK · PODCAST</p>
+        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Voice-Over și Podcast în București: cabină tratată acustic vs. înregistrat acasă
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-zinc-300">
+          Oamenii iartă o cameră video medie, dar închid imediat un clip, o reclamă sau un podcast cu ecou de cameră sau zgomot de fond. Dacă tragi reclame, cursuri online, audiobook-uri, mesaje IVR sau episoade de podcast în București, iată de ce cabina tratată face diferența din prima secundă.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={waVoHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
+          >
+            Programează sesiune Voice-Over →
+          </a>
+          <a
+            href="/servicii/voice-over-podcast-bucuresti/"
+            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
+          >
+            Vezi serviciul Voice-Over
+          </a>
+        </div>
+      </header>
+
+      <!-- Comparatie -->
+      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-white sm:text-2xl">De ce nu ajunge doar un microfon USB acasă</h2>
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-400">Acasă / la birou</div>
+            <ul class="mt-3 space-y-2 text-sm text-zinc-300">
+              <li>Pereții goi adaugă ecou metalic care se aude imediat în căști și pe boxe.</li>
+              <li>Traficul, vecinii, laptopul sau aerul condiționat intră pe fundal, iar filtrele de „denoise” fac vocea să sune robotic.</li>
+              <li>Pierzi ore la editare, curățare respirații și reglaj de volum (LUFS).</li>
+            </ul>
+          </div>
+          <div class="rounded-2xl border border-signal/35 bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">Cabina HustleHub (Sector 4 · M2)</div>
+            <ul class="mt-3 space-y-2 text-sm text-zinc-200">
+              <li>Cabină vocală izolată acustic + microfon{' '}
+                <a href="/echipamente/lewitt-lct-540-s/" class="text-signal underline underline-offset-2 hover:text-white">Lewitt LCT 540 S</a>{' '}
+                (4 dB-A self-noise, practic fără zgomot propriu).</li>
+              <li>Inginer de sunet dedicat care monitorizează nivelul și dicția în timp real pe{' '}
+                <a href="/echipamente/apollo-twin-x-heritage/" class="text-signal underline underline-offset-2 hover:text-white">Apollo Twin X</a>.</li>
+              <li>Pleci cu fișierele curățate și livrate direct la standardul cerut (−14 LUFS online sau −23 LUFS TV/radio).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 cazuri frecvente -->
+      <section class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div class="lg-glass rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Reclame TV, Radio &amp; Social Media Ads</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+            Tragem rapid 3–4 intonații diferite pentru același spot de 15–30s, astfel încât agenția sau clientul să poată alege varianta care vinde cel mai bine.
+          </p>
+        </div>
+        <div class="lg-glass rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Podcast, YouTube &amp; Cursuri online</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+            Voce caldă, ușor de ascultat timp de 30–60 de minute fără oboseală auditivă, aliniată la volumul platformelor de streaming.
+          </p>
+        </div>
+        <div class="lg-glass rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Audiobook-uri &amp; Narațiune</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+            Zgomot de fond sub pragul audibil și confort acustic în sesiuni lungi, cu pauze în Artist Lounge și parcare gratuită la intrare.
+          </p>
+        </div>
+        <div class="lg-glass rounded-2xl p-6">
+          <h3 class="text-base font-bold text-white">Mesaje centrale telefonice (IVR)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-zinc-300">
+            Voce clară, articulată, exportată exact în formatul cerut de centrala companiei tale (WAV/MP3 mono sau stereo).
+          </p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="mt-12">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
+        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre Voice-Over &amp; Podcast</h2>
+        <div class="mt-6 space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
+                <span>{faq.q}</span>
+                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
+              </summary>
+              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
+                {faq.a}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <!-- Linkuri conexe -->
+      <section class="mt-12 border-t border-white/[0.08] pt-10">
+        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <a href="/servicii/voice-over-podcast-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SERVICIU 04</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Voice-Over &amp; Podcast București</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi detalii →</span>
+          </a>
+          <a href="/ghid/studio-inregistrari-langa-metrou-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">ACCES M2</div>
+            <div class="mt-1.5 text-sm font-bold text-white">6 min de Unirii + parcare gratis</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi traseul →</span>
+          </a>
+          <a href="/echipamente/lewitt-lct-540-s/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">ECHIPAMENT</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Microfon Lewitt LCT 540 S</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi specificații →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</Layout>

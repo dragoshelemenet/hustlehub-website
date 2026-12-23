@@ -8,6 +8,8 @@ interface Props {
   description?: string;
   canonicalPath?: string;
   includeFaqSchema?: boolean;
+  includeCanonical?: boolean;
+  robots?: string;
   extraHead?: boolean;
 }
 
@@ -16,9 +18,15 @@ const {
   description = studio.description,
   canonicalPath = '/',
   includeFaqSchema = true,
+  includeCanonical = true,
+  robots = 'index, follow, max-image-preview:large',
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, studio.domain).toString();
+const normalizedCanonicalPath =
+  canonicalPath === '/' || canonicalPath.endsWith('/') || /\.[a-z0-9]+$/i.test(canonicalPath)
+    ? canonicalPath
+    : `${canonicalPath}/`;
+const canonicalUrl = new URL(normalizedCanonicalPath, studio.domain).toString();
 const __pathname = Astro.url && Astro.url.pathname ? Astro.url.pathname : '/';
 const isHome = __pathname === '/' || __pathname === '';
 const ogImage = new URL('/images/og-hustlehub.jpg', studio.domain).toString();
@@ -125,9 +133,9 @@ const faqSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#0b0b0f" />
-    <link rel="canonical" href={canonicalUrl} />
+    {includeCanonical && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Icons -->
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -139,7 +147,7 @@ const faqSchema = {
     <meta property="og:site_name" content={studio.brandName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalUrl} />
+    {includeCanonical && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

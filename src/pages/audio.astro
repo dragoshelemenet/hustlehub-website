@@ -4,14 +4,46 @@ import BassBackdrop from '../components/BassBackdrop.astro';
 import LiquidAudioCard from '../components/LiquidAudioCard.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { studio, audioCatalog, wsodCollab } from '../data/studio';
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
+    { '@type': 'ListItem', position: 2, name: 'Catalog Audio', item: 'https://hustlehub.ro/audio/' },
+  ],
+};
+
+const collectionLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Ultimele piese HustleHub Music',
+  url: 'https://hustlehub.ro/audio/',
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: audioCatalog.length,
+    itemListElement: audioCatalog.map((track, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'MusicRecording',
+        name: track.title,
+        byArtist: { '@type': 'MusicGroup', name: track.artist },
+        url: track.fanLink || track.spotifyUrl || track.youtubeUrl || 'https://hustlehub.ro/audio/',
+      },
+    })),
+  },
+};
 ---
 
 <Layout
   title="HustleHub Music — Ultimele Piese & Mastere Audio | București"
   description="Ascultă cele mai recente piese și mastere înregistrate la Studio HustleHub București: QAZ × Billy W — WHITE, QAZ — PRESTO, TRIG — BARCA, ARME LETALE și altele."
-  canonicalPath="/audio"
+  canonicalPath="/audio/"
   includeFaqSchema={false}
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(collectionLd)} />
   <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
     <BassBackdrop />
 
@@ -68,6 +100,22 @@ import { studio, audioCatalog, wsodCollab } from '../data/studio';
           class="btn-sheen shrink-0 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold text-white hover:bg-signal-hover"
         >
           Cere oferta →
+        </a>
+      </div>
+
+      <!-- Contextual SEO Links -->
+      <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <a href="/servicii/mix-master-bucuresti-remote/" class="rounded-xl border border-white/[0.08] bg-surface/75 px-4 py-3 text-xs text-zinc-300 transition hover:border-signal/50 hover:text-white">
+          <span class="block font-mono text-[10px] uppercase tracking-[0.14em] text-signal">Serviciu</span>
+          <span class="mt-0.5 block font-semibold text-white">Mix &amp; Master București &amp; Remote →</span>
+        </a>
+        <a href="/ghid/cum-pregatesti-stems-mix-master/" class="rounded-xl border border-white/[0.08] bg-surface/75 px-4 py-3 text-xs text-zinc-300 transition hover:border-signal/50 hover:text-white">
+          <span class="block font-mono text-[10px] uppercase tracking-[0.14em] text-signal">Ghid practic</span>
+          <span class="mt-0.5 block font-semibold text-white">Cum pregătești stems pentru mix →</span>
+        </a>
+        <a href="/servicii/inregistrari-vocale-bucuresti/" class="rounded-xl border border-white/[0.08] bg-surface/75 px-4 py-3 text-xs text-zinc-300 transition hover:border-signal/50 hover:text-white">
+          <span class="block font-mono text-[10px] uppercase tracking-[0.14em] text-signal">Studio Sector 4</span>
+          <span class="mt-0.5 block font-semibold text-white">Înregistrări Vocale 24/7 →</span>
         </a>
       </div>
 

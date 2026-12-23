@@ -11,17 +11,18 @@ const breadcrumbLd = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Servicii Studio Audio', item: 'https://hustlehub.ro/servicii' },
+    { '@type': 'ListItem', position: 2, name: 'Servicii Studio Audio', item: 'https://hustlehub.ro/servicii/' },
   ],
 };
 ---
 
 <Layout
   title="Servicii Studio Înregistrări București — Voce, Beat-uri, Mix & Master | Studio HustleHub"
-  description="Servicii profesionale de studio în București Sector 4 (lângă metrou Brâncoveanu): înregistrări vocale, producție beat-uri custom, mix & master studio/remote, voice-over, video & foto artiști și workshop-uri 1:1 Ableton Live 12."
-  canonical="https://hustlehub.ro/servicii"
+  description="Servicii de studio în București Sector 4: înregistrări vocale, beat-uri custom, mix & master, voice-over, video/foto artiști și workshop-uri 1:1."
+  canonicalPath="/servicii/"
+  includeFaqSchema={false}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
 
   <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
     <BassBackdrop />
@@ -64,7 +65,7 @@ const breadcrumbLd = {
       <div class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((service) => (
           <a
-            href={`/servicii/${service.slug}`}
+            href={`/servicii/${service.slug}/`}
             class="lg-glass lg-glass-hover group flex flex-col overflow-hidden rounded-2xl transition"
           >
             <div class="relative aspect-[16/10] w-full overflow-hidden bg-obsidian">

@@ -20,14 +20,15 @@ interface Props {
 
 const { item } = Astro.props;
 const related = gearList.filter((g) => g.slug !== item.slug);
-const canonicalUrl = `https://hustlehub.ro/echipamente/${item.slug}`;
+const canonicalPath = `/echipamente/${item.slug}/`;
+const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
 
 const breadcrumbLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
-    { '@type': 'ListItem', position: 2, name: 'Echipamente Studio', item: 'https://hustlehub.ro/echipamente' },
+    { '@type': 'ListItem', position: 2, name: 'Echipamente Studio', item: 'https://hustlehub.ro/echipamente/' },
     { '@type': 'ListItem', position: 3, name: item.name, item: canonicalUrl },
   ],
 };
@@ -53,10 +54,11 @@ const waBookHref = `https://wa.me/40790758134?text=${encodeURIComponent(
 <Layout
   title={item.seoTitle}
   description={item.seoDescription}
-  canonical={canonicalUrl}
+  canonicalPath={canonicalPath}
+  includeFaqSchema={false}
 >
-  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
-  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
 
   <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
     <BassBackdrop />
@@ -71,7 +73,7 @@ const waBookHref = `https://wa.me/40790758134?text=${encodeURIComponent(
           </div>
         </a>
         <div class="flex items-center gap-2.5">
-          <a href="/echipamente" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
+          <a href="/echipamente/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
             Toate echipamentele
           </a>
           <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
@@ -87,7 +89,7 @@ const waBookHref = `https://wa.me/40790758134?text=${encodeURIComponent(
       <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
         <a href="/" class="hover:text-white">Acasă</a>
         <span>/</span>
-        <a href="/echipamente" class="hover:text-white">Echipamente</a>
+        <a href="/echipamente/" class="hover:text-white">Echipamente</a>
         <span>/</span>
         <span class="text-signal">{item.name}</span>
       </nav>
@@ -149,13 +151,13 @@ const waBookHref = `https://wa.me/40790758134?text=${encodeURIComponent(
               Rezervă sesiune pe WhatsApp →
             </a>
             <a
-              href="/audio"
+              href="/audio/"
               class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-3 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
             >
               Ascultă piese trase aici
             </a>
             <a
-              href="/tur-360"
+              href="/tur-360/"
               class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-5 py-3 font-mono text-xs text-zinc-300 transition hover:border-signal hover:text-white"
             >
               Tur 360° Studio
@@ -224,14 +226,14 @@ const waBookHref = `https://wa.me/40790758134?text=${encodeURIComponent(
             <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">RESTUL LANȚULUI DE STUDIO</p>
             <h2 class="mt-1.5 text-2xl font-bold text-white">Vezi și celelalte echipamente HustleHub</h2>
           </div>
-          <a href="/echipamente" class="font-mono text-xs text-zinc-300 underline decoration-signal underline-offset-4 hover:text-white">
+          <a href="/echipamente/" class="font-mono text-xs text-zinc-300 underline decoration-signal underline-offset-4 hover:text-white">
             Toate echipamentele →
           </a>
         </div>
         <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {related.map((rel) => (
             <a
-              href={`/echipamente/${rel.slug}`}
+              href={`/echipamente/${rel.slug}/`}
               class="lg-glass lg-glass-hover flex flex-col justify-between rounded-2xl p-4 transition"
             >
               <div>

@@ -2,15 +2,26 @@
 import Layout from '../layouts/Layout.astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { studio } from '../data/studio';
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
+    { '@type': 'ListItem', position: 2, name: 'Tur Virtual 360°', item: 'https://hustlehub.ro/tur-360/' },
+    { '@type': 'ListItem', position: 3, name: 'Control Room Realist', item: 'https://hustlehub.ro/tur-360-realist/' },
+  ],
+};
 ---
 
 <Layout
   title="Tur 360° — Control Room · Studio HustleHub București"
-  description="Privește 360° în jurul Control Room-ului Studio HustleHub București (birou DAW, cabină vocală, lounge) sau afară, la clădirea studioului — alege Înăuntru sau Afară și trage cu mouse-ul ori cu degetul."
-  canonicalPath="/tur-360-realist"
+  description="Explorează 360° Control Room-ul Studio HustleHub București (birou DAW, cabină vocală, lounge) și exteriorul studioului, direct din browser."
+  canonicalPath="/tur-360-realist/"
   includeFaqSchema={false}
 >
   <link slot="head" rel="stylesheet" href="/vendor/pannellum/2.5.6/pannellum.css" />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
 
   <style>
     #r360Viewer { background: #0a0a0e; }
@@ -53,7 +64,7 @@ import { studio } from '../data/studio';
           <nav aria-label="Breadcrumb" class="mb-2 font-mono text-[11px] text-zinc-500">
             <a href="/" class="hover:text-white">Acasă</a>
             <span class="mx-2">/</span>
-            <a href="/tur-360" class="hover:text-white">Tur 360°</a>
+            <a href="/tur-360/" class="hover:text-white">Tur 360°</a>
             <span class="mx-2">/</span>
             <span class="text-signal">Control Room</span>
           </nav>
@@ -67,7 +78,7 @@ import { studio } from '../data/studio';
 
         <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
           <a
-            href="/tur-360"
+            href="/tur-360/"
             class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-white/15 bg-surface px-4 py-2 font-mono text-xs text-zinc-200 transition hover:border-signal/60 hover:text-white"
           >
             ← 360° panoramic (Pannellum)
@@ -216,7 +227,7 @@ import { studio } from '../data/studio';
           hotspot: { yaw: -5, pitch: 7, kicker: 'AICI SE PRODUCE · CONTROL ROOM', title: 'STUDIO HUSTLEHUB', sub: 'Birou DAW · Ableton 12 · EVE Audio SC207' }
         },
         outside: {
-          panorama: '/images/pano360-exterior.webp?v=2',
+          panorama: '/images/pano360-exterior.webp?v=3',
           yaw: 58.5, pitch: 12.5, hfov: 98, minHfov: 40, maxHfov: 120, pitchMin: -50, pitchMax: 60,
           hotspot: { yaw: 54.52, pitch: 20.64, kicker: 'AICI E STUDIOUL · ULTIMUL ETAJ', title: 'STUDIO HUSTLEHUB', sub: 'Intrarea Crișul Alb 17 · Parcare gratuită' }
         }
