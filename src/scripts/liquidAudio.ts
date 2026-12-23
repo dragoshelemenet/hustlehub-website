@@ -27,6 +27,27 @@ export function initLiquidAudioPlayers() {
     }
   }
 
+  // Per-track saved timestamps so pressing Back or switching songs remembers where you left off
+  const POS_KEY = 'hh_audio_positions';
+  function loadPositions(): Record<string, number> {
+    try {
+      const raw = sessionStorage.getItem(POS_KEY);
+      return raw ? (JSON.parse(raw) as Record<string, number>) : {};
+    } catch {
+      return {};
+    }
+  }
+  function savePosition(trackId: string, time: number) {
+    if (!Number.isFinite(time) || time < 0) return;
+    try {
+      const map = loadPositions();
+      map[trackId] = time;
+      sessionStorage.setItem(POS_KEY, JSON.stringify(map));
+    } catch {
+      // ignore storage errors
+    }
+  }
+
   players.forEach((card) => {
     const audio = card.querySelector('audio') as HTMLAudioElement | null;
     const playBtn = card.querySelector('[data-lp-play]') as HTMLButtonElement | null;
@@ -233,18 +254,58 @@ export function initLiquidAudioPlayers() {
       startPlayback();
     });
 
-    // Clicking anywhere on another song card auto-plays it (ignoring links & cover lightbox)
+    // Clicking anywhere on another song card auto-plays it (ignoring links & cover lightbox on already-open cards)
     card.addEventListener('click', (e) => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
-      if (target.closest('a, button, [data-lp-cover]')) return;
+      if (target.closest('a, button')) return;
+      if (target.closest('[data-lp-cover]') && (card.classList.contains('is-big') || !card.closest('.hh-audio-grid'))) return;
       startPlayback();
     });
 
-    // Save seamless playback handoff when opening /versuri/<id>/ or leaving the page while playing
+    // When a closed square/card in .hh-audio-grid is tapped open on / or /audio/, auto-play it immediately
+    window.addEventListener('hh-card-opened', (e) => {
+      if ((e as CustomEvent<string>).detail === id) {
+        startPlayback();
+      }
+    });
+
+    // Helper: seek safely (clamping to duration on 45s previews so it doesn't immediately jump to 0:00)
+    function applySavedTime(sec: number, autoPlay: boolean) {
+      const doApply = () => {
+        const dur = Number.isFinite(audio!.duration) && audio!.duration > 0 ? audio!.duration : 0;
+        const clamped = dur > 0 ? Math.min(sec, Math.max(0, dur - 0.5)) : sec;
+        if (clamped > 0) {
+          try { audio!.currentTime = clamped; } catch {}
+        }
+        updateBars();
+        if (autoPlay) {
+          ensureAudioGraph();
+          applyModeGains();
+          window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: id }));
+          audio!.play().then(() => setPlayingUI(true)).catch(() => {
+            setPlayingUI(false);
+            const resumeOnce = () => {
+              window.removeEventListener('pointerdown', resumeOnce);
+              startPlayback();
+            };
+            window.addEventListener('pointerdown', resumeOnce, { once: true });
+          });
+        }
+      };
+      if (audio!.readyState >= 1) {
+        doApply();
+      } else {
+        audio!.addEventListener('loadedmetadata', doApply, { once: true });
+        audio!.load();
+      }
+    }
+
+    // Save seamless playback handoff when opening /versuri/<id>/ or leaving the page
     const saveHandoff = (forcePlaying?: boolean) => {
       try {
         const isPlaying = typeof forcePlaying === 'boolean' ? forcePlaying : !audio.paused;
+        if (audio.currentTime > 0.1) savePosition(id, audio.currentTime);
         if (!isPlaying && audio.currentTime <= 0.1) return;
         sessionStorage.setItem(
           'hh_audio_handoff',
@@ -269,56 +330,51 @@ export function initLiquidAudioPlayers() {
     });
 
     window.addEventListener('pagehide', () => {
+      if (audio.currentTime > 0.1) savePosition(id, audio.currentTime);
       if (!audio.paused) saveHandoff(true);
     });
 
-    // Restore seamless playback handoff if we just navigated from another page with this track
-    try {
-      const raw = sessionStorage.getItem('hh_audio_handoff');
-      if (raw) {
-        const saved = JSON.parse(raw) as { id?: string; time?: number; playing?: boolean; mode?: 'after' | 'before'; ts?: number };
-        if (saved && saved.id === id && saved.ts && Date.now() - saved.ts < 20000) {
-          sessionStorage.removeItem('hh_audio_handoff');
-          if (saved.mode === 'before' && mode !== 'before') {
-            mode = 'before';
-            btnBefore?.classList.add('is-active', 'is-before');
-            btnAfter?.classList.remove('is-active', 'is-after');
-            if (subEl) subEl.textContent = beforeSub;
-          }
-          const resumeAt = Math.max(0, Number(saved.time) || 0);
-          const applySeekAndPlay = () => {
-            if (resumeAt > 0 && Number.isFinite(audio.duration) && resumeAt < audio.duration) {
-              audio.currentTime = resumeAt;
-            } else if (resumeAt > 0) {
-              try { audio.currentTime = resumeAt; } catch {}
+    function restoreState(fromBfCache = false) {
+      try {
+        // 1. Check active handoff (e.g. navigating into /versuri/<id>/ or pressing Back from it)
+        const raw = sessionStorage.getItem('hh_audio_handoff');
+        if (raw) {
+          const saved = JSON.parse(raw) as { id?: string; time?: number; playing?: boolean; mode?: 'after' | 'before'; ts?: number };
+          if (saved && saved.id === id && saved.ts && Date.now() - saved.ts < 20000) {
+            sessionStorage.removeItem('hh_audio_handoff');
+            if (saved.mode === 'before' && mode !== 'before') {
+              mode = 'before';
+              btnBefore?.classList.add('is-active', 'is-before');
+              btnAfter?.classList.remove('is-active', 'is-after');
+              if (subEl) subEl.textContent = beforeSub;
             }
-            updateBars();
-            if (saved.playing) {
-              ensureAudioGraph();
-              applyModeGains();
-              window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: id }));
-              audio.play().then(() => setPlayingUI(true)).catch(() => {
-                // If browser blocks autoplay before gesture, resume on first pointer tap
-                setPlayingUI(false);
-                const resumeOnce = () => {
-                  window.removeEventListener('pointerdown', resumeOnce);
-                  startPlayback();
-                };
-                window.addEventListener('pointerdown', resumeOnce, { once: true });
-              });
-            }
-          };
-          if (audio.readyState >= 1) {
-            applySeekAndPlay();
-          } else {
-            audio.addEventListener('loadedmetadata', applySeekAndPlay, { once: true });
-            audio.load();
+            const resumeAt = Math.max(0, Number(saved.time) || 0);
+            // When returning via Back to / or /audio/, keep exact timestamp paused; on /versuri/, continue playing seamlessly
+            const isLyricsPage = window.location.pathname.startsWith('/versuri/');
+            applySavedTime(resumeAt, Boolean(saved.playing && isLyricsPage));
+            return;
           }
         }
+        // 2. Otherwise, if this track has a remembered timestamp in sessionStorage, restore it (paused)
+        if (!fromBfCache) {
+          const pos = loadPositions()[id];
+          if (typeof pos === 'number' && pos > 0.5 && audio!.paused && audio!.currentTime < 0.5) {
+            applySavedTime(pos, false);
+          }
+        }
+      } catch {
+        // ignore storage errors
       }
-    } catch {
-      // ignore storage errors
     }
+
+    restoreState(false);
+
+    // Handle browser Back button restoring page from bfcache
+    window.addEventListener('pageshow', (e) => {
+      if ((e as PageTransitionEvent).persisted) {
+        restoreState(true);
+      }
+    });
 
     // Dispatch currentTime for synced lyrics highlighting on /versuri/[slug]
     audio.addEventListener('timeupdate', () => {
@@ -347,13 +403,18 @@ export function initLiquidAudioPlayers() {
     audio.addEventListener('ended', () => {
       setPlayingUI(false);
       audio.currentTime = 0;
+      savePosition(id, 0);
       updateBars();
     });
-    audio.addEventListener('pause', () => setPlayingUI(false));
+    audio.addEventListener('pause', () => {
+      setPlayingUI(false);
+      if (audio.currentTime > 0.1) savePosition(id, audio.currentTime);
+    });
     audio.addEventListener('play', () => setPlayingUI(true));
 
     window.addEventListener('hh-audio-play', (e) => {
       if ((e as CustomEvent<string>).detail !== id && !audio.paused) {
+        if (audio.currentTime > 0.1) savePosition(id, audio.currentTime);
         audio.pause();
         setPlayingUI(false);
       }
