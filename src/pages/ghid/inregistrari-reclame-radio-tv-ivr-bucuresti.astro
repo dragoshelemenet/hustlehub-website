@@ -6,108 +6,105 @@ export const prerender = true;
 const canonicalPath = '/ghid/inregistrari-reclame-radio-tv-ivr-bucuresti/';
 const title = 'Reclame Radio, TV, Ads & Mesaje IVR București | HustleHub';
 const description =
-  'Spoturi radio și TV la -23 LUFS (EBU R128), reclame TikTok/Meta Ads la -14 LUFS și mesaje IVR (8 kHz u-law) în București Sector 4, cu factură pe firmă.';
+  'Înregistrăm reclame radio și TV, spoturi pentru social media și mesaje de robot telefonic (IVR) în București, Sector 4. Livrare rapidă și factură SRL.';
 
 const quickFacts = [
-  { label: 'Standarde Livrare', value: '-23 LUFS (TV/Radio), -14 LUFS (Ads), 8 kHz u-law (IVR)' },
+  { label: 'Ce Livrăm', value: 'Spoturi radio/TV, reclame TikTok/Meta și mesaje de centrală (IVR)' },
   { label: 'Livrare Rapidă', value: 'În aceeași zi sau în 24h pentru campanii urgente' },
-  { label: 'Lanț Vocal', value: 'Lewitt LCT 540 S (4 dB-A) + Apollo Twin X Heritage' },
-  { label: 'Facturare B2B', value: 'ART & SOUND CREATION SRL (Sector 4, București)' },
+  { label: 'Sunet Gata de Difuzare', value: 'Livrat exact la volumul și formatul cerut de radio, TV sau centrală' },
+  { label: 'Facturare B2B', value: 'Factură pe firmă prin ART & SOUND CREATION SRL' },
 ];
 
 const table = {
-  eyebrow: 'STANDARDE TEHNICE · BROADCAST & IVR',
-  heading: 'Ce formate și volume cer Radio, TV, Online Ads și Centralele Telefonice',
+  eyebrow: 'FORMATE · PE ÎNȚELESUL TUTUROR',
+  heading: 'Ce livrăm pentru Radio, TV, Online Ads și Centrale Telefonice',
   intro:
-    'Degeaba sună bine vocea dacă spotul pică la recepția tehnică de la TV sau distorsionează în centrala telefonică pentru că nu e exportat cum trebuie. Uite exact pe ce formate lucrăm:',
-  headers: ['Canal / Utilizare', 'Nivel Loudness', 'True Peak', 'Format fișier'],
+    'Degeaba sună bine vocea în birou dacă spotul se aude prea încet pe TikTok sau gâjâit în centrala telefonică. Noi pregătim fișierele exact pentru locul unde le folosești:',
+  headers: ['Unde rulează', 'Cum pregătim sunetul', 'Ce primești la final'],
   rows: [
     {
-      cols: ['Spot TV & Radio (România / UE)', '-23.0 LUFS (+/- 0.5 LU) EBU R128', 'Maxim -1.0 dBTP', 'WAV 48 kHz / 24-bit stereo'],
+      cols: [
+        'Reclame Radio și TV',
+        'La volumul cerut de posturile radio și TV din România',
+        'Spot complet (voce + muzică) gata de trimis la difuzare',
+      ],
     },
     {
-      cols: ['Reclame Meta Ads, TikTok, YouTube', '-14.0 LUFS (optim telefon)', 'Maxim -1.0 dBTP', 'WAV 48 kHz / 24-bit + MP3 320 kbps'],
+      cols: [
+        'Reclame Meta Ads, TikTok, YouTube',
+        'Volum puternic și clar ca să se audă bine pe difuzorul telefonului',
+        'Fișiere WAV și MP3 gata de pus în montajul video',
+      ],
     },
     {
-      cols: ['Prezentări corporate & E-learning', '-16.0 până la -14.0 LUFS', 'Maxim -1.0 dBTP', 'WAV 48 kHz / 24-bit (mono sau stereo)'],
+      cols: [
+        'Prezentări de firmă și cursuri',
+        'Voce caldă, curată, fără ecou de birou',
+        'Fișier curat, gata de pus peste video sau prezentare',
+      ],
     },
     {
-      cols: ['Centrală telefonică (IVR / Robot)', '-16 dB RMS curat, band-limited', 'Maxim -3.0 dB', '8 kHz 8-bit u-law / A-law sau PCM 16-bit mono'],
-    },
-    {
-      cols: ['Voce dry pentru editor video', 'Curățată, fără muzică și efecte', 'Maxim -3.0 dB', 'WAV 48 kHz / 24-bit mono'],
+      cols: [
+        'Robot telefonic (IVR / Centrală)',
+        'Reglat special pentru linia telefonică, să se înțeleagă clar fiecare tastă',
+        'Fiecare mesaj tăiat separat, în formatul exact cerut de centrala ta',
+      ],
     },
   ],
-  note: 'La spoturile de campanie îți putem da din aceeași sesiune și mixul final (voce + muzică + SFX), și pista de voce separată (dry), plus varianta doar cu muzică (M&E), ca editorul tău video să poată tăia rapid adaptări.',
+  note: 'Dacă vrei, îți dăm din aceeași sesiune și reclama gata montată cu muzică, și pista doar cu vocea curată, ca editorul tău video să o poată refolosi ușor.',
 };
 
 const sections = [
   {
-    title: '1. Câte cuvinte încap real într-un spot de 15s, 20s sau 30s',
+    title: '1. Câte cuvinte încap real într-o reclamă de 15, 20 sau 30 de secunde',
     open: true,
     paragraphs: [
-      'Cea mai frecventă problemă pe care o văd la reclamele radio, TV sau TikTok Ads e că textul e mult prea lung pentru secundele plătite. Când încerci să bagi 95 de cuvinte într-un spot de 25 de secunde, omul din cabină ajunge să vorbească pe fugă, se pierde dicția și ascultătorul nu mai reține nici firma, nici oferta.',
-      'În limba română, un ritm natural pe care lumea îl înțelege ușor e cam de 2.5 cuvinte pe secundă, cu tot cu pauzele scurte care lasă ideea să se așeze. Așa că pentru un spot de 15 secunde e bine să stai pe la 32-38 de cuvinte, cât să ai un hook scurt, beneficiul principal și ce vrei să facă omul.',
-      'La 20 de secunde încap confortabil 45-52 de cuvinte, iar la 30 de secunde te poți duce la 65-75 de cuvinte. Doar că dacă ai și mențiuni legale la final, alea mănâncă separat 4-5 secunde, deci textul principal trebuie ținut pe la 55-60 de cuvinte. Înainte să intrăm în cabină cronometrăm scriptul și îți spunem direct dacă merită tăiate 10-15 cuvinte ca spotul să respire.',
+      'Cea mai des întâlnită problemă la reclamele radio, TV sau de pe social media e că textul e mult prea lung pentru secundele plătite. Când încerci să bagi 90 de cuvinte în 25 de secunde, omul din cabină ajunge să vorbească pe fugă și clientul nu mai reține nici numele firmei, nici oferta.',
+      'În limba română, ca să se înțeleagă ușor și natural, merg cam 32-38 de cuvinte într-un spot de 15 secunde, 45-52 de cuvinte la 20 de secunde și 65-75 de cuvinte la 30 de secunde. Doar că dacă ai și mențiuni legale la final, alea mănâncă singure vreo 5 secunde, deci merită scurtat textul principal. Ne poți trimite textul pe WhatsApp înainte să vii și îl cronometrăm rapid, să știi din timp dacă merită tăiate câteva cuvinte.',
     ],
   },
   {
-    title: '2. Cum merge sesiunea de înregistrare la noi în studio',
+    title: '2. Cum merge sesiunea în studio și ce variante tragem',
     open: false,
     paragraphs: [
-      'Poți veni cu actorul tău de voce, cu un coleg din firmă care vorbește bine sau poți trage chiar tu dacă ești fondatorul și vrei vocea ta pe brand. Sesiunea e scurtă și la obiect, în cabina noastră tratată acustic pe Lewitt LCT 540 S (4 dB-A) și Apollo Twin X Heritage, iar în Control Room ascultăm live pe EVE Audio SC207.',
-      'Începem mereu cu 5 minute de verificare pe text: stabilim exact cum se pronunță numele brandului, site-ul, numerele de telefon și cuvintele în engleză. Asta te scapă de situația neplăcută în care asculți spotul gata montat și îți dai seama că numele firmei a fost accentuat greșit.',
-      'După aia tragem de obicei 3-4 direcții de intonație, ca să ai din ce alege la aprobare: o variantă caldă și naturală, una mai energică de social media și una serioasă, corporate, plus duble de siguranță pe slogan. La final îți dăm fie doar vocea curată (dry) pentru editorul tău video, fie montăm noi tot spotul în Ableton Live 12 cu muzică originală fără copyright și efecte sonore.',
+      'Poți veni cu actorul tău de voce, cu un coleg din firmă care vorbește bine sau poți trage chiar tu dacă vrei vocea ta pe brand. Sesiunea e scurtă și la obiect, într-o cabină silențioasă ca să nu se audă ecoul sau zgomotul de fundal.',
+      'Înainte să pornim, verificăm 5 minute împreună cum se pronunță numele firmei, site-ul și cuvintele în engleză, ca să nu ne trezim cu greșeli la final. După aia tragem de obicei 3-4 variante de ton (una mai caldă și naturală, una energică de social media, una mai serioasă), ca să ai din ce alege. La final îți dăm ori doar vocea curată pentru editorul tău video, ori montăm noi tot spotul cu muzică originală fără probleme de copyright și efecte sonore.',
     ],
   },
   {
-    title: '3. Mesaje IVR pentru centrale telefonice: de ce sună înfundat dacă le tragi la birou',
+    title: '3. Mesaje de robot telefonic (IVR) care chiar se înțeleg clar',
     open: false,
     paragraphs: [
-      'Linia telefonică taie din start frecvențele joase sub 300 Hz și înaltele peste 3.4 kHz. Dacă tragi mesajul pe telefon sau pe un microfon ieftin la birou și urci MP3-ul direct în centrală, vocea o să sune înfundat sau sâsâit, iar clientul care sună abia înțelege pe ce tastă trebuie să apese.',
-      'La noi tragem toate replicile într-o singură ședință scurtă: mesajul de întâmpinare, meniul cu taste, redirecționarea, mesajul în afara programului și varianta de sărbători legale. Aplicăm egalizare gândită fix pentru banda telefonică, ca vocea să iasă clară pe orice telefon, fără să distorsioneze.',
-      'Și după tăiem fiecare replică în fișier separat, denumit curat după schema centralei (gen 01_Salut_RO.wav, 02_Meniu_Taste.wav, 03_Program_Inchis.wav). Exportăm direct în formatul pe care îl cere furnizorul tău, fie că e 8 kHz 8-bit u-law sau A-law, PCM 16-bit mono ori MP3, pentru Asterisk, 3CX, Orange, Vodafone, Digi sau RingCentral.',
+      'Dacă tragi mesajul de centrală telefonică pe telefon sau într-un birou cu ecou, pe linia telefonică o să sune înfundat și clientul abia înțelege pe ce tastă să apese. La noi tragem într-o singură ședință scurtă toate mesajele de care ai nevoie: salut, meniu cu taste, redirecționare, program închis și mesaj de sărbători.',
+      'După ce terminăm, tăiem fiecare mesaj în fișier separat, îl denumim clar (de exemplu 01_Salut, 02_Meniu_Taste, 03_In_Afara_Programului) și îl salvăm exact în formatul pe care îl cere furnizorul tău de centrală (Orange, Vodafone, Digi, 3CX, Asterisk și altele). Tu doar le urci în panou.',
     ],
   },
   {
-    title: '4. Urgențe de campanie, program 24/7 și facturare pe firmă',
+    title: '4. Urgențe de campanie, livrare în 24h și factură pe firmă',
     open: false,
     paragraphs: [
-      'Știu cum merge în agenții și în marketing: campania se aprobă azi la 16:00 și mâine dimineață trebuie să fie deja urcată în Meta Ads sau trimisă la radio. De aceea lucrăm 24/7 cu programare și, pentru spoturi scurte sau pachete IVR, putem livra fișierele editate și masterizate în aceeași zi sau în maxim 24 de ore.',
-      'Studioul e pe Intrarea Crișul Alb 17, Sector 4 (040726 București), la 6 minute de Piața Unirii pe M2 (Metrou Constantin Brâncoveanu), cu parcare gratuită chiar la intrare. Toate serviciile se facturează pe firmă prin ART & SOUND CREATION SRL, cu plată prin transfer bancar sau card.',
-    ],
-  },
-  {
-    title: '5. Trei greșeli care strică un spot fix înainte de difuzare',
-    open: false,
-    paragraphs: [
-      'Prima greșeală e să folosești același master și la TV, și pe TikTok sau Meta Ads. Un spot de TV tras la -23 LUFS (EBU R128) o să se audă mult mai încet pe telefon față de reclamele din jur dacă îl urci direct în Meta Ads. Din aceeași sesiune îți putem da ambele variante, și -23 LUFS pentru broadcast, și -14 LUFS pentru online, fără să mai pierzi timp.',
-      'A doua e muzica de fundal lăsată prea tare peste voce. Pe boxe mari în birou pare că se înțelege tot, dar pe difuzorul mic al unui telefon frecvențele medii ale muzicii se bat direct cu vocea. Noi facem loc clar vocii în mix și verificăm și pe difuzoare mici ca fiecare cuvânt să se audă din prima.',
-      'A treia greșeală e să nu păstrezi fișierul dry de rezervă. Dacă peste o lună vrei să schimbi muzica de fundal sau să refolosești vocea într-un clip nou de promo, pista de voce curată la 48 kHz / 24-bit te scapă de o nouă sesiune de studio.',
+      'Știm cum merge la campanii: se aprobă textul azi la prânz și mâine dimineață trebuie să fie deja urcat în reclame sau trimis la radio. Lucrăm 24/7 cu programare și, pentru spoturi scurte sau mesaje de centrală, putem livra totul gata editat în aceeași zi sau în maxim 24 de ore.',
+      'Și un pont simplu care te scapă de o greșeală des întâlnită: nu folosi același fișier și la TV, și pe TikTok sau Meta Ads, pentru că au volume diferite. Îți putem da din aceeași sesiune ambele variante, ca să se audă bine peste tot. Studioul e pe Intrarea Crișul Alb 17, Sector 4 (lângă Metrou Constantin Brâncoveanu, cu parcare gratuită la intrare), iar toate serviciile se facturează pe firmă prin ART & SOUND CREATION SRL.',
     ],
   },
 ];
 
 const faqs = [
   {
-    q: 'Livrați spoturile direct la volumul cerut de posturile TV și radio din România?',
-    a: 'Da. Exportăm la -23 LUFS (EBU R128 pentru TV și radio) și la -14 LUFS pentru YouTube, Meta Ads, TikTok și Spotify, în WAV 48 kHz / 24-bit și MP3 320 kbps.',
+    q: 'Livrați reclamele la volumul cerut de radio, TV și social media?',
+    a: 'Da. Putem scoate din aceeași sesiune atât varianta la volumul cerut de radio și TV, cât și varianta mai tare și clară pentru TikTok, Meta Ads și YouTube.',
   },
   {
-    q: 'Faceți și mesaje pentru centrale telefonice (IVR) tăiate pe fiecare replică?',
-    a: 'Da. Tragem toate mesajele (salut, meniu taste, program, în afara orelor), le tăiem pe fiecare în fișier separat, le denumim curat și le convertim exact în formatul centralei tale (WAV PCM, 8 kHz u-law / A-law sau MP3).',
+    q: 'Tăiați mesajele de robot telefonic (IVR) pe fișiere separate?',
+    a: 'Da. Tragem toate replicile, le tăiem pe fiecare în fișier separat, le denumim clar și le exportăm exact în formatul cerut de centrala ta telefonică.',
   },
   {
-    q: 'Puteți pune și muzică originală sau efecte sonore pe spot?',
-    a: 'Da. Îți putem da doar vocea curată (dry) pentru editorul tău video sau facem noi tot spotul cap-coadă cu muzică originală fără probleme de copyright și efecte sonore.',
+    q: 'Puteți pune și muzică fără copyright peste voce?',
+    a: 'Da. Îți putem da doar vocea curată pentru editorul tău video sau montăm noi tot spotul cu muzică originală și efecte sonore.',
   },
   {
-    q: 'În cât timp primesc fișierele dacă am campanie urgentă?',
-    a: 'Pentru spoturi scurte și pachete IVR livrăm în mare parte în aceeași zi sau în 24 de ore. Scrie-ne pe WhatsApp când ai deadline-ul și ne organizăm după el.',
-  },
-  {
-    q: 'Se poate emite factură pe firmă?',
-    a: 'Da. Studio HustleHub operează prin ART & SOUND CREATION SRL (București, Sector 4), cu facturare pe firmă și plată prin transfer bancar sau card.',
+    q: 'Cât de repede primesc fișierele și emiteți factură pe firmă?',
+    a: 'Pentru spoturi scurte și pachete IVR livrăm de obicei în aceeași zi sau în 24 de ore. Facturăm pe firmă prin ART & SOUND CREATION SRL, cu plată prin transfer bancar sau card.',
   },
 ];
 
@@ -115,13 +112,13 @@ const relatedLinks = [
   {
     href: '/ghid/jingle-intro-youtube-audio-branding-firme-bucuresti/',
     tag: 'AUDIO BRANDING',
-    title: 'Jingle-uri, Intro YouTube & Sonic Logo',
+    title: 'Jingle-uri, Intro YouTube & Sunet Brand',
     cta: 'Vezi ce include →',
   },
   {
     href: '/ghid/inregistrari-carti-audio-audiobook-studio-bucuresti/',
     tag: 'AUDIOBOOK & CURSURI',
-    title: 'Cărți audio & e-learning în studio',
+    title: 'Cărți audio & cursuri în studio',
     cta: 'Citește ghidul →',
   },
   {
@@ -139,21 +136,21 @@ const relatedLinks = [
   description={description}
   headerSubtitle="RECLAME RADIO · TV · IVR"
   breadcrumbLabel="Reclame Radio, TV & Mesaje IVR"
-  eyebrow="SPOTURI COMERCIALE · B2B · BROADCAST"
+  eyebrow="SPOTURI COMERCIALE · FIRME · ROBOT TELEFONIC"
   h1="Înregistrări reclame radio/TV, spoturi social media și mesaje IVR în București"
-  lead="Dacă bagi bani în reclame pe radio, TV, Meta Ads ori TikTok, sau dacă îți sună clienții în centrala firmei, vocea trebuie să se audă clar din prima secundă, fără ecou de birou. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, 6 min de Unirii pe M2) tragem spoturi comerciale, voice-over corporate și mesaje IVR la -23 LUFS (EBU R128), -14 LUFS și 8 kHz u-law, cu factură pe firmă."
+  lead="Dacă bagi bani în reclame pe radio, TV, Meta Ads sau TikTok, ori îți sună clienții în centrala firmei, vocea trebuie să se audă clar din prima secundă, fără ecou de birou. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, 6 min de Unirii pe M2) tragem reclame și mesaje de robot telefonic gata de difuzare, cu livrare rapidă și factură pe firmă."
   waText="Salut Studio HustleHub! Vreau o ofertă pentru înregistrare reclamă radio/TV / spot online / mesaj IVR."
   waButtonLabel="Cere ofertă B2B pe WhatsApp →"
   secondaryHref="/servicii/voice-over-podcast-bucuresti/"
   secondaryLabel="Vezi Voice-Over & Podcast"
   heroImage="/images/gmaps_06_daw_amber.webp"
-  heroImageAlt="Stație de producție audio Ableton Live 12 și monitorizare în Studio HustleHub București"
-  heroCaption="Mixaj broadcast și export multi-format în Studio HustleHub (Sector 4) · -23 LUFS, -14 LUFS și IVR."
+  heroImageAlt="Stație de montaj și mixaj reclame audio în Studio HustleHub București"
+  heroCaption="Studio HustleHub (Sector 4) · Reclame radio, TV, online și mesaje de centrală telefonică."
   quickFacts={quickFacts}
   table={table}
   sections={sections}
   honestNoteTitle="Un spot bun începe cu un text scurt și formatul cerut din prima"
-  honestNoteBody="Trimite-ne scriptul pe WhatsApp înainte să vii și îți spunem sincer în 5 minute dacă încape lejer în 15, 20 sau 30 de secunde și ce formate merită să ceri de la radio, TV sau furnizorul de centrală IVR. Nu are sens să tragi de două ori din cauza unei specificații lipsă, mai bine verificăm totul înainte."
+  honestNoteBody="Trimite-ne textul pe WhatsApp înainte să vii și îți spunem sincer în 5 minute dacă încape lejer în 15, 20 sau 30 de secunde și ce format să ceri de la radio, TV sau centrala telefonică. Nu are sens să tragi de două ori din cauza unui detaliu lipsă, mai bine verificăm totul înainte."
   faqHeading="Întrebări frecvente despre reclame și mesaje IVR"
   faqs={faqs}
   relatedLinks={relatedLinks}

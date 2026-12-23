@@ -6,113 +6,107 @@ export const prerender = true;
 const canonicalPath = '/ghid/inregistrari-carti-audio-audiobook-studio-bucuresti/';
 const title = 'Înregistrări Cărți Audio (Audiobook) București | HustleHub';
 const description =
-  'Ghid pentru înregistrări cărți audio (audiobook) și cursuri online în București Sector 4: standarde Audible, ACX, Voxa, ritm și cabină de 4 dB-A.';
+  'Înregistrează o carte audio (audiobook) sau un curs online în București, Sector 4. Cabină silențioasă, voce clară pentru Audible și Voxa, fără ecou.';
 
 const quickFacts = [
-  { label: 'Microfon & Zgomot Propriu', value: 'Lewitt LCT 540 S (4 dB-A) în cabină tratată' },
-  { label: 'Ritm Mediu în Studio', value: '1.5-2 ore în cabină pentru 1 oră audio finit' },
-  { label: 'Standarde Platforme', value: 'Audible (ACX), Voxa, AudioTribe, cursuri online' },
-  { label: 'Acces & Facturare', value: 'M2 Brâncoveanu, parcare gratis, factură pe firmă' },
+  { label: 'Cabină & Sunet', value: 'Cabină silențioasă, fără ecou și fără fâșâit de fundal' },
+  { label: 'Ritm în Studio', value: '1.5-2 ore în cabină pentru 1 oră de audio final' },
+  { label: 'Platforme', value: 'Gata de urcat pe Audible, Voxa, AudioTribe sau cursuri' },
+  { label: 'Acces & Factură', value: 'Metrou Brâncoveanu, parcare gratuită, factură pe firmă' },
 ];
 
 const table = {
-  eyebrow: 'CERINȚE TEHNICE · PLATFORME AUDIOBOOK',
-  heading: 'Ce cer concret Audible (ACX), Voxa, AudioTribe și platformele de cursuri',
+  eyebrow: 'PE SCURT · CE PRIMEȘTI PENTRU FIECARE PLATFORMĂ',
+  heading: 'Cum pregătim fișierele pentru Audible, Voxa și cursuri online',
   intro:
-    'Majoritatea cărților audio trase acasă pică la verificarea tehnică fix din cauza zgomotului de fond sau a volumului care sare de la un capitol la altul. Uite pragurile exacte pe care le respectăm când exportăm fișierele:',
-  headers: ['Parametru', 'Audible (ACX)', 'Voxa / AudioTribe', 'Cursuri online / E-learning'],
+    'Majoritatea cărților trase acasă sunt respinse pe platforme din cauza zgomotului din cameră sau pentru că volumul sare de la un capitol la altul. Uite cum le livrăm noi ca să nu ai bătăi de cap:',
+  headers: ['Unde publici', 'Cum pregătim sunetul', 'Ce fișiere primești'],
   rows: [
     {
-      cols: ['Nivel RMS mediu', '-23 dB până la -18 dB RMS', '-20 dB până la -16 dB RMS', '-16 LUFS până la -14 LUFS'],
+      cols: [
+        'Audible (ACX)',
+        'Voce curată, fără ecou și la volumul cerut de Audible',
+        'Fiecare capitol separat, denumit în ordine, gata de urcat',
+      ],
     },
     {
-      cols: ['True Peak maxim', 'Maxim -3.0 dB', 'Maxim -3.0 dB / -1.0 dBTP', 'Maxim -1.0 dBTP'],
+      cols: [
+        'Voxa & AudioTribe',
+        'Același volum și același timbru din primul până în ultimul capitol',
+        'Fișiere curate pe capitole plus copia de rezervă la calitate maximă',
+      ],
     },
     {
-      cols: ['Noise Floor (zgomot de fond)', 'Sub -60 dB', 'Sub -60 dB', 'Sub -55 dB (curat în căști)'],
+      cols: [
+        'Cursuri online / Video',
+        'Voce clară și caldă, ușor de ascultat ore întregi în căști',
+        'Fișiere gata de pus direct peste filmare sau prezentare',
+      ],
     },
     {
-      cols: ['Format export', 'MP3 192 kbps CBR, 44.1 kHz + WAV master', 'WAV 44.1 kHz / 24-bit sau 16-bit', 'WAV 48 kHz / 24-bit (sincron video)'],
-    },
-    {
-      cols: ['Room tone (capete de fișier)', '0.5-1s la început, 1-5s la final', '0.5-1s la început, 2-3s la final', '0.3-0.5s la început și final'],
+      cols: [
+        'Doar înregistrare brută',
+        'Tragem curat în cabină dacă ai deja omul tău de montaj',
+        'Primești toate înregistrările curate pe capitole, fără editare',
+      ],
     },
   ],
-  note: 'Primești fiecare capitol ca fișier separat, denumit clar în ordine (01_Intro, 02_Capitol_1 și tot așa), plus arhiva WAV master ca să poți urca materialul pe orice platformă fără să mai tragi o dată.',
+  note: 'Fiecare capitol vine denumit clar în ordine (01_Intro, 02_Capitol_1 și tot așa), ca să le încarci direct fără să stai să le cauți prin foldere.',
 };
 
 const sections = [
   {
-    title: '1. Cum merge treaba în cabină: punch-and-roll sau citire cu markere',
+    title: '1. Cum merge treaba în cabină și cât timp îți ia real',
     open: true,
     paragraphs: [
-      'Aici depinde mult de cum te simți tu mai relaxat când citești, că la o carte întreagă sau la un curs cu 30 de lecții oboseala vocală apare mai repede decât crezi. Dacă încerci să stai 6 ore la rând în cabină fără pauză, pe la capitolul 5 vocea ta o să sune deja obosită și complet altfel față de capitolul 1. În medie, pentru o oră de audio finit stăm cam 1.5-2 ore în cabină, cu tot cu reluări și pauze scurte.',
-      'De obicei lucrăm pe una din două variante în Ableton Live 12. Prima e metoda punch-and-roll, care e cea mai rapidă dacă te obișnuiești cu ea. Când te poticnești la un cuvânt, te oprești pe loc, iar inginerul dă înapoi 3-4 secunde ca să auzi ultima frază bună în căști. Prinzi exact tonul și viteza din mers, iar înregistrarea pornește peste greșeală și pleci din studio cu materialul aproape curat din prima.',
-      'A doua variantă e pentru autorii care sunt la prima carte și pe care îi încurcă să se audă în reluare. Aici nu ne complicăm deloc: când greșești un cuvânt, faci o pauză de o secundă, repeți propoziția de la capăt și mergi mai departe. Inginerul stă cu ochii pe text, pune marker exact unde ai greșit și taie totul curat la editare, ca tu să îți vezi liniștit de citit și de dicție.',
-      'Eu zic că cel mai bine merg ședințele de 2-3 ore, cu câte o pauză de 5 minute la fiecare 40 de minute ca să bei apă și să îți dezmorțești vocea. Dacă ai o carte de 6-8 ore de audio finit, o împărțim în 4-5 sesiuni separate și iese mult mai curat decât dacă tragem de voce o zi întreagă.',
+      'Aici depinde mult de cât de lungă e cartea și cum te simți tu când citești cu voce tare. În mare parte, pentru o oră de audio final stăm cam 1.5-2 ore în cabină, cu tot cu reluări și pauze scurte de apă. Eu zic că nu are sens să stai 6 ore legat în cabină ca să termini într-o singură zi, pentru că după ora 3 vocea obosește, te bâlbâi mai des și ultimul capitol ajunge să sune complet altfel față de primul.',
+      'Cel mai bine merg ședințele de 2-3 ore, cu o pauză de 5 minute la fiecare 40 de minute. Când greșești un cuvânt sau te încurci la o frază, nu e nicio problemă: ori dăm înapoi câteva secunde și reiei din mers ca să prinzi același ton, ori faci o pauză scurtă, repeți propoziția de la capăt și mergi mai departe. Inginerul de sunet stă lângă tine, urmărește textul și notează exact ce trebuie tăiat la final.',
+      'În primele 10 minute facem mereu o probă de două pagini și o ascultăm împreună. Așa vedem pe loc dacă ritmul e bun și dacă vocea sună natural, nu prea teatral și nici prea adormit, înainte să tragem ore întregi.',
     ],
   },
   {
-    title: '2. Cum pregătești textul, ritmul de citire și ce să ai la tine',
+    title: '2. Cum vii pregătit ca să nu pierzi timp și bani în studio',
     open: false,
     paragraphs: [
-      'În limba română, un ritm care se ascultă bine în căști e pe la 140-160 de cuvinte pe minut. Asta înseamnă că o carte de 45.000 de cuvinte iese cam la 5 ore de audio finit. Dacă citești prea repede, peste 180 de cuvinte pe minut, omul care te ascultă în mașină sau la alergare obosește repede și trebuie să dea înapoi ca să prindă ideea.',
-      'Cel mai practic e să vii cu textul pe o tabletă, gen iPad sau Android, pusă pe modul avion ca să nu îți bârâie notificările lângă microfon. Hârtia printată pare o idee bună până auzi cum foșnește fiecare pagină pe un microfon condenser. La fel și cu laptopul, că dacă pornește ventilatorul în mijlocul capitolului se aude direct pe înregistrare și strică liniștea din cabină.',
-      'Înainte să vii la studio, citește o dată cu voce tare numele proprii străine, termenii tehnici și abrevierile din text. Altfel ajungi să te oprești din două în două minute în cabină să verifici cum se pronunță un nume și pierzi ritmul bun pe care îl prinseseși.',
-      'Cu vreo 2 ore înainte de sesiune, mai bine sari peste cafeaua cu lapte, sucurile cu acid și apa rece de la frigider, că fac saliva mai groasă și apar acele click-uri enervante de gură pe microfon. O sticlă de apă plată la temperatura camerei și o felie de măr verde rezolvă imediat gura uscată. Și la haine mergi pe un tricou sau un hanorac din bumbac simplu, fără geacă de fâș, fermoare care zăngăne sau brățări metalice.',
+      'Cel mai practic e să aduci textul pe o tabletă pusă pe modul avion, ca să nu sune notificările lângă microfon. Hârtia printată pare comodă până auzi pe înregistrare cum foșnește fiecare pagină când o întorci. La fel și cu laptopul: dacă pornește ventilatorul în mijlocul capitolului, se aude pe fundal și trebuie să reluăm.',
+      'Cu vreo 2 ore înainte să vii, mai bine eviți cafeaua cu lapte, sucurile cu acid și apa foarte rece, că îngroașă saliva și se aud mici pocnituri de gură pe microfon. O sticlă de apă plată la temperatura camerei și un tricou simplu de bumbac (fără fâș, fermoare care zăngăne sau brățări) te scapă de o grămadă de duble refăcute degeaba.',
+      'Ajută mult și să citești o dată cu voce tare acasă numele străine sau cuvintele mai grele din text. Dacă lași și o pauză scurtă de 1-2 secunde după fiecare titlu de capitol, ascultătorul simte clar trecerea și la montaj merge totul mult mai repede.',
     ],
   },
   {
-    title: '3. De ce contează cabina și microfonul de 4 dB-A când vocea e singură',
+    title: '3. De ce contează o cabină silențioasă când vocea e singură',
     open: false,
     paragraphs: [
-      'La o piesă muzicală ai un beat și instrumente care mai acoperă micile probleme ale camerei. La un audiobook sau la un curs online e doar vocea ta timp de ore întregi, ascultată direct în căști. Orice ecou de perete gol, zumzet de frigider sau fâșâit de microfon USB devine super obositor după 15 minute.',
-      'La noi în cabină tragem pe Lewitt LCT 540 S, un microfon care are zgomot propriu de doar 4 dB-A, adică sub pragul pe care îl aude urechea umană. Intră direct în Universal Audio Apollo Twin X Heritage, iar în Control Room verificăm totul pe monitoarele EVE Audio SC207. Dacă apare un click, o plosivă sau dacă te-ai mișcat prea tare față de microfon, auzim pe loc și corectăm atunci, nu peste o săptămână la montaj.',
-      'Un detaliu mic care contează mult e poziția ta față de microfon. Punem pop-filterul cam la 15-20 cm de capsulă și așezăm tableta pe stativ exact la nivelul ochilor. Dacă te uiți în jos pe o masă, vocea își schimbă timbrul, sună mai înfundat și diferă de la un paragraf la altul.',
-      'Partea cea mai bună când semnalul intră curat din cabină e că nu trebuie să băgăm plugin-uri grele de de-noise la editare. Când tragi acasă și încerci să scoți zgomotul din soft, vocea ajunge să sune metalic sau robotic. Aici păstrăm timbrul tău natural și trecem fără emoții de pragul de sub -60 dB pe care îl cer Audible și Voxa.',
+      'La o melodie mai ai un instrumental care acoperă micile zgomote ale camerei. La o carte audio sau la un curs online e doar vocea ta timp de ore întregi, ascultată direct în căști. Dacă tragi acasă într-o cameră normală, se prind ecoul pereților, zumzetul de frigider sau mașinile de pe stradă, și lumea închide aplicația după 10 minute.',
+      'La noi în cabină e liniște completă și tragem pe un microfon de studio foarte curat, fără fâșâit de fundal. Pentru că vocea intră curată din prima, nu trebuie să o trecem prin filtre grele de curățare care o fac să sune metalic sau robotic. Și dacă vii pe mai multe ședințe, păstrăm exact aceleași setări și aceeași distanță față de microfon, ca să sune la fel capitolul 10 tras peste o săptămână cu capitolul 1.',
     ],
   },
   {
-    title: '4. Editarea pe capitole, verificarea tehnică și facturarea pe firmă',
+    title: '4. Editare completă, acces ușor și facturare pe firmă',
     open: false,
     paragraphs: [
-      'Aici alegi exact ce îți trebuie. Dacă ai deja omul tău care montează, poți veni doar să tragem în cabină și pleci cu fișierele brute curate. Dacă vrei să nu îți bați capul, facem noi tot pachetul: înregistrare, tăiat reluări și pauze lungi, curățat click-uri de gură și respirații grele, plus master pe specificațiile platformei unde urci cartea.',
-      'Când lucrăm pe mai multe ședințe, salvăm exact nivelul de gain, distanța și procesarea din prima zi în Ableton Live 12. Așa ne asigurăm că dacă tragi capitolul 10 peste o săptămână, sună identic cu capitolul 1, fără să simtă ascultătorul vreo trecere bruscă.',
-      'Înainte să îți trimitem folderul final, trecem fiecare capitol prin analizor ca să verificăm nivelul RMS (între -23 și -18 dB pentru ACX), True Peak (maxim -3 dB) și noise floor (sub -60 dB). În mare parte asta te scapă de surprizele alea când încarci tot audiobook-ul pe platformă și primești respingere automată după trei zile.',
-      'Pentru edituri, firme care își trag cursuri interne sau autori cu PFA ori SRL, emitem factură prin ART & SOUND CREATION SRL, cu plată prin transfer bancar sau card. Studioul e pe Intrarea Crișul Alb 17, Sector 4, la 6 minute de Piața Unirii pe M2 (Metrou Constantin Brâncoveanu), cu parcare gratuită chiar la intrare și program 24/7 cu programare.',
-    ],
-  },
-  {
-    title: '5. Greșelile mici de la prima carte care îți mănâncă ore degeaba',
-    open: false,
-    paragraphs: [
-      'Multă lume vine în cabină și ori citește mult prea teatral, ca la un spectacol, ori citește atât de încet și monoton încât te ia somnul după trei minute. Ca să nu tragem o oră și să ne dăm seama după că nu e ce trebuie, în primele 10 minute facem o probă de vreo două pagini și o ascultăm împreună în Control Room. Așa vedem pe loc ce energie se potrivește pentru cartea ta.',
-      'Altă chestie care ajută enorm și la ascultare, și la editare e să lași o pauză clară de 1.5-2 secunde după fiecare titlu de capitol sau subcapitol. Dacă legi titlul direct de prima propoziție, ascultătorul nu simte că s-a schimbat capitolul, iar la montaj stăm să lipim pauze artificiale.',
-      'Și poate cel mai des văd oameni care vor să termine totul într-o singură zi de 6 ore ca să scape mai repede. Nu merge așa. După ora 3 dicția scade, te bâlbâi de două ori mai des și plătești practic ore în plus de cabină și de editare pentru un material mai slab. Mai bine vii de două sau trei ori câte 2-3 ore și iese treaba brici.',
+      'Aici alegi exact ce îți trebuie. Dacă ai deja pe cineva care montează, poți veni doar la înregistrare și pleci cu fișierele curate. Dacă vrei să nu îți bați capul, facem noi tot: tăiem bâlbele și pauzele lungi, curățăm zgomotele deranjante de gură, păstrăm respirațiile naturale ca să nu sune ca un robot și livrăm totul la volumul cerut de Audible, Voxa sau platforma ta de cursuri.',
+      'Studioul e pe Intrarea Crișul Alb 17, Sector 4, la 6 minute de Piața Unirii pe M2 (Metrou Constantin Brâncoveanu), cu parcare gratuită la intrare și program 24/7 cu programare. Pentru edituri, firme sau autori cu PFA ori SRL emitem factură prin ART & SOUND CREATION SRL, cu plată prin transfer bancar sau card.',
     ],
   },
 ];
 
 const faqs = [
   {
-    q: 'Trec fișierele livrate de verificarea tehnică pentru Audible (ACX), Voxa sau AudioTribe?',
-    a: 'Da. Cu cabina tratată și Lewitt LCT 540 S (4 dB-A) ieșim lejer sub -60 dB la zgomotul de fond, ținem nivelul RMS între -23 și -18 dB și peak-ul la maxim -3 dB, deci fișierele sunt gata de urcat direct pe platforme.',
+    q: 'Trec fișierele de verificarea de pe Audible, Voxa sau AudioTribe?',
+    a: 'Da. Pentru că tragem în cabină silențioasă și livrăm exact la volumul și formatul cerut de platforme, fișierele sunt gata de urcat direct fără respingeri.',
   },
   {
-    q: 'Cât timp îmi ia real să trag o carte audio sau un curs online?',
-    a: 'În medie, pentru 1 oră de audio finit stăm cam 1.5-2 ore în cabină, cu pauze scurte de apă. Cel mai bine împărțim proiectul în ședințe de 2-3 ore, inclusiv seara sau în weekend, că lucrăm 24/7 cu programare.',
+    q: 'Scoateți bâlbele, reluările și pauzele lungi la editare?',
+    a: 'Da. Dacă mergi pe varianta cu editare completă, tăiem toate greșelile și pauzele lungi, curățăm zgomotele de gură și lăsăm doar respirațiile naturale ca vocea să sune cald și uman.',
   },
   {
-    q: 'Scoateți bâlbele, respirațiile grele și click-urile de gură la editare?',
-    a: 'Da. Dacă mergi și pe varianta cu editare completă, tăiem toate reluările, curățăm zgomotele de salivă și pauzele moarte, dar lăsăm respirațiile naturale ușoare ca vocea să nu sune tăiată ca un robot.',
+    q: 'Pot veni cu tableta mea în cabină?',
+    a: 'Da, chiar recomandăm o tabletă pusă pe modul avion, în locul foilor de hârtie care foșnesc. Avem stativ în cabină, Wi-Fi și Artist Lounge pentru pauze.',
   },
   {
-    q: 'Pot veni cu tableta sau cu laptopul meu în cabină?',
-    a: 'Da, doar că eu zic să vii cu o tabletă pe modul avion, nu cu foi de hârtie și nici cu un laptop căruia îi merge ventilatorul. Avem stativ în cabină, Wi-Fi gratuit și Artist Lounge unde poți lua pauze.',
-  },
-  {
-    q: 'Emiteți factură pe firmă pentru edituri, companii sau autori cu PFA/SRL?',
-    a: 'Da, facturăm fără probleme pe firmă prin ART & SOUND CREATION SRL (București, Sector 4), cu plată prin transfer bancar sau card.',
+    q: 'Emiteți factură pe firmă pentru edituri sau PFA/SRL?',
+    a: 'Da, facturăm prin ART & SOUND CREATION SRL (București, Sector 4), cu plată cu cardul sau prin transfer bancar.',
   },
 ];
 
@@ -125,9 +119,9 @@ const relatedLinks = [
   },
   {
     href: '/ghid/inregistrari-reclame-radio-tv-ivr-bucuresti/',
-    tag: 'BROADCAST & IVR',
+    tag: 'RECLAME & IVR',
     title: 'Reclame Radio/TV & Mesaje IVR',
-    cta: 'Vezi specificațiile →',
+    cta: 'Vezi detaliile →',
   },
   {
     href: '/ghid/voice-over-si-podcast-bucuresti-cabina-vs-acasa/',
@@ -144,21 +138,21 @@ const relatedLinks = [
   description={description}
   headerSubtitle="AUDIOBOOK & CURSURI ONLINE"
   breadcrumbLabel="Înregistrări cărți audio (Audiobook)"
-  eyebrow="AUDIOBOOK · E-LEARNING · NARAȚIUNE"
+  eyebrow="AUDIOBOOK · CURSURI ONLINE · NARAȚIUNE"
   h1="Înregistrări cărți audio (audiobook) și cursuri online în București"
-  lead="Dacă ai scris o carte sau pregătești un curs online, cel mai mare risc e să o tragi acasă pe un microfon USB și să iasă cu ecou de cameră sau fâșâit, că lumea închide aplicația după 10 minute în căști. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, lângă Metrou Constantin Brâncoveanu) tragem curat pe Lewitt LCT 540 S la standarde Audible, Voxa și AudioTribe, cu inginer de sunet lângă tine."
+  lead="Dacă ai scris o carte sau pregătești un curs online, cel mai mare risc e să o tragi acasă și să iasă cu ecou de cameră sau fâșâit, că lumea închide căștile după 10 minute. La Studio HustleHub (Intrarea Crișul Alb 17, Sector 4, lângă Metrou Constantin Brâncoveanu) tragem curat în cabină silențioasă, cu inginer de sunet lângă tine, gata de urcat pe Audible, Voxa și AudioTribe."
   waText="Salut Studio HustleHub! Vreau detalii pentru înregistrarea unei cărți audio (audiobook) / curs online."
   waButtonLabel="Cere ofertă pe WhatsApp →"
   secondaryHref="/servicii/voice-over-podcast-bucuresti/"
   secondaryLabel="Vezi Voice-Over & Podcast"
   heroImage="/images/gmaps_08_vocal_booth.webp"
-  heroImageAlt="Cabina vocală tratată acustic din Studio HustleHub București cu microfon Lewitt LCT 540 S"
-  heroCaption="Cabina vocală Studio HustleHub (Sector 4) · Lewitt LCT 540 S (4 dB-A) pentru narațiune fără zgomot de fond."
+  heroImageAlt="Cabina vocală silențioasă din Studio HustleHub București pentru cărți audio și cursuri"
+  heroCaption="Cabina silențioasă Studio HustleHub (Sector 4) · Voce curată fără ecou și fără zgomot de fundal."
   quickFacts={quickFacts}
   table={table}
   sections={sections}
-  honestNoteTitle="Nu lăsa microfonul de acasă să îți strice munca de câteva luni la o carte"
-  honestNoteBody="Am văzut mulți autori care au încercat prima dată să tragă acasă și au pierdut apoi zeci de ore încercând să scoată ecoul camerei sau zgomotul de afară, și tot au ajuns în studio. În cabină, cu cineva care îți urmărește nivelul și textul, termini mult mai repede și vocea sună la fel din primul până în ultimul capitol. Scrie-ne pe WhatsApp cam câte cuvinte sau pagini ai și îți spunem sincer de câte ședințe e nevoie."
+  honestNoteTitle="Nu lăsa microfonul de acasă să strice luni de muncă la o carte"
+  honestNoteBody="Am văzut mulți autori care au încercat prima dată acasă, au pierdut zeci de ore încercând să scoată ecoul camerei și tot în studio au ajuns. În cabină, cu cineva care urmărește textul și sunetul lângă tine, termini mult mai repede și sună la fel din primul până în ultimul capitol. Scrie-ne pe WhatsApp cam câte pagini ai și îți spunem sincer de câte ședințe e nevoie."
   faqHeading="Întrebări despre cărți audio și cursuri online"
   faqs={faqs}
   relatedLinks={relatedLinks}
