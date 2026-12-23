@@ -7,7 +7,7 @@ export interface LyricLine {
 export interface TrackLyrics {
   id: string;
   fullSrc?: string;
-  durationSec?: number;
+  duration?: number;
   note?: string;
   lines: LyricLine[];
 }
@@ -16,514 +16,334 @@ export const trackLyrics: Record<string, TrackLyrics> = {
   "white": {
     "id": "white",
     "fullSrc": "/audio/full/white.mp3",
-    "durationSec": 174.3,
+    "duration": 174.3,
     "lines": [
       {
-        "start": 10.0,
-        "end": 13.0,
-        "text": "Ești cu pantalonii alt, oai"
+        "start": 35.5,
+        "end": 37.19,
+        "text": "Ies cu pantalonii albi (White)"
       },
       {
-        "start": 14.0,
-        "end": 17.0,
-        "text": "Sunt în centru Bucureștiului, am pantalonii alt"
+        "start": 37.19,
+        "end": 38.87,
+        "text": "Sunt în centrul Bucureștiului, am pantalonii albi,"
       },
       {
-        "start": 17.0,
-        "end": 19.0,
-        "text": "Fac să nu-mi găci credeai"
+        "start": 38.87,
+        "end": 40.55,
+        "text": "Fac să ningă, ce credeai? (What?)"
       },
       {
-        "start": 20.0,
-        "end": 23.0,
-        "text": "Pildă-te-o știm adevărul, asta-i ceea ce voiai"
+        "start": 40.55,
+        "end": 42.24,
+        "text": "Pizdo, toți știm adevărul ăsta, e ceea ce voiai."
       },
       {
-        "start": 23.0,
-        "end": 26.0,
-        "text": "Ești cu pantalonii alt, oai"
+        "start": 42.24,
+        "end": 73.68,
+        "text": "Ies cu pantalonii albi (White)"
       },
       {
-        "start": 26.0,
-        "end": 29.0,
-        "text": "Sunt în centru Bucureștiului, am pantalonii alt"
+        "start": 73.68,
+        "end": 78.18,
+        "text": "Sunt în centrul Bucureștiului, am pantalonii albi,"
       },
       {
-        "start": 29.0,
-        "end": 31.0,
-        "text": "Fac să nu-mi găci credeai"
+        "start": 78.18,
+        "end": 93.64,
+        "text": "Fac să ningă, ce credeai? (What?)"
       },
       {
-        "start": 31.0,
-        "end": 32.0,
-        "text": "What?"
+        "start": 93.64,
+        "end": 124.62,
+        "text": "Pizdo, toți știm adevărul ăsta, e ceea ce voiai."
       },
       {
-        "start": 32.0,
-        "end": 35.0,
-        "text": "Pildă-te-o știm adevărul, asta-i ceea ce voiai"
+        "start": 124.62,
+        "end": 127.84,
+        "text": "Îmbrăcat full black, lanțu' la gât e ce trebuie, cred, vrea să ne vedem."
       },
       {
-        "start": 35.0,
-        "end": 37.0,
-        "text": "Ești cu pantalonii alt"
+        "start": 127.84,
+        "end": 130.88,
+        "text": "Ea vrea banii să-i împartă, nu-i problemă, plătesc eu,"
       },
       {
-        "start": 37.0,
-        "end": 39.0,
-        "text": "Full black, plațul la GDG"
+        "start": 130.88,
+        "end": 135.96,
+        "text": "Tu tre' doar să fii loială, după, restu' mai vedem."
       },
       {
-        "start": 39.0,
-        "end": 42.0,
-        "text": "Trebuie, cred că vreau să ne vedem"
+        "start": 135.96,
+        "end": 141.03,
+        "text": "Trage cu casa, nu-i place trasu',"
       },
       {
-        "start": 42.0,
-        "end": 45.0,
-        "text": "Iar avea banii să îi împartă, nu-i problemă, plătesc eu"
+        "start": 141.03,
+        "end": 146.11,
+        "text": "Trage cu casa, știi că-i place QAZ-u',"
       },
       {
-        "start": 45.0,
-        "end": 48.0,
-        "text": "Tu trebuie să fii loială, după restul mai vedem"
+        "start": 146.11,
+        "end": 151.18,
+        "text": "Mă vede pe stradă, i se înroșește obrazu',"
       },
       {
-        "start": 48.0,
-        "end": 51.0,
-        "text": "Trage cu casa, nu-i place tras"
+        "start": 151.18,
+        "end": 156.26,
+        "text": "M-ascultă în căști: „Haide, mami, mișcă basu'!”"
       },
       {
-        "start": 51.0,
-        "end": 54.0,
-        "text": "Trage cu casa, știi că îi place coazi"
+        "start": 156.26,
+        "end": 157.06,
+        "text": "Las-o, știu că vrei să pasu',"
       },
       {
-        "start": 54.0,
-        "end": 58.0,
-        "text": "Mă vede pe stradă, este în roși"
+        "start": 156.65,
+        "end": 157.45,
+        "text": "Nu știu de ce ești așa nebună, da' nu mă enervează."
       },
       {
-        "start": 58.0,
-        "end": 60.0,
-        "text": "Mă curta în crești, haide mami, mișcă basul"
+        "start": 157.04,
+        "end": 157.84,
+        "text": "Atâta timp petrecut se șterge într-o secundă, o viață-ntreagă,"
       },
       {
-        "start": 60.0,
-        "end": 62.0,
-        "text": "Las-ul"
+        "start": 157.43,
+        "end": 158.23,
+        "text": "Și după mă întrebi de ce sunt pe grabă."
       },
       {
-        "start": 62.0,
-        "end": 64.0,
-        "text": "Știu că vrei să faci basul"
+        "start": 157.82,
+        "end": 158.62,
+        "text": "Ies cu pantalonii albi (White)"
       },
       {
-        "start": 64.0,
-        "end": 67.0,
-        "text": "Nu știu de ce ești așa nebună, dar nu o enervează"
+        "start": 157.74,
+        "end": 158.54,
+        "text": "Sunt în centrul Bucureștiului, am pantalonii albi,"
       },
       {
-        "start": 67.0,
-        "end": 71.0,
-        "text": "Atâta timp pe trecut, să-i sterge într-o secundă o viață întreagă"
+        "start": 157.67,
+        "end": 158.47,
+        "text": "Fac să ningă, ce credeai? (What?)"
       },
       {
-        "start": 71.0,
-        "end": 73.0,
-        "text": "Ești cu pantaloniali"
+        "start": 157.59,
+        "end": 158.39,
+        "text": "Pizdo, toți știm adevărul ăsta, e ceea ce voiai."
       },
       {
-        "start": 73.0,
-        "end": 75.0,
-        "text": "Ești cu pantaloniali"
+        "start": 157.51,
+        "end": 158.31,
+        "text": "Ies cu pantalonii albi (White)"
       },
       {
-        "start": 75.0,
-        "end": 77.0,
-        "text": "Ești cu pantaloniali"
+        "start": 157.44,
+        "end": 158.24,
+        "text": "Sunt în centrul Bucureștiului, am pantalonii albi,"
       },
       {
-        "start": 77.0,
-        "end": 79.0,
-        "text": "Ești cu pantaloniali"
+        "start": 157.36,
+        "end": 158.16,
+        "text": "Fac să ningă, ce credeai? (What?)"
       },
       {
-        "start": 79.0,
-        "end": 81.0,
-        "text": "Ești cu pantaloniali"
+        "start": 157.28,
+        "end": 158.08,
+        "text": "Pizdo, toți știm adevărul ăsta, e ceea ce voiai."
       },
       {
-        "start": 81.0,
-        "end": 83.0,
-        "text": "Ești cu pantaloniali"
+        "start": 157.21,
+        "end": 158.01,
+        "text": "Ies cu pantalonii albi (White)"
       },
       {
-        "start": 83.0,
-        "end": 85.0,
-        "text": "Ești cu pantaloniali"
+        "start": 157.13,
+        "end": 157.93,
+        "text": "Eu ard asta de când mă cunosc,"
       },
       {
-        "start": 85.0,
-        "end": 87.0,
-        "text": "Ești cu pantaloniali"
+        "start": 157.05,
+        "end": 157.85,
+        "text": "E prima iubire, pentru ea am mers foarte mult pe jos."
       },
       {
-        "start": 87.0,
-        "end": 89.0,
-        "text": "Ești cu pantaloniali"
+        "start": 156.97,
+        "end": 157.77,
+        "text": "Nu mai zic, nu dau detalii, fac totul concret, frumos,"
       },
       {
-        "start": 89.0,
-        "end": 90.0,
-        "text": "Ești cu pantaloniali"
+        "start": 156.9,
+        "end": 157.7,
+        "text": "Noi avem casa noastră de discuri, domnu' procuror."
       },
       {
-        "start": 90.0,
-        "end": 91.0,
-        "text": "Ești cu pantaloniali"
+        "start": 156.82,
+        "end": 157.62,
+        "text": "Nu o duc la hotel, o iau direct la studio,"
       },
       {
-        "start": 91.0,
-        "end": 92.0,
-        "text": "Ești cu pantaloniali"
+        "start": 156.74,
+        "end": 157.54,
+        "text": "Cu ea am doar vorbe dulci, pe alta o iau la mișto."
       },
       {
-        "start": 92.0,
-        "end": 93.0,
-        "text": "Ești cu pantaloniali"
+        "start": 156.67,
+        "end": 157.47,
+        "text": "Mă îmbrac numai fresh, știi că e talentul meu,"
       },
       {
-        "start": 93.0,
-        "end": 94.0,
-        "text": "Ești cu pantaloniali"
+        "start": 156.59,
+        "end": 157.39,
+        "text": "Vreau s-o scap rapid de blugi, îmi place când e în maieu."
       },
       {
-        "start": 94.0,
-        "end": 95.0,
-        "text": "Ești cu pantaloniali"
+        "start": 156.51,
+        "end": 157.31,
+        "text": "Îmbrăcat full black, lanțu' la gât e ce trebuie, cred, vrea să ne vedem."
       },
       {
-        "start": 95.0,
-        "end": 96.0,
-        "text": "Ești cu pantaloniali"
+        "start": 156.44,
+        "end": 157.24,
+        "text": "Ea vrea banii să-i împartă, nu-i problemă, plătesc eu,"
       },
       {
-        "start": 96.0,
-        "end": 97.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 97.0,
-        "end": 98.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 98.0,
-        "end": 99.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 99.0,
-        "end": 100.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 100.0,
-        "end": 101.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 101.0,
-        "end": 102.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 102.0,
-        "end": 103.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 103.0,
-        "end": 104.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 104.0,
-        "end": 105.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 105.0,
-        "end": 106.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 106.0,
-        "end": 107.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 107.0,
-        "end": 108.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 108.0,
-        "end": 109.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 109.0,
-        "end": 110.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 110.0,
-        "end": 111.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 111.0,
-        "end": 112.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 112.0,
-        "end": 113.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 113.0,
-        "end": 114.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 114.0,
-        "end": 115.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 115.0,
-        "end": 116.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 116.0,
-        "end": 117.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 117.0,
-        "end": 118.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 118.0,
-        "end": 119.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 119.0,
-        "end": 121.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 128.0,
-        "end": 129.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 129.0,
-        "end": 130.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 130.0,
-        "end": 131.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 131.0,
-        "end": 132.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 132.0,
-        "end": 133.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 133.0,
-        "end": 134.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 134.0,
-        "end": 135.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 135.0,
-        "end": 136.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 136.0,
-        "end": 137.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 137.0,
-        "end": 138.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 138.0,
-        "end": 139.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 139.0,
-        "end": 140.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 140.0,
-        "end": 141.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 141.0,
-        "end": 142.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 142.0,
-        "end": 143.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 143.0,
-        "end": 144.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 144.0,
-        "end": 145.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 145.0,
-        "end": 146.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 146.0,
-        "end": 147.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 158.0,
-        "end": 159.0,
-        "text": "Ești cu pantaloniali"
-      },
-      {
-        "start": 159.0,
-        "end": 160.0,
-        "text": "Ești cu pantaloniali"
+        "start": 156.36,
+        "end": 159.36,
+        "text": "Tu tre' doar să fii loială, după, restu' mai vedem."
       }
     ]
   },
   "barca": {
     "id": "barca",
     "fullSrc": "/audio/full/barca.mp3",
-    "durationSec": 174.1,
+    "duration": 174.1,
     "lines": [
       {
-        "start": 64.0,
-        "end": 68.28,
-        "text": "Nu știu să fac diferențe, știu că multe etape, toți m-am făcut să trec teste"
+        "start": 30.0,
+        "end": 30.8,
+        "text": "Oare de ce încet încerc să cred că"
       },
       {
-        "start": 68.28,
+        "start": 30.0,
+        "end": 30.8,
+        "text": "Pot să repar inima asta defectă?"
+      },
+      {
+        "start": 30.52,
+        "end": 31.32,
+        "text": "Marea albastră, acum deltă"
+      },
+      {
+        "start": 31.04,
+        "end": 31.84,
+        "text": "De la credință la sectă"
+      },
+      {
+        "start": 31.56,
+        "end": 34.26,
+        "text": "Te-am visat aseară, îmi amintesc că"
+      },
+      {
+        "start": 34.26,
+        "end": 36.98,
+        "text": "Era furtună, noi n-aveam nici vestă"
+      },
+      {
+        "start": 36.98,
+        "end": 39.62,
+        "text": "Totuși pluteam și era beznă"
+      },
+      {
+        "start": 39.62,
+        "end": 50.26,
+        "text": "Numai eu pot să salvez barca"
+      },
+      {
+        "start": 50.26,
+        "end": 57.98,
+        "text": "Numai eu pot să salvez barca"
+      },
+      {
+        "start": 57.98,
+        "end": 64.02,
+        "text": "Numai tu poți să salvezi"
+      },
+      {
+        "start": 64.02,
+        "end": 68.26,
+        "text": "Nu știu să fac diferențe, știu că multe etape tot m-au făcut să trec teste"
+      },
+      {
+        "start": 68.26,
         "end": 71.0,
-        "text": "Dacă ne îndepărtăm așa, crezi că o să trec peste"
+        "text": "Dacă ne îndepărtăm așa, crezi că o să trec peste?"
       },
       {
         "start": 71.0,
         "end": 73.66,
-        "text": "Ca o să motive, crezi că n-o să mă mai peste"
+        "text": "Cauți motive, crezi că nu o să îmi mai pese?"
       },
       {
         "start": 73.66,
-        "end": 76.28,
+        "end": 76.3,
         "text": "Doar o făceam să conteze"
       },
       {
-        "start": 76.28,
-        "end": 78.84,
-        "text": "Felul tău nu-i felul meu atât de rece"
+        "start": 76.3,
+        "end": 78.86,
+        "text": "Felul tău nu-i felul meu așa de rece"
       },
       {
-        "start": 78.84,
-        "end": 81.0,
+        "start": 78.86,
+        "end": 81.64,
         "text": "Drama asta nu cred că mă definește"
       },
       {
         "start": 81.64,
         "end": 84.04,
-        "text": "Sunt pe plajă, mă despard de o poveste"
+        "text": "Sunt pe plajă, mă despart de o poveste"
       },
       {
         "start": 84.04,
         "end": 86.84,
-        "text": "Am fost odată pe val, da' timpul ăsta-i ca o barcă"
+        "text": "Am fost odată pe val, dar timpul ăsta-i ca o barcă"
       },
       {
         "start": 86.84,
         "end": 89.5,
-        "text": "Dacă faci caption sigur o să iasă artă"
+        "text": "Dacă faci caption, sigur o să iasă artă"
       },
       {
         "start": 89.5,
         "end": 92.06,
-        "text": "Ea doar, plutea, nu mai era ce-a fost odată"
+        "text": "Ea doar plutea, nu mai era ce a fost odată"
       },
       {
         "start": 92.06,
-        "end": 94.78,
-        "text": "Dar tot era ceva ce o ținea la suprafață"
+        "end": 94.8,
+        "text": "Da' tot era ceva ce o ținea la suprafață"
       },
       {
-        "start": 94.78,
-        "end": 95.48,
-        "text": "Parcă"
-      },
-      {
-        "start": 95.48,
+        "start": 94.8,
         "end": 97.36,
-        "text": "O vedeam ca o epavă"
+        "text": "Parcă o vedeam ca o epavă"
       },
       {
         "start": 97.36,
         "end": 100.0,
-        "text": "Cu vizea necate, chiar de viața este apă"
+        "text": "Cu vise înecate, chiar de viața este apă"
       },
       {
         "start": 100.0,
-        "end": 100.74,
-        "text": "Și dacă"
-      },
-      {
-        "start": 100.74,
         "end": 102.64,
-        "text": "Ea continuă să plutească"
+        "text": "Și dacă ea continuă să plutească"
       },
       {
         "start": 102.64,
         "end": 105.3,
-        "text": "Ea o notă speranță, nu renunț, m-am născ cu hasă"
+        "text": "Eu înot în speranță, nu renunț, m-am născut hustle"
       },
       {
         "start": 105.3,
@@ -533,1082 +353,1037 @@ export const trackLyrics: Record<string, TrackLyrics> = {
       {
         "start": 107.9,
         "end": 110.54,
-        "text": "Și chiar o să renască în timp ce lumea o să o privească"
+        "text": "Și o să renască, în timp lumea o să o privească"
       },
       {
         "start": 110.54,
-        "end": 113.14,
-        "text": "Dar lumea are păreri, nu sunt curând să legonească"
+        "end": 113.16,
+        "text": "Da' lumea are păreri, nu sunt curenți să le gonească"
       },
       {
-        "start": 113.14,
+        "start": 113.16,
         "end": 115.88,
-        "text": "Și nu să-mi salva marca, să pot să-ți dau siguranță"
+        "text": "Și nu sunt salvamar ca să pot să îți dau siguranță"
       },
       {
         "start": 115.88,
-        "end": 118.42,
-        "text": "Sunt departe, rechim, vor să se hrănească"
+        "end": 118.44,
+        "text": "Sunt departe, rechini vor să se hrănească"
       },
       {
-        "start": 118.42,
+        "start": 118.44,
         "end": 121.16,
-        "text": "Și se auzi irene chiar din în marea albastră"
+        "text": "Și se aud sirene, chiar de nu-i marea albastră"
       },
       {
         "start": 121.16,
         "end": 123.62,
-        "text": "Brațele mă dur și sigur nu-mi care o mirea"
+        "text": "Brațele mă dor și sigur nu car o mireasă"
       },
       {
         "start": 123.62,
-        "end": 126.54,
-        "text": "Să aruncăm în celulă, poate o să mă simt acasă"
+        "end": 126.56,
+        "text": "Aruncă-mă în celulă, poate o să mă simt acasă"
       },
       {
-        "start": 126.54,
+        "start": 126.56,
         "end": 129.18,
-        "text": "Oare de ce încep în cer să cred că"
+        "text": "Oare de ce încet încerc să cred că"
       },
       {
         "start": 129.18,
-        "end": 131.9,
-        "text": "Pot să repari inima asta defectă"
+        "end": 131.88,
+        "text": "Pot să repar inima asta defectă?"
       },
       {
-        "start": 131.9,
-        "end": 134.32,
-        "text": "Mărea albastră acum delta"
+        "start": 131.88,
+        "end": 134.3,
+        "text": "Marea albastră, acum deltă"
       },
       {
-        "start": 134.32,
-        "end": 137.14,
+        "start": 134.3,
+        "end": 137.12,
         "text": "De la credință la sectă"
       },
       {
-        "start": 137.14,
+        "start": 137.12,
         "end": 139.76,
-        "text": "Te-am visat aseară, mi-amintesc că"
+        "text": "Te-am visat aseară, îmi amintesc că"
       },
       {
         "start": 139.76,
-        "end": 142.52,
-        "text": "Era furtună, nu-i n-aveam nici vestă"
+        "end": 142.48,
+        "text": "Era furtună, noi n-aveam nici vestă"
       },
       {
-        "start": 142.52,
-        "end": 145.12,
+        "start": 142.48,
+        "end": 145.06,
         "text": "Totuși pluteam și era beznă"
       },
       {
-        "start": 145.12,
-        "end": 147.66,
-        "text": "Numai eu pot să salvezi"
+        "start": 145.06,
+        "end": 154.92,
+        "text": "Numai eu pot să salvez barca"
       },
       {
-        "start": 147.66,
-        "end": 154.9,
-        "text": "Barca"
+        "start": 154.92,
+        "end": 163.5,
+        "text": "Numai eu pot să salvez barca"
       },
       {
-        "start": 154.9,
-        "end": 158.1,
-        "text": "No, mai eu pot să salvezi"
-      },
-      {
-        "start": 158.1,
-        "end": 162.9,
-        "text": "Barca"
-      },
-      {
-        "start": 162.9,
+        "start": 163.5,
         "end": 169.3,
-        "text": "No, mai tu pas să salvezi"
+        "text": "Numai tu poți să salvezi"
       }
     ]
   },
   "arme-letale": {
     "id": "arme-letale",
     "fullSrc": "/audio/full/arme-letale.mp3",
-    "durationSec": 141.1,
+    "duration": 141.1,
     "lines": [
       {
         "start": 0.0,
-        "end": 9.46,
-        "text": "Sunt din conjura numai dar mele tale"
+        "end": 9.44,
+        "text": "Sunt înconjurat numai de arme letale"
       },
       {
-        "start": 9.46,
+        "start": 9.44,
         "end": 12.02,
-        "text": "Dar cu tine mi-ai visit ca nu ma-ntoare"
+        "text": "Doar cu tine, baby, simt că nu mă doare"
       },
       {
         "start": 12.02,
         "end": 14.42,
-        "text": "Nu ma atinge nimic chiar daca-s rafale"
+        "text": "Nu mă atinge nimic, chiar dacă-s rafale"
       },
       {
         "start": 14.42,
-        "end": 17.02,
-        "text": "Si nu se merita daca sunt burbe goale"
+        "end": 58.2,
+        "text": "Și nu se merită dacă sunt vorbe goale"
       },
       {
-        "start": 17.02,
-        "end": 19.66,
-        "text": "Sunt din conjura numai dar mele tale"
-      },
-      {
-        "start": 19.66,
-        "end": 22.18,
-        "text": "Dar cu tine mi-ai visit ca nu ma-ntoare"
-      },
-      {
-        "start": 22.18,
-        "end": 24.6,
-        "text": "Nu ma atinge nimic chiar daca-s rafale"
-      },
-      {
-        "start": 24.6,
-        "end": 27.22,
-        "text": "Si nu se merita daca sunt burbe goale"
-      },
-      {
-        "start": 27.56,
-        "end": 30.02,
-        "text": "Trebuie sa intelegi de la ce buca sunt gonans"
-      },
-      {
-        "start": 30.02,
-        "end": 32.6,
-        "text": "Si oricate momente am invat timpul ne schimbă clar"
-      },
-      {
-        "start": 32.6,
-        "end": 34.44,
-        "text": "Am devenit mai precaut in paralel"
-      },
-      {
-        "start": 34.44,
-        "end": 35.98,
-        "text": "Am distanta ca nu se merita"
-      },
-      {
-        "start": 35.98,
-        "end": 38.06,
-        "text": "Efortul poate nu e necesar"
-      },
-      {
-        "start": 38.06,
-        "end": 40.62,
-        "text": "Banii sunt pe primul plan chiar daca-i urez"
-      },
-      {
-        "start": 40.62,
-        "end": 42.98,
-        "text": "Fara sentimente sunt ca nu mai are rost"
-      },
-      {
-        "start": 42.98,
-        "end": 45.46,
-        "text": "De ce atractii m-am facut sa le pun pe rost"
-      },
-      {
-        "start": 45.46,
-        "end": 47.9,
-        "text": "Dar modul care ma privesti ma face sa ma-ntorc"
-      },
-      {
-        "start": 47.9,
-        "end": 50.38,
-        "text": "De atatea vorbe bla bla unde duc din caieri"
-      },
-      {
-        "start": 50.38,
-        "end": 53.12,
-        "text": "Daca nu se intampla nimic si tot trecem pe langa gem"
-      },
-      {
-        "start": 53.12,
-        "end": 55.12,
-        "text": "Eu am inteles rapid ca nu se poaie"
-      },
-      {
-        "start": 55.12,
-        "end": 58.08,
-        "text": "Fara noi inimi ratacite glațele le fac"
-      },
-      {
-        "start": 58.08,
-        "end": 60.52,
-        "text": "Sunt in conjura numai dar mele tale"
-      },
-      {
-        "start": 60.52,
-        "end": 63.1,
-        "text": "Dar cu tine baby simt ca nu ma-ntoare"
-      },
-      {
-        "start": 63.1,
-        "end": 65.48,
-        "text": "Nu ma atinge nimic chiar daca-s rafale"
-      },
-      {
-        "start": 65.48,
-        "end": 68.06,
-        "text": "Si nu se merita daca sunt burbe goale"
-      },
-      {
-        "start": 68.06,
+        "start": 58.2,
         "end": 70.72,
-        "text": "Sunt in conjura numai dar mele tale"
+        "text": "Sunt înconjurat numai de arme letale"
       },
       {
         "start": 70.72,
-        "end": 73.26,
-        "text": "Dar cu tine baby simt ca nu ma-ntoare"
+        "end": 73.28,
+        "text": "Doar cu tine, baby, simt că nu mă doare"
       },
       {
-        "start": 73.26,
+        "start": 73.28,
         "end": 75.68,
-        "text": "Nu ma atinge nimic chiar daca-s rafale"
+        "text": "Nu mă atinge nimic, chiar dacă-s rafale"
       },
       {
         "start": 75.68,
-        "end": 78.28,
-        "text": "Si nu se merita daca sunt burbe goale"
+        "end": 77.11,
+        "text": "Și nu se merită dacă sunt vorbe goale"
       },
       {
-        "start": 78.28,
-        "end": 80.24,
-        "text": "Lasa-ma-n sa cari"
+        "start": 77.11,
+        "end": 78.53,
+        "text": "Tre' să înțelegi de la început că sunt golan"
       },
       {
-        "start": 80.24,
-        "end": 81.24,
-        "text": "Poate nu-i vina mea"
+        "start": 78.53,
+        "end": 79.96,
+        "text": "Și oricâte momente am avea, timpul ne schimbă clar"
       },
       {
-        "start": 81.24,
-        "end": 83.68,
-        "text": "Si cand o sa gaseci ca mine suna-ma si vin încoa"
+        "start": 79.96,
+        "end": 93.93,
+        "text": "Poate în paralel m-am distanțat"
       },
       {
-        "start": 83.68,
-        "end": 86.48,
-        "text": "Crezi ca ma-nzorbesc de cineva poate de mintea mea"
+        "start": 93.93,
+        "end": 107.89,
+        "text": "Că nu se merită efortul și nici timpul ăsta de nu-l am"
       },
       {
-        "start": 86.48,
-        "end": 89.44,
-        "text": "Iubita-mea mai mai șasul mă urcand sa-mi inima grea"
+        "start": 107.89,
+        "end": 121.86,
+        "text": "Banii sunt pe primul plan, chiar dacă îi urăsc"
       },
       {
-        "start": 89.44,
-        "end": 91.94,
-        "text": "Mă vezi dar nu pare ca-s nebun"
+        "start": 121.86,
+        "end": 122.93,
+        "text": "Fără sentimente simt că nu mai are rost"
       },
       {
-        "start": 91.94,
-        "end": 94.4,
-        "text": "Am timp la timp sa te mai sun"
+        "start": 122.93,
+        "end": 124.0,
+        "text": "Legea atracției m-a făcut să le pun pe lost"
       },
       {
-        "start": 94.4,
-        "end": 96.84,
-        "text": "Mă crezi dar degeaba o faci oricum"
+        "start": 124.0,
+        "end": 125.07,
+        "text": "Da' modu' în care mă privești mă face să mă întorc"
       },
       {
-        "start": 96.84,
-        "end": 99.54,
-        "text": "Ai tras, poți să vezi prin mine acum"
+        "start": 125.07,
+        "end": 126.15,
+        "text": "Da' atâtea vorbe, bla-bla, unde duc? Nicăieri"
       },
       {
-        "start": 99.54,
-        "end": 104.94,
-        "text": "Gloacele astea m-au făcut sa ma separ"
+        "start": 126.15,
+        "end": 127.22,
+        "text": "Dacă nu se întâmplă nimic și tot trecem pe lângă, gen"
       },
       {
-        "start": 104.94,
-        "end": 110.44,
-        "text": "Razboiul cuvindelor țin locul în sertar"
+        "start": 127.22,
+        "end": 128.29,
+        "text": "Eu am înțeles rapid că nu se poate fără noi"
       },
       {
-        "start": 110.44,
-        "end": 115.06,
-        "text": "Și daca ma iubești promis sa nu dispar"
+        "start": 128.29,
+        "end": 129.36,
+        "text": "Inimi rătăcite, gloanțele ne fac eroi"
       },
       {
-        "start": 115.06,
-        "end": 119.44,
-        "text": "Și când ploaia se oprește noi tot răunem pe var"
+        "start": 129.36,
+        "end": 132.02,
+        "text": "Sunt înconjurat numai de arme letale"
       },
       {
-        "start": 119.44,
-        "end": 121.8,
-        "text": "Sunt in conjura numai dar mele tale"
-      },
-      {
-        "start": 121.8,
-        "end": 124.38,
-        "text": "Dar cu tine baby simt ca nu ma-ntoare"
-      },
-      {
-        "start": 124.38,
-        "end": 126.76,
-        "text": "Nu ma atinge nimic chiar daca-s rafale"
-      },
-      {
-        "start": 126.76,
-        "end": 129.4,
-        "text": "Și nu se merită daca-s-mi burmi pe goale"
-      },
-      {
-        "start": 129.4,
-        "end": 131.98,
-        "text": "Sunt in conjura numai dar mele tale"
-      },
-      {
-        "start": 131.98,
+        "start": 132.02,
         "end": 134.52,
-        "text": "Dar cu tine baby simt ca nu ma-ntoare"
+        "text": "Doar cu tine, baby, simt că nu mă doare"
       },
       {
         "start": 134.52,
-        "end": 136.96,
-        "text": "Nu ma atinge nimic chiar daca-s rafale"
+        "end": 136.98,
+        "text": "Nu mă atinge nimic, chiar dacă-s rafale"
+      },
+      {
+        "start": 136.98,
+        "end": 137.78,
+        "text": "Și nu se merită dacă sunt vorbe goale"
       },
       {
         "start": 136.96,
+        "end": 137.76,
+        "text": "Sunt înconjurat numai de arme letale"
+      },
+      {
+        "start": 136.94,
+        "end": 137.74,
+        "text": "Doar cu tine, baby, simt că nu mă doare"
+      },
+      {
+        "start": 136.92,
+        "end": 137.72,
+        "text": "Nu mă atinge nimic, chiar dacă-s rafale"
+      },
+      {
+        "start": 136.91,
+        "end": 137.71,
+        "text": "Și nu se merită dacă sunt vorbe goale"
+      },
+      {
+        "start": 136.89,
+        "end": 137.69,
+        "text": "Lasă-mă să cad, poate nu-i vina mea"
+      },
+      {
+        "start": 136.87,
+        "end": 137.67,
+        "text": "Și când o să găsești ca mine, sună-mă și vino-ncoa'"
+      },
+      {
+        "start": 136.85,
+        "end": 137.65,
+        "text": "Crezi că mă salvezi de cineva, poate de mintea mea"
+      },
+      {
+        "start": 136.83,
+        "end": 137.63,
+        "text": "Iubita mea, mi-aș asuma oricând să am inima grea"
+      },
+      {
+        "start": 136.81,
+        "end": 137.61,
+        "text": "Mă vezi, da' nu pare că-s nebun"
+      },
+      {
+        "start": 136.8,
+        "end": 137.6,
+        "text": "Am timp, da' n-am timp să te mai sun"
+      },
+      {
+        "start": 136.78,
+        "end": 137.58,
+        "text": "Mă crezi, dar degeaba o faci oricum"
+      },
+      {
+        "start": 136.76,
+        "end": 137.56,
+        "text": "Ai tras, poți să vezi prin mine acum"
+      },
+      {
+        "start": 136.74,
+        "end": 137.54,
+        "text": "Gloanțele astea m-au făcut să mă separ"
+      },
+      {
+        "start": 136.72,
+        "end": 137.52,
+        "text": "Războiul cuvintelor, țin Glock-ul în sertar"
+      },
+      {
+        "start": 136.7,
+        "end": 137.5,
+        "text": "Și dacă mă iubești, promit să nu dispar"
+      },
+      {
+        "start": 136.69,
+        "end": 137.49,
+        "text": "Când se oprește furtuna, noi tot rămânem pe val"
+      },
+      {
+        "start": 136.67,
+        "end": 137.47,
+        "text": "Sunt înconjurat numai de arme letale"
+      },
+      {
+        "start": 136.65,
+        "end": 137.45,
+        "text": "Doar cu tine, baby, simt că nu mă doare"
+      },
+      {
+        "start": 136.63,
+        "end": 137.43,
+        "text": "Nu mă atinge nimic, chiar dacă-s rafale"
+      },
+      {
+        "start": 136.61,
+        "end": 137.41,
+        "text": "Și nu se merită dacă sunt vorbe goale"
+      },
+      {
+        "start": 136.59,
+        "end": 137.39,
+        "text": "Sunt înconjurat numai de arme letale"
+      },
+      {
+        "start": 136.58,
+        "end": 137.38,
+        "text": "Doar cu tine, baby, simt că nu mă doare"
+      },
+      {
+        "start": 136.56,
+        "end": 137.36,
+        "text": "Nu mă atinge nimic, chiar dacă-s rafale"
+      },
+      {
+        "start": 136.54,
         "end": 139.54,
-        "text": "Și nu se merită daca-s-mi burmi pe goale"
+        "text": "Și nu se merită dacă sunt vorbe goale"
       }
     ]
   },
   "presto": {
     "id": "presto",
     "fullSrc": "/audio/full/presto.mp3",
-    "durationSec": 120.0,
+    "duration": 120.0,
     "lines": [
       {
-        "start": 0.0,
-        "end": 29.98,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
-      },
-      {
         "start": 30.0,
-        "end": 59.98,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
+        "end": 36.31,
+        "text": "Am zero amore vero pentru o pizdă random"
       },
       {
-        "start": 60.0,
-        "end": 62.0,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
+        "start": 36.31,
+        "end": 42.62,
+        "text": "Pe nume le strigam Pedro"
       },
       {
-        "start": 62.0,
-        "end": 64.0,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
+        "start": 42.62,
+        "end": 48.93,
+        "text": "Le dau paste și sos sloboz, fă, nu-i pesto"
       },
       {
-        "start": 64.0,
-        "end": 66.0,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
+        "start": 48.93,
+        "end": 55.24,
+        "text": "E testo, te-am citit față-verso"
       },
       {
-        "start": 66.0,
-        "end": 68.0,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
+        "start": 55.24,
+        "end": 57.72,
+        "text": "Presto ne vedem, fă, trece-n agendă"
       },
       {
-        "start": 68.0,
-        "end": 70.0,
-        "text": "Mă uit noaptea, newslettera"
+        "start": 57.72,
+        "end": 62.82,
+        "text": "Sunt la curent mereu, am o pizdă de-i agentă"
       },
       {
-        "start": 70.0,
-        "end": 72.0,
-        "text": "Am pus banii pe peta"
+        "start": 62.82,
+        "end": 64.68,
+        "text": "Nu cumpăr genți, tho, mă lucrează atentă, hoe"
       },
       {
-        "start": 72.0,
-        "end": 75.0,
-        "text": "Nu e vrum bile, zilele iau la săbilea"
+        "start": 64.68,
+        "end": 66.19,
+        "text": "Le am pe toate pe cap, sincer, n-o să vă scap de amendă"
       },
       {
-        "start": 75.0,
-        "end": 76.0,
-        "text": "Acum mentire, latență"
+        "start": 66.19,
+        "end": 67.7,
+        "text": "Mi-cade pe crac, se apleacă iar să-l desfac"
       },
       {
-        "start": 76.0,
-        "end": 78.0,
-        "text": "Eu am o privire dementată"
+        "start": 67.7,
+        "end": 70.06,
+        "text": "Mă uit noaptea în newsletter"
       },
       {
-        "start": 78.0,
-        "end": 81.0,
-        "text": "Parcă sunt într-o sectă, pagă la frica, prometă"
+        "start": 70.06,
+        "end": 71.82,
+        "text": "Am pus bani pe bet, da' nu-i vreun bilet"
       },
       {
-        "start": 81.0,
-        "end": 85.0,
-        "text": "Al prazo la moșile nu mă face să fiu mai sigur"
+        "start": 71.82,
+        "end": 74.7,
+        "text": "Zile le iau, lasă bilet, ha"
       },
       {
-        "start": 85.0,
-        "end": 87.0,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
+        "start": 74.7,
+        "end": 76.4,
+        "text": "Ai în gândire latență"
       },
       {
-        "start": 87.0,
-        "end": 89.0,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
+        "start": 76.4,
+        "end": 78.36,
+        "text": "Io am o privire dementă"
       },
       {
-        "start": 89.0,
-        "end": 91.0,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
+        "start": 78.36,
+        "end": 79.8,
+        "text": "De parcă sunt dintr-o sectă"
       },
       {
-        "start": 91.0,
-        "end": 93.0,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
+        "start": 79.8,
+        "end": 82.96,
+        "text": "Bagă la ficat promet, ah"
       },
       {
-        "start": 93.0,
-        "end": 95.0,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
+        "start": 82.96,
+        "end": 85.04,
+        "text": "Alprazolamu' și leanu' mă face să fiu mai sigur"
       },
       {
-        "start": 95.0,
-        "end": 97.0,
-        "text": "NU MULȚUMIT PENTRU VIZIONARE!"
+        "start": 85.04,
+        "end": 113.72,
+        "text": "Oricum n-am cum să fiu singur"
       },
       {
-        "start": 97.0,
-        "end": 99.0,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
-      },
-      {
-        "start": 99.0,
-        "end": 103.0,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
-      },
-      {
-        "start": 103.0,
-        "end": 119.0,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
+        "start": 113.72,
+        "end": 116.72,
+        "text": "Se scurge dripu' când intru"
       }
     ]
   },
   "rational": {
     "id": "rational",
     "fullSrc": "/audio/full/rational.mp3",
-    "durationSec": 130.0,
+    "duration": 130.0,
     "lines": [
       {
-        "start": 101.98,
-        "end": 107.98,
-        "text": "Emoțional, emoții scrise raționali, seriile în care mai dormeam"
+        "start": 30.0,
+        "end": 32.3,
+        "text": "Și știu că-ți pare lota ani și vise"
       },
       {
-        "start": 107.98,
-        "end": 112.98,
-        "text": "Visele pe drumul spre un gram, banii s-o nevoie, am plecat de acasă iar"
+        "start": 32.3,
+        "end": 34.98,
+        "text": "Am crescut printre golanii, seri de mult atâtea fise"
       },
       {
-        "start": 112.98,
-        "end": 117.98,
-        "text": "Emoții scrise raționali, seriile în care mai dormeam"
+        "start": 34.98,
+        "end": 37.46,
+        "text": "Nu mă prești acum nimic și sunt cermise"
+      },
+      {
+        "start": 37.46,
+        "end": 39.68,
+        "text": "Rupă de moralul tău, moralitatea-n vis"
+      },
+      {
+        "start": 39.68,
+        "end": 42.96,
+        "text": "Emoțional, emoții scrise rațional"
+      },
+      {
+        "start": 42.96,
+        "end": 46.08,
+        "text": "Serile în care mai dormeam"
+      },
+      {
+        "start": 46.08,
+        "end": 48.02,
+        "text": "Visele pe drumul spre un gram"
+      },
+      {
+        "start": 48.02,
+        "end": 50.12,
+        "text": "Banii sunt nevoia, am plecat de acasă"
+      },
+      {
+        "start": 50.12,
+        "end": 53.36,
+        "text": "Iar emoții scrise rațional"
+      },
+      {
+        "start": 53.36,
+        "end": 56.28,
+        "text": "Serile în care mai dormeam"
+      },
+      {
+        "start": 56.28,
+        "end": 58.02,
+        "text": "Visele pe drumul spre un gram"
+      },
+      {
+        "start": 58.02,
+        "end": 60.24,
+        "text": "Banii sunt nevoia, am plecat de acasă iar"
+      },
+      {
+        "start": 60.24,
+        "end": 62.68,
+        "text": "Când deschid ochii parcă deschid un subiect"
+      },
+      {
+        "start": 62.68,
+        "end": 64.8,
+        "text": "Ce l-am închis aseară că nu avea sens"
+      },
+      {
+        "start": 64.8,
+        "end": 67.42,
+        "text": "Trage-mi fiecare zi, n-ai de ce să te legi"
+      },
+      {
+        "start": 67.42,
+        "end": 69.92,
+        "text": "Dublu înțeles că-ți fără asta, te n-o venzi"
+      },
+      {
+        "start": 69.92,
+        "end": 72.44,
+        "text": "Partea din mine într-un moment unde te pierzi"
+      },
+      {
+        "start": 72.44,
+        "end": 74.92,
+        "text": "Dacă n-ai fost acolo când nu-i raglămezi"
+      },
+      {
+        "start": 74.92,
+        "end": 77.44,
+        "text": "Dacă n-ai fost acolo fără să te crezi"
+      },
+      {
+        "start": 77.44,
+        "end": 79.72,
+        "text": "Acum convinge-te că nu ai ce să pierzi"
+      },
+      {
+        "start": 79.72,
+        "end": 82.6,
+        "text": "Caos butonul fericirii, aparatul de droguri legale"
+      },
+      {
+        "start": 82.6,
+        "end": 85.06,
+        "text": "Răsat în stradă, promovat doar de terfel penale"
+      },
+      {
+        "start": 85.06,
+        "end": 87.28,
+        "text": "Persoane reale care după momentare"
+      },
+      {
+        "start": 87.28,
+        "end": 89.8,
+        "text": "Se mai îngroapă o dată, poate să mai naști o stare"
+      },
+      {
+        "start": 89.8,
+        "end": 92.3,
+        "text": "Că e greu cu dopamina, că nu mai e vreo rezervă"
+      },
+      {
+        "start": 92.3,
+        "end": 94.9,
+        "text": "Și în realitate chiar nu știi ce viitorul se zervă"
+      },
+      {
+        "start": 94.9,
+        "end": 97.14,
+        "text": "Conservezi capitole și deschizi altele"
+      },
+      {
+        "start": 97.14,
+        "end": 100.42,
+        "text": "Mă aștept să redevi mantru și să vezi cum trecutul se repetă"
+      },
+      {
+        "start": 100.42,
+        "end": 102.92,
+        "text": "Emoțional"
+      },
+      {
+        "start": 102.92,
+        "end": 105.46,
+        "text": "Emoții scrise rațional"
+      },
+      {
+        "start": 105.46,
+        "end": 108.58,
+        "text": "Serile în care mai dormeam"
+      },
+      {
+        "start": 108.58,
+        "end": 110.52,
+        "text": "Visele pe drumul spre un gram"
+      },
+      {
+        "start": 110.52,
+        "end": 113.86,
+        "text": "Banii sunt nevoie, am plecat de acasă iar"
+      },
+      {
+        "start": 113.86,
+        "end": 116.34,
+        "text": "Emoții scrise rațional"
+      },
+      {
+        "start": 116.34,
+        "end": 118.54,
+        "text": "Serile în care mai dormeam"
       },
       {
         "start": 118.54,
-        "end": 123.06,
-        "text": "Visele pe drumul spre un gram, banii s-o nevoie, am plecat de acasă iar"
+        "end": 120.54,
+        "text": "Visele pe drumul spre un gram"
+      },
+      {
+        "start": 120.54,
+        "end": 123.04,
+        "text": "Banii sunt nevoia, am plecat de acasă iar"
       }
     ]
   },
   "rational-2": {
     "id": "rational-2",
     "fullSrc": "/audio/full/rational-2.mp3",
-    "durationSec": 146.5,
+    "duration": 146.5,
     "lines": [
       {
-        "start": 0.0,
-        "end": 6.0,
-        "text": "Muzica"
-      },
-      {
-        "start": 20.0,
-        "end": 22.0,
-        "text": "Constat despre impar"
-      },
-      {
         "start": 22.0,
-        "end": 25.0,
-        "text": "Șafariul meu mai puteți stăpâni mașina"
+        "end": 24.0,
+        "text": "Șoferul nu mai poate stăpâni mașina"
       },
       {
-        "start": 25.0,
-        "end": 27.0,
-        "text": "Cu veste 500 de căie putere"
-      },
-      {
-        "start": 27.0,
-        "end": 29.0,
-        "text": "Am lovit un copac"
-      },
-      {
-        "start": 29.0,
-        "end": 31.0,
-        "text": "Și-a bărutat sunt de curent"
-      },
-      {
-        "start": 31.0,
-        "end": 34.0,
-        "text": "Impactul meu citor a fost filmat"
-      },
-      {
-        "start": 34.0,
-        "end": 36.0,
-        "text": "Urmează imagini și detalii"
-      },
-      {
-        "start": 36.0,
-        "end": 38.0,
-        "text": "Cu pute mic impact pentru fior"
-      },
-      {
-        "start": 40.0,
-        "end": 42.0,
-        "text": "Constat mă despre impar"
-      },
-      {
-        "start": 42.0,
-        "end": 45.0,
-        "text": "Vrei să mă simt vino-fac"
-      },
-      {
-        "start": 45.0,
-        "end": 47.0,
-        "text": "Am început să repar"
-      },
-      {
-        "start": 47.0,
-        "end": 50.0,
-        "text": "Tot ce-ai zic a raționat"
-      },
-      {
-        "start": 50.0,
-        "end": 52.0,
-        "text": "Constat mă despre impar"
-      },
-      {
-        "start": 52.0,
-        "end": 55.0,
-        "text": "Vrei să mă simt vino-fac"
-      },
-      {
-        "start": 55.0,
-        "end": 58.0,
-        "text": "Am început să repar"
+        "start": 24.0,
+        "end": 28.0,
+        "text": "Cu peste 500 de cai putere"
       },
       {
         "start": 58.0,
-        "end": 60.0,
-        "text": "Tot ce-ai zic a rațional"
+        "end": 59.9,
+        "text": "Tot ce-am zis ca rațional"
       },
       {
-        "start": 60.0,
-        "end": 63.0,
-        "text": "Cade tot în jur și noi te-o ridicăm imperii"
+        "start": 59.9,
+        "end": 62.96,
+        "text": "Cade tot în jur și noi tot ridicăm imperii"
       },
       {
-        "start": 63.0,
-        "end": 65.0,
+        "start": 62.96,
+        "end": 65.44,
         "text": "Sunt rațional că nu am fost ca voa verii"
       },
       {
-        "start": 65.0,
+        "start": 65.44,
         "end": 67.0,
-        "text": "B-am făcut sușor gen"
+        "text": "B-am făcut sus și ori geni"
       },
       {
         "start": 67.0,
-        "end": 68.0,
+        "end": 67.96,
         "text": "Asta trebuie să știi"
       },
       {
-        "start": 68.0,
-        "end": 69.0,
+        "start": 67.96,
+        "end": 69.26,
         "text": "Te vedeam că scrii"
       },
       {
-        "start": 69.0,
-        "end": 70.0,
-        "text": "D-asta nu prea vorbim"
+        "start": 69.26,
+        "end": 70.46,
+        "text": "Dar asta nu prea vorbim"
       },
       {
-        "start": 70.0,
-        "end": 71.0,
+        "start": 70.46,
+        "end": 71.84,
         "text": "Tu mereu vrei explicații"
       },
       {
-        "start": 71.0,
-        "end": 73.0,
+        "start": 71.84,
+        "end": 73.18,
         "text": "Asta explică multe"
       },
       {
-        "start": 73.0,
-        "end": 75.0,
+        "start": 73.18,
+        "end": 75.62,
         "text": "Sunt genul care mai mult știe să asculte"
       },
       {
-        "start": 75.0,
-        "end": 76.0,
+        "start": 75.62,
+        "end": 76.72,
         "text": "Am trăit fără arme"
       },
       {
-        "start": 76.0,
-        "end": 78.0,
+        "start": 76.72,
+        "end": 78.34,
         "text": "Până am văzut gloanțe multe"
       },
       {
-        "start": 78.0,
-        "end": 80.0,
-        "text": "Vorbele cu plin prea multe trigări profunde"
+        "start": 78.34,
+        "end": 80.62,
+        "text": "Vorbele cuprind prea multe triggere profunde"
       },
       {
-        "start": 80.0,
-        "end": 82.0,
-        "text": "D-aia dai semnale"
+        "start": 80.62,
+        "end": 81.76,
+        "text": "Da, da, e semnale"
       },
       {
-        "start": 82.0,
-        "end": 83.0,
-        "text": "D-aia dai tu știi că doare"
+        "start": 81.76,
+        "end": 83.04,
+        "text": "Dar tu știi că doare"
       },
       {
-        "start": 83.0,
-        "end": 84.0,
+        "start": 83.04,
+        "end": 84.36,
         "text": "Tu nu știi că poate"
       },
       {
-        "start": 84.0,
-        "end": 85.0,
+        "start": 84.36,
+        "end": 85.6,
         "text": "Într-o zi cu soare"
       },
       {
-        "start": 85.0,
-        "end": 88.0,
-        "text": "Eu să vreau mai mult și tot să țip mai tare"
+        "start": 85.6,
+        "end": 88.08,
+        "text": "O să vreau mai mult și tot să țip mai tare"
       },
       {
-        "start": 88.0,
-        "end": 90.0,
-        "text": "D-aia realitatea nu ține în picioare"
+        "start": 88.08,
+        "end": 90.78,
+        "text": "Dar ea realitatea nu ține în picioare"
       },
       {
-        "start": 90.0,
-        "end": 93.0,
-        "text": "D-aia și în altă viață cred că tot aș fi cu tine"
+        "start": 90.78,
+        "end": 93.22,
+        "text": "Dar și în altă viață cred că tot aș fi cu tine"
       },
       {
-        "start": 93.0,
-        "end": 96.0,
-        "text": "Chiar de mă îmbrăbușesc și n-am încredere în nimeni"
+        "start": 93.22,
+        "end": 95.88,
+        "text": "Chiar de mă prăbușesc și n-am încredere în nimeni"
       },
       {
-        "start": 96.0,
-        "end": 98.0,
-        "text": "Când eram copil neînțelegea doar din privire"
+        "start": 95.88,
+        "end": 98.22,
+        "text": "Când eram copil înțelegea doar din privire"
       },
       {
-        "start": 98.0,
-        "end": 100.0,
-        "text": "Acum strumuri diferite pagini multe fără file"
+        "start": 98.22,
+        "end": 100.78,
+        "text": "Acum drumuri diferite, pagini multe fără file"
       },
       {
-        "start": 100.0,
-        "end": 103.0,
-        "text": "D-aia și în altă viață cred că tot era iubire"
+        "start": 100.78,
+        "end": 103.34,
+        "text": "Dar și în altă viață cred că tot era iubire"
       },
       {
-        "start": 103.0,
-        "end": 105.0,
-        "text": "Nu cred că ai suporta să se întâmple ceva cu tine"
+        "start": 103.34,
+        "end": 105.8,
+        "text": "Nu cred că ai suportat să se întâmple ceva cu tine"
       },
       {
-        "start": 105.0,
-        "end": 107.0,
-        "text": "Ai grijă pe unde ajungi"
+        "start": 105.8,
+        "end": 108.36,
+        "text": "Ai grijă pe unde ajungi, mai important este cu cine"
       },
       {
-        "start": 107.0,
-        "end": 108.0,
-        "text": "Mai important este cu cine"
+        "start": 108.36,
+        "end": 111.04,
+        "text": "Mai bine să n-ai ajuns să-ți pui lacrimile-n rime"
       },
       {
-        "start": 108.0,
-        "end": 111.0,
-        "text": "Mai bine să-n ajuns să zbui lacrimi nărime"
+        "start": 115.6,
+        "end": 117.96,
+        "text": "Amun de buză repart"
       },
       {
-        "start": 121.0,
-        "end": 123.0,
-        "text": "Consta mă duci spre impact"
+        "start": 117.96,
+        "end": 120.48,
+        "text": "Tu te-ai zi ca rațional"
       },
       {
-        "start": 123.0,
-        "end": 126.0,
-        "text": "Vreți să mă simt vinofat"
+        "start": 120.48,
+        "end": 123.02,
+        "text": "Constată-i mă doi spre impar"
       },
       {
-        "start": 126.0,
-        "end": 128.0,
-        "text": "Am început să repar"
+        "start": 123.02,
+        "end": 125.52,
+        "text": "Vrezi n-amă si mi-n-o fac"
       },
       {
-        "start": 128.0,
-        "end": 130.0,
-        "text": "Am început să repar"
+        "start": 125.52,
+        "end": 127.98,
+        "text": "Amun de buză repart"
       },
       {
-        "start": 130.0,
-        "end": 132.0,
-        "text": "Am început să repar"
+        "start": 127.98,
+        "end": 129.26,
+        "text": "Amun de buză repart"
       },
       {
-        "start": 132.0,
-        "end": 134.0,
-        "text": "Consta mă duci spre impact"
+        "start": 129.26,
+        "end": 131.1,
+        "text": "Amun de buză repart"
       },
       {
-        "start": 134.0,
-        "end": 136.0,
-        "text": "Vreți să mă simt vinofat"
+        "start": 131.1,
+        "end": 133.66,
+        "text": "Constată-i mă doi spre impar"
       },
       {
-        "start": 136.0,
-        "end": 138.0,
-        "text": "Am început să repar"
+        "start": 133.66,
+        "end": 136.16,
+        "text": "Vrezi n-amă si mi-n-o fac"
       },
       {
-        "start": 138.0,
-        "end": 139.0,
-        "text": "Am început să repar"
+        "start": 136.16,
+        "end": 137.98,
+        "text": "Amun de buză repart"
       },
       {
-        "start": 139.0,
-        "end": 140.0,
-        "text": "Toia și ca racional"
+        "start": 137.98,
+        "end": 140.42,
+        "text": "Tu te-ai zi ca rațional"
       }
     ]
   },
   "tentatii": {
     "id": "tentatii",
     "fullSrc": "/audio/full/tentatii.mp3",
-    "durationSec": 132.3,
+    "duration": 132.3,
     "lines": [
       {
-        "start": 0.0,
-        "end": 4.0,
-        "text": "Muzica"
+        "start": 30.0,
+        "end": 32.9,
+        "text": "Dacă plec cu banii, dau în stânga, dreapta de tentații"
       },
       {
-        "start": 17.62,
-        "end": 20.84,
-        "text": "Si daca plec cu banii da-o in stanga dreapta de tentatii"
+        "start": 32.9,
+        "end": 35.94,
+        "text": "Nu mai sparg vitralii, că lumina cum intră prin razii"
       },
       {
-        "start": 20.84,
-        "end": 23.86,
-        "text": "Nu mai spar vitralii ca lumina cum intra prin razii"
+        "start": 35.94,
+        "end": 38.98,
+        "text": "Nu pot să văd speranța doar în stil tematic"
       },
       {
-        "start": 23.86,
-        "end": 26.92,
-        "text": "Nu pot sa vad speranta doar in stil tematic"
+        "start": 38.98,
+        "end": 41.92,
+        "text": "Doar am înțeles că realitatea mea-o stabil"
       },
       {
-        "start": 26.92,
-        "end": 29.74,
-        "text": "Doar am inteles ca realitatea mea e o state"
+        "start": 41.92,
+        "end": 45.18,
+        "text": "Cred ce văd, dar nu mai pot să văd ce cred"
       },
       {
-        "start": 29.74,
-        "end": 32.78,
-        "text": "Si daca plec cu banii da-o in stanga dreapta de tentatii"
+        "start": 45.18,
+        "end": 48.18,
+        "text": "Ai un cuvânt, dar îți văd interesele"
       },
       {
-        "start": 32.78,
-        "end": 35.74,
-        "text": "Nu mai spar vitralii ca lumina cum intra prin razii"
+        "start": 48.18,
+        "end": 51.28,
+        "text": "Dacă pot să profit, chiar nu-ți vorbesc de sus și"
       },
       {
-        "start": 35.74,
-        "end": 38.74,
-        "text": "Nu pot sa vad speranta doar in stil tematic"
+        "start": 51.28,
+        "end": 53.94,
+        "text": "Banii sunt accesul către un polo pușno"
       },
       {
-        "start": 38.74,
-        "end": 41.74,
-        "text": "Doar am inteles ca realitatea mea e o state"
+        "start": 53.94,
+        "end": 56.92,
+        "text": "Prefiguram libertatea într-o manieră mai vastă"
       },
       {
-        "start": 41.74,
-        "end": 44.74,
-        "text": "Cred ce vad dar nu mai pot sa vad ce cred"
+        "start": 56.92,
+        "end": 59.02,
+        "text": "Dar mă vedeam doar eu cu tine singur"
       },
       {
-        "start": 44.74,
-        "end": 47.74,
-        "text": "Ai un cuvant dar iti vad interesele"
+        "start": 59.02,
+        "end": 62.9,
+        "text": "Prin casa noastră, casă de piatra, aleasă parcă-i palatul de gheață"
       },
       {
-        "start": 47.74,
-        "end": 50.74,
-        "text": "Daca pot sa profit chiar nu iti vorbesc de sushi"
+        "start": 62.9,
+        "end": 66.08,
+        "text": "Și figurinele-s prea rece, actorii ăștia visează"
       },
       {
-        "start": 50.74,
-        "end": 53.74,
-        "text": "Banii sunt accesul catre un polo pusno"
+        "start": 66.08,
+        "end": 68.32,
+        "text": "God damn, singur în toate nu-i blestem"
       },
       {
-        "start": 53.74,
-        "end": 56.74,
-        "text": "Prefiguram libertatea intr-o maniera mai vastra"
+        "start": 68.32,
+        "end": 71.4,
+        "text": "Binecuvântarea vine ca semn, anxietate, nisipul la fete"
       },
       {
-        "start": 56.74,
-        "end": 59.78,
-        "text": "Dar ma vedeam doar eu cu tine singur in casa noastra"
+        "start": 71.4,
+        "end": 74.36,
+        "text": "Doar că noi doamnă ajuns în deșert, singur în toate nu-i blestem"
       },
       {
-        "start": 59.78,
-        "end": 62.82,
-        "text": "Casa de piatra aliasa parca e palatul de gheata"
+        "start": 74.36,
+        "end": 77.5,
+        "text": "Binecuvântarea vine ca semn, anxietate, nisipul la fete"
       },
       {
-        "start": 62.82,
-        "end": 65.86,
-        "text": "Si figurinele spre a rece actorii astia viseaza"
-      },
-      {
-        "start": 65.86,
-        "end": 67.9,
-        "text": "Goddamn singur in toate nu-i blestem"
-      },
-      {
-        "start": 67.9,
-        "end": 69.9,
-        "text": "Binecuvântarea vine ca semn"
-      },
-      {
-        "start": 69.9,
-        "end": 70.9,
-        "text": "Axie toate nisipul la fet"
-      },
-      {
-        "start": 70.9,
-        "end": 72.9,
-        "text": "Doar ca noi doam ajuns in desert"
-      },
-      {
-        "start": 72.9,
-        "end": 73.9,
-        "text": "Singur in toate nu-i blestem"
-      },
-      {
-        "start": 73.9,
-        "end": 75.9,
-        "text": "Binecuvântarea vine ca semn"
-      },
-      {
-        "start": 75.9,
-        "end": 77.9,
-        "text": "Axie toate nisipul la fet"
-      },
-      {
-        "start": 77.9,
+        "start": 77.5,
         "end": 80.94,
-        "text": "Cofort dar nu mai pot"
+        "text": "Confort, dar nu mai pot"
       },
       {
         "start": 80.94,
-        "end": 82.94,
-        "text": "Mă adaptez imi trebuie doar iubire"
+        "end": 84.98,
+        "text": "Mă adaptez între pe doar iubire, nu-mi vreau un resort"
       },
       {
-        "start": 82.94,
-        "end": 84.94,
-        "text": "Nu-mi vreau un resort"
+        "start": 84.98,
+        "end": 87.28,
+        "text": "Și tu mă cunoști cel mai bine"
       },
       {
-        "start": 84.94,
-        "end": 86.94,
-        "text": "Si tu ma cunosti cel mai bine"
+        "start": 87.28,
+        "end": 90.28,
+        "text": "Umerii mei s-au suturasă ca rechile"
       },
       {
-        "start": 86.94,
-        "end": 89.94,
-        "text": "Umerii mei s-au saturasă ca rechile"
-      },
-      {
-        "start": 89.94,
-        "end": 92.98,
+        "start": 90.28,
+        "end": 93.68,
         "text": "Zâmbetul meu e incomplet fără rețineri"
       },
       {
-        "start": 92.98,
-        "end": 95.98,
-        "text": "Lovituri-mi pleci la focul să moară cu zile"
+        "start": 93.68,
+        "end": 96.32,
+        "text": "Lovituri în pești l-au făcut să moară cu zile"
       },
       {
-        "start": 95.98,
-        "end": 98.98,
-        "text": "L-au focul să fie ca tine"
+        "start": 96.32,
+        "end": 99.48,
+        "text": "L-au făcut să fie ca tine"
       },
       {
-        "start": 98.98,
-        "end": 100.98,
+        "start": 99.48,
+        "end": 101.98,
         "text": "Nu mă cunosc să știi ce-i bine pentru"
       },
       {
-        "start": 100.98,
-        "end": 102.98,
-        "text": "Și dacă plec cu banii"
+        "start": 101.98,
+        "end": 105.34,
+        "text": "Și dacă plec cu banii dau în stânga dreapta de tentații"
       },
       {
-        "start": 102.98,
-        "end": 104.98,
-        "text": "Dau în stânga dreapta de tentații"
+        "start": 105.34,
+        "end": 108.38,
+        "text": "Nu mai sparg vitralii, că lumina cum intră prin razii"
       },
       {
-        "start": 104.98,
-        "end": 106.98,
-        "text": "Nu mai spar vitralii că lumina"
-      },
-      {
-        "start": 106.98,
-        "end": 107.98,
-        "text": "Cum intră prin razii"
-      },
-      {
-        "start": 107.98,
-        "end": 110.98,
+        "start": 108.38,
+        "end": 111.48,
         "text": "Nu pot să văd speranța doar în stil tematic"
       },
       {
-        "start": 110.98,
-        "end": 113.98,
+        "start": 111.48,
+        "end": 114.26,
+        "text": "Doar am înțeles că realitatea mea e o static"
+      },
+      {
+        "start": 114.26,
+        "end": 117.42,
+        "text": "Și dacă plec cu banii dau în stânga dreapta de tentații"
+      },
+      {
+        "start": 117.42,
+        "end": 120.48,
+        "text": "Nu mai sparg vitralii că lumina cum intră prin razii"
+      },
+      {
+        "start": 120.48,
+        "end": 123.5,
+        "text": "Nu pot să văd speranța doar în stil tematic"
+      },
+      {
+        "start": 123.5,
+        "end": 126.46,
         "text": "Doar am înțeles că realitatea mea o static"
-      },
-      {
-        "start": 113.98,
-        "end": 114.98,
-        "text": "Și dacă plec cu banii"
-      },
-      {
-        "start": 114.98,
-        "end": 116.98,
-        "text": "Dau în stânga dreapta de tentații"
-      },
-      {
-        "start": 116.98,
-        "end": 118.98,
-        "text": "Nu mai spar vitralii că lumina"
-      },
-      {
-        "start": 118.98,
-        "end": 119.98,
-        "text": "Cum intră prin razii"
-      },
-      {
-        "start": 119.98,
-        "end": 122.98,
-        "text": "Nu pot să văd speranța doar în stil tematic"
-      },
-      {
-        "start": 122.98,
-        "end": 125.98,
-        "text": "Doar am înțeles că realitatea mea o static"
-      },
-      {
-        "start": 125.98,
-        "end": 126.98,
-        "text": "Nu pot să văd speranța doar în stil tematic"
-      },
-      {
-        "start": 126.98,
-        "end": 127.98,
-        "text": "Nu pot să văd speranța doar în stil tematic"
-      },
-      {
-        "start": 127.98,
-        "end": 128.98,
-        "text": "Nu pot să văd speranța doar în stil tematic"
-      },
-      {
-        "start": 128.98,
-        "end": 129.98,
-        "text": "Nu pot să văd speranța doar în stil tematic"
-      },
-      {
-        "start": 129.98,
-        "end": 130.98,
-        "text": "Nu pot să văd speranța doar în stil tematic"
-      },
-      {
-        "start": 130.98,
-        "end": 131.98,
-        "text": "Nu pot să văd speranța doar în stil tematic"
-      },
-      {
-        "start": 131.98,
-        "end": 132.27,
-        "text": "Nu pot să văd speranța doar în stil tematic"
       }
     ]
   },
   "nui": {
     "id": "nui",
     "fullSrc": "/audio/full/nui.mp3",
-    "durationSec": 161.6,
+    "duration": 161.6,
     "lines": [
       {
-        "start": 0.0,
-        "end": 2.0,
-        "text": "Timpul"
-      },
-      {
         "start": 30.0,
-        "end": 31.7,
-        "text": "Eu știu că arta nu să mă rău"
+        "end": 31.66,
+        "text": "Eu știu că arta nu-l să mă ră"
       },
       {
-        "start": 31.7,
+        "start": 31.66,
         "end": 34.1,
-        "text": "Cu brații mei pe scenă sunt aceiași de la scără"
+        "text": "Rău cu brații mei pe scenă, sunt aceiași de la scără"
       },
       {
         "start": 34.1,
-        "end": 36.7,
+        "end": 36.68,
         "text": "Acum suntem peste tot, nu e întâmplător"
       },
       {
-        "start": 36.7,
+        "start": 36.68,
         "end": 39.0,
-        "text": "Înainte detalii nu-i scrieam cu cel meală"
+        "text": "Înainte de tai, nu-l scrieam cu cel meală"
       },
       {
         "start": 39.0,
-        "end": 41.4,
+        "end": 41.42,
         "text": "Tu mă știi că visez, nu mă refer din seară"
       },
       {
-        "start": 41.4,
+        "start": 41.42,
         "end": 43.86,
         "text": "Calcula, nu mizez, pe ce-am făcut la școală"
       },
@@ -1619,48 +1394,48 @@ export const trackLyrics: Record<string, TrackLyrics> = {
       },
       {
         "start": 46.34,
-        "end": 48.62,
-        "text": "Mă scoteam pe culoar, noi eram un program"
+        "end": 48.66,
+        "text": "Mă scoteam pe culoar, noi eram un progras"
       },
       {
-        "start": 48.62,
+        "start": 48.66,
         "end": 52.0,
-        "text": "Azi avea sex, sunt lunatic, dar depindem de context"
+        "text": "Asta vrea sex, sunt lunatic, dar depinde de context"
       },
       {
         "start": 52.0,
-        "end": 54.86,
+        "end": 54.64,
         "text": "Timpul zboară, aripiile vin dimersi"
       },
       {
-        "start": 54.86,
+        "start": 54.64,
         "end": 57.0,
         "text": "Sunt un hustle și în ochii mei te pierzi"
       },
       {
         "start": 57.0,
-        "end": 59.34,
-        "text": "Sunt gola, da'ia mereu, fac ce vorbesc"
+        "end": 59.32,
+        "text": "Sunt gola, dar aia mereu fac ce vorbesc"
       },
       {
-        "start": 59.34,
-        "end": 61.62,
+        "start": 59.32,
+        "end": 61.64,
         "text": "Extremele se atract, toți am plecat de sub pământ"
       },
       {
-        "start": 61.62,
+        "start": 61.64,
         "end": 64.16,
         "text": "Și am dat o lină, n-a să chertă, trebuie să vând"
       },
       {
         "start": 64.16,
-        "end": 66.82,
+        "end": 66.8,
         "text": "Integritate și respect, n-avem nevoie de afirmoare"
       },
       {
-        "start": 66.82,
+        "start": 66.8,
         "end": 69.3,
-        "text": "N-am fost niciodată ieftin, da' eu să facem milioane"
+        "text": "N-am fost niciodată ieftin, dar eu o să facem milioane"
       },
       {
         "start": 69.3,
@@ -1675,15 +1450,15 @@ export const trackLyrics: Record<string, TrackLyrics> = {
       {
         "start": 75.76,
         "end": 78.32,
-        "text": "Val un nouă stare, o simplă mișcare"
+        "text": "Valul, o nouă stare, o simplă mișcare"
       },
       {
         "start": 78.32,
-        "end": 80.5,
+        "end": 80.48,
         "text": "Semne de întrebare, m-am făcut să nu pic"
       },
       {
-        "start": 80.5,
+        "start": 80.48,
         "end": 83.16,
         "text": "Timpul mă pune la încercare, mă simt atât de tare"
       },
@@ -1694,163 +1469,148 @@ export const trackLyrics: Record<string, TrackLyrics> = {
       },
       {
         "start": 85.56,
-        "end": 87.9,
-        "text": "Val un nouă stare, o simplă mișcare"
+        "end": 88.12,
+        "text": "Valul, o nouă stare, o simplă mișcare"
       },
       {
-        "start": 87.9,
-        "end": 90.24,
+        "start": 88.12,
+        "end": 90.38,
         "text": "Semne de întrebare, m-am făcut să nu pic"
       },
       {
-        "start": 90.24,
+        "start": 90.38,
+        "end": 92.08,
+        "text": "E un pedal, dar chiar sunt rapper"
+      },
+      {
+        "start": 92.08,
         "end": 93.58,
-        "text": "E un petal, dar chiar sunt report, am dat și petal, pare sectă"
+        "text": "Am dat și pedal, pare sectă"
       },
       {
         "start": 93.58,
-        "end": 96.08,
+        "end": 96.1,
         "text": "La luz del mundo, sunt într-o lume eficientă"
       },
       {
-        "start": 96.08,
+        "start": 96.1,
         "end": 98.2,
-        "text": "Sunt e-n hasă și ești a regretă"
+        "text": "Sunt e hasă și ești a regretă"
       },
       {
         "start": 98.2,
-        "end": 100.24,
-        "text": "Banii se îmbârteau până le-am pus o etichetă"
+        "end": 100.32,
+        "text": "Banii se mârteau până le-am pus o etichetă"
       },
       {
-        "start": 100.24,
-        "end": 102.58,
+        "start": 100.32,
+        "end": 102.62,
         "text": "Alegare multă sport, fără efort"
       },
       {
-        "start": 102.58,
+        "start": 102.62,
         "end": 105.16,
         "text": "Sigur nu stai în confort, prefer să rămâi pe loc"
       },
       {
-        "start": 105.58,
+        "start": 105.16,
         "end": 107.58,
-        "text": "Avea și smog, pentru import"
+        "text": "Avea și smog pentru import"
       },
       {
         "start": 107.58,
-        "end": 109.92,
-        "text": "Da' nu ești ci, dacă rămâi ron"
+        "end": 110.0,
+        "text": "Dar nu ești ci, dacă rămâi rol"
       },
       {
-        "start": 109.92,
-        "end": 113.26,
+        "start": 110.0,
+        "end": 113.18,
         "text": "De primari, ca o constatare de situații"
       },
       {
-        "start": 113.26,
+        "start": 113.18,
         "end": 115.6,
         "text": "Devin fane alea ce n-au avut o reacție"
       },
       {
         "start": 115.6,
-        "end": 117.94,
-        "text": "Felul lor e versatil în sensul de felație"
+        "end": 118.2,
+        "text": "Felul lor e versatil în sensul de felație, hai"
       },
       {
-        "start": 117.94,
-        "end": 120.28,
-        "text": "Hai, fă-mă misogin după mă întreb, dacă am relax"
+        "start": 118.2,
+        "end": 120.3,
+        "text": "Fă-mă mi-socind după mă întreb dacă am relație"
       },
       {
-        "start": 120.28,
-        "end": 122.82,
-        "text": "Că vrea să fie bad, ho, eu păzesc lu' bad, bro"
+        "start": 120.3,
+        "end": 122.5,
+        "text": "Că vrea să fie bad, ho, eu pas de flubet"
       },
       {
-        "start": 122.82,
-        "end": 124.82,
-        "text": "Banii cam tuie, opt orizontal"
+        "start": 122.5,
+        "end": 124.84,
+        "text": "Bro, banii cam tuie, opt orizontal"
       },
       {
-        "start": 124.82,
+        "start": 124.84,
         "end": 127.74,
-        "text": "Pe vrăjeală e foc, banii face DN-off"
+        "text": "Pe vrăjeală e foc, banii face din of"
       },
       {
         "start": 127.74,
         "end": 129.6,
-        "text": "Și are țita pe cineva fi pe val"
+        "text": "Și are țita pe cine va fi pe val"
       },
       {
         "start": 129.6,
-        "end": 131.34,
+        "end": 131.36,
         "text": "Dar nu sunt nici măcar interesat"
       },
       {
-        "start": 131.34,
-        "end": 132.6,
+        "start": 131.36,
+        "end": 132.62,
         "text": "Am un interes constant"
       },
       {
-        "start": 132.6,
-        "end": 134.5,
+        "start": 132.62,
+        "end": 134.48,
         "text": "Nu se pune stop la plan și mă mențin"
       },
       {
-        "start": 134.5,
-        "end": 137.4,
+        "start": 134.48,
+        "end": 137.38,
         "text": "Try hard, sport, pan, vor să fie rival"
       },
       {
-        "start": 137.4,
-        "end": 139.3,
-        "text": "Dar nu se mână nici măcar puțin"
+        "start": 137.38,
+        "end": 139.28,
+        "text": "Dar nu semănă nici măcar puțin"
       },
       {
-        "start": 139.3,
-        "end": 140.68,
-        "text": "Timpul mă pune la încercare"
-      },
-      {
-        "start": 140.68,
+        "start": 139.28,
         "end": 141.9,
-        "text": "Mă simt atât de tare"
+        "text": "Timpul mă pune la încercare, mă simt atât de tare"
       },
       {
         "start": 141.9,
-        "end": 144.22,
+        "end": 144.32,
         "text": "Tot atâtea drame și încă sunt aici"
       },
       {
-        "start": 144.22,
-        "end": 145.64,
-        "text": "Ce val un nouă stare"
-      },
-      {
-        "start": 145.64,
+        "start": 144.32,
         "end": 146.86,
-        "text": "O simplă mișcare"
+        "text": "Valul, o nouă stare, o simplă mișcare"
       },
       {
         "start": 146.86,
-        "end": 148.04,
-        "text": "Semne de întrebare"
-      },
-      {
-        "start": 148.04,
         "end": 149.02,
-        "text": "M-am făcut să nu pic"
+        "text": "Semne de întrebare, m-am făcut să nu pic"
       },
       {
         "start": 149.02,
-        "end": 150.48,
-        "text": "Timpul mă pune la încercare"
-      },
-      {
-        "start": 150.48,
         "end": 151.72,
-        "text": "Mă simt atât de tare"
+        "text": "Timpul mă pune la încercare, mă simt atât de tare"
       },
       {
         "start": 151.72,
@@ -1859,500 +1619,260 @@ export const trackLyrics: Record<string, TrackLyrics> = {
       },
       {
         "start": 154.14,
-        "end": 155.42,
-        "text": "Ce val un nouă stare"
+        "end": 156.68,
+        "text": "Valul, o nouă stare, o simplă mișcare"
       },
       {
-        "start": 155.42,
-        "end": 156.66,
-        "text": "O simplă mișcare"
-      },
-      {
-        "start": 156.66,
-        "end": 157.86,
-        "text": "Semne de întrebare"
-      },
-      {
-        "start": 157.86,
-        "end": 159.0,
-        "text": "M-am făcut să nu pic"
-      },
-      {
-        "start": 159.0,
-        "end": 159.5,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
+        "start": 156.68,
+        "end": 159.02,
+        "text": "Semne de întrebare, m-am făcut să nu pic"
       }
     ]
   },
   "fucked-up": {
     "id": "fucked-up",
     "fullSrc": "/audio/full/fucked-up.mp3",
-    "durationSec": 168.7,
+    "duration": 168.7,
     "lines": [
       {
-        "start": 0.0,
-        "end": 10.0,
-        "text": "Muzica"
-      },
-      {
         "start": 30.0,
-        "end": 32.0,
-        "text": "La lumea peste retina"
+        "end": 31.8,
+        "text": "Ți-am dat lumea peste retină"
       },
       {
-        "start": 32.0,
-        "end": 34.0,
-        "text": "Acum vrei sa fii regina"
+        "start": 31.8,
+        "end": 34.66,
+        "text": "Acum vrei să fii regină"
       },
       {
-        "start": 34.0,
-        "end": 37.0,
-        "text": "Pare funny, de acum pot sa te astepti"
+        "start": 34.66,
+        "end": 37.6,
+        "text": "Pare funny, de acum poți să te aștepți"
       },
       {
-        "start": 37.0,
-        "end": 40.0,
-        "text": "Sa nu ma-ntorc cu zilele daca o sa ma mai vezi"
+        "start": 37.6,
+        "end": 40.58,
+        "text": "Să nu mă-ntorc cu zilele dacă o să mă mai vezi"
       },
       {
-        "start": 40.0,
-        "end": 43.0,
-        "text": "M-am simtit bine, tu ma-n faci sa plutesc"
+        "start": 40.58,
+        "end": 43.56,
+        "text": "M-am simțit bine, tu mă faci să plutesc"
       },
       {
-        "start": 43.0,
-        "end": 46.0,
-        "text": "Mi-a facut placerea cum trebuie sa ma tirezi"
+        "start": 43.56,
+        "end": 46.1,
+        "text": "Mi-a făcut plăcere, acum trebuie să mă tirez"
       },
       {
-        "start": 46.0,
-        "end": 48.0,
-        "text": "Dupa am simtit ca nu mai pot sa zbor"
+        "start": 46.1,
+        "end": 47.92,
+        "text": "După am simțit că nu mai pot să zbor"
       },
       {
-        "start": 48.0,
-        "end": 50.0,
-        "text": "Vaia sa fii aici sa-mi dai aripi"
+        "start": 47.92,
+        "end": 50.08,
+        "text": "Voiam să fii aici, sa-mi dai aripi"
       },
       {
-        "start": 50.0,
-        "end": 52.0,
-        "text": "N-a fost intamplator un angeli, poate fi si naipi"
+        "start": 50.08,
+        "end": 52.68,
+        "text": "N-a fost intamplator, un înger poate fi și naiv"
       },
       {
-        "start": 52.0,
-        "end": 55.0,
+        "start": 52.68,
+        "end": 55.42,
         "text": "Dar nu e cazul, tu m-ai facut demonul salbatic"
       },
       {
-        "start": 55.0,
-        "end": 58.0,
-        "text": "Vrei afirmarea, am rea, zici ce te lasa parit"
+        "start": 55.42,
+        "end": 58.12,
+        "text": "Vrei afirmarea, am rea, zici ce te lasa pari"
       },
       {
-        "start": 58.0,
-        "end": 61.0,
-        "text": "Nu ma mai inteleg ce, nu mai cred in oameni"
+        "start": 58.12,
+        "end": 60.94,
+        "text": "Nu mă mai înțeleg ce, nu mai cred în oameni"
       },
       {
-        "start": 61.0,
-        "end": 64.0,
-        "text": "Toti vor putere, incercand sa se destrame in drame"
+        "start": 60.94,
+        "end": 65.14,
+        "text": "Toți vor putere încercând să se destrame-n drame existențiale"
       },
       {
-        "start": 64.0,
-        "end": 67.0,
-        "text": "Existentiale, pentru validare"
+        "start": 65.14,
+        "end": 69.56,
+        "text": "Pentru validare, dulce-i ca mierea, dar rămâi fără petale"
       },
       {
-        "start": 67.0,
-        "end": 70.0,
-        "text": "Dulce-i ca mirea, dar ramai fara petale"
+        "start": 69.56,
+        "end": 72.84,
+        "text": "Fucked up, credeam că se termină"
       },
       {
-        "start": 70.0,
-        "end": 73.0,
-        "text": "Fuck tap, credeam ca se termină"
+        "start": 72.84,
+        "end": 75.82,
+        "text": "Prea multă adrenalină"
       },
       {
-        "start": 73.0,
-        "end": 76.0,
-        "text": "Prea multa adrenalina"
+        "start": 75.82,
+        "end": 78.72,
+        "text": "Ți-am dat lumea peste retină"
       },
       {
-        "start": 76.0,
-        "end": 79.0,
-        "text": "Ti-am dat lumea peste retina"
+        "start": 78.72,
+        "end": 81.62,
+        "text": "Acum vrei să fii regină"
       },
       {
-        "start": 79.0,
-        "end": 82.0,
-        "text": "Acum vrei sa fii regina"
+        "start": 81.62,
+        "end": 84.6,
+        "text": "Fucked up, credeam că se termină"
       },
       {
-        "start": 82.0,
-        "end": 85.0,
-        "text": "Fuck tap, credeam ca se termină"
+        "start": 84.6,
+        "end": 87.42,
+        "text": "Prea multă adrenalină"
       },
       {
-        "start": 85.0,
-        "end": 87.0,
-        "text": "Prea multa adrenalina"
+        "start": 87.42,
+        "end": 89.94,
+        "text": "Ți-am dat lumea peste retină"
       },
       {
-        "start": 87.0,
-        "end": 90.0,
-        "text": "Ti-am dat lumea peste retina"
+        "start": 89.94,
+        "end": 92.86,
+        "text": "Acum vrei să fii regina"
       },
       {
-        "start": 90.0,
-        "end": 93.0,
-        "text": "Acum vrei sa fii regina"
+        "start": 92.86,
+        "end": 96.24,
+        "text": "Trece timpul, nu mai pot să-l simt"
       },
       {
-        "start": 93.0,
-        "end": 97.0,
-        "text": "Trece timpul, nu mai pot sa-l simt"
+        "start": 96.24,
+        "end": 99.08,
+        "text": "Am învățat să nu mă mai agit"
       },
       {
-        "start": 97.0,
-        "end": 99.0,
-        "text": "Am invatat sa nu ma mai agit"
+        "start": 99.08,
+        "end": 101.94,
+        "text": "De cum să-mi nu-s când am un negurit"
       },
       {
-        "start": 99.0,
-        "end": 102.0,
-        "text": "Cine cum sa-l simt ca-l simt"
+        "start": 101.94,
+        "end": 104.68,
+        "text": "Tot mai aproape de ce mi-am dorit"
       },
       {
-        "start": 102.0,
-        "end": 104.0,
-        "text": "Toti mai aproape de ce mi-am dorit"
+        "start": 104.68,
+        "end": 107.5,
+        "text": "Baby, nu-mi cunoști crazy și-e amazing"
       },
       {
-        "start": 104.0,
-        "end": 105.0,
-        "text": "Baby"
+        "start": 107.5,
+        "end": 110.5,
+        "text": "Ăștia au pretenții, știi că pot să le dau lecții"
       },
       {
-        "start": 105.0,
-        "end": 106.0,
-        "text": "Baby, ma-mi cunoști crazy"
+        "start": 110.5,
+        "end": 113.34,
+        "text": "În dorința de-a fi mare, devin basic"
       },
       {
-        "start": 106.0,
-        "end": 108.0,
-        "text": "Crazy si amazing"
+        "start": 113.34,
+        "end": 116.44,
+        "text": "Și tu ești fancy, n-ai față de tot șerpioasă"
       },
       {
-        "start": 108.0,
-        "end": 109.0,
-        "text": "Estia au pretentie"
+        "start": 116.44,
+        "end": 119.32,
+        "text": "În crucea la gât după ce e să-mi vingă tortii"
       },
       {
-        "start": 109.0,
-        "end": 110.0,
-        "text": "Stii ca pot sa le dau lectii"
+        "start": 119.32,
+        "end": 122.26,
+        "text": "Lupta cu demonii, eu am în interior știi că"
       },
       {
-        "start": 110.0,
-        "end": 112.0,
-        "text": "In dorinta de a fi mare"
+        "start": 122.26,
+        "end": 124.56,
+        "text": "În viața reală nu o să mă simt inferior"
       },
       {
-        "start": 112.0,
-        "end": 113.0,
-        "text": "De fi basic"
+        "start": 124.56,
+        "end": 127.74,
+        "text": "Pentru că în viața reală sunt mai mult decât un mor"
       },
       {
-        "start": 113.0,
-        "end": 114.0,
-        "text": "Si tu esti fancy"
+        "start": 127.74,
+        "end": 130.68,
+        "text": "O să înțelegi când o să crești"
       },
       {
-        "start": 114.0,
-        "end": 115.0,
-        "text": "N-ai fata de tot"
+        "start": 130.68,
+        "end": 133.74,
+        "text": "Că un golan niciodată nu se-ntinde la povești"
       },
       {
-        "start": 115.0,
-        "end": 116.0,
-        "text": "Serpi"
+        "start": 133.74,
+        "end": 136.54,
+        "text": "Mă urăști sau mă iubești"
       },
       {
-        "start": 116.0,
-        "end": 117.0,
-        "text": "I-o sa-mi picurgelea"
+        "start": 136.54,
+        "end": 139.14,
+        "text": "Dacă umbli cu mine pot să-ți spun cine e"
       },
       {
-        "start": 117.0,
-        "end": 118.0,
-        "text": "I-o sa-mi picurgelea"
+        "start": 139.14,
+        "end": 142.66,
+        "text": "Fucked up, credeam că se termină"
       },
       {
-        "start": 118.0,
-        "end": 119.0,
-        "text": "I-o sa-mi picurgelea"
+        "start": 142.66,
+        "end": 145.6,
+        "text": "Prea multă adrenalină"
       },
       {
-        "start": 119.0,
-        "end": 120.0,
-        "text": "I-o sa-mi picurgelea"
+        "start": 145.6,
+        "end": 148.4,
+        "text": "Ți-am dat lumea peste retină"
       },
       {
-        "start": 120.0,
-        "end": 121.0,
-        "text": "I-o sa-mi picurgelea"
+        "start": 148.4,
+        "end": 151.36,
+        "text": "Acum vrei să fii regină"
       },
       {
-        "start": 121.0,
-        "end": 122.0,
-        "text": "I-o sa-mi picurgelea"
+        "start": 151.36,
+        "end": 154.38,
+        "text": "Fucked up termină"
       },
       {
-        "start": 122.0,
-        "end": 123.0,
-        "text": "I-o sa-mi picurgelea"
+        "start": 154.38,
+        "end": 157.24,
+        "text": "Prea multă adrenalină"
       },
       {
-        "start": 123.0,
-        "end": 124.0,
-        "text": "I-o sa-mi picurgelea"
+        "start": 157.24,
+        "end": 160.2,
+        "text": "Ți-am dat lumea peste retină"
       },
       {
-        "start": 124.0,
-        "end": 125.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 125.0,
-        "end": 126.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 126.0,
-        "end": 127.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 127.0,
-        "end": 128.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 128.0,
-        "end": 129.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 129.0,
-        "end": 130.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 130.0,
-        "end": 131.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 131.0,
-        "end": 132.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 132.0,
-        "end": 133.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 133.0,
-        "end": 134.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 134.0,
-        "end": 135.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 135.0,
-        "end": 136.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 136.0,
-        "end": 137.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 137.0,
-        "end": 138.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 138.0,
-        "end": 139.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 139.0,
-        "end": 140.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 140.0,
-        "end": 141.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 141.0,
-        "end": 142.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 142.0,
-        "end": 143.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 143.0,
-        "end": 144.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 144.0,
-        "end": 145.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 145.0,
-        "end": 146.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 146.0,
-        "end": 147.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 147.0,
-        "end": 148.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 148.0,
-        "end": 149.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 149.0,
-        "end": 150.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 150.0,
-        "end": 151.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 151.0,
-        "end": 152.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 152.0,
-        "end": 153.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 153.0,
-        "end": 154.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 154.0,
-        "end": 155.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 155.0,
-        "end": 156.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 156.0,
-        "end": 157.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 157.0,
-        "end": 158.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 158.0,
-        "end": 159.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 159.0,
-        "end": 160.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 160.0,
-        "end": 161.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 161.0,
-        "end": 162.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 162.0,
+        "start": 160.2,
         "end": 163.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 163.0,
-        "end": 164.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 164.0,
-        "end": 165.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 165.0,
-        "end": 166.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 166.0,
-        "end": 167.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 167.0,
-        "end": 168.0,
-        "text": "I-o sa-mi picurgelea"
-      },
-      {
-        "start": 168.0,
-        "end": 168.72,
-        "text": "Să vă mulțumim pentru vizionare!"
+        "text": "Acum vrei să fii regină"
       }
     ]
   },
   "vindecare": {
     "id": "vindecare",
     "fullSrc": "/audio/full/vindecare.mp3",
-    "durationSec": 151.6,
+    "duration": 151.6,
     "lines": [
       {
-        "start": 19.64,
+        "start": 0.0,
         "end": 22.68,
         "text": "Cu câte să mă lupt dacă trebuie să mă lupt cu sinele"
       },
@@ -2364,92 +1884,92 @@ export const trackLyrics: Record<string, TrackLyrics> = {
       {
         "start": 25.24,
         "end": 28.14,
-        "text": "Trebuie să te lindic dacă ai căzut fără reținere cu mine"
+        "text": "Trebuie să te ridic dacă ai căzut fără reținere cu mine"
       },
       {
         "start": 28.14,
-        "end": 30.2,
+        "end": 30.22,
         "text": "Ce se întâmplă cad în gol și nu am prindere"
       },
       {
-        "start": 30.2,
+        "start": 30.22,
         "end": 32.74,
-        "text": "Ai dat tot un apoi ca să ne regăsim iar visele"
+        "text": "Ai dat totul înapoi ca să ne regăsim iar visele"
       },
       {
         "start": 32.74,
-        "end": 35.18,
+        "end": 35.16,
         "text": "Și faptul că încă mă vrei înseamnă că sunt sincer"
       },
       {
-        "start": 35.18,
+        "start": 35.16,
         "end": 37.8,
         "text": "O să ne facem dreptate până o să ne pierdem mințile"
       },
       {
         "start": 37.8,
         "end": 40.56,
-        "text": "Ne pierdem și pe noi ne pierdem și toate cuvintele"
+        "text": "Ne pierdem și pe noi, ne pierdem și toate cuvintele"
       },
       {
         "start": 40.56,
         "end": 43.04,
-        "text": "Rupem inima dacă te las"
+        "text": "Îmi rupi inima dacă te las"
       },
       {
         "start": 43.04,
         "end": 45.6,
-        "text": "Banii vin și pleacă dar o să te aduc acas"
+        "text": "Banii vin și pleacă, dar nu o să te aduc acasă"
       },
       {
         "start": 45.6,
         "end": 48.1,
-        "text": "Mă simt toți teați dar pentru că nu-mi pic în plas"
+        "text": "Mă simt o stea asta pentru că nu pic în plasă"
       },
       {
         "start": 48.1,
         "end": 50.68,
-        "text": "Sunt aici și asta pare că nu mai conteaz"
+        "text": "Sunt aici și azi, dar pare că nu mai contează"
       },
       {
         "start": 50.68,
         "end": 53.16,
-        "text": "Cicatrici dar aș vrea să le mai simt odat"
+        "text": "Cicatrici, dar aș vrea să le mai simt o dată"
       },
       {
         "start": 53.16,
         "end": 55.68,
-        "text": "Multe frici dar nu o să mai lași tu să se vad"
+        "text": "Multe frici, dar nu o să mai lași tu să se vadă"
       },
       {
         "start": 55.68,
-        "end": 58.24,
-        "text": "Ascultă-ți inima aspirin zâmbetul pe față"
+        "end": 58.26,
+        "text": "Ascultă-ți inima, ai sprânceană și zâmbetul pe față"
       },
       {
-        "start": 58.24,
+        "start": 58.26,
         "end": 60.84,
-        "text": "O glinzi zilezi la fel și știi că ești cea mai frumoasă"
+        "text": "Oglinzile-s la fel și știi că ești cea mai frumoasă"
       },
       {
         "start": 60.84,
-        "end": 63.32,
-        "text": "În toți zicea e lacrimire start-a vindecării"
+        "end": 63.34,
+        "text": "În toți zicea e lacrimine, start-a vindecării"
       },
       {
-        "start": 63.32,
+        "start": 63.34,
         "end": 65.82,
         "text": "O zi plângea ea de 29 tiri sau comii"
       },
       {
         "start": 65.82,
         "end": 68.26,
-        "text": "Indiferent chiar legat de prea multe orgoli"
+        "text": "Indiferent, chiar legat de prea multe orgoli"
       },
       {
         "start": 68.26,
         "end": 70.84,
-        "text": "Mereu absent cu multe gânduri compens la doi"
+        "text": "Mereu absent cu multe gânduri, cum pe zatoi"
       },
       {
         "start": 70.84,
@@ -2458,155 +1978,130 @@ export const trackLyrics: Record<string, TrackLyrics> = {
       },
       {
         "start": 73.3,
-        "end": 75.9,
-        "text": "În lupta pentru sine am ajuns să înnot în oroi"
+        "end": 75.88,
+        "text": "În lupta pentru sine am ajuns să înot în noroi"
       },
       {
-        "start": 75.9,
+        "start": 75.88,
         "end": 78.44,
         "text": "Nu e sex că sunt sec lipsit de nevoi"
       },
       {
         "start": 78.44,
         "end": 80.92,
-        "text": "Egoist dar tot sper că să terminăm cu noi"
+        "text": "Egoist, dar tot sper că se termină cu noi"
       },
       {
         "start": 80.92,
-        "end": 82.88,
-        "text": "Poate-ți dau totul"
+        "end": 85.36,
+        "text": "Poate-ți dau totul, dar n-o să se simtă confortul"
       },
       {
-        "start": 82.88,
-        "end": 85.38,
-        "text": "Dar nu o să se simtă confortul"
+        "start": 85.68,
+        "end": 90.5,
+        "text": "Dacă ăsta-i jocul, nu se mai merită efortul"
       },
       {
-        "start": 85.38,
-        "end": 87.94,
-        "text": "Dacă stai jocul"
+        "start": 90.5,
+        "end": 95.54,
+        "text": "Poate-ți dau totul, dar nu o să se simtă confortul"
       },
       {
-        "start": 87.94,
-        "end": 90.56,
-        "text": "Nu se mai merită efortul"
+        "start": 95.54,
+        "end": 101.14,
+        "text": "Dacă ăsta-i jocul, nu se mai merită efortul"
       },
       {
-        "start": 90.56,
-        "end": 92.98,
-        "text": "Poate-ți dau totul"
+        "start": 101.14,
+        "end": 106.22,
+        "text": "Îmi rupi inima dacă te las, banii vin și pleacă, dar nu o să te aduc acasă"
       },
       {
-        "start": 92.98,
-        "end": 95.52,
-        "text": "Dar nu o să se simtă confortul"
-      },
-      {
-        "start": 95.52,
-        "end": 98.08,
-        "text": "Dacă stai jocul"
-      },
-      {
-        "start": 98.08,
-        "end": 100.92,
-        "text": "Nu se mai merită efortul"
-      },
-      {
-        "start": 100.92,
-        "end": 103.66,
-        "text": "Rupem inima dacă te las"
-      },
-      {
-        "start": 103.66,
-        "end": 106.38,
-        "text": "Banii vin și pleacă dar nu o să te aduc acasă"
-      },
-      {
-        "start": 106.38,
+        "start": 106.22,
         "end": 108.74,
-        "text": "Mă simt toți tea asta pentru că nu-mi pic în plas"
+        "text": "Mă simt o seas, dar pentru că nu pic în plasă"
       },
       {
         "start": 108.74,
-        "end": 111.44,
-        "text": "Sunt aici și asta pare că nu mai contează"
+        "end": 111.32,
+        "text": "Sunt aici și asta, pare că nu mai contează"
       },
       {
-        "start": 111.44,
+        "start": 111.32,
         "end": 113.78,
-        "text": "Cicatrici dar aș vrea să le mai simt odat"
+        "text": "Cicatrici, dar aș vrea să le mai simt o dată"
       },
       {
         "start": 113.78,
-        "end": 116.34,
-        "text": "Multe frici dar nu o să mă lași tu să se vad"
+        "end": 116.32,
+        "text": "Multe frici, dar nu o să mai lași tu să se vadă"
       },
       {
-        "start": 116.34,
+        "start": 116.32,
         "end": 118.9,
-        "text": "Ascultă-ți inima, aspirin zâmbetul pe față"
+        "text": "Ascultă-ți inima, ai sprânceană și zâmbetul pe față"
       },
       {
         "start": 118.9,
         "end": 121.4,
-        "text": "Oclin zilez la fel și știi că ești mai frumos"
+        "text": "Oglinzile-s la fel și știi că ești cea mai frumoasă"
       },
       {
         "start": 121.4,
-        "end": 123.94,
-        "text": "Rupem inima dacă te las"
+        "end": 123.92,
+        "text": "Îmi rupi inima dacă te las"
       },
       {
-        "start": 123.94,
-        "end": 126.26,
-        "text": "Banii vin și pleacă dar nu o să te aduc acasă"
+        "start": 123.92,
+        "end": 126.28,
+        "text": "Banii vin și pleacă, dar nu o să te aduc acasă"
       },
       {
-        "start": 126.26,
+        "start": 126.28,
         "end": 128.94,
-        "text": "Mă simt toți tea asta pentru că nu-mi pic în plas"
+        "text": "Mă simt o stea asta pentru că nu pic în plasă"
       },
       {
         "start": 128.94,
-        "end": 131.68,
+        "end": 131.7,
         "text": "Sunt aici și asta pare că nu mai contează"
       },
       {
-        "start": 131.68,
+        "start": 131.7,
         "end": 134.0,
-        "text": "Cicatrici dar aș vrea să le mai simt odat"
+        "text": "Cicatrici, dar aș vrea să le mai simt o dată"
       },
       {
         "start": 134.0,
         "end": 136.54,
-        "text": "Multe frici dar nu o să mă lași tu să se vad"
+        "text": "Multe frici, dar nu o să mai lași tu să se vadă"
       },
       {
         "start": 136.54,
-        "end": 139.1,
-        "text": "Ascultă-ți inima, aspirin zâmbetul pe față"
+        "end": 139.14,
+        "text": "Ascultă-ți inima, ai sprânceană și zâmbetul pe față"
       },
       {
-        "start": 139.1,
+        "start": 139.14,
         "end": 141.68,
-        "text": "Oclin zilez la fel și știi că ești mai frumos"
+        "text": "Oglinzile-s la fel și știi că ești cea mai frumoasă"
       }
     ]
   },
   "garduri-inalte": {
     "id": "garduri-inalte",
     "fullSrc": "/audio/full/garduri-inalte.mp3",
-    "durationSec": 142.5,
+    "duration": 142.5,
     "lines": [
       {
         "start": 0.0,
-        "end": 18.04,
-        "text": "Nu rețin niciodată de unde a început, dar știu cum se termină pe aici, am trecut"
+        "end": 18.02,
+        "text": "Nu rețin niciodată de unde a început, da știu cum se termină pe aici, am trecut"
       },
       {
-        "start": 18.04,
+        "start": 18.02,
         "end": 22.18,
-        "text": "Trăie niște vremuri ciudate, ăștia ne fură pe față și parcă nu mai e nicio speranță, e totul pierdut"
+        "text": "Trăim niște vremuri ciudate, ăștia ne fură pe față și parcă nu mai e nicio speranță, e totul pierdut"
       },
       {
         "start": 22.18,
@@ -2616,90 +2111,110 @@ export const trackLyrics: Record<string, TrackLyrics> = {
       {
         "start": 27.66,
         "end": 29.52,
-        "text": "Parc parcă nu mai e nicio speranță, e totul pierdut"
+        "text": "Parcă nu mai e nicio speranță, e totul pierdut"
       },
       {
         "start": 29.52,
-        "end": 33.08,
-        "text": "Nu doresc numai banii, dar asta nu înseamnă că eu nu te văd"
+        "end": 33.06,
+        "text": "Nu are să mai banii, dar asta nu înseamnă că eu nu te văd"
       },
       {
-        "start": 33.08,
-        "end": 36.34,
-        "text": "Îmi dau silință, sărg garduri în alte, fac calcule în cap ca și curie"
+        "start": 33.06,
+        "end": 36.36,
+        "text": "Îmi dau silință, sar garduri înalte, fac calcule în cap ca și cunei"
       },
       {
-        "start": 36.34,
+        "start": 36.36,
         "end": 37.8,
-        "text": "Diplo sunt un zombie, god damn"
+        "text": "Diblos, sunt un zombi ca damn"
       },
       {
         "start": 37.8,
         "end": 41.54,
-        "text": "Merg în reloare și trac ca în CS1-6, e o viață în sărăcie"
+        "text": "Merg în reluare și tracă în CS1-6, e o viață în sărăcie"
       },
       {
         "start": 41.54,
+        "end": 44.28,
+        "text": "Nu ajunge vreau 10 ani milionari să mă bucur de viață"
+      },
+      {
+        "start": 44.28,
         "end": 45.7,
-        "text": "Nu ajunge vreau 10 ani milionar să mă bucur de viață, sunt balonul pe fi ignorat"
+        "text": "Sunt balonul pe fi ignorat"
       },
       {
         "start": 45.7,
         "end": 48.78,
-        "text": "WG pe curare, gen în corona, drumul spre un miliard"
+        "text": "WG pe curare, gen în Corona, drumul spre un miliard"
       },
       {
         "start": 48.78,
-        "end": 52.4,
-        "text": "Poate aia eu și de vorbești mod și prost la modul Fabrizio Corona"
+        "end": 52.48,
+        "text": "Poate aia eu și de vorbești mult și prost la modul Fabricio-Corona"
       },
       {
-        "start": 52.4,
+        "start": 52.48,
         "end": 55.58,
-        "text": "Dar rimele astea mai bag o office-ă ca la tonomar"
+        "text": "Dar rimele astea mai bagă office-a ca la tonomat"
       },
       {
         "start": 55.58,
-        "end": 59.28,
-        "text": "Iar s-a blocat cardul într-un bacomar"
+        "end": 59.3,
+        "text": "Iar s-a blocat cardul într-un bancomat"
       },
       {
-        "start": 59.28,
-        "end": 63.02,
-        "text": "Nu rețin niciodată de unde a început, dar știu cum se termina pe aici, am trecut"
+        "start": 59.3,
+        "end": 61.1,
+        "text": "Nu rețin niciodată de unde am început"
       },
       {
-        "start": 63.02,
+        "start": 61.1,
+        "end": 63.04,
+        "text": "Dar știu cum se termina pe aici, am trecut"
+      },
+      {
+        "start": 63.04,
+        "end": 65.24,
+        "text": "Trăim niște vremuri ciudate, ăștia ne fură pe față"
+      },
+      {
+        "start": 65.24,
         "end": 67.12,
-        "text": "Tăi niște vremuri ciudate, ăștia ne fură pe față și parcă nu mai e nicio speranță, e totul pierdut"
+        "text": "Și parcă nu mai e nicio speranță, totul pierdut"
       },
       {
         "start": 67.12,
-        "end": 68.96,
+        "end": 68.98,
         "text": "Să dă pe cu propriu de mult"
       },
       {
-        "start": 68.96,
-        "end": 70.86,
+        "start": 68.98,
+        "end": 70.84,
         "text": "Să dă pe cu propriu de mult"
       },
       {
-        "start": 70.86,
+        "start": 70.84,
         "end": 72.66,
         "text": "Să dă pe cu propriu de mult"
       },
       {
         "start": 72.66,
         "end": 74.64,
-        "text": "Parc parcă nu mai e nicio speranță, e totul pierdut"
+        "text": "Parcă nu mai e nicio speranță, totul pierdut"
       },
       {
-        "start": 74.64,
-        "end": 93.8,
-        "text": "Pentru mine nu contează ca ai numere, ceea ce cântă rapări e superficial"
+        "start": 89.3,
+        "end": 91.78,
+        "text": "Pentru mine nu-mi contează ca e numere"
       },
       {
-        "start": 93.8,
+        "start": 91.78,
+        "end": 93.62,
+        "text": "Ceea ce cântă rapperii e superficial"
+      },
+      {
+        "start": 93.62,
         "end": 95.54,
         "text": "Sunt un ovătel cu tip o față numere"
       },
@@ -2710,70 +2225,71 @@ export const trackLyrics: Record<string, TrackLyrics> = {
       },
       {
         "start": 97.44,
-        "end": 99.3,
-        "text": "Îmi pleca designer, scot-o la mău metal"
+        "end": 99.32,
+        "text": "Îmbrăcat designer, scot-o la mău metal"
       },
       {
-        "start": 99.3,
-        "end": 101.08,
-        "text": "Adu frigul în țară, e ca în Antarctica"
+        "start": 99.32,
+        "end": 101.18,
+        "text": "Aduz frigul în țară, e ca-n Antarctica"
       },
       {
-        "start": 101.08,
-        "end": 103.04,
-        "text": "Și se fac, să-l înăschimb locația"
+        "start": 101.18,
+        "end": 103.06,
+        "text": "Și se fac, și-a să-l înăschimb locația"
       },
       {
-        "start": 103.04,
-        "end": 103.24,
-        "text": "Și se fac, să-l înăschimb locația"
+        "start": 103.06,
+        "end": 106.1,
+        "text": "Nu rețin niciodată de unde a început"
       },
       {
-        "start": 103.24,
+        "start": 106.1,
         "end": 108.04,
-        "text": "Nu rețin niciodată de unde a început, dar știu cum se termina pe aici, am trecut"
+        "text": "Dar știu cum se termină pe aici, am trecut"
       },
       {
         "start": 108.04,
-        "end": 112.14,
-        "text": "Trăie niște vremuri ciudate, ăștia ne fură pe față și parcă nu mai e nicio speranță, e totul pierdut"
+        "end": 110.24,
+        "text": "Trăim niște vremuri ciudate, ăștia ne fură pe față"
       },
       {
-        "start": 112.14,
-        "end": 113.98,
+        "start": 110.24,
+        "end": 112.12,
+        "text": "Și parcă nu mai e nicio speranță, e totul pierdut"
+      },
+      {
+        "start": 112.12,
+        "end": 113.96,
+        "text": "Să te pe cu propriu de mult"
+      },
+      {
+        "start": 113.96,
+        "end": 115.86,
+        "text": "Să te pe cu propriu de mult"
+      },
+      {
+        "start": 115.86,
+        "end": 117.74,
         "text": "Să dă pe cu propriu de mult"
       },
       {
-        "start": 113.98,
-        "end": 115.88,
-        "text": "Să dă pe cu propriu de mult"
-      },
-      {
-        "start": 115.88,
-        "end": 117.72,
-        "text": "Să dă pe cu propriu de mult"
-      },
-      {
-        "start": 117.72,
-        "end": 119.66,
-        "text": "Parcă nu mai e nicio speranță, e totul pierdut"
-      },
-      {
-        "start": 138.04,
-        "end": 142.5,
-        "text": "MULȚUMIT PENTRU VIZIONARE!"
+        "start": 117.74,
+        "end": 119.68,
+        "text": "Parcă nu mai e nici o speranță, totul pierdut"
       }
     ]
   },
   "mamacita": {
     "id": "mamacita",
-    "note": "Preview-ul de 45s pentru Mamacita este secvență instrumentală. Ascultă piesa completă pe Spotify sau YouTube.",
+    "duration": 45.0,
+    "note": "Preview instrumental / beat (45s). Varianta completă nu este încă încărcată.",
     "lines": [
       {
         "start": 0.0,
         "end": 45.0,
-        "text": "[Preview instrumental / beat - QAZ · Mamacita]"
+        "text": "[Instrumental · QAZ - Mamacita]"
       }
     ]
-  },
+  }
 };

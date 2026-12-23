@@ -6,9 +6,18 @@ interface Props {
   barCount?: number;
   showLyricsLink?: boolean;
   fanLinkLabel?: string;
+  preload?: 'none' | 'metadata' | 'auto';
+  initialDuration?: string;
 }
 
-const { track, barCount = 34, showLyricsLink = true, fanLinkLabel = 'Ascultă complet →' } = Astro.props;
+const {
+  track,
+  barCount = 34,
+  showLyricsLink = true,
+  fanLinkLabel = 'Ascultă complet →',
+  preload = 'none',
+  initialDuration = '0:45',
+} = Astro.props;
 const hasBefore = true;
 
 // Deterministic waveform bars (exact FNV-1a + sine envelope from wsod.cloud LiquidAudioPlayer)
@@ -43,7 +52,7 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
   data-before-sub={track.beforeLabel ? `Înainte · ${track.beforeLabel}` : 'Înainte · Raw Demo'}
   class="lg-audio-card"
 >
-  <audio preload="none" src={track.afterSrc}></audio>
+  <audio preload={preload} src={track.afterSrc}></audio>
 
   <!-- Header: Cover + Title + Înainte/După Switch (stacks cleanly on mobile so title is never truncated!) -->
   <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -145,7 +154,7 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
     <div class="shrink-0 font-mono text-[11px] tabular-nums text-zinc-400">
       <span data-lp-cur>0:00</span>
       <span class="mx-0.5 text-zinc-600">/</span>
-      <span data-lp-dur>0:45</span>
+      <span data-lp-dur>{initialDuration}</span>
     </div>
   </div>
 
