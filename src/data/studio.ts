@@ -177,7 +177,7 @@ export const services: ServiceItem[] = [
     id: 'mix-master',
     slug: 'mix-master-bucuresti-remote',
     title: 'Mix & Master',
-    shortDesc: 'Voce curată și volum competitiv pentru Spotify, Apple Music și YouTube.',
+    shortDesc: 'Voce curată și volum gata de Spotify, Apple Music și YouTube.',
     details:
       'Mixaj și masterizare în Control Room tratat acustic pe EVE Audio SC207. Lucrăm atât pentru piesele trase la noi, cât și remote.',
     icon: 'sliders',
@@ -190,8 +190,8 @@ export const services: ServiceItem[] = [
       'Luăm piesa ta și o aducem la un sunet curat și puternic, gata de Spotify, Apple Music, TikTok și YouTube. Lucrăm în Control Room tratat acustic pe monitoare EVE Audio SC207 cu procesare UAD, atât pentru ce tragi la noi, cât și 100% remote.',
     steps: [
       'Ne trimiți pistele separate (stems/trackout sau voce + negativ) pe Drive sau WeTransfer, ori lucrăm direct pe sesiunea trasă în studio.',
-      'Curățăm vocea (tăieri, respirații, timing, de-essing, corecție tonală naturală sau Auto-Tune) și o așezăm corect peste instrumental.',
-      'Facem mixajul creativ (compresie, spațiu, efecte pe ad-lib-uri, automatizări) și masterul la volum competitiv.',
+      'Curățăm vocea (tăieri, respirații, ritm, corecție naturală sau Auto-Tune) și o așezăm curat peste instrumental.',
+      'Facem mixul (compresie, spațiu, efecte pe ad-lib-uri) și masterul la volum bun pentru toate platformele.',
       'Îți trimitem varianta de probă, facem ajustările pe care ni le ceri și livrăm masterul final WAV 24-bit și MP3 320 kbps.',
     ],
     included: [
@@ -241,7 +241,7 @@ export const services: ServiceItem[] = [
     ],
     included: [
       'Cabină vocală tratată acustic fără ecou sau zgomot din exterior',
-      'Microfon condenser Lewitt LCT 540 S (4 dB-A self-noise)',
+      'Microfon de studio Lewitt LCT 540 S, fără zgomot de fundal',
       'Inginer de sunet inclus, plus curățare, editare și master voce',
       'Livrare rapidă în WAV și MP3',
     ],
@@ -252,8 +252,8 @@ export const services: ServiceItem[] = [
         a: 'Da. Tragem rapid spoturi radio/TV, reclame pentru TikTok sau Meta Ads, intro-uri de YouTube și mesaje IVR, livrate curate și gata de urcat.',
       },
       {
-        q: 'Livrați fișierele deja curățate și aduse la volum optim (LUFS)?',
-        a: 'Da, îți putem da atât vocea brută, cât și varianta finală curățată și adusă la -14 LUFS (pentru YouTube, Spotify și online) sau -23 LUFS (pentru TV și radio).',
+        q: 'Livrați fișierele deja curățate și aduse la volumul bun?',
+        a: 'Da, îți putem da atât vocea brută, cât și varianta finală curățată și reglată exact la volumul cerut pentru YouTube, Spotify, online, TV sau radio.',
       },
       {
         q: 'Există parcare și acces ușor la studio?',
@@ -426,18 +426,18 @@ export const gearList: GearItem[] = [
     slug: 'apollo-twin-x-heritage',
     category: 'INTERFAȚĂ AUDIO',
     name: 'Universal Audio Apollo Twin X Heritage',
-    spec: 'Conversie curată 24-bit/192 kHz și preamplificare Unison în timp real, fără latență în căști.',
+    spec: 'Sunet curat și efecte pe voce în timp real, fără întârziere în căști.',
     seoTitle: 'Universal Audio Apollo Twin X Heritage în Studio București | Studio HustleHub',
     seoDescription:
-      'Înregistrări vocale prin Universal Audio Apollo Twin X Heritage (preamp Unison, 24-bit/192 kHz) la Studio HustleHub, București Sector 4.',
+      'Înregistrări vocale prin Universal Audio Apollo Twin X Heritage la Studio HustleHub, București Sector 4. Te auzi cu efecte în timp real în căști.',
     image: '/images/gear/apollo-twin-x.webp?v=3',
     imageBg: 'white',
     summary:
-      'Toate vocile trase la Studio HustleHub trec prin interfața Universal Audio Apollo Twin X Heritage. Are conversie AD/DA foarte curată și procesare UAD-2 DSP în timp real, adică îți auzi vocea deja curată și cu efecte în căști, fără întârziere.',
+      'Toate vocile trase la Studio HustleHub trec prin interfața Universal Audio Apollo Twin X Heritage. Te auzi în căști cu Auto-Tune și efecte pe voce direct în timp real, fără întârziere.',
     whyItMatters: [
-      'Auzi în căști Auto-Tune, compresie și EQ în timp real (latență sub 2 ms) prin preamplificatoare Unison și emulări UAD (1176, LA-2A, Neve 1073).',
-      'Gamă dinamică de 127 dB D/A, adică prinde curat și părțile mai încete, și pasajele tari de trap, drill sau hip-hop fără distorsiuni.',
-      'Se leagă direct cu microfonul Lewitt LCT 540 S și Ableton Live 12, astfel încât semnalul intră deja echilibrat în proiect.',
+      'Auzi în căști Auto-Tune, compresie și EQ pe loc, fără întârziere, prin efectele de studio Universal Audio.',
+      'Prinde curat atât părțile cântate încet, cât și pasajele tari de trap, drill sau hip-hop, fără distorsiuni.',
+      'Se leagă direct cu microfonul Lewitt LCT 540 S și Ableton Live 12, ca vocea să intre curată și echilibrată din prima.',
     ],
     specs: [
       { label: 'Conversie AD/DA', value: '24-bit / 192 kHz (gamă dinamică 127 dB)' },
@@ -450,7 +450,7 @@ export const gearList: GearItem[] = [
     faqs: [
       {
         q: 'Pot înregistra cu Auto-Tune și compresie în timp real pe Apollo Twin X?',
-        a: 'Da. Datorită procesării UAD-2 DSP de pe Apollo Twin X Heritage, îți auzi în căști vocea cu Auto-Tune, EQ și compresie fără întârziere (sub 2 ms).',
+        a: 'Da. Pe Apollo Twin X Heritage îți auzi în căști vocea cu Auto-Tune, EQ și compresie pe loc, fără întârziere.',
       },
       {
         q: 'Care e diferența față de o interfață audio de casă?',
@@ -466,23 +466,23 @@ export const gearList: GearItem[] = [
     slug: 'lewitt-lct-540-s',
     category: 'MICROFON VOCAL',
     name: 'Lewitt LCT 540 S',
-    spec: 'Microfon condenser cu zgomot propriu extrem de mic (4 dB-A), bun pe rap, trap, pop și voice-over.',
+    spec: 'Microfon de studio foarte silențios, bun pe rap, trap, pop și voice-over.',
     seoTitle: 'Înregistrări Vocale cu Microfon Lewitt LCT 540 S București | Studio HustleHub',
     seoDescription:
-      'Microfon condenser Lewitt LCT 540 S (sub-zero self-noise) în cabină tratată la Studio HustleHub București, pentru rap, trap, pop și voice-over.',
+      'Microfon de studio Lewitt LCT 540 S în cabină tratată la Studio HustleHub București, pentru rap, trap, pop și voice-over curat.',
     image: '/images/gear/lewitt-lct-540s.webp?v=3',
     imageBg: 'white',
     summary:
-      'Lewitt LCT 540 S e un microfon condenser cu diafragmă mare care are zgomotul propriu sub pragul auzului uman (4 dB-A). În cabina noastră tratată acustic prinde vocea foarte curat, fără fâșâit și fără ecou.',
+      'Lewitt LCT 540 S e un microfon de studio foarte silențios. În cabina noastră izolată prinde vocea curat, fără fâșâit și fără ecou de cameră.',
     whyItMatters: [
-      'Zgomot propriu de doar 4 dB-A, adică poți comprima puternic vocea pe Trap, Drill, Pop sau R&B fără să urce zgomotul de fond.',
+      'Prinde vocea foarte curat, fără zgomot de fundal, chiar și când cânți încet sau când ridicăm volumul vocii la mix.',
       'Claritate bună pe medii și înalte, așa că vocea stă în față peste beat-uri cu 808 greu fără să zgârie la ureche.',
       'Are shockmount dedicat și pop-filter magnetic, ca să nu intre vibrații sau lovituri de P și B în dublă.',
     ],
     specs: [
       { label: 'Tip capsulă', value: 'Condenser extern polarizat, diafragmă mare 1 inch (25.4 mm)' },
       { label: 'Caracteristică polară', value: 'Cardioid (izolare bună a vocii)' },
-      { label: 'Zgomot propriu (Self-Noise)', value: '4 dB (A), sub-zero self-noise' },
+      { label: 'Zgomot propriu', value: 'Sub pragul auzului (foarte silențios)' },
       { label: 'SPL maxim', value: '136 dB SPL (nu distorsionează pe voci tari)' },
       { label: 'Accesorii în cabină', value: 'Shockmount Lewitt + pop-filter magnetic metalic' },
     ],
@@ -498,7 +498,7 @@ export const gearList: GearItem[] = [
       },
       {
         q: 'Cu ce preamplificator e legat microfonul în studio?',
-        a: 'Lewitt LCT 540 S intră direct în preamplificatoarele Unison ale interfeței Universal Audio Apollo Twin X Heritage.',
+        a: 'Lewitt LCT 540 S intră direct în interfața Universal Audio Apollo Twin X Heritage.',
       },
     ],
   },
@@ -515,7 +515,7 @@ export const gearList: GearItem[] = [
     summary:
       'Pe EVE Audio SC207 auzim exact ce se întâmplă în piesă, fără să ne păcălească boxele. Tweeter-ul AMT RS2 și woofer-ul SilverCone de 6.5 inch ne ajută să facem mixul așa încât să sune curat și pe telefon, și în mașină, și pe boxe mari.',
     whyItMatters: [
-      'Tweeter AMT RS2 rapid, pe care auzi imediat sibilanța, tranzienții și micile imperfecțiuni din voce sau tobe.',
+      'Înalte foarte clare, pe care auzi imediat micile greșeli din voce sau tobe înainte să scoți piesa.',
       'Woofer SilverCone 6.5" cu 150W amplificare, adică control curat pe 808, sub-bass și kick pentru trap, drill și hip-hop.',
       'DSP calibrat pe acustica camerei noastre de control, ca să nu ai surprize când urci piesa pe Spotify, Apple Music și YouTube.',
     ],
@@ -906,7 +906,7 @@ export const serviceChats: ServiceChatFlow[] = [
       { from: 'studio', text: 'Da, 100%! Lucrăm atât în studio, cât și remote cu artiști din toată țara.', time: '18:20' },
       { from: 'studio', img: '/images/gmaps_01_control_wide.webp', imgAlt: 'Control Room HustleHub', imgBadge: 'STUDIO BUCUREȘTI', text: 'Ne trimiți stem-urile (piste separate WAV, fără efecte) pe Drive/WeTransfer. Facem curățare, EQ, compresie, spațializare și master pe monitoare EVE Audio SC207.', time: '18:21' },
       { from: 'client', text: 'Și dacă vreau o mică modificare după?', time: '18:21' },
-      { from: 'studio', text: 'Primești varianta de probă, ne zici feedback-ul și livrăm masterul final la loudness competitiv pentru Spotify, Apple Music și YouTube. Poți asculta exemple chiar mai jos la secțiunea Audio! 🎧', time: '18:22' },
+      { from: 'studio', text: 'Primești varianta de probă, ne zici ce vrei schimbat și livrăm masterul final gata de Spotify, Apple Music și YouTube. Poți asculta exemple chiar mai jos la secțiunea Audio! 🎧', time: '18:22' },
     ],
   },
   {
