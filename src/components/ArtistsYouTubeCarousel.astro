@@ -86,9 +86,14 @@ const tracks = [
       </p>
     </div>
 
-    <!-- Filter pills + Carousel controls -->
-    <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filtrează după artist">
+    <!-- Filter pills (single-row horizontal swipeable carousel on both PC & mobile) + Carousel controls -->
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div
+        data-yt-filters
+        class="flex min-w-0 flex-1 flex-nowrap items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        role="tablist"
+        aria-label="Filtrează după artist"
+      >
         {artistFilters.map((artist, idx) => (
           <button
             type="button"
@@ -96,8 +101,8 @@ const tracks = [
             aria-pressed={idx === 0 ? 'true' : 'false'}
             class={
               idx === 0
-                ? 'cursor-pointer rounded-lg border border-signal bg-signal px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_0_18px_rgba(249,90,31,0.3)] transition'
-                : 'cursor-pointer rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-300 transition hover:border-white/35 hover:text-white'
+                ? 'shrink-0 whitespace-nowrap cursor-pointer rounded-lg border border-signal bg-signal px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_0_18px_rgba(249,90,31,0.3)] transition'
+                : 'shrink-0 whitespace-nowrap cursor-pointer rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-300 transition hover:border-white/35 hover:text-white'
             }
           >
             {artist === 'ALL' ? 'Toți artiștii' : artist}
@@ -105,7 +110,7 @@ const tracks = [
         ))}
       </div>
 
-      <div class="flex items-center justify-between gap-3 sm:justify-end">
+      <div class="flex shrink-0 items-center justify-between gap-3 sm:justify-end">
         <span data-yt-count class="font-mono text-xs text-zinc-400">{tracks.length} clipuri în selecție</span>
         <div class="flex items-center gap-1.5">
           <button
@@ -285,8 +290,11 @@ const tracks = [
         const isOn = btn.dataset.ytFilter === artist;
         btn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
         btn.className = isOn
-          ? 'cursor-pointer rounded-lg border border-signal bg-signal px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_0_18px_rgba(249,90,31,0.3)] transition'
-          : 'cursor-pointer rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-300 transition hover:border-white/35 hover:text-white';
+          ? 'shrink-0 whitespace-nowrap cursor-pointer rounded-lg border border-signal bg-signal px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_0_18px_rgba(249,90,31,0.3)] transition'
+          : 'shrink-0 whitespace-nowrap cursor-pointer rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-300 transition hover:border-white/35 hover:text-white';
+        if (isOn) {
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        }
       });
       track.scrollTo({ left: 0, behavior: 'smooth' });
       setTimeout(updateProgress, 120);
@@ -304,12 +312,25 @@ const tracks = [
       pauseBtn.textContent = paused ? 'Pornește' : 'Pauză';
     });
 
-    root.querySelectorAll<HTMLButtonElement>('[data-yt-play]').forEach((btn) => {
+    let activeMedia: { el: HTMLElement; originalBtn: HTMLButtonElement } | null = null;
+
+    const closeActiveVideo = () => {
+      if (!activeMedia) return;
+      activeMedia.el.replaceChildren(activeMedia.originalBtn);
+      activeMedia = null;
+      activeVideoPlaying = false;
+    };
+
+    const bindPlayBtn = (btn: HTMLButtonElement) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.ytPlay;
         const title = btn.dataset.ytTitle || 'Video HustleHub';
         const media = btn.closest<HTMLElement>('[data-yt-media]');
         if (!id || !media) return;
+        closeActiveVideo();
+        // Also pause any playing HustleHub audio card so only one thing plays at a time
+        window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: '__youtube__' }));
+        activeMedia = { el: media, originalBtn: btn };
         activeVideoPlaying = true;
         if (pauseBtn && !paused) {
           paused = true;
@@ -324,6 +345,15 @@ const tracks = [
         iframe.className = 'h-full w-full border-0';
         media.replaceChildren(iframe);
       });
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-yt-play]').forEach(bindPlayBtn);
+
+    // If user starts playing an audio card, close any open YouTube video too
+    window.addEventListener('hh-audio-play', (e) => {
+      if ((e as CustomEvent<string>).detail !== '__youtube__') {
+        closeActiveVideo();
+      }
     });
 
     track.addEventListener('scroll', updateProgress, { passive: true });
