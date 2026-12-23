@@ -1,0 +1,225 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BassBackdrop from '../../components/BassBackdrop.astro';
+import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
+import { studio } from '../../data/studio';
+
+export const prerender = true;
+
+const canonicalPath = '/ghid/studio-inregistrari-reggaeton-afrotrap-club-bucuresti/';
+const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
+const title = 'Studio Reggaeton, Afrotrap & Club București | Studio HustleHub';
+const description =
+  'Producție beat-uri custom, înregistrări vocale și Mix & Master pentru Reggaeton, Afrotrap, Dancehall și piese de club în București (Sector 4, Metrou Brâncoveanu, 24/7).';
+
+const waClubHref = `https://wa.me/40790758134?text=${encodeURIComponent(
+  'Salut Studio HustleHub! Vreau o sesiune pentru o piesă Reggaeton / Afrotrap / Club.'
+)}`;
+
+const faqs = [
+  {
+    q: 'Produceți și beat-uri custom de Reggaeton, Afrotrap sau Dancehall?',
+    a: 'Da. Construim instrumentale originale pe groove-ul și vocea ta (percuții curate, kick și sub-bass aliniate, melodii catchy) direct în Ableton Live 12, cu livrare WAV și trackout.',
+  },
+  {
+    q: 'Cum vă asigurați că piesa sună tare și curat în club și în mașină?',
+    a: 'Mixăm pe monitoare EVE Audio SC207 în Control Room tratat acustic, cu atenție mare pe zona de sub-bass (40-100 Hz) și tranzițiile de percuții, ca piesa să lovească curat la volum mare fără să distorsioneze.',
+  },
+  {
+    q: 'Putem trage vocea cu Auto-Tune melodic în timp real?',
+    a: 'Da. Prin Universal Audio Apollo Twin X Heritage te auzi în căști cu Auto-Tune, compresie și delay fără latență, exact cum se lucrează pe piesele moderne de Afrotrap și Reggaeton.',
+  },
+  {
+    q: 'Se poate face și copertă sau visualizer pentru lansarea de vară / club?',
+    a: 'Da. Dacă înregistrezi piesa la HustleHub, prin parteneriatul oficial HustleHub × WSOD.PROD poți primi o copertă grafică bonus gratuită și −25% reducere la primul video.',
+  },
+];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
+    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
+    { '@type': 'ListItem', position: 3, name: 'Studio Reggaeton, Afrotrap & Club', item: canonicalUrl },
+  ],
+};
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Studio de înregistrări și producție Reggaeton, Afrotrap și Club în București',
+  description,
+  url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
+  inLanguage: 'ro-RO',
+  datePublished: '2026-12-23',
+  dateModified: '2026-12-23',
+  image: `${studio.domain}/images/gmaps_07_control_neon.webp`,
+  author: {
+    '@type': 'Organization',
+    name: studio.brandName,
+    url: `${studio.domain}/`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: studio.brandName,
+    url: `${studio.domain}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${studio.domain}/images/logo-hustlehub.png`,
+    },
+  },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  includeFaqSchema={false}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
+    <BassBackdrop />
+
+    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <a href="/" class="flex items-center gap-3">
+          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
+          <div class="leading-tight">
+            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
+            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">REGGAETON · AFROTRAP · CLUB</div>
+          </div>
+        </a>
+        <div class="flex items-center gap-2.5">
+          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
+            Toate ghidurile
+          </a>
+          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
+            ← Acasă
+          </a>
+          <LanguageSwitcher compact />
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
+        <a href="/" class="hover:text-white">Acasă</a>
+        <span>/</span>
+        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
+        <span>/</span>
+        <span class="text-signal">Studio Reggaeton, Afrotrap &amp; Club</span>
+      </nav>
+
+      <header class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">GROOVE · SUB-BASS CURAT · SOUND DE CLUB</p>
+        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Studio de înregistrări și producție Reggaeton, Afrotrap și Club în București
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-zinc-300">
+          O piesă de Reggaeton, Afrotrap sau Dancehall trăiește din groove-ul percuțiilor, din sub-bass-ul curat și dintr-o voce care plutește peste ritm fără să se înece în mix. La {studio.brandName} ({studio.address.street}, lângă {studio.address.metro}) producem beat-ul, tragem vocea și scoatem masterul gata de club și Spotify.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={waClubHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
+          >
+            Rezervă sesiune pe WhatsApp →
+          </a>
+          <a
+            href="/servicii/productie-beat-uri-custom/"
+            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
+          >
+            Vezi Beat-uri Custom
+          </a>
+        </div>
+      </header>
+
+      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-white sm:text-2xl">Ce urmărim la o piesă Reggaeton, Afrotrap sau Club</h2>
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">1. Kick și Sub-Bass aliniate</div>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
+              Pe sistemele mari din club, un bass necontrolat face toată piesa să sune înfundat. Reglăm precis zona joasă pe <a href="/echipamente/eve-audio-sc207/" class="text-signal underline underline-offset-2 hover:text-white">EVE Audio SC207</a> în cameră tratată.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">2. Voce melodică și spațiu</div>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
+              Tragem cu monitorizare live pe <a href="/echipamente/apollo-twin-x-heritage/" class="text-signal underline underline-offset-2 hover:text-white">Apollo Twin X</a> și construim delay-uri, dublaje și efecte stereo care dau energie refrenului.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">3. Beat custom 100% original</div>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
+              Lucrăm instrumentalul direct pe BPM-ul și tonalitatea ta în <a href="/echipamente/ableton-live-12-inginer/" class="text-signal underline underline-offset-2 hover:text-white">Ableton Live 12</a>, ca să poți lansa și monetiza curat pe toate platformele.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">4. Master competitiv pe streaming &amp; club</div>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
+              Volum curat care nu pierde punch nici pe Spotify/TikTok, nici pe boxele de club. Ascultă exemplele reale pe <a href="/audio/" class="text-signal underline underline-offset-2 hover:text-white">/audio/</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-12">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
+        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre Reggaeton, Afrotrap și Club</h2>
+        <div class="mt-6 space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
+                <span>{faq.q}</span>
+                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
+              </summary>
+              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
+                {faq.a}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-12 border-t border-white/[0.08] pt-10">
+        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <a href="/ghid/beat-custom-vs-type-beat-drepturi-spotify/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">PRODUCȚIE</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Beat custom vs. Type Beat</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
+          </a>
+          <a href="/ghid/studio-inregistrari-trap-rap-drill-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">GENURI</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Studio Trap, Rap &amp; Drill</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi ghidul →</span>
+          </a>
+          <a href="/ghid/cum-lansezi-o-piesa-pe-spotify-romania/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">LANSARE</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Cum lansezi pe Spotify &amp; TikTok</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</Layout>
