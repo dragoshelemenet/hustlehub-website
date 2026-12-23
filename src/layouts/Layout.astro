@@ -444,6 +444,12 @@ const faqSchema = {
               grid.classList.remove('hh-tap-grid');
               void grid.offsetWidth;
               grid.classList.add('hh-tap-grid');
+              if (grid.classList.contains('hh-audio-catalog') && window.innerWidth < 640) {
+                const top = grid.getBoundingClientRect().top + window.scrollY - 76;
+                if (window.scrollY > top + 40) {
+                  window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                }
+              }
             }
             setTimeout(() => {
               p.classList.remove('hh-tap-open');

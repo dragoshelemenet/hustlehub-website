@@ -2702,3 +2702,75 @@ select.hh-brief-input option {
   .wa-chat-modal .wa-modal-card { transition: none !important; }
   .wa-bubble { animation: none !important; }
 }
+
+/* ==========================================================================
+   /audio/ CATALOG: keep phone (<640px) square cover grid + tap-to-expand,
+   but on tablet/desktop (>=640px) show all 12 songs as a clean 2/3-col grid
+   ========================================================================== */
+@media (min-width: 640px) {
+  .hh-audio-grid.hh-audio-catalog {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    gap: 16px !important;
+  }
+  .hh-audio-grid.hh-audio-catalog .lg-audio-card,
+  .hh-audio-grid.hh-audio-catalog .lg-audio-card.is-big,
+  .hh-audio-grid.hh-audio-catalog:has(.lg-audio-card.is-big) .lg-audio-card:not(.is-big) {
+    display: block !important;
+    grid-column: span 1 !important;
+    order: 0 !important;
+    flex: none !important;
+    padding: 18px 20px !important;
+    border-radius: 22px !important;
+    cursor: default;
+  }
+  .hh-audio-grid.hh-audio-catalog .lg-audio-card:not(.is-big) > div:first-of-type {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+  .hh-audio-grid.hh-audio-catalog .lg-audio-card:not(.is-big) .lg-audio-ab-switch {
+    display: inline-flex !important;
+  }
+  .hh-audio-grid.hh-audio-catalog .lg-audio-card:not(.is-big) [data-lp-deck] {
+    display: flex !important;
+    margin-top: 16px !important;
+    gap: 14px !important;
+  }
+  .hh-audio-grid.hh-audio-catalog .lg-audio-card:not(.is-big) [data-lp-wave] {
+    display: flex !important;
+  }
+  .hh-audio-grid.hh-audio-catalog .lg-audio-card:not(.is-big) [data-lp-deck] > div:last-child {
+    display: block !important;
+  }
+  .hh-audio-grid.hh-audio-catalog .lg-audio-card:not(.is-big) > div:last-child {
+    display: flex !important;
+  }
+  .hh-audio-grid.hh-audio-catalog .lg-audio-card:not(.is-big) img[data-lp-cover] {
+    width: 46px !important;
+    height: 46px !important;
+    border-radius: 12px;
+  }
+  .hh-audio-grid.hh-audio-catalog .lg-audio-card:not(.is-big) h3 {
+    font-size: 15px !important;
+  }
+  .hh-audio-grid.hh-audio-catalog .lg-audio-card:not(.is-big) [data-lp-sub] {
+    font-size: 10.5px !important;
+  }
+  .hh-audio-grid.hh-audio-catalog .lg-audio-card:not(.is-big) .lg-audio-play-btn {
+    width: 44px !important;
+    height: 44px !important;
+  }
+  .hh-audio-grid.hh-audio-catalog .lg-audio-card:not(.is-big) .lg-audio-play-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  .hh-audio-grid.hh-audio-catalog {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
