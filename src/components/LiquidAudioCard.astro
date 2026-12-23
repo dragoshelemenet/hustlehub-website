@@ -5,9 +5,10 @@ interface Props {
   track: AudioCatalogTrack;
   barCount?: number;
   showLyricsLink?: boolean;
+  fanLinkLabel?: string;
 }
 
-const { track, barCount = 34, showLyricsLink = true } = Astro.props;
+const { track, barCount = 34, showLyricsLink = true, fanLinkLabel = 'Ascultă complet →' } = Astro.props;
 const hasBefore = true;
 
 // Deterministic waveform bars (exact FNV-1a + sine envelope from wsod.cloud LiquidAudioPlayer)
@@ -195,7 +196,7 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
         rel="noopener noreferrer"
         class="font-mono text-[10px] font-semibold text-zinc-200 transition hover:text-signal"
       >
-        Ascultă complet →
+        {fanLinkLabel}
       </a>
     )}
   </div>
