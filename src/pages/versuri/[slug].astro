@@ -103,15 +103,18 @@ function fmtTime(sec: number): string {
       </div>
     </header>
 
-    <!-- Unified Split Stage: Left = Square Song Card + Player | Right = Reels/Apple-Music Scrollable Lyrics -->
-    <main class="relative z-10 mx-auto max-w-[1260px] px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
+    <!-- Unified Stage:
+         Phone (<lg): 1:1 square cover with dark shadow overlay + live karaoke lyrics on top, unified player right below.
+         Desktop (lg+): Left = clean 1:1 cover + unified player | Right = Reels-style scrollable synced lyrics. -->
+    <main class="relative z-10 mx-auto max-w-[1260px] px-3 py-3 sm:px-6 sm:py-6 lg:px-8">
+      <h1 class="sr-only">Versuri {track.artist} - {track.title}</h1>
       <div class="lg-glass overflow-hidden rounded-3xl border border-white/[0.1] shadow-[0_24px_80px_rgba(0,0,0,0.55)]">
         <div class="grid grid-cols-1 lg:grid-cols-12">
-          <!-- LEFT: Square Artwork + Unified Player -->
-          <div class="flex flex-col justify-between border-b border-white/[0.08] bg-white/[0.02] p-4 sm:p-6 lg:col-span-5 lg:border-r lg:border-b-0">
-            <div>
-              {track.cover && (
-                <div class="relative mx-auto aspect-square w-full max-w-[260px] overflow-hidden rounded-2xl border border-white/15 shadow-[0_18px_48px_rgba(0,0,0,0.6)] sm:max-w-[300px] lg:max-w-none">
+          <!-- LEFT (Desktop) / BOTTOM (Phone): Clean 1:1 Cover (desktop only) + Unified Player -->
+          <div class="order-2 flex flex-col justify-between bg-white/[0.02] p-3 sm:p-5 lg:order-1 lg:col-span-5 lg:border-r lg:border-white/[0.08] lg:p-6">
+            {track.cover && (
+              <div class="hidden lg:block">
+                <div class="relative aspect-square w-full overflow-hidden rounded-2xl border border-white/15 shadow-[0_18px_48px_rgba(0,0,0,0.6)]">
                   <img
                     src={track.cover}
                     alt={`${track.artist} - ${track.title}`}
@@ -120,53 +123,55 @@ function fmtTime(sec: number): string {
                     loading="eager"
                     class="h-full w-full object-cover"
                   />
-                  <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-obsidian/90 via-obsidian/30 to-transparent p-4">
-                    <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">HUSTLEHUB MUSIC</div>
-                    <h1 class="mt-0.5 text-xl font-bold leading-tight text-white sm:text-2xl">
-                      {track.title}
-                    </h1>
-                    <p class="text-xs font-medium text-zinc-300">{track.artist}</p>
-                  </div>
                 </div>
-              )}
-              {!track.cover && (
-                <div class="mb-4">
-                  <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-signal">HUSTLEHUB MUSIC</div>
-                  <h1 class="mt-1 text-2xl font-bold text-white">{track.artist} - {track.title}</h1>
-                </div>
-              )}
-            </div>
+              </div>
+            )}
 
-            <!-- Embedded unified player right under the square cover (FULL track on /versuri/) -->
-            <div class="hh-split-player mt-4">
-              <LiquidAudioCard track={fullTrack} barCount={28} showLyricsLink={false} />
+            <!-- Embedded unified player (FULL track on /versuri/) -->
+            <div class="hh-split-player lg:mt-4">
+              <LiquidAudioCard track={fullTrack} barCount={24} showLyricsLink={false} />
             </div>
           </div>
 
-          <!-- RIGHT: Unified Reels-style Scrollable Synced Lyrics -->
+          <!-- RIGHT (Desktop) / TOP 1:1 SQUARE WITH COVER + DARK OVERLAY (Phone): Live Synced Lyrics -->
           <section
             data-lyrics-box={track.id}
-            class="relative flex flex-col lg:col-span-7"
+            class="relative order-1 flex aspect-square flex-col overflow-hidden border-b border-white/[0.08] lg:order-2 lg:col-span-7 lg:aspect-auto lg:border-b-0"
           >
-            <div class="flex items-center justify-between border-b border-white/[0.07] px-5 py-3.5 sm:px-7">
-              <span class="font-mono text-[10.5px] font-semibold uppercase tracking-[0.16em] text-signal">
-                VERSURI SINCRONIZATE · APASĂ PE ORICE VERS
+            {/* Mobile-only 1:1 cover backdrop + dark overlay shadow so lyrics are crisp & readable */}
+            {track.cover && (
+              <div class="pointer-events-none absolute inset-0 lg:hidden" aria-hidden="true">
+                <img
+                  src={track.cover}
+                  alt=""
+                  width="600"
+                  height="600"
+                  loading="eager"
+                  class="h-full w-full object-cover opacity-30 brightness-75 saturate-90"
+                />
+                <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/70 to-obsidian/92" />
+              </div>
+            )}
+
+            <div class="relative z-10 flex items-center justify-between border-b border-white/[0.08] px-4 py-2.5 sm:px-7 sm:py-3.5">
+              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.15em] text-signal sm:text-[10.5px]">
+                VERSURI LIVE · APASĂ PE ORICE VERS
               </span>
-              <span class="font-mono text-[10px] text-zinc-500">Scroll sus / jos</span>
+              <span class="font-mono text-[10px] text-zinc-400">Scroll sus / jos</span>
             </div>
 
             {lyricsData.note && (
-              <div class="mx-5 mt-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-xs text-zinc-300 sm:mx-7">
+              <div class="relative z-10 mx-4 mt-2.5 rounded-xl border border-white/10 bg-obsidian/65 px-3.5 py-2 text-xs text-zinc-200 backdrop-blur-sm sm:mx-7">
                 {lyricsData.note}
               </div>
             )}
 
-            <!-- Scrollable lyrics viewport (fits in screen height on desktop, smooth fade top & bottom) -->
+            <!-- Scrollable lyrics viewport: fills the 1:1 square on phone, fits viewport on desktop -->
             <div
               data-lyrics-scroll
-              class="hh-lyrics-scroll relative max-h-[54vh] overflow-y-auto px-4 py-6 sm:px-7 lg:h-[620px] lg:max-h-[calc(100vh-180px)]"
+              class="hh-lyrics-scroll relative z-10 min-h-0 flex-1 overflow-y-auto px-3 py-5 sm:px-7 sm:py-6 lg:h-[620px] lg:max-h-[calc(100vh-180px)]"
             >
-              <div class="space-y-1.5 sm:space-y-2" data-lyrics-lines>
+              <div class="space-y-1 sm:space-y-2" data-lyrics-lines>
                 {lyricsData.lines.map((line, idx) => (
                   <button
                     type="button"
@@ -174,18 +179,18 @@ function fmtTime(sec: number): string {
                     data-start={line.start}
                     data-end={line.end}
                     data-idx={idx}
-                    class="group flex w-full cursor-pointer items-baseline gap-3 rounded-2xl border border-transparent px-3.5 py-2.5 text-left transition duration-200 hover:border-white/10 hover:bg-white/[0.04] sm:px-4 sm:py-3"
+                    class="group flex w-full cursor-pointer items-baseline gap-2.5 rounded-xl border border-transparent px-3 py-2 text-left transition duration-200 hover:border-white/10 hover:bg-white/[0.05] sm:gap-3 sm:rounded-2xl sm:px-4 sm:py-3"
                   >
-                    <span class="w-9 shrink-0 font-mono text-[11px] tabular-nums text-zinc-500 transition group-hover:text-signal">
+                    <span class="w-8 shrink-0 font-mono text-[10.5px] tabular-nums text-zinc-400 transition group-hover:text-signal sm:w-9 sm:text-[11px]">
                       {fmtTime(line.start)}
                     </span>
-                    <span class="text-lg font-semibold leading-snug text-zinc-400 transition duration-200 group-hover:text-zinc-100 sm:text-2xl">
+                    <span class="text-base font-semibold leading-snug text-zinc-300 drop-shadow-[0_1px_8px_rgba(0,0,0,0.85)] transition duration-200 group-hover:text-white sm:text-2xl lg:text-zinc-400">
                       {line.text}
                     </span>
                   </button>
                 ))}
               </div>
-              <div class="mt-8 border-t border-white/[0.06] pt-4 font-mono text-[10.5px] text-zinc-500">
+              <div class="mt-6 border-t border-white/[0.08] pt-3 font-mono text-[10px] text-zinc-400">
                 Transcriere Whisper · {studio.brandName}
               </div>
             </div>
