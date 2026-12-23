@@ -1,0 +1,217 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BassBackdrop from '../../components/BassBackdrop.astro';
+import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
+import { studio } from '../../data/studio';
+
+export const prerender = true;
+
+const canonicalPath = '/ghid/autotune-vs-melodyne-inregistrare-voce-studio/';
+const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
+const title = 'Auto-Tune vs. Melodyne în Studio: Ce Alegi | Studio HustleHub';
+const description =
+  'Diferența practică între Auto-Tune live (fără latență pe Apollo Twin X) și corecția naturală cu Melodyne în mixaj. Când folosești fiecare metodă la studio.';
+
+const waTuneHref = `https://wa.me/40790758134?text=${encodeURIComponent(
+  'Salut Studio HustleHub! Vreau o sesiune de înregistrare vocală cu monitorizare Auto-Tune live.'
+)}`;
+
+const faqs = [
+  {
+    q: 'Dacă folosesc Auto-Tune în cabină, se imprimă definitiv pe voce?',
+    a: 'La alegerea ta. Putem monitoriza cu Auto-Tune live prin Apollo Twin X în timp ce înregistrăm vocea curată (dry), ca să putem regla fin intensitatea efectului la mixaj fără să fim blocați într-o singură setare.',
+  },
+  {
+    q: 'Pot combina Melodyne și Auto-Tune pe aceeași piesă?',
+    a: 'Da, chiar asta fac multe piese moderne de Pop, Trap melodic și Reggaeton: corectăm mai întâi manual notele greșite cu Melodyne, apoi adăugăm un Auto-Tune curat doar pentru textura modernă.',
+  },
+  {
+    q: 'De ce contează să știm tonalitatea (key-ul) beat-ului înainte să înregistrăm?',
+    a: 'Auto-Tune lucrează pe gama piesei. Dacă gama e setată greșit, vocea va trage spre note false chiar dacă tu cânți bine. La studio verificăm exact gama beat-ului înainte de prima dublă.',
+  },
+  {
+    q: 'Merge Auto-Tune dacă nu am voce de operă?',
+    a: 'Da, dar nu face minuni dacă vocea e total pe lângă ritm sau fără energie. În studio te ghidăm pe timing, respirație și intonație ca corecția să sune natural și curat.',
+  },
+];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
+    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
+    { '@type': 'ListItem', position: 3, name: 'Auto-Tune vs. Melodyne', item: canonicalUrl },
+  ],
+};
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Auto-Tune vs. Melodyne în studio: corecție naturală sau efect modern',
+  description,
+  url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
+  inLanguage: 'ro-RO',
+  datePublished: '2026-12-23',
+  dateModified: '2026-12-23',
+  image: `${studio.domain}/images/gmaps_07_control_neon.webp`,
+  author: {
+    '@type': 'Organization',
+    name: studio.brandName,
+    url: `${studio.domain}/`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: studio.brandName,
+    url: `${studio.domain}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${studio.domain}/images/logo-hustlehub.png`,
+    },
+  },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  includeFaqSchema={false}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
+    <BassBackdrop />
+
+    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <a href="/" class="flex items-center gap-3">
+          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
+          <div class="leading-tight">
+            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
+            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">CORECȚIE VOCE ÎN STUDIO</div>
+          </div>
+        </a>
+        <div class="flex items-center gap-2.5">
+          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
+            Toate ghidurile
+          </a>
+          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
+            ← Acasă
+          </a>
+          <LanguageSwitcher compact />
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
+        <a href="/" class="hover:text-white">Acasă</a>
+        <span>/</span>
+        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
+        <span>/</span>
+        <span class="text-signal">Auto-Tune vs. Melodyne</span>
+      </nav>
+
+      <header class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">TEHNICĂ VOCALĂ · MONITORIZARE LIVE</p>
+        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Auto-Tune vs. Melodyne în studio: când folosești corecție naturală și când efect modern
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-zinc-300">
+          Ambele corectează intonația vocii, dar fac lucruri complet diferite. Dacă știi dinainte ce vrei să obții pe piesa ta (voce curată și naturală sau efect modern de Trap melodic), sesiunea merge mult mai repede și mixul iese exact cum îl auzi în cap.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={waTuneHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
+          >
+            Rezervă sesiune vocală →
+          </a>
+          <a
+            href="/echipamente/apollo-twin-x-heritage/"
+            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
+          >
+            Vezi Apollo Twin X
+          </a>
+        </div>
+      </header>
+
+      <section class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div class="lg-glass rounded-3xl p-6 sm:p-7">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">REAL-TIME ÎN CABINĂ</p>
+          <h2 class="mt-1.5 text-xl font-bold text-white">Când alegi Auto-Tune</h2>
+          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
+            <li><strong class="text-white">Trap melodic, Reggaeton, Afrotrap, Pop modern:</strong> unde efectul face parte din stilul piesei.</li>
+            <li><strong class="text-white">Monitorizare live în căști:</strong> pe Apollo Twin X tragi cu Auto-Tune în timp real fără latență și simți imediat melodia.</li>
+            <li><strong class="text-white">Reglabil fin:</strong> poate fi setat discret (doar să țină notele curate) sau agresiv (retune speed rapid).</li>
+          </ul>
+        </div>
+
+        <div class="lg-glass rounded-3xl p-6 sm:p-7">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">EDITARE MANUALĂ ÎN MIX</p>
+          <h2 class="mt-1.5 text-xl font-bold text-white">Când alegi Melodyne</h2>
+          <ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-zinc-300">
+            <li><strong class="text-white">Pop acustic, balade, voci calde:</strong> unde vrei ca ascultătorul să nu simtă niciun efect robotic.</li>
+            <li><strong class="text-white">Control notă cu notă:</strong> inginerul corectează manual doar silabele scăpate ușor din tonalitate, păstrând vibrato-ul natural.</li>
+            <li><strong class="text-white">Ideal înainte de Auto-Tune:</strong> dacă lași note curate din Melodyne, Auto-Tune-ul de după lucrează mult mai fin, fără artefacte.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="mt-12">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
+        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre corecția vocală</h2>
+        <div class="mt-6 space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
+                <span>{faq.q}</span>
+                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
+              </summary>
+              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
+                {faq.a}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-12 border-t border-white/[0.08] pt-10">
+        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <a href="/ghid/studio-inregistrari-trap-rap-drill-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">GENURI</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Studio Trap, Rap &amp; Drill București</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
+          </a>
+          <a href="/ghid/prima-sesiune-studio-inregistrari-cum-te-pregatesti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">CHECKLIST</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Pregătire pentru prima sesiune</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi lista →</span>
+          </a>
+          <a href="/servicii/inregistrari-vocale-bucuresti/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SERVICIU 01</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Înregistrări Vocale 24/7</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi detalii →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</Layout>

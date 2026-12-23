@@ -1,0 +1,225 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import BassBackdrop from '../../components/BassBackdrop.astro';
+import LanguageSwitcher from '../../components/LanguageSwitcher.astro';
+import { studio } from '../../data/studio';
+
+export const prerender = true;
+
+const canonicalPath = '/ghid/mix-master-remote-romania-diaspora/';
+const canonicalUrl = `https://hustlehub.ro${canonicalPath}`;
+const title = 'Mix & Master Online Remote (România & Diaspora) | Studio HustleHub';
+const description =
+  'Mix și master profesional 100% remote din orice oraș din România sau diaspora: trimiți stems prin Drive, primești preview pentru feedback și master final în 24-72h.';
+
+const waRemoteHref = `https://wa.me/40790758134?text=${encodeURIComponent(
+  'Salut Studio HustleHub! Vreau o ofertă pentru Mix & Master remote.'
+)}`;
+
+const faqs = [
+  {
+    q: 'Pot lucra cu voi dacă stau în alt oraș din România sau în străinătate?',
+    a: 'Da. Lucrăm zilnic 100% remote cu artiști din Cluj, Iași, Timișoara, Constanța, Brașov, dar și din UK, Germania, Italia sau Spania. Toată comunicarea și transferul fișierelor merg direct pe WhatsApp și Google Drive sau WeTransfer.',
+  },
+  {
+    q: 'Cât durează livrarea pentru Mix & Master remote?',
+    a: 'De regulă între 24 și 72 de ore de la confirmarea fișierelor, în funcție de numărul de piste și de reviziile dorite.',
+  },
+  {
+    q: 'Primesc o variantă de preview înainte de final?',
+    a: 'Da. Trimitem varianta de preview, asculți pe căștile și boxele tale, ne spui exact ce ajustări vrei (mai mult bas, voce mai în față, mai mult reverb pe refren), facem reviziile și apoi livrăm masterul final WAV 24-bit și MP3 320 kbps.',
+  },
+  {
+    q: 'Cum pregătesc fișierele dacă nu am mai trimis niciodată stems?',
+    a: 'Am scris un ghid separat pas cu pas pentru Ableton Live, FL Studio și Logic Pro pe pagina /ghid/cum-pregatesti-stems-mix-master/. Dacă te blochezi la vreun pas, ne scrii pe WhatsApp și te ajutăm pe loc.',
+  },
+];
+
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Studio HustleHub București', item: 'https://hustlehub.ro/' },
+    { '@type': 'ListItem', position: 2, name: 'Ghiduri', item: 'https://hustlehub.ro/ghid/' },
+    { '@type': 'ListItem', position: 3, name: 'Mix & Master Remote', item: canonicalUrl },
+  ],
+};
+
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Mix & Master Remote în România și Diaspora: cum lucrăm cap-coadă online',
+  description,
+  url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
+  inLanguage: 'ro-RO',
+  datePublished: '2026-12-23',
+  dateModified: '2026-12-23',
+  image: `${studio.domain}/images/gmaps_06_daw_amber.webp`,
+  author: {
+    '@type': 'Organization',
+    name: studio.brandName,
+    url: `${studio.domain}/`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: studio.brandName,
+    url: `${studio.domain}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${studio.domain}/images/logo-hustlehub.png`,
+    },
+  },
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  includeFaqSchema={false}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <div class="relative min-h-screen bg-obsidian studio-grid-bg text-zinc-100">
+    <BassBackdrop />
+
+    <header class="hh-top-header sticky top-0 z-40 border-b border-white/[0.07] bg-obsidian/85 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
+        <a href="/" class="flex items-center gap-3">
+          <img src="/images/logo-hustlehub-sm.webp" alt="Logo Studio HustleHub" width="36" height="36" class="h-9 w-9 rounded-full object-contain" />
+          <div class="leading-tight">
+            <div class="text-sm font-bold tracking-[0.06em] text-white">HUSTLEHUB</div>
+            <div class="font-mono text-[10px] tracking-[0.16em] text-zinc-400">MIX &amp; MASTER REMOTE</div>
+          </div>
+        </a>
+        <div class="flex items-center gap-2.5">
+          <a href="/ghid/" class="hidden rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white sm:inline-flex">
+            Toate ghidurile
+          </a>
+          <a href="/" class="rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] text-zinc-200 transition hover:border-white/35 hover:text-white">
+            ← Acasă
+          </a>
+          <LanguageSwitcher compact />
+        </div>
+      </div>
+    </header>
+
+    <main class="relative z-10 mx-auto max-w-[1040px] px-4 py-10 sm:px-6 lg:px-10 lg:py-16">
+      <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 font-mono text-[11px] text-zinc-400">
+        <a href="/" class="hover:text-white">Acasă</a>
+        <span>/</span>
+        <a href="/ghid/" class="hover:text-white">Ghiduri</a>
+        <span>/</span>
+        <span class="text-signal">Mix &amp; Master Remote</span>
+      </nav>
+
+      <header class="max-w-3xl">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">100% ONLINE · ROMÂNIA &amp; DIASPORA</p>
+        <h1 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          Mix &amp; Master Remote: cum scoatem sound de studio fără să vii în București
+        </h1>
+        <p class="mt-4 text-base leading-relaxed text-zinc-300">
+          Dacă ți-ai tras deja vocea acasă sau într-un alt oraș, piesa ta poate fi mixată și masterizată exact în Control Room-ul {studio.brandName}, pe <a href="/echipamente/eve-audio-sc207/" class="text-signal underline underline-offset-2 hover:text-white">EVE Audio SC207</a> și lanț UAD, fără drumuri și fără bătăi de cap.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a
+            href={waRemoteHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-sheen inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 text-xs font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover"
+          >
+            Trimite piesa pe WhatsApp →
+          </a>
+          <a
+            href="/audio/"
+            class="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-5 py-2.5 font-mono text-xs font-semibold text-zinc-100 transition hover:border-white/35 hover:text-white"
+          >
+            Ascultă Înainte / După
+          </a>
+        </div>
+      </header>
+
+      <section class="lg-glass mt-10 rounded-3xl p-6 sm:p-8">
+        <h2 class="text-xl font-bold text-white sm:text-2xl">Cum funcționează în 4 pași simpli</h2>
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">1. Trimiți fișierele + referința</div>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
+              Urcă pistele WAV (stems sau voce + negativ) pe Google Drive / WeTransfer și trimite linkul pe WhatsApp la {studio.phoneShort} cu BPM, tonalitate și 1-2 piese de referință.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">2. Verificare și ofertă pe loc</div>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
+              Verificăm rapid dacă pistele sunt curate și sincronizate, apoi îți confirmăm prețul exact și termenul de livrare (de obicei 24-72h).
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">3. Editare, Mix &amp; Preview</div>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
+              Curățăm respirațiile, aliniem timing-ul și tuning-ul, construim mixul și masterul, apoi îți trimitem varianta de preview ca să o asculți în mașină și în căști.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-white/[0.08] bg-obsidian/50 p-5">
+            <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-signal">4. Revizii &amp; Master final</div>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-200">
+              Aplicăm ajustările cerute de tine și livrăm pachetul final (WAV 24-bit + MP3 320 kbps) gata de urcat pe Spotify, Apple Music și YouTube.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-12">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] text-signal">ÎNTREBĂRI FRECVENTE</p>
+        <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">Întrebări despre Mix &amp; Master online</h2>
+        <div class="mt-6 space-y-3">
+          {faqs.map((faq) => (
+            <details class="group rounded-xl border border-white/[0.08] bg-surface/90 transition open:border-signal/50">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-white">
+                <span>{faq.q}</span>
+                <span class="faq-chevron shrink-0 font-mono text-lg leading-none text-zinc-400 transition-transform duration-200">+</span>
+              </summary>
+              <div class="rounded-b-xl border-t border-white/20 bg-white px-5 py-4 text-sm font-medium leading-relaxed text-zinc-900">
+                {faq.a}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="mt-12 border-t border-white/[0.08] pt-10">
+        <h2 class="text-xl font-bold text-white">Continuă pe hustlehub.ro</h2>
+        <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <a href="/ghid/cum-pregatesti-stems-mix-master/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">EXPORT STEMS</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Cum exporți din Ableton / FL / Logic</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi setările →</span>
+          </a>
+          <a href="/servicii/mix-master-bucuresti-remote/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">SERVICIU 03</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Mix &amp; Master București &amp; Remote</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Vezi detalii →</span>
+          </a>
+          <a href="/ghid/cum-lansezi-o-piesa-pe-spotify-romania/" class="lg-glass lg-glass-hover rounded-2xl p-5 transition">
+            <div class="font-mono text-[10px] font-semibold tracking-[0.14em] text-signal">LANSARE</div>
+            <div class="mt-1.5 text-sm font-bold text-white">Cum urci piesa pe Spotify</div>
+            <span class="mt-2 block font-mono text-[10.5px] text-zinc-400">Citește ghidul →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+</Layout>
