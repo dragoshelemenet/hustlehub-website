@@ -91,13 +91,6 @@ function fmtTime(sec: number): string {
         </div>
 
         <div class="flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            data-copy-lyrics
-            class="cursor-pointer rounded-lg border border-white/15 bg-white/[0.05] px-3 py-1.5 font-mono text-[10.5px] font-semibold text-zinc-200 transition hover:border-signal/60 hover:text-white"
-          >
-            Copiază versurile
-          </button>
           <LanguageSwitcher compact />
         </div>
       </div>
@@ -262,7 +255,6 @@ function fmtTime(sec: number): string {
 
     const box = document.querySelector<HTMLElement>('[data-lyrics-box]');
     const scrollBox = document.querySelector<HTMLElement>('[data-lyrics-scroll]');
-    const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-lyrics]');
 
     if (box && scrollBox) {
       const trackId = box.dataset.lyricsBox || '';
@@ -319,17 +311,6 @@ function fmtTime(sec: number): string {
             scrollBox.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
           }
         }
-      });
-
-      copyBtn?.addEventListener('click', () => {
-        const allText = lineBtns
-          .map((b) => b.querySelectorAll('span')[1]?.textContent?.trim() || '')
-          .filter(Boolean)
-          .join('\n');
-        navigator.clipboard?.writeText(allText).then(() => {
-          copyBtn.textContent = 'Copiat ✓';
-          setTimeout(() => { copyBtn.textContent = 'Copiază versurile'; }, 1800);
-        }).catch(() => {});
       });
     }
   </script>
