@@ -189,7 +189,15 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
         </a>
       )}
     </div>
-    {track.fanLink && (
+    {showLyricsLink ? (
+      <a
+        href={`/versuri/${track.id}/`}
+        data-lp-lyrics={track.id}
+        class="font-mono text-[10px] font-semibold text-zinc-200 transition hover:text-signal"
+      >
+        Ascultă complet →
+      </a>
+    ) : track.fanLink && (
       <a
         href={track.fanLink}
         target="_blank"

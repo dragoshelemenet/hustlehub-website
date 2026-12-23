@@ -261,9 +261,11 @@ export function initLiquidAudioPlayers() {
       }
     };
 
-    const lyricsLink = card.querySelector<HTMLAnchorElement>('[data-lp-lyrics]');
-    lyricsLink?.addEventListener('click', () => {
-      saveHandoff(!audio.paused);
+    const lyricsLinks = card.querySelectorAll<HTMLAnchorElement>('[data-lp-lyrics]');
+    lyricsLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        saveHandoff(!audio.paused);
+      });
     });
 
     window.addEventListener('pagehide', () => {
