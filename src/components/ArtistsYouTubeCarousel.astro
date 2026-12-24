@@ -354,9 +354,26 @@ const tracks = [
       activeVideoPlaying = false;
     };
 
+    // Preload YouTube IFrame API when the carousel approaches viewport (so YT.Player is ready on first click)
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            loadYTApi();
+          }
+        },
+        { rootMargin: '400px' }
+      );
+      io.observe(root);
+    }
+
+    let ytUid = 0;
+
     const bindPlayBtn = (btn: HTMLButtonElement) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.ytPlay;
+        const title = btn.dataset.ytTitle || 'Video HustleHub';
         const media = btn.closest<HTMLElement>('[data-yt-media]');
         if (!id || !media) return;
         closeActiveVideo();
@@ -367,9 +384,27 @@ const tracks = [
         const wrap = document.createElement('div');
         wrap.className = 'relative h-full w-full overflow-hidden bg-black select-none';
 
-        const ytMount = document.createElement('div');
-        ytMount.className = 'pointer-events-none h-full w-full';
-        wrap.appendChild(ytMount);
+        // Create iframe SYNCHRONOUSLY inside click gesture so autoplay=1 works reliably on mobile & desktop
+        const iframe = document.createElement('iframe');
+        iframe.id = `hh-yt-${++ytUid}`;
+        const params = new URLSearchParams({
+          autoplay: '1',
+          controls: '0',
+          modestbranding: '1',
+          rel: '0',
+          playsinline: '1',
+          iv_load_policy: '3',
+          fs: '0',
+          disablekb: '1',
+          enablejsapi: '1',
+          origin: window.location.origin,
+        });
+        iframe.src = `https://www.youtube.com/embed/${encodeURIComponent(id)}?${params.toString()}`;
+        iframe.title = title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.setAttribute('playsinline', '1');
+        iframe.className = 'pointer-events-none h-full w-full border-0';
+        wrap.appendChild(iframe);
 
         // Tap anywhere on video to toggle Play/Pause
         const tapLayer = document.createElement('button');
@@ -424,8 +459,16 @@ const tracks = [
         media.replaceChildren(wrap);
 
         const state = { el: media, originalBtn: btn, player: null as YTPlayer | null, tickId: null as number | null };
+        let isPlaying = true;
+        let isMuted = false;
         activeMedia = state;
         activeVideoPlaying = true;
+
+        const ytCmd = (func: string, args: unknown[] = []) => {
+          try {
+            iframe.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+          } catch {}
+        };
 
         closeBtn.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -434,14 +477,27 @@ const tracks = [
 
         const togglePlay = () => {
           const p = state.player;
-          if (!p) return;
-          const st = p.getPlayerState?.();
-          if (st === 1) {
-            p.pauseVideo();
-            toggleBtn.textContent = '▶';
+          if (p && typeof p.getPlayerState === 'function') {
+            const st = p.getPlayerState();
+            if (st === 1) {
+              p.pauseVideo();
+              isPlaying = false;
+              toggleBtn.textContent = '▶';
+            } else {
+              p.playVideo();
+              isPlaying = true;
+              toggleBtn.textContent = '❚❚';
+            }
           } else {
-            p.playVideo();
-            toggleBtn.textContent = '❚❚';
+            if (isPlaying) {
+              ytCmd('pauseVideo');
+              isPlaying = false;
+              toggleBtn.textContent = '▶';
+            } else {
+              ytCmd('playVideo');
+              isPlaying = true;
+              toggleBtn.textContent = '❚❚';
+            }
           }
         };
 
@@ -454,21 +510,28 @@ const tracks = [
         muteBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           const p = state.player;
-          if (!p) return;
-          if (p.isMuted()) {
-            p.unMute();
-            muteBtn.textContent = '🔊';
+          if (p && typeof p.isMuted === 'function') {
+            if (p.isMuted()) {
+              p.unMute();
+              isMuted = false;
+              muteBtn.textContent = '🔊';
+            } else {
+              p.mute();
+              isMuted = true;
+              muteBtn.textContent = '🔇';
+            }
           } else {
-            p.mute();
-            muteBtn.textContent = '🔇';
+            isMuted = !isMuted;
+            ytCmd(isMuted ? 'mute' : 'unMute');
+            muteBtn.textContent = isMuted ? '🔇' : '🔊';
           }
         });
 
         barWrap.addEventListener('click', (e) => {
           e.stopPropagation();
           const p = state.player;
-          if (!p) return;
-          const dur = p.getDuration?.() || 0;
+          if (!p || typeof p.getDuration !== 'function') return;
+          const dur = p.getDuration() || 0;
           if (dur <= 0) return;
           const rect = barWrap.getBoundingClientRect();
           const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
@@ -477,30 +540,18 @@ const tracks = [
           timeLabel.textContent = `${fmtSec(ratio * dur)} / ${fmtSec(dur)}`;
         });
 
+        // Attach YT.Player directly to the existing synchronous iframe for live progress & state sync
         loadYTApi().then(() => {
           if (activeMedia !== state) return;
-          const YT = (window as unknown as { YT: { Player: new (el: HTMLElement, opts: Record<string, unknown>) => YTPlayer } }).YT;
-          state.player = new YT.Player(ytMount, {
-            videoId: id,
-            width: '100%',
-            height: '100%',
-            playerVars: {
-              autoplay: 1,
-              controls: 0,
-              modestbranding: 1,
-              rel: 0,
-              playsinline: 1,
-              iv_load_policy: 3,
-              fs: 0,
-              disablekb: 1,
-            },
+          const YT = (window as unknown as { YT: { Player: new (el: HTMLElement | string, opts: Record<string, unknown>) => YTPlayer } }).YT;
+          state.player = new YT.Player(iframe, {
             events: {
               onReady: (ev: { target: YTPlayer }) => {
-                ev.target.playVideo();
+                try { ev.target.playVideo(); } catch {}
                 state.tickId = window.setInterval(() => {
                   const p = state.player;
-                  if (!p) return;
-                  const cur = p.getCurrentTime?.() || 0;
+                  if (!p || typeof p.getCurrentTime !== 'function') return;
+                  const cur = p.getCurrentTime() || 0;
                   const dur = p.getDuration?.() || 0;
                   if (dur > 0) {
                     barFill.style.width = `${Math.min(100, (cur / dur) * 100).toFixed(1)}%`;
@@ -509,9 +560,15 @@ const tracks = [
                 }, 300);
               },
               onStateChange: (ev: { data: number }) => {
-                if (ev.data === 1) toggleBtn.textContent = '❚❚';
-                else if (ev.data === 2) toggleBtn.textContent = '▶';
-                else if (ev.data === 0) closeActiveVideo();
+                if (ev.data === 1) {
+                  isPlaying = true;
+                  toggleBtn.textContent = '❚❚';
+                } else if (ev.data === 2) {
+                  isPlaying = false;
+                  toggleBtn.textContent = '▶';
+                } else if (ev.data === 0) {
+                  closeActiveVideo();
+                }
               },
             },
           });
