@@ -33,7 +33,8 @@ const ogImage = new URL('/images/og-hustlehub.jpg', studio.domain).toString();
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
-  '@type': 'MusicRecordingStudio',
+  '@type': 'LocalBusiness',
+  additionalType: 'https://www.wikidata.org/wiki/Q746369',
   '@id': `${studio.domain}/#studio`,
   name: studio.mapsName,
   alternateName: [studio.brandName, 'HustleHub Music Romania', 'HustleHub'],
