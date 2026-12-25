@@ -69,7 +69,7 @@ const breadcrumbLd = {
             Tur 360° Control Room
           </h1>
           <p class="mt-2 max-w-2xl text-sm text-zinc-400">
-            Alege <strong class="text-white">Înăuntru</strong> ca să privești 360° în jurul camerei de control sau <strong class="text-white">Afară</strong> pentru clădirea studioului. Trage cu mouse-ul sau cu degetul.
+            Alege <strong class="text-white">Înăuntru</strong> ca să privești 360° în jurul camerei de control sau <strong class="text-white">Afară</strong> pentru clădirea studioului. Apasă săgeata portocalie de lângă cabină ca să intri în cabina vocală. Trage cu mouse-ul sau cu degetul.
           </p>
         </div>
 
@@ -219,9 +219,19 @@ const breadcrumbLd = {
       };
       var MODES = {
         inside: {
-          panorama: '/3d/hustlehub-control-room-3d/pano360/control_room_realist_v2.webp?v=2',
           yaw: 0, pitch: 0, hfov: 97, minHfov: 52, maxHfov: 118, pitchMin: -46, pitchMax: 50,
-          hotspot: { yaw: -5, pitch: 7, kicker: 'AICI SE PRODUCE · CONTROL ROOM', title: 'STUDIO HUSTLEHUB', sub: 'Birou DAW · Ableton 12 · EVE Audio SC207' }
+          hotspot: { yaw: -5, pitch: 7, kicker: 'AICI SE PRODUCE · CONTROL ROOM', title: 'STUDIO HUSTLEHUB', sub: 'Birou DAW · Ableton 12 · EVE Audio SC207' },
+          scenes: {
+            control: {
+              panorama: '/3d/hustlehub-control-room-3d/pano360/control_room_realist_v2.webp?v=3',
+              sceneHotspot: { yaw: 68, pitch: -4, sceneId: 'vocal', targetYaw: 0, targetPitch: -2, label: 'Intră în Cabina Vocală' }
+            },
+            vocal: {
+              panorama: '/3d/hustlehub-control-room-3d/pano360/vocal_booth_realist.webp?v=1',
+              yaw: 0, pitch: -2,
+              sceneHotspot: { yaw: -128, pitch: -4, sceneId: 'control', targetYaw: 60, targetPitch: -3, label: 'Ieși în Control Room' }
+            }
+          }
         },
         outside: {
           panorama: '/images/pano360-exterior.webp?v=3',
@@ -298,8 +308,40 @@ const breadcrumbLd = {
         };
       }
 
+      function makeSceneHotspot(args) {
+        return function (hotSpotDiv) {
+          hotSpotDiv.classList.add('pn-scene-hotspot');
+          hotSpotDiv.innerHTML =
+            '<div class="pn-scene-inner">' +
+              '<div class="pn-scene-disc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 15 12 9 18 15"></polyline></svg></div>' +
+              '<span class="pn-scene-label">' + args.label + '</span>' +
+            '</div>';
+          hotSpotDiv.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (viewer) viewer.loadScene(args.sceneId, args.targetPitch, args.targetYaw, 100);
+          });
+        };
+      }
+
+      function syncInsideScene(sceneId) {
+        if (sceneId === 'vocal') {
+          activeDir = null;
+          if (kickerEl) kickerEl.textContent = '360° · CABINĂ VOCALĂ';
+          if (titleEl) titleEl.textContent = 'Cabină Vocală · tratată acustic';
+          if (descEl) descEl.textContent = 'Spumă piramidă neagră, coloane albe cu șipci, microfon negru cu căști și ușa spre Control Room.';
+          if (dirsEl) dirsEl.style.display = 'none';
+          if (compassWrap) compassWrap.style.display = 'none';
+        } else {
+          if (kickerEl) kickerEl.textContent = '360° · CONTROL ROOM';
+          if (dirsEl) dirsEl.style.display = '';
+          if (compassWrap) compassWrap.style.display = '';
+          setActiveDir(nearestDir(viewer ? viewer.getYaw() : 0));
+        }
+      }
+
       function initViewer(which) {
         mode = which;
+        activeDir = null;
         var cfg = MODES[which];
         showLoading(true);
         if (viewer) { try { viewer.destroy(); } catch (e) {} viewer = null; }
@@ -312,36 +354,90 @@ const breadcrumbLd = {
           if (descEl) descEl.textContent = 'Intrarea Crișul Alb 17, Sector 4, lângă metrou Constantin Brâncoveanu. Trage pentru a privi în jur.';
         }
         try {
-          viewer = window.pannellum.viewer('r360Viewer', {
-            type: 'equirectangular',
-            panorama: cfg.panorama,
-            autoLoad: true,
-            showControls: false,
-            compass: false,
-            yaw: cfg.yaw,
-            pitch: cfg.pitch,
-            hfov: cfg.hfov,
-            minHfov: cfg.minHfov,
-            maxHfov: cfg.maxHfov,
-            pitchMin: cfg.pitchMin,
-            pitchMax: cfg.pitchMax,
-            backgroundColor: [10, 10, 14],
-            hotSpots: cfg.hotspot ? [{
-              yaw: cfg.hotspot.yaw,
-              pitch: cfg.hotspot.pitch,
-              type: 'custom',
-              createTooltipFunc: makeStudioHotspot(cfg.hotspot)
-            }] : []
-          });
+          var viewerOpts;
+          if (which === 'inside') {
+            var ctrl = cfg.scenes.control;
+            var voc = cfg.scenes.vocal;
+            viewerOpts = {
+              default: { firstScene: 'control', sceneFadeDuration: 700 },
+              autoLoad: true,
+              showControls: false,
+              compass: false,
+              backgroundColor: [10, 10, 14],
+              scenes: {
+                control: {
+                  type: 'equirectangular',
+                  panorama: ctrl.panorama,
+                  yaw: cfg.yaw, pitch: cfg.pitch, hfov: cfg.hfov,
+                  minHfov: cfg.minHfov, maxHfov: cfg.maxHfov,
+                  pitchMin: cfg.pitchMin, pitchMax: cfg.pitchMax,
+                  hotSpots: [
+                    {
+                      yaw: cfg.hotspot.yaw,
+                      pitch: cfg.hotspot.pitch,
+                      type: 'custom',
+                      createTooltipFunc: makeStudioHotspot(cfg.hotspot)
+                    },
+                    {
+                      yaw: ctrl.sceneHotspot.yaw,
+                      pitch: ctrl.sceneHotspot.pitch,
+                      type: 'custom',
+                      createTooltipFunc: makeSceneHotspot(ctrl.sceneHotspot)
+                    }
+                  ]
+                },
+                vocal: {
+                  type: 'equirectangular',
+                  panorama: voc.panorama,
+                  yaw: voc.yaw, pitch: voc.pitch, hfov: cfg.hfov,
+                  minHfov: cfg.minHfov, maxHfov: cfg.maxHfov,
+                  pitchMin: cfg.pitchMin, pitchMax: cfg.pitchMax,
+                  hotSpots: [
+                    {
+                      yaw: voc.sceneHotspot.yaw,
+                      pitch: voc.sceneHotspot.pitch,
+                      type: 'custom',
+                      createTooltipFunc: makeSceneHotspot(voc.sceneHotspot)
+                    }
+                  ]
+                }
+              }
+            };
+          } else {
+            viewerOpts = {
+              type: 'equirectangular',
+              panorama: cfg.panorama,
+              autoLoad: true,
+              showControls: false,
+              compass: false,
+              yaw: cfg.yaw,
+              pitch: cfg.pitch,
+              hfov: cfg.hfov,
+              minHfov: cfg.minHfov,
+              maxHfov: cfg.maxHfov,
+              pitchMin: cfg.pitchMin,
+              pitchMax: cfg.pitchMax,
+              backgroundColor: [10, 10, 14],
+              hotSpots: cfg.hotspot ? [{
+                yaw: cfg.hotspot.yaw,
+                pitch: cfg.hotspot.pitch,
+                type: 'custom',
+                createTooltipFunc: makeStudioHotspot(cfg.hotspot)
+              }] : []
+            };
+          }
+          viewer = window.pannellum.viewer('r360Viewer', viewerOpts);
           window.__r360 = viewer;
           window.__r360Mode = which;
         } catch (e) { showLoading(false); return; }
         viewer.on('load', function () {
           showLoading(false);
           if (mode === 'inside') {
-            if (kickerEl) kickerEl.textContent = '360° · CONTROL ROOM';
-            setActiveDir(nearestDir(viewer.getYaw()));
+            syncInsideScene(viewer.getScene ? viewer.getScene() : 'control');
           }
+        });
+        viewer.on('scenechange', function (sceneId) {
+          if (mode === 'inside') syncInsideScene(sceneId);
         });
         viewer.on('error', function () {
           if (loadingEl) loadingEl.innerHTML = '<div class="font-mono text-[11px] tracking-[0.16em] text-zinc-300">NU S-A PUTUT ÎNCĂRCA PANORAMA.</div>';
@@ -365,6 +461,7 @@ const breadcrumbLd = {
       setInterval(function () {
         if (mode !== 'inside' || !viewer) return;
         try {
+          if (viewer.getScene && viewer.getScene() === 'vocal') return;
           var y = viewer.getYaw();
           if (typeof y === 'number') setActiveDir(nearestDir(y));
         } catch (e) {}
