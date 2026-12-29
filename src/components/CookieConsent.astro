@@ -1,26 +1,23 @@
----
-// GDPR / ePrivacy cookie consent banner. Choices are stored in localStorage + cookie
-// `hh_cookie_consent` and gate third-party content (Google Maps, YouTube) in src/scripts/consent.ts.
----
-<div
-  id="hhCookieBanner"
-  role="dialog"
-  aria-modal="false"
-  aria-labelledby="hhCookieTitle"
-  class="hh-cookie-banner"
-  hidden
->
+<div id="hhCookieBanner" role="dialog" aria-modal="false" aria-labelledby="hhCookieTitle" class="hh-cookie-banner" hidden>
   <div class="hh-cookie-inner">
     <div class="hh-cookie-copy">
-      <p id="hhCookieTitle" class="hh-cookie-title">Cookie-uri &amp; confidențialitate</p>
+      <p id="hhCookieTitle" class="hh-cookie-title">Cookie-uri și confidențialitate</p>
       <p class="hh-cookie-text">
-        Folosim cookie-uri strict necesare pentru funcționarea site-ului (limba selectată și alegerea privind cookie-urile). Harta Google Maps, videoclipurile YouTube și statisticile anonime (inclusiv Microsoft Clarity) se încarcă doar dacă accepți.
+        Păstrăm limba și opțiunile alese în browser. Cu acordul dumneavoastră, Google poate încărca harta și videoclipurile, iar wsod.cloud poate măsura vizitele și utilizarea butoanelor de contact. Puteți retrage acordul oricând.
         <a href="/cookies/">Politica de cookie-uri</a> · <a href="/confidentialitate/">Confidențialitate</a>
       </p>
+      <p class="hh-cookie-text" id="hhVideoHint" hidden>Pentru redare, selectați YouTube și salvați alegerea.</p>
+      <p class="hh-cookie-text" id="hhCookieWarning" role="status" hidden>Browserul nu a salvat opțiunea. Serviciile opționale rămân dezactivate pe această pagină.</p>
+      <div class="hh-choices">
+        <label><input type="checkbox" data-purpose="maps" /> Google Maps</label>
+        <label><input type="checkbox" data-purpose="youtube" /> YouTube</label>
+        <label><input type="checkbox" data-purpose="stats" /> Statistici de trafic</label>
+      </div>
     </div>
     <div class="hh-cookie-actions">
-      <button type="button" data-hh-cookie="essential" class="hh-cookie-btn hh-cookie-btn-ghost">Doar esențiale</button>
-      <button type="button" data-hh-cookie="all" class="hh-cookie-btn hh-cookie-btn-primary">Acceptă toate</button>
+      <button type="button" data-hh-cookie="essential" class="hh-cookie-btn">Refuz tot</button>
+      <button type="button" data-hh-cookie="all" class="hh-cookie-btn">Accept tot</button>
+      <button type="button" data-hh-cookie="save" class="hh-cookie-btn">Salvez alegerea</button>
     </div>
   </div>
 </div>

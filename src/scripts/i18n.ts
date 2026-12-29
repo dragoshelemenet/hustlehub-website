@@ -46,6 +46,15 @@ type DictMap = Record<string, Partial<Record<ForeignLang, string>>>;
 
 // Curated studio-specific phrases so UI buttons, headers & technical labels read naturally
 const CURATED_OVERRIDES: DictMap = {
+  "Cookie-uri și confidențialitate": {"en": "Cookies and privacy", "fr": "Cookies et confidentialité", "es": "Cookies y privacidad", "ru": "Файлы cookie и конфиденциальность"},
+  "Statistici de trafic": {"en": "Traffic statistics", "fr": "Statistiques de visite", "es": "Estadísticas de tráfico", "ru": "Статистика посещений"},
+  "Salvez alegerea": {"en": "Save my choices", "fr": "Enregistrer mes choix", "es": "Guardar mis opciones", "ru": "Сохранить выбор"},
+  "Refuz tot": {"en": "Reject all", "fr": "Tout refuser", "es": "Rechazar todo", "ru": "Отклонить все"},
+  "Accept tot": {"en": "Accept all", "fr": "Tout accepter", "es": "Aceptar todo", "ru": "Принять все"},
+  "Accept Google Maps": {"en": "Allow Google Maps", "fr": "Autoriser Google Maps", "es": "Permitir Google Maps", "ru": "Разрешить Google Карты"},
+  "Pentru redare, selectați YouTube și salvați alegerea.": {"en": "To play the video, select YouTube and save your choices.", "fr": "Pour lire la vidéo, sélectionnez YouTube et enregistrez vos choix.", "es": "Para reproducir el vídeo, seleccione YouTube y guarde sus opciones.", "ru": "Чтобы посмотреть видео, выберите YouTube и сохраните выбор."},
+  "Păstrăm limba și opțiunile alese în browser. Cu acordul dumneavoastră, Google poate încărca harta și videoclipurile, iar wsod.cloud poate măsura vizitele și utilizarea butoanelor de contact. Puteți retrage acordul oricând.": {"en": "Your browser saves your language and preferences. With your permission Google can load the map and videos, and wsod.cloud can measure visits and clicks on contact buttons. You can withdraw consent at any time.", "fr": "Votre navigateur conserve la langue et vos préférences. Avec votre accord, Google peut charger la carte et les vidéos, et wsod.cloud peut mesurer les visites et les clics sur les boutons de contact. Vous pouvez retirer votre accord à tout moment.", "es": "Su navegador guarda el idioma y sus preferencias. Con su permiso, Google puede cargar el mapa y los vídeos, y wsod.cloud puede medir las visitas y los clics en los botones de contacto. Puede retirar el consentimiento en cualquier momento.", "ru": "Браузер сохраняет язык и ваши настройки. С вашего согласия Google может загрузить карту и видео, а wsod.cloud может учитывать посещения и нажатия кнопок связи. Согласие можно отозвать в любой момент."},
+
   'BRÂNCOVEANU · INTRAREA CRIȘUL ALB 17': {
     en: 'BRÂNCOVEANU · INTRAREA CRIȘUL ALB 17',
     fr: 'BRÂNCOVEANU · INTRAREA CRIȘUL ALB 17',
@@ -95,18 +104,6 @@ const CURATED_OVERRIDES: DictMap = {
     ru: 'После · Финальный мастер (2026)',
   },
   'Vezi demo': { en: 'See demo', fr: 'Voir la démo', es: 'Ver demo', ru: 'Смотреть демо' },
-  'Cookie-uri & confidențialitate': {
-    en: 'Cookies & privacy',
-    fr: 'Cookies & confidentialité',
-    es: 'Cookies y privacidad',
-    ru: 'Cookies и конфиденциальность',
-  },
-  'Folosim cookie-uri strict necesare pentru funcționarea site-ului (limba selectată și alegerea privind cookie-urile). Harta Google Maps, videoclipurile YouTube și statisticile anonime (inclusiv Microsoft Clarity) se încarcă doar dacă accepți.': {
-    en: 'We use strictly necessary cookies to run the site (selected language and cookie choice). Google Maps, YouTube videos and anonymous statistics (including Microsoft Clarity) load only if you accept.',
-    fr: 'Nous utilisons des cookies strictement nécessaires au fonctionnement du site (langue choisie et choix des cookies). Google Maps, les vidéos YouTube et les statistiques anonymes (y compris Microsoft Clarity) ne se chargent que si vous acceptez.',
-    es: 'Usamos cookies estrictamente necesarias para el funcionamiento del sitio (idioma seleccionado y elección de cookies). Google Maps, los vídeos de YouTube y las estadísticas anónimas (incluido Microsoft Clarity) solo se cargan si aceptas.',
-    ru: 'Мы используем строго необходимые cookie для работы сайта (выбранный язык и выбор cookie). Google Maps, видео YouTube и анонимная статистика (включая Microsoft Clarity) загружаются только при вашем согласии.',
-  },
   'Politica de cookie-uri': {
     en: 'Cookie Policy',
     fr: 'Politique de cookies',
@@ -118,42 +115,6 @@ const CURATED_OVERRIDES: DictMap = {
     fr: 'Paramètres des cookies',
     es: 'Configuración de cookies',
     ru: 'Настройки cookies',
-  },
-  'Doar esențiale': {
-    en: 'Essential only',
-    fr: 'Essentiels uniquement',
-    es: 'Solo esenciales',
-    ru: 'Только необходимые',
-  },
-  'Acceptă toate': {
-    en: 'Accept all',
-    fr: 'Tout accepter',
-    es: 'Aceptar todo',
-    ru: 'Принять все',
-  },
-  'Harta Google Maps se încarcă doar cu acordul tău pentru conținut extern.': {
-    en: 'The Google Maps map loads only with your consent to external content.',
-    fr: 'La carte Google Maps ne se charge qu\'avec votre consentement au contenu externe.',
-    es: 'El mapa de Google Maps solo se carga con tu consentimiento para contenido externo.',
-    ru: 'Карта Google Maps загружается только с вашего согласия на внешний контент.',
-  },
-  'Acceptă și încarcă harta Google Maps': {
-    en: 'Accept & load Google Maps',
-    fr: 'Accepter et charger Google Maps',
-    es: 'Aceptar y cargar Google Maps',
-    ru: 'Принять и загрузить Google Maps',
-  },
-  'Videoclipurile YouTube se încarcă doar cu acordul tău pentru conținut extern.': {
-    en: 'YouTube videos load only with your consent to external content.',
-    fr: 'Les vidéos YouTube ne se chargent qu\'avec votre consentement au contenu externe.',
-    es: 'Los vídeos de YouTube solo se cargan con tu consentimiento para contenido externo.',
-    ru: 'Видео YouTube загружаются только с вашего согласия на внешний контент.',
-  },
-  'Acceptă și redă videoclipul': {
-    en: 'Accept & play video',
-    fr: 'Accepter et lire la vidéo',
-    es: 'Aceptar y reproducir el vídeo',
-    ru: 'Принять и воспроизвести видео',
   },
   'Scrie-ne în câteva rânduri': {
     en: 'Write to us in a few lines',
@@ -275,7 +236,7 @@ function readCookie(name: string): string | null {
 
 function writeCookie(name: string, val: string) {
   try {
-    document.cookie = `${name}=${encodeURIComponent(val)}; path=/; max-age=${365 * 86400}; samesite=lax`;
+    document.cookie = `${name}=${encodeURIComponent(val)}; path=/; max-age=${365 * 86400}; samesite=lax; secure`;
   } catch {
     // ignore
   }
@@ -284,6 +245,7 @@ function writeCookie(name: string, val: string) {
 function shouldSkipElement(el: Element | null): boolean {
   let curr: Element | null = el;
   while (curr) {
+    if (curr.matches('textarea, [contenteditable], [data-sensitive]')) return true;
     if (SKIP_TAGS.has(curr.tagName)) return true;
     if (
       curr.getAttribute('data-i18n-managed') === 'true' ||
@@ -335,13 +297,12 @@ export function initI18n() {
   let runId = 0;
   let mutatingDom = false;
 
-  // Resolve initial language from ?lang=, localStorage, or cookie
+  // The language cookie expires in the browser. Discard its former non-expiring duplicate.
+  try { window.localStorage.removeItem(STORAGE_KEY); } catch {}
   try {
     const qp = new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
-    const ls = window.localStorage.getItem(STORAGE_KEY)?.toLowerCase();
     const ck = readCookie(COOKIE_KEY)?.toLowerCase();
     if (isSupportedLang(qp)) currentLang = qp;
-    else if (isSupportedLang(ls)) currentLang = ls;
     else if (isSupportedLang(ck)) currentLang = ck;
   } catch {
     currentLang = 'ro';
@@ -533,11 +494,6 @@ export function initI18n() {
 
   function setLang(nextLang: SupportedLang) {
     currentLang = nextLang;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, nextLang);
-    } catch {
-      // ignore
-    }
     writeCookie(COOKIE_KEY, nextLang);
     translateDom(nextLang);
   }

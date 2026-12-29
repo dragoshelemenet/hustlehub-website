@@ -5,7 +5,7 @@ import { studio } from '../data/studio';
 ---
 
 <Layout
-  title="Politica de Confidențialitate | Studio HustleHub București"
+  title="Politica de confidențialitate | Studio HustleHub București"
   description="Politica de confidențialitate și prelucrare a datelor cu caracter personal pentru hustlehub.ro, operat de ART & SOUND CREATION SRL."
   canonicalPath="/confidentialitate/"
   includeFaqSchema={false}
@@ -32,81 +32,58 @@ import { studio } from '../data/studio';
       </div>
     </header>
 
-    <main class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:py-16">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">LEGAL // GDPR</p>
-      <h1 class="mt-2 text-3xl font-bold text-white sm:text-4xl">Politica de Confidențialitate</h1>
-      <p class="mt-2 font-mono text-xs text-zinc-500">Ultima actualizare: decembrie 2026</p>
+    <main class="mx-auto max-w-4xl break-words px-4 py-12 sm:px-6 lg:py-16">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">HustleHub</p>
+      <h1 class="mt-2 text-3xl font-bold text-white sm:text-4xl">Politica de confidențialitate</h1>
+      <p class="mt-2 font-mono text-xs text-zinc-500">Actualizare din 29 decembrie 2026</p>
 
       <div class="mt-8 space-y-6 text-sm leading-relaxed text-zinc-300">
-        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">1. Operatorul de date</h2>
-          <p class="mt-2">
-            Site-ul <strong>hustlehub.ro</strong> este operat de <strong>{studio.legal.company}</strong>, cu sediul în {studio.legal.city}, CUI <strong>{studio.legal.cui}</strong>, Nr. Reg. Com. <strong>{studio.legal.regCom}</strong>, EUID <strong>{studio.legal.euid}</strong>.
-          </p>
-          <p class="mt-2">
-            Punct de lucru / Studio: {studio.address.full}. Telefon contact: <a href={studio.phoneHref} class="text-signal underline">{studio.phoneDisplay}</a>.
-          </p>
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">1. Operatorul datelor</h2>
+          <p class="mt-3">Operatorul site-ului <strong>hustlehub.ro</strong> este <strong>{studio.legal.company}</strong>, cu sediul în {studio.legal.city}, CUI {studio.legal.cui}, nr. de înregistrare la Registrul Comerțului {studio.legal.regCom}, EUID {studio.legal.euid}.</p>
+          <p class="mt-3">Pentru întrebări sau cereri privind datele personale, puteți contacta {studio.legal.company} la <a href={studio.phoneHref} class="text-signal underline">{studio.phoneDisplay}</a> sau la punctul de lucru din {studio.address.full}.</p>
         </section>
 
-        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">2. Date colectate și scop</h2>
-          <p class="mt-2">
-            Site-ul hustlehub.ro nu folosește cookie-uri de urmărire publicitară și nu colectează date prin formulare automate de profilare. Datele furnizate direct de dumneavoastră atunci când ne contactați telefonic, pe WhatsApp sau pe rețelele sociale (nume, număr de telefon, detalii despre proiectul audio) sunt utilizate exclusiv pentru programarea sesiunilor de studio, ofertare și emiterea documentelor fiscale.
-          </p>
-          <p class="mt-2">
-            Ca orice site web, serverul și CDN-ul care găzduiesc hustlehub.ro (Cloudflare Pages) pot înregistra automat date tehnice strict necesare pentru livrarea și securitatea paginilor: adresa IP, tipul de browser și de dispozitiv, data și ora accesului, paginile solicitate. Aceste date sunt folosite exclusiv pentru funcționarea, securitatea și prevenirea abuzurilor, în temeiul interesului legitim (art. 6 alin. 1 lit. f GDPR).
-          </p>
-          <p class="mt-2">
-            Dacă alegeți „Acceptă toate” în bannerul de cookie-uri, folosim și statistici de trafic anonime, fără cookie-uri: pagina vizitată, durata vizitei, procentul de scroll, sursa vizitei (domeniul și pagina externă de unde ați venit, eventualii parametri UTM din link și tipul de click-ID publicitar prezent în link, fără valoarea acestuia), limba, rezoluția ecranului, țara/orașul aproximativ (derivat din adresa IP, fără stocarea IP-ului), tipul de dispozitiv/browser și click-urile pe butoanele de WhatsApp sau telefon. Temeiul este consimțământul dumneavoastră (art. 6 alin. 1 lit. a GDPR), pe care îl puteți retrage oricând din „Setări cookie-uri”. Datele sunt folosite doar pentru statistici interne agregate, fără profilare individuală.
-          </p>
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">2. Solicitări și programări</h2>
+          <p class="mt-3">Când contactați studioul prin telefon, WhatsApp sau rețele sociale, folosim numele, datele de contact și detaliile proiectului comunicate de dumneavoastră pentru a răspunde solicitării, a pregăti o ofertă și a organiza sesiunea de studio.</p>
+          <p class="mt-3">Prelucrarea pentru ofertare și prestarea serviciilor are la bază demersurile solicitate înaintea încheierii contractului sau executarea acestuia. Datele necesare facturării sunt prelucrate în temeiul obligațiilor legale. Păstrăm datele de contact atât cât este necesar pentru soluționarea cererii și derularea serviciului, iar documentele fiscale pe durata impusă de legislația aplicabilă.</p>
         </section>
 
-        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">3. Cookie-uri și consimțământ</h2>
-          <p class="mt-2">
-            Folosim doar cookie-uri strict necesare pentru funcționarea site-ului: <code class="font-mono text-[11px] text-zinc-200">hh_lang</code> (limba selectată) și <code class="font-mono text-[11px] text-zinc-200">hh_cookie_consent</code> (alegerea privind cookie-urile). Acestea nu necesită consimțământ.
-          </p>
-          <p class="mt-2">
-            Conținutul extern (harta Google Maps din pagina de contact și videoclipurile YouTube redate la cerere) este <strong>blocat implicit</strong> și se încarcă exclusiv după acceptarea dumneavoastră din bannerul de cookie-uri, în temeiul consimțământului (art. 6 alin. 1 lit. a GDPR). Puteți retrage sau modifica oricând alegerea prin butonul „Setări cookie-uri” din subsolul site-ului.
-          </p>
-          <p class="mt-2">
-            Statisticile de trafic nu setează cookie-uri, ci folosesc doar un ID de sesiune temporar în sessionStorage (până la închiderea tab-ului) și se opresc imediat dacă retrageți consimțământul. În plus, exclusiv după „Acceptă toate”, poate fi încărcat <strong>Microsoft Clarity</strong> (Microsoft Corporation) — hartă termică și reluare anonimizată a navigării, cu formularele și câmpurile mascate automat, folosind cookie-urile <code class="font-mono text-[11px] text-zinc-200">_clck</code> (până la 1 an) și <code class="font-mono text-[11px] text-zinc-200">_clsk</code> (sesiune). Lista completă a cookie-urilor, scopurile și duratele de stocare sunt disponibile în <a href="/cookies/" class="text-signal underline">Politica de Cookie-uri</a>.
-          </p>
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">3. Funcționarea site-ului</h2>
+          <p class="mt-3">Cloudflare asigură găzduirea și distribuția paginilor. Adresa IP, paginile solicitate, data și ora, tipul de dispozitiv și browserul pot fi prelucrate pentru livrarea paginilor și prevenirea abuzurilor. Temeiul este interesul legitim al studioului de a asigura funcționarea și securitatea site-ului.</p>
+          <p class="mt-3">La selectarea unei alte limbi, textele publice care nu au deja traducere pot fi trimise prin serverul site-ului către serviciul de traducere Google. Browserul poate memora limba, traducerile și poziția de redare a pieselor.</p>
         </section>
 
-        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">4. Servicii terțe</h2>
-          <p class="mt-2">
-            Pagina principală încorporează o hartă Google Maps, iar secțiunea de portofoliu audio poate reda videoclipuri YouTube la cerere (prin <code class="font-mono text-[11px] text-zinc-200">youtube-nocookie.com</code>). Ambele se activează doar cu consimțământul dumneavoastră. Linkurile externe către WhatsApp, Instagram, TikTok, Facebook, Spotify sau Google Maps se supun politicilor de confidențialitate ale platformelor respective.
-          </p>
-          <p class="mt-2">
-            Fonturile și biblioteca de tur 360° folosite pe site sunt găzduite pe propriul domeniu, fără transfer de date către terți. Găzduirea și CDN-ul sunt asigurate de Cloudflare, Inc., iar statisticile de trafic sunt găzduite pe infrastructura securizată a partenerului nostru tehnic wsod.cloud, iar Microsoft Clarity (Microsoft Corporation) este activat exclusiv după acceptarea cookie-urilor.
-          </p>
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">4. Servicii opționale</h2>
+          <p class="mt-3">În „Setări cookie-uri” puteți selecta separat Google Maps, YouTube și statisticile de trafic. Selectați „Salvez alegerea” pentru a confirma opțiunile, „Accept tot” pentru a le activa pe toate sau „Refuz tot” pentru a le dezactiva. Puteți modifica oricând alegerea din partea de jos a paginii.</p>
+          <p class="mt-3"><button type="button" data-hh-cookie-open class="cursor-pointer rounded-lg border border-white/30 bg-white/[0.06] px-4 py-3 font-semibold text-white transition hover:border-signal">Setări cookie-uri</button></p>
+          <p class="mt-3">Harta Google Maps, imaginile și redarea YouTube, precum și statisticile de trafic se activează pe baza consimțământului, potrivit art. 6 alin. (1) lit. a) din RGPD. Refuzul nu afectează posibilitatea de a contacta studioul sau de a solicita o programare.</p>
+          <p class="mt-3">Preferința rămâne valabilă cel mult 180 de zile de la confirmare sau până la ștergerea datelor site-ului din browser. Retragerea consimțământului nu afectează legalitatea prelucrării anterioare. Detaliile despre opțiuni și durate sunt în <a href="/cookies/" class="text-signal underline">politica de cookie-uri</a>.</p>
         </section>
 
-        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">5. Perioada de stocare</h2>
-          <p class="mt-2">
-            Cookie-urile funcționale se păstrează maximum 12 luni (limba) sau 6 luni (alegerea privind cookie-urile), de la ultima vizită. Datele de contact transmise pentru programări și facturare se păstrează pe durata necesară prestării serviciilor și conform termenelor legale de arhivare fiscală (10 ani pentru documentele contabile). Statisticile de trafic se păstrează sub formă agregată, fără identificatori individuali, pentru raportarea internă a traficului.
-          </p>
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">5. Măsurarea vizitelor</h2>
+          <p class="mt-3">Cu acordul dumneavoastră, serviciul wsod.cloud înregistrează pagina vizitată, ora, durata vizitei și apăsările pe linkurile de telefon și WhatsApp. Serviciul nu primește conținutul mesajelor sau al convorbirilor. Browserul transmite adresa IP și informații tehnice despre dispozitiv, limbă și programul de navigare. Dacă rețeaua de distribuție furnizează țara și orașul aproximativ, acestea pot apărea în statistici. Pe versiunile mai vechi ale serviciului, când lipsesc aceste informații, serverul poate transmite adresa IP către <a href="https://www.geojs.io/" class="text-signal underline">GeoJS</a> pentru estimarea zonei.</p>
+          <p class="mt-3">Pentru numărarea vizitatorilor, serviciul generează identificatori care se schimbă zilnic. Rapoartele zilnice acoperă ultimele 45 de zile cu activitate. Istoricul vizitelor se păstrează separat și nu are un termen automat de ștergere. Retragerea acordului oprește colectarea viitoare, fără a șterge istoricul deja înregistrat.</p>
         </section>
 
-        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">6. Drepturile dumneavoastră</h2>
-          <p class="mt-2">
-            Conform Regulamentului (UE) 2016/679 (GDPR), aveți dreptul de acces, rectificare, ștergere, restricționare a prelucrării, portabilitate a datelor și opoziție, precum și dreptul de a vă retrage consimțământul oricând, fără a afecta legalitatea prelucrării anterioare. Pentru orice solicitare ne puteți contacta la numărul <a href={studio.phoneHref} class="text-signal underline">{studio.phoneDisplay}</a>.
-          </p>
-          <p class="mt-2">
-            Aveți totodată dreptul de a depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP), Bd. G-ral. Gheorghe Magheru nr. 28-30, Sector 1, București, <a href="https://www.dataprotection.ro" target="_blank" rel="noopener noreferrer" class="text-signal underline">www.dataprotection.ro</a>.
-          </p>
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">6. Furnizori externi</h2>
+          <p class="mt-3">Google furnizează harta și conținutul YouTube. Aceste servicii pot primi adresa IP și informații despre browser și pot folosi propriile cookie-uri. Consultați <a href="https://policies.google.com/privacy?hl=ro" class="text-signal underline">politica Google</a> pentru detalii.</p>
+          <p class="mt-3">Pentru serviciile care pot prelucra date în afara Spațiului Economic European, informațiile despre destinații și garanțiile aplicate sunt disponibile în <a href="https://www.cloudflare.com/privacypolicy/" class="text-signal underline">politica Cloudflare</a> și în <a href="https://policies.google.com/privacy/frameworks?hl=ro" class="text-signal underline">informațiile Google privind transferurile</a>.</p>
+          <p class="mt-3">Dacă deschideți linkuri către WhatsApp, Instagram, TikTok, Facebook, Spotify sau alte platforme, se aplică și politicile acestora.</p>
         </section>
 
-        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">7. Actualizări ale politicii</h2>
-          <p class="mt-2">
-            Această politică poate fi actualizată pentru a reflecta modificări ale serviciilor, cookie-urilor sau cerințelor legale. Versiunea aplicabilă este cea publicată pe această pagină, cu data ultimei actualizări afișată mai sus.
-          </p>
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">7. Drepturile dumneavoastră</h2>
+          <p class="mt-3">În condițiile <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj/ron" class="text-signal underline">Regulamentului (UE) 2016/679</a>, puteți solicita accesul la datele personale, rectificarea, ștergerea, restricționarea prelucrării și portabilitatea datelor. Vă puteți opune prelucrării întemeiate pe interes legitim, în condițiile legii, și vă puteți retrage oricând consimțământul.</p>
+          <p class="mt-3">Pentru întrebări sau cereri privind datele personale, puteți contacta {studio.legal.company} la <a href={studio.phoneHref} class="text-signal underline">{studio.phoneDisplay}</a> sau la punctul de lucru din {studio.address.full}.</p>
+          <p class="mt-3">Puteți depune o plângere la <a href="https://www.dataprotection.ro/" class="text-signal underline">Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</a>.</p>
         </section>
+
       </div>
 
       <nav class="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/[0.08] pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400">

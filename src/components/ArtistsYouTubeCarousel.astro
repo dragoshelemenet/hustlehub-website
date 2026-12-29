@@ -123,7 +123,7 @@ const tracks = [
       aria-label="Carusel clipuri artiști HustleHub"
       class="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
-      {tracks.map((t) => (
+      {tracks.map((t, i) => (
         <article
           data-yt-card
           data-artists={t.artists.join(',')}
@@ -138,7 +138,8 @@ const tracks = [
               class="relative block h-full w-full cursor-pointer text-left"
             >
               <img
-                src={`https://i.ytimg.com/vi/${t.id}/hqdefault.jpg`}
+                src={`/images/${['gmaps_01_control_wide','gmaps_03_control_warm','gmaps_04_lounge','gmaps_06_daw_amber','gmaps_08_vocal_booth','control_room','daw_closeup','vocal_booth','lounge'][i]}.webp`}
+                data-hh-yt-cover={`https://i.ytimg.com/vi/${t.id}/hqdefault.jpg`}
                 alt={`${t.title} - Studio HustleHub București`}
                 width="480"
                 height="360"
@@ -360,6 +361,7 @@ const tracks = [
 
       const iframe = document.createElement('iframe');
       iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0&modestbranding=1`;
+      iframe.referrerPolicy = 'strict-origin';
       iframe.title = title;
       iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
@@ -377,10 +379,13 @@ const tracks = [
         const id = btn.dataset.ytPlay;
         const title = btn.dataset.ytTitle || 'Video HustleHub';
         if (!id) return;
-        openVideoModal(id, title);
+        (window as Window & {hhRequestVideo?: (play: () => void) => void}).hhRequestVideo?.(() => openVideoModal(id, title));
       });
     });
 
+    window.addEventListener('hh-consent-change', event => {
+      if (!(event as CustomEvent).detail.youtube && activeVideoPlaying) closeActiveVideo();
+    });
     modalClose?.addEventListener('click', closeActiveVideo);
     modal?.addEventListener('click', (e) => {
       if (modalBox && !modalBox.contains(e.target as Node)) closeActiveVideo();

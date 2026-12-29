@@ -220,6 +220,11 @@ const faqSchema = {
         </button>
       </div>
     )}
+    {!isHome && <nav aria-label="Confidențialitate" class="hh-privacy-nav">
+      <a href="/confidentialitate/">Confidențialitate</a>
+      <a href="/cookies/">Politica de cookie-uri</a>
+      <button type="button" data-hh-cookie-open>Setări cookie-uri</button>
+    </nav>}
     <CookieConsent />
     <script>
       import { initI18n } from '../scripts/i18n';

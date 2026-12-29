@@ -1037,15 +1037,15 @@ const featuredAudio = audioCatalog.slice(0, 4);
                   title="Hartă Google Maps, Studio Inregistrari HustleHub Music Romania, Intrarea Crișul Alb 17, București"
                   data-hh-consent-src={studio.mapsEmbedUrl}
                   loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
+                  referrerpolicy="no-referrer"
                   style="filter: invert(90%) hue-rotate(180deg) contrast(1.06) brightness(0.92) saturate(0.85);"
                   class="absolute inset-0 h-full w-full border-0"
                 ></iframe>
                 <div class="hh-consent-gate absolute inset-0 z-[8] flex items-center justify-center bg-obsidian/95 px-5 pb-5 pt-40 sm:px-8 lg:pl-[326px] lg:pt-6" data-hh-consent-gate="map">
                   <div class="flex max-w-md flex-col items-center gap-2.5 text-center">
-                    <p class="text-[13px] leading-relaxed text-zinc-300">Harta Google Maps se încarcă doar cu acordul tău pentru conținut extern.</p>
-                    <button type="button" data-hh-consent-accept class="cursor-pointer rounded-lg border border-signal/60 bg-signal px-3.5 py-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover">Acceptă și încarcă harta Google Maps</button>
-                    <a href={studio.mapsUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] text-zinc-400 underline underline-offset-2 transition hover:text-white">Deschide în Google Maps ↗</a>
+                    <p class="text-[13px] leading-relaxed text-zinc-300">Pentru afișarea hărții, Google primește adresa IP și poate folosi cookie-uri.</p>
+                    <button type="button" data-hh-consent-accept class="cursor-pointer rounded-lg border border-signal/60 bg-signal px-3.5 py-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.06em] text-white transition hover:bg-signal-hover">Accept Google Maps</button>
+                    <a href={studio.mapsUrl} target="_blank" rel="noopener noreferrer" class="font-mono text-[10px] text-zinc-400 underline underline-offset-2 transition hover:text-white">Deschideți separat în Google Maps ↗</a>
                   </div>
                 </div>
                 <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10"></div>
@@ -2059,24 +2059,23 @@ const featuredAudio = audioCatalog.slice(0, 4);
           vTitle.textContent = rel.artist + ' - ' + rel.title + ' (' + rel.format + ')';
           if (rel.embedType === 'youtube' && rel.youtubeId) {
             const mountYouTube = () => {
-              vBody.innerHTML = '<iframe class="h-full w-full border-0" src="https://www.youtube-nocookie.com/embed/' + rel.youtubeId + '?autoplay=1" title="HustleHub - ' + rel.title.replace(/"/g, '&quot;') + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
+              vBody.innerHTML = '<iframe referrerpolicy="strict-origin" class="h-full w-full border-0" src="https://www.youtube-nocookie.com/embed/' + rel.youtubeId + '?autoplay=1" title="HustleHub - ' + rel.title.replace(/"/g, '&quot;') + '" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
             };
-            if (typeof window.hhGetConsent === 'function' && window.hhGetConsent() === 'all') {
+            if (typeof window.hhRequestVideo === 'function') window.hhRequestVideo(() => {
               mountYouTube();
-            } else {
-              vBody.innerHTML = '<div class="hh-consent-video-gate"><p>Videoclipurile YouTube se încarcă doar cu acordul tău pentru conținut extern.</p><button type="button" data-hh-consent-video>Acceptă și redă videoclipul</button></div>';
-              const consentBtn = vBody.querySelector('[data-hh-consent-video]');
-              if (consentBtn) consentBtn.addEventListener('click', () => {
-                if (typeof window.hhSetConsent === 'function') window.hhSetConsent('all');
-                mountYouTube();
-              });
-            }
+              vModal.classList.remove('hidden');
+              vModal.classList.add('flex');
+            });
+            return;
           } else if (rel.embedType === 'mp4' && rel.mp4Src) {
             vBody.innerHTML = '<video class="h-full w-full bg-black" src="' + rel.mp4Src + '" poster="' + rel.cover + '" controls autoplay playsinline></video>';
           }
           vModal.classList.remove('hidden');
           vModal.classList.add('flex');
         });
+      });
+      window.addEventListener('hh-consent-change', (event) => {
+        if (!event.detail.youtube && vBody?.querySelector('iframe')) closeVideo();
       });
       vClose.addEventListener('click', closeVideo);
       vModal.addEventListener('click', (e) => { if (e.target === vModal) closeVideo(); });

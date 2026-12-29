@@ -5,7 +5,7 @@ import { studio } from '../data/studio';
 ---
 
 <Layout
-  title="Politica de Cookie-uri — Studio HustleHub București"
+  title="Politica de cookie-uri — Studio HustleHub București"
   description="Politica de cookie-uri hustlehub.ro: cookie-uri strict necesare, hărți Google Maps, YouTube și statistici încărcate doar cu consimțământ."
   canonicalPath="/cookies/"
   includeFaqSchema={false}
@@ -32,118 +32,53 @@ import { studio } from '../data/studio';
       </div>
     </header>
 
-    <main class="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:py-16">
-      <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">LEGAL // COOKIES</p>
-      <h1 class="mt-2 text-3xl font-bold text-white sm:text-4xl">Politica de Cookie-uri</h1>
-      <p class="mt-2 font-mono text-xs text-zinc-500">Ultima actualizare: decembrie 2026</p>
+    <main class="mx-auto max-w-4xl break-words px-4 py-12 sm:px-6 lg:py-16">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-signal">HustleHub</p>
+      <h1 class="mt-2 text-3xl font-bold text-white sm:text-4xl">Politica de cookie-uri</h1>
+      <p class="mt-2 font-mono text-xs text-zinc-500">Actualizare din 29 decembrie 2026</p>
 
       <div class="mt-8 space-y-6 text-sm leading-relaxed text-zinc-300">
-        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">1. Ce sunt cookie-urile și tehnologiile similare</h2>
-          <p class="mt-2">
-            Cookie-urile sunt fișiere text de mici dimensiuni stocate în browserul dumneavoastră când vizitați <strong>hustlehub.ro</strong>. Împreună cu acestea folosim stocarea locală (<em>localStorage</em>) și stocarea de sesiune (<em>sessionStorage</em>) pentru a reține preferințe și a îmbunătăți funcționarea site-ului.
-          </p>
-          <p class="mt-2">
-            Site-ul este operat de <strong>{studio.legal.company}</strong>, CUI <strong>{studio.legal.cui}</strong>, Nr. Reg. Com. <strong>{studio.legal.regCom}</strong>, EUID <strong>{studio.legal.euid}</strong>, {studio.legal.city}.
-          </p>
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">1. Cum puteți alege</h2>
+          <p class="mt-3">În „Setări cookie-uri” puteți selecta separat Google Maps, YouTube și statisticile de trafic. Selectați „Salvez alegerea” pentru a confirma opțiunile, „Accept tot” pentru a le activa pe toate sau „Refuz tot” pentru a le dezactiva. Puteți modifica oricând alegerea din partea de jos a paginii.</p>
+          <p class="mt-3"><button type="button" data-hh-cookie-open class="cursor-pointer rounded-lg border border-white/30 bg-white/[0.06] px-4 py-3 font-semibold text-white transition hover:border-signal">Setări cookie-uri</button></p>
+          <p class="mt-3">Puteți consulta serviciile, tarifele și datele de contact fără a activa opțiunile suplimentare. Continuarea navigării nu reprezintă acord.</p>
         </section>
 
-        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">2. Cookie-uri strict necesare (nu necesită consimțământ)</h2>
-          <p class="mt-2">
-            Aceste elemente sunt indispensabile pentru funcționarea de bază a site-ului și nu pot fi dezactivate din banner:
-          </p>
-          <div class="mt-4 overflow-x-auto">
-            <table class="w-full min-w-[560px] border-collapse text-left text-xs">
-              <thead>
-                <tr class="border-b border-white/[0.12] font-mono uppercase tracking-[0.1em] text-zinc-400">
-                  <th class="py-2 pr-4 font-semibold">Denumire</th>
-                  <th class="py-2 pr-4 font-semibold">Scop</th>
-                  <th class="py-2 pr-4 font-semibold">Durată</th>
-                  <th class="py-2 font-semibold">Categorie</th>
-                </tr>
-              </thead>
-              <tbody class="text-zinc-300">
-                <tr class="border-b border-white/[0.06]">
-                  <td class="py-2.5 pr-4 font-mono text-zinc-100">hh_lang</td>
-                  <td class="py-2.5 pr-4">Reține limba aleasă în selectorul de limbă (RO / EN / FR / ES / RU).</td>
-                  <td class="py-2.5 pr-4">12 luni</td>
-                  <td class="py-2.5">Strict necesar</td>
-                </tr>
-                <tr class="border-b border-white/[0.06]">
-                  <td class="py-2.5 pr-4 font-mono text-zinc-100">hh_cookie_consent</td>
-                  <td class="py-2.5 pr-4">Reține alegerea făcută în bannerul de cookie-uri („Acceptă toate” sau „Doar esențiale”).</td>
-                  <td class="py-2.5 pr-4">6 luni (180 zile)</td>
-                  <td class="py-2.5">Strict necesar</td>
-                </tr>
-                <tr>
-                  <td class="py-2.5 pr-4 font-mono text-zinc-100">hh_tr_v1_&lt;limbă&gt;</td>
-                  <td class="py-2.5 pr-4">Cache temporar al traducerilor afișate în pagina curentă (sessionStorage, nu cookie).</td>
-                  <td class="py-2.5 pr-4">Până la închiderea tab-ului</td>
-                  <td class="py-2.5">Strict necesar</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="mt-4 text-xs text-zinc-400">
-            Nu folosim cookie-uri de publicitate sau de profilare comportamentală. Statisticile anonime de trafic (fără cookie-uri) și Microsoft Clarity se activează doar dacă alegeți „Acceptă toate” (detalii în secțiunea 3).
-          </p>
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">2. Ce păstrează browserul</h2>
+          <p class="mt-3">Cookie-ul <code>hh_lang</code> reține limba selectată cel mult 365 de zile de la alegere sau până la ștergerea cookie-urilor din browser.</p>
+          <p class="mt-3">Preferințele pentru servicii opționale se păstrează în spațiul local al browserului, sub denumirea <code>hh_cookie_consent</code>, împreună cu data alegerii. Sunt valabile cel mult 180 de zile de la confirmare sau până la ștergerea datelor site-ului din browser. O simplă vizită nu prelungește acest termen.</p>
+          <p class="mt-3">În timpul sesiunii, browserul poate reține traducerile afișate și poziția de redare a pieselor pentru a permite reluarea lor. Aceste informații sunt păstrate în memoria de sesiune a filei.</p>
+          <p class="mt-3">Dacă browserul nu poate salva opțiunile, serviciile opționale rămân dezactivate pe pagina curentă.</p>
         </section>
 
-        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">3. Conținut extern și statistici de trafic (opțional, doar cu consimțământ)</h2>
-          <p class="mt-2">
-            Unele funcții implică servicii terțe (harta Google Maps, videoclipurile YouTube, Microsoft Clarity) sau colectarea de statistici de trafic. Din acest motiv, ele sunt <strong>blocate implicit</strong> și se activează doar după ce apăsați „Acceptă toate” în banner (sau „Acceptă și încarcă” direct pe hartă / video):
-          </p>
-          <ul class="mt-3 list-disc space-y-2 pl-5">
-            <li>
-              <strong>Google Maps:</strong> harta interactivă a studioului din pagina principală. Furnizor: Google LLC / Google Ireland Limited. Poate seta cookie-uri precum <code class="font-mono text-[11px] text-zinc-200">NID</code>, <code class="font-mono text-[11px] text-zinc-200">CONSENT</code> și cookie-uri de sesiune. Politica Google: <a class="text-signal underline" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
-            </li>
-            <li>
-              <strong>YouTube (youtube-nocookie.com):</strong> videoclipurile muzicale se încarcă doar la cerere, în fereastra de redare, prin domeniul <code class="font-mono text-[11px] text-zinc-200">youtube-nocookie.com</code>. Furnizor: Google LLC / Google Ireland Limited. Poate seta cookie-uri de funcționare și de măsurare a redării. Politica Google: <a class="text-signal underline" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a>.
-            </li>
-            <li>
-              <strong>Statistici de trafic anonime (fără cookie-uri):</strong> se activează doar după „Acceptă toate” și trimit către serverul nostru de statistici: pagina vizitată, durata vizitei, procentul de scroll, sursa vizitei (domeniul și pagina externă de unde ați venit, fără parametri sensibili), eventualele etichete UTM din linkul de accesare (sursă, mediu, campanie, termen, conținut), tipul de click-ID publicitar prezent în link (de exemplu gclid sau fbclid, fără valoarea acestuia), limba, rezoluția ecranului, țara/orașul aproximativ (derivat din adresa IP, fără stocarea IP-ului), tipul de dispozitiv/browser și click-urile pe butoanele de WhatsApp sau telefon. Nu setează cookie-uri, nu vă urmăresc pe alte site-uri și nu creează profiluri. Un ID de sesiune temporar (sessionStorage) există doar până închideți tab-ul. Datele sunt folosite exclusiv pentru statistici interne ale studioului.
-            </li>
-            <li>
-              <strong>Microsoft Clarity:</strong> hartă termică și reluare anonimizată a navigării, cu mascarea automată a formularelor și câmpurilor, exclusiv cu consimțământul dumneavoastră. Furnizor: Microsoft Corporation. Cookie-uri: <code class="font-mono text-[11px] text-zinc-200">_clck</code> (până la 1 an) și <code class="font-mono text-[11px] text-zinc-200">_clsk</code> (sesiune). Scriptul se încarcă amânat, doar după „Acceptă toate”, ca să nu afecteze viteza site-ului.
-            </li>
-          </ul>
-          <p class="mt-3">
-            Fonturile (Space Grotesk, JetBrains Mono) și biblioteca de tur 360° (Pannellum) sunt găzduite direct pe hustlehub.ro, fără cereri către terți. Linkurile către WhatsApp, Instagram, TikTok, Facebook sau Spotify sunt simple linkuri externe și nu încarcă resurse de pe acele platforme.
-          </p>
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">3. Hartă și videoclipuri</h2>
+          <p class="mt-3">Google Maps afișează harta studioului. Butonul „Accept Google Maps” activează doar harta, fără să modifice celelalte opțiuni.</p>
+          <p class="mt-3">YouTube furnizează copertele videoclipurilor numai după acord. Redarea pornește la cerere prin youtube-nocookie.com. Până la acord, secțiunea afișează fotografii ale studioului găzduite pe acest site.</p>
+          <p class="mt-3">Aceste servicii pot primi adresa IP și informații despre browser și pot folosi propriile cookie-uri. Consultați <a href="https://policies.google.com/privacy?hl=ro" class="text-signal underline">politica Google</a> pentru detalii.</p>
         </section>
 
-        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">4. Cum vă gestionați consimțământul</h2>
-          <p class="mt-2">
-            La prima vizită se afișează bannerul cu două opțiuni: <strong>„Acceptă toate”</strong> (activează conținutul extern Google Maps / YouTube, statisticile anonime și Microsoft Clarity) sau <strong>„Doar esențiale”</strong> (cookie-urile funcționale rămân active, iar conținutul extern rămâne blocat).
-          </p>
-          <p class="mt-2">
-            Alegerea poate fi schimbată oricând din subsolul site-ului, prin butonul <strong>„Setări cookie-uri”</strong>, sau de aici:
-          </p>
-          <p class="mt-3">
-            <button type="button" data-hh-cookie-open class="cursor-pointer rounded-lg border border-white/20 bg-white/[0.06] px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-white transition hover:border-signal/60 hover:bg-signal">
-              Deschide setările cookie-urilor
-            </button>
-          </p>
-          <p class="mt-3">
-            De asemenea, puteți șterge sau bloca cookie-urile din setările browserului (Chrome, Safari, Firefox, Edge). Retragerea consimțământului nu afectează legalitatea prelucrării efectuate anterior.
-          </p>
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">4. Statistici de trafic</h2>
+          <p class="mt-3">Cu acordul dumneavoastră, serviciul wsod.cloud înregistrează pagina vizitată, ora, durata vizitei și apăsările pe linkurile de telefon și WhatsApp. Serviciul nu primește conținutul mesajelor sau al convorbirilor. Browserul transmite adresa IP și informații tehnice despre dispozitiv, limbă și programul de navigare. Dacă rețeaua de distribuție furnizează țara și orașul aproximativ, acestea pot apărea în statistici. Pe versiunile mai vechi ale serviciului, când lipsesc aceste informații, serverul poate transmite adresa IP către <a href="https://www.geojs.io/" class="text-signal underline">GeoJS</a> pentru estimarea zonei.</p>
+          <p class="mt-3">Pentru numărarea vizitatorilor, serviciul generează identificatori care se schimbă zilnic. Rapoartele zilnice acoperă ultimele 45 de zile cu activitate. Istoricul vizitelor se păstrează separat și nu are un termen automat de ștergere. Retragerea acordului oprește colectarea viitoare, fără a șterge istoricul deja înregistrat.</p>
         </section>
 
-        <section class="rounded-xl border border-white/[0.08] bg-surface p-6">
-          <h2 class="text-lg font-bold text-white">5. Temei legal, actualizări și contact</h2>
-          <p class="mt-2">
-            Cookie-urile strict necesare sunt folosite în temeiul interesului legitim de a asigura funcționarea și securitatea site-ului (art. 6 alin. 1 lit. f GDPR) și al obligațiilor legale aplicabile (Legea nr. 506/2004). Conținutul extern se încarcă exclusiv pe baza consimțământului dumneavoastră (art. 6 alin. 1 lit. a GDPR).
-          </p>
-          <p class="mt-2">
-            Pentru mai multe detalii despre prelucrarea datelor cu caracter personal, consultați <a href="/confidentialitate/" class="text-signal underline">Politica de Confidențialitate</a> și <a href="/termeni/" class="text-signal underline">Termenii și Condițiile</a>. Ne puteți contacta la <a href={studio.phoneHref} class="text-signal underline">{studio.phoneDisplay}</a>.
-          </p>
-          <p class="mt-2">
-            Această politică poate fi actualizată ori de câte ori se modifică serviciile sau cerințele legale. Data ultimei actualizări este afișată la începutul paginii.
-          </p>
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">5. Retragerea acordului</h2>
+          <p class="mt-3">Pentru retragerea parțială a acordului, debifați serviciul dorit și selectați „Salvez alegerea”. Pentru retragerea integrală, selectați „Refuz tot”. Retragerea nu afectează legalitatea prelucrării anterioare.</p>
+          <p class="mt-3">Site-ul oprește statisticile și închide conținutul extern corespunzător opțiunilor retrase. Cookie-urile pe care alte domenii le-au instalat anterior pot fi șterse din setările browserului.</p>
         </section>
+
+        <section class="rounded-xl border border-white/[0.08] bg-surface p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">6. Operator și contact</h2>
+          <p class="mt-3">Operatorul site-ului <strong>hustlehub.ro</strong> este <strong>{studio.legal.company}</strong>, cu sediul în {studio.legal.city}, CUI {studio.legal.cui}, nr. de înregistrare la Registrul Comerțului {studio.legal.regCom}, EUID {studio.legal.euid}.</p>
+          <p class="mt-3">Pentru întrebări sau cereri privind datele personale, puteți contacta {studio.legal.company} la <a href={studio.phoneHref} class="text-signal underline">{studio.phoneDisplay}</a> sau la punctul de lucru din {studio.address.full}.</p>
+          <p class="mt-3">Consultați și <a href="/confidentialitate/" class="text-signal underline">politica de confidențialitate</a>, <a href="/termeni/" class="text-signal underline">termenii de utilizare</a> și <a href="https://legislatie.just.ro/Public/DetaliiDocument/56973" class="text-signal underline">Legea nr. 506/2004</a>.</p>
+        </section>
+
       </div>
 
       <nav class="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/[0.08] pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-400">
