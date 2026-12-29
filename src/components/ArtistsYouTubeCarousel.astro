@@ -123,7 +123,7 @@ const tracks = [
       aria-label="Carusel clipuri artiști HustleHub"
       class="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
     >
-      {tracks.map((t, i) => (
+      {tracks.map((t) => (
         <article
           data-yt-card
           data-artists={t.artists.join(',')}
@@ -138,10 +138,9 @@ const tracks = [
               class="relative block h-full w-full cursor-pointer text-left"
             >
               <img
-                src={`/images/${['gmaps_01_control_wide','gmaps_03_control_warm','gmaps_04_lounge','gmaps_06_daw_amber','gmaps_08_vocal_booth','control_room','daw_closeup','vocal_booth','lounge'][i]}.webp`}
-                data-hh-yt-cover={`https://i.ytimg.com/vi/${t.id}/hqdefault.jpg`}
+                src={`/images/artists/${t.id}.webp`}
                 alt={`${t.title} - Studio HustleHub București`}
-                width="480"
+                width="640"
                 height="360"
                 loading="lazy"
                 class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
