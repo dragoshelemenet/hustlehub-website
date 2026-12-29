@@ -10,23 +10,6 @@ export function initLiquidAudioPlayers() {
     return `${m}:${s < 10 ? '0' : ''}${s}`;
   }
 
-  // Shared Web Audio context for instant zero-latency Înainte (raw vocal demo) vs După Master switching
-  let sharedCtx: AudioContext | null = null;
-  function getAudioCtx(): AudioContext | null {
-    try {
-      if (!sharedCtx) {
-        const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-        if (Ctx) sharedCtx = new Ctx();
-      }
-      if (sharedCtx && sharedCtx.state === 'suspended') {
-        sharedCtx.resume().catch(() => {});
-      }
-      return sharedCtx;
-    } catch {
-      return null;
-    }
-  }
-
   // Per-track saved timestamps so pressing Back or switching songs remembers where you left off
   const POS_KEY = 'hh_audio_positions';
   function loadPositions(): Record<string, number> {
@@ -64,121 +47,15 @@ export function initLiquidAudioPlayers() {
 
     const id = card.getAttribute('data-track-id') || Math.random().toString(36);
     const afterSub = card.getAttribute('data-after-sub') || 'După Master';
-    const beforeSub = 'Înainte · Voce Brută (fără Mix & Master)';
+    const beforeSub = card.dataset.beforeSub || 'Versiune anterioară';
+    const afterSrc = audio.src;
+    const beforeSrc = card.dataset.beforeSrc || '';
     let mode: 'after' | 'before' = 'after';
 
-    // Real-time parallel Web Audio graph: clean Master branch vs. center-isolated raw unmixed Vocal branch
-    let graphReady = false;
-    let cleanGain: GainNode | null = null;
-    let rawGain: GainNode | null = null;
-
-    function makeRawGritCurve(): Float32Array<ArrayBuffer> {
-      const n = 256;
-      const curve = new Float32Array(new ArrayBuffer(n * 4));
-      for (let i = 0; i < n; i++) {
-        const x = (i * 2) / n - 1;
-        // Subtle raw mic clipping / lo-fi preamp grit without destroying voice clarity
-        curve[i] = Math.tanh(x * 1.45) * 0.92;
-      }
-      return curve;
-    }
-
-    function ensureAudioGraph() {
-      if (graphReady) return;
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-      try {
-        const src = ctx.createMediaElementSource(audio!);
-
-        // Branch 1: Clean Master (untouched full stereo)
-        cleanGain = ctx.createGain();
-        cleanGain.gain.value = mode === 'after' ? 1.0 : 0.0;
-        src.connect(cleanGain);
-        cleanGain.connect(ctx.destination);
-
-        // Branch 2: Center-extracted raw vocal (isolates lead vocal from stereo beat, strips 808/hi-hats, raw boxy mic tone)
-        const splitter = ctx.createChannelSplitter(2);
-        const midSum = ctx.createGain();
-        midSum.gain.value = 0.55;
-        midSum.channelCount = 1;
-        midSum.channelCountMode = 'explicit';
-        src.connect(splitter);
-        splitter.connect(midSum, 0);
-        splitter.connect(midSum, 1);
-
-        // 4th-order HPF @ 290Hz: removes 808 sub-bass & kick drum completely
-        const hp1 = ctx.createBiquadFilter();
-        hp1.type = 'highpass';
-        hp1.frequency.value = 290;
-        hp1.Q.value = 0.72;
-
-        const hp2 = ctx.createBiquadFilter();
-        hp2.type = 'highpass';
-        hp2.frequency.value = 290;
-        hp2.Q.value = 0.72;
-
-        // Scoop beat body/mud around 380Hz so voice separates from instrumental
-        const mudCut = ctx.createBiquadFilter();
-        mudCut.type = 'peaking';
-        mudCut.frequency.value = 380;
-        mudCut.Q.value = 1.25;
-        mudCut.gain.value = -5.5;
-
-        // Raw untreated room/boxy resonance
-        const boxy = ctx.createBiquadFilter();
-        boxy.type = 'peaking';
-        boxy.frequency.value = 760;
-        boxy.Q.value = 1.8;
-        boxy.gain.value = 4.5;
-
-        // Strong vocal presence boost so lyrics stay super clear & intelligible
-        const presence = ctx.createBiquadFilter();
-        presence.type = 'peaking';
-        presence.frequency.value = 1950;
-        presence.Q.value = 1.25;
-        presence.gain.value = 7.5;
-
-        // 4th-order LPF @ 3500Hz: strips master air & crisp trap hi-hats
-        const lp1 = ctx.createBiquadFilter();
-        lp1.type = 'lowpass';
-        lp1.frequency.value = 3500;
-        lp1.Q.value = 0.72;
-
-        const lp2 = ctx.createBiquadFilter();
-        lp2.type = 'lowpass';
-        lp2.frequency.value = 3500;
-        lp2.Q.value = 0.72;
-
-        const grit = ctx.createWaveShaper();
-        grit.curve = makeRawGritCurve();
-        grit.oversample = '2x';
-
-        rawGain = ctx.createGain();
-        rawGain.gain.value = mode === 'before' ? 0.62 : 0.0;
-
-        midSum.connect(hp1);
-        hp1.connect(hp2);
-        hp2.connect(mudCut);
-        mudCut.connect(boxy);
-        boxy.connect(presence);
-        presence.connect(lp1);
-        lp1.connect(lp2);
-        lp2.connect(grit);
-        grit.connect(rawGain);
-        rawGain.connect(ctx.destination);
-
-        graphReady = true;
-      } catch {
-        // Fallback if Web Audio cannot attach
-      }
-    }
-
-    function applyModeGains() {
-      const ctx = getAudioCtx();
-      if (!ctx || !cleanGain || !rawGain) return;
-      const t = ctx.currentTime;
-      cleanGain.gain.setTargetAtTime(mode === 'after' ? 1.0 : 0.0, t, 0.025);
-      rawGain.gain.setTargetAtTime(mode === 'before' ? 0.62 : 0.0, t, 0.025);
+    function chooseSource(next: 'after' | 'before') {
+      if (next === 'before' && !beforeSrc) return;
+      mode = next;
+      audio!.src = mode === 'before' ? beforeSrc : afterSrc;
     }
 
     function setPlayingUI(on: boolean) {
@@ -202,8 +79,6 @@ export function initLiquidAudioPlayers() {
     }
 
     function startPlayback() {
-      ensureAudioGraph();
-      applyModeGains();
       if (audio!.paused) {
         window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: id }));
         audio!.play().then(() => setPlayingUI(true)).catch(() => setPlayingUI(false));
@@ -212,9 +87,9 @@ export function initLiquidAudioPlayers() {
 
     function switchMode(next: 'after' | 'before') {
       if (next !== mode) {
-        mode = next;
-        ensureAudioGraph();
-        applyModeGains();
+        const seconds = audio!.currentTime;
+        chooseSource(next);
+        if (seconds > 0) audio!.currentTime = seconds;
         btnBefore?.classList.toggle('is-active', mode === 'before');
         btnBefore?.classList.toggle('is-before', mode === 'before');
         btnAfter?.classList.toggle('is-active', mode === 'after');
@@ -280,8 +155,6 @@ export function initLiquidAudioPlayers() {
         }
         updateBars();
         if (autoPlay) {
-          ensureAudioGraph();
-          applyModeGains();
           window.dispatchEvent(new CustomEvent('hh-audio-play', { detail: id }));
           audio!.play().then(() => setPlayingUI(true)).catch(() => {
             setPlayingUI(false);
@@ -342,8 +215,8 @@ export function initLiquidAudioPlayers() {
           const saved = JSON.parse(raw) as { id?: string; time?: number; playing?: boolean; mode?: 'after' | 'before'; ts?: number };
           if (saved && saved.id === id && saved.ts && Date.now() - saved.ts < 20000) {
             sessionStorage.removeItem('hh_audio_handoff');
-            if (saved.mode === 'before' && mode !== 'before') {
-              mode = 'before';
+            if (beforeSrc && saved.mode === 'before' && mode !== 'before') {
+              chooseSource('before');
               btnBefore?.classList.add('is-active', 'is-before');
               btnAfter?.classList.remove('is-active', 'is-after');
               if (subEl) subEl.textContent = beforeSub;

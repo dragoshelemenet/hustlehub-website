@@ -45,11 +45,12 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
 <article
   data-lg-player
   data-sheen-card
+  id={'piesa-' + track.id}
   data-track-id={track.id}
   data-after-src={track.afterSrc}
   data-before-src={track.beforeSrc || ''}
-  data-after-sub={track.afterLabel ? `După · ${track.afterLabel}` : `După · ${track.version}`}
-  data-before-sub={track.beforeLabel ? `Înainte · ${track.beforeLabel}` : 'Înainte · Raw Demo'}
+  data-after-sub={track.afterLabel || track.version}
+  data-before-sub={track.beforeLabel || 'Versiune anterioară'}
   class="lg-audio-card"
 >
   <audio preload={preload} src={track.afterSrc}></audio>
@@ -90,29 +91,28 @@ const bars = generateWaveformBars(`${track.artist}-${track.title}`, barCount);
           {track.artist} - {track.title}
         </h3>
         <span data-lp-sub class="block truncate font-mono text-[10.5px] text-zinc-400">
-          {track.afterLabel ? `După · ${track.afterLabel}` : `După · ${track.version}`}
+          {track.afterLabel || track.version}
         </span>
       </div>
     </div>
 
-    <!-- Before / After Switch (full-width 50/50 on mobile, compact inline on desktop) -->
-    <div class="lg-audio-ab-switch grid w-full grid-cols-2 sm:inline-flex sm:w-auto sm:shrink-0" role="group" aria-label="Comparație Înainte și După">
+    {track.beforeSrc && track.beforeSrc !== track.afterSrc && (<div class="lg-audio-ab-switch grid w-full grid-cols-2 sm:inline-flex sm:w-auto sm:shrink-0" role="group" aria-label="Comparație Înainte și După">
       <button
         type="button"
         data-lp-before
-        title="Ascultă voce brută izolată (înainte de Mix & Master)"
+        title="Ascultă versiunea anterioară"
         class="lg-audio-ab-btn flex items-center justify-center"
       >
-        Înainte
+        {track.beforeLabel || "Versiune anterioară"}
       </button>
       <button
         type="button"
         data-lp-after
         class="lg-audio-ab-btn is-active is-after flex items-center justify-center"
       >
-        După Master
+        {track.afterLabel || track.version}
       </button>
-    </div>
+    </div>)}
   </div>
 
   <!-- Deck: Play + Clickable Waveform Bars + Time -->
