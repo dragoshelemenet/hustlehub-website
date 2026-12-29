@@ -41,7 +41,16 @@ export function initConsent() {
   try { sessionStorage.removeItem('hh_pulse_sid'); } catch {}
   try { if (!read()) localStorage.removeItem(KEY); } catch {}
 
+  const toggle = banner.querySelector<HTMLButtonElement>('.hh-toggle')!;
+  const choicesPanel = banner.querySelector<HTMLElement>('#hh-options')!;
+  const saveButton = banner.querySelector<HTMLButtonElement>('[data-hh-cookie=save]')!;
+  function expand(value: boolean) {
+    toggle.setAttribute('aria-expanded', String(value));
+    choicesPanel.hidden = saveButton.hidden = !value;
+  }
+  toggle.addEventListener('click', () => expand(choicesPanel.hidden));
   function show(selected: Choices, focus = false) {
+    expand(focus);
     fields.forEach(input => { input.checked = selected[input.dataset.purpose as Purpose]; });
     hint.hidden = !pendingVideo;
     warning.hidden = true;

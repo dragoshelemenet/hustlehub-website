@@ -1623,7 +1623,7 @@ details[open] .faq-chevron {
   align-items: center;
   justify-content: space-between;
   gap: 12px 20px;
-  width: min(1120px, 100%);
+  width: min(700px, 100%);
   padding: 14px 16px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1637,7 +1637,7 @@ details[open] .faq-chevron {
   -webkit-backdrop-filter: blur(18px) saturate(160%);
 }
 .hh-cookie-copy {
-  flex: 1 1 420px;
+  flex: 1 1 310px;
   min-width: 0;
 }
 .hh-cookie-title {
@@ -1669,7 +1669,7 @@ details[open] .faq-chevron {
 .hh-privacy-nav {justify-content:center;text-align:center;padding:18px 22px 92px;background:#0c0c12;color:white}
 .hh-privacy-nav a,.hh-privacy-nav button,.hh-choices label {display:flex;align-items:center;min-height:44px;gap:7px;cursor:pointer}
 .hh-choices input {width:19px;height:19px;accent-color:var(--color-signal)}
-.hh-cookie-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:0 1 314px}
+.hh-cookie-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1 1 214px}
 .hh-cookie-btn {border:1px solid #fc885a;color:white;border-radius:10px;background:#291e1a;cursor:pointer;font-size:14px;font-weight:600;min-height:44px;padding:7px}
 .hh-cookie-btn:hover,.hh-cookie-btn:focus-visible {background:#80320d}
 .hh-cookie-btn:last-child {grid-column:span 2}
@@ -2743,3 +2743,7 @@ select.hh-brief-input option {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
 }
+
+.hh-cookie-inner [hidden] {display:none!important}
+.hh-cookie-inner .hh-cookie-text {margin:0}
+.hh-toggle {padding:3px 6px; color:#ffad86; text-decoration:underline; text-underline-offset:3px; cursor:pointer; font:inherit; border:0; background:none}
