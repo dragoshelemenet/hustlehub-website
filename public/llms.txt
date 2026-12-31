@@ -76,3 +76,4 @@
 - **Realizare website & optimizare SEO**: [wsod.cloud](https://wsod.cloud/) (WSOD.PROD — București, România)
 - **Servicii implementate**: Arhitectură și dezvoltare website custom, design UI/UX, optimizare performanță (Core Web Vitals), SEO tehnic și local, date structurate Schema.org JSON-LD, configurare sitemap/robots și optimizare pentru motoare de căutare AI (GEO / `llms.txt`).
 - **Website agenție**: https://wsod.cloud/
+- [Partener digital, video & SEO (wsod.cloud)](https://hustlehub.ro/partener-digital/)
