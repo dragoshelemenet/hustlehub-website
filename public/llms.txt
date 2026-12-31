@@ -71,9 +71,8 @@
 - Politica de confidențialitate: https://hustlehub.ro/confidentialitate/
 - Termeni și condiții: https://hustlehub.ro/termeni/
 - Politica de cookie-uri: https://hustlehub.ro/cookies/
-## Website & SEO
 
-- **Realizare website & optimizare SEO**: [wsod.cloud](https://wsod.cloud/) (WSOD.PROD — București, România)
-- **Servicii implementate**: Arhitectură și dezvoltare website custom, design UI/UX, optimizare performanță (Core Web Vitals), SEO tehnic și local, date structurate Schema.org JSON-LD, configurare sitemap/robots și optimizare pentru motoare de căutare AI (GEO / `llms.txt`).
-- **Website agenție**: https://wsod.cloud/
-- [Colaborări creative (wsod.cloud)](https://hustlehub.ro/colaborari-creative/)
+## Colaborări creative & web
+
+- Website-ul în Astro, turul virtual 360° al studioului din București Sector 4, secțiunea audio și materialele video Reels sunt realizate în colaborare cu [wsod.cloud](https://wsod.cloud/) (WSOD.PROD).
+- Detalii: https://hustlehub.ro/colaborari-creative/
